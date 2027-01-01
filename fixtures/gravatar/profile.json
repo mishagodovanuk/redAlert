@@ -1,0 +1,38 @@
+{
+  "hash": "5b3e71f1303e2faf124dc338aff703ce675b97320ce470d9ecc987d0108d6c8c",
+  "display_name": "Олена Прикладенко",
+  "profile_url": "https://gravatar.com/OlenaPrykladenko",
+  "avatar_url": "https://0.gravatar.com/avatar/5b3e71f1303e2faf124dc338aff703ce675b97320ce470d9ecc987d0108d6c8c",
+  "avatar_alt_text": "",
+  "location": "Одеса",
+  "description": "Boats & maps.",
+  "job_title": "Boat builder",
+  "company": "Harbour Lane",
+  "verified_accounts": [
+    {
+      "service_type": "github",
+      "service_label": "GitHub",
+      "service_icon": "https://gravatar.com/icons/github.svg",
+      "url": "https://github.com/Olena-Prykladenko",
+      "is_hidden": false
+    },
+    {
+      "service_type": "twitter",
+      "service_label": "Twitter",
+      "service_icon": "https://gravatar.com/icons/twitter.svg",
+      "url": "http://twitter.com/Olena_P",
+      "is_hidden": false
+    },
+    {
+      "service_type": "tumblr",
+      "service_label": "Tumblr",
+      "service_icon": "https://gravatar.com/icons/tumblr.svg",
+      "url": "https://hidden.example/olena",
+      "is_hidden": true
+    }
+  ],
+  "pronunciation": "",
+  "pronouns": "",
+  "header_image": "",
+  "background_color": ""
+}

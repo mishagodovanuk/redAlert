@@ -1,0 +1,13 @@
+schema: 1
+name: "Foller.me Analytics"
+kind: link
+description:
+  en: "Web analytics tool for summarizing public Twitter profile behavior, including hashtags, mentions, topics, and activity cadence."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick baseline profiling of a Twitter account.\nTakes: Twitter/X username.\nWho notices: Queries publicly visible profile data through a third-party interface."
+contact: passive
+input:
+  types: [username]
+link: "https://foller.me/"

@@ -1,0 +1,23 @@
+schema: 1
+name: "mastodon.cloud"
+kind: site
+description:
+  en: "Checks whether mastodon.cloud has a page with this username."
+  uk: "Перевіряє, чи є на mastodon.cloud сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://mastodon.cloud/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://mastodon.cloud/@{{input.value}}"
+site:
+  page: "https://mastodon.cloud/@{{input.value}}"
+  moved_is_missing: true
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

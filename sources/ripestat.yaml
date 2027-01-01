@@ -1,0 +1,56 @@
+schema: 1
+name: RIPEstat
+kind: http
+description:
+  en: Shows which network announces an IP address on the internet, and which address blocks a network announces.
+  uk: Показує, яка мережа анонсує IP-адресу в інтернеті та які блоки адрес анонсує мережа.
+icon: asn
+categories: [IP addresses/Networks]
+tags: [no key, official]
+website: https://stat.ripe.net/
+docs: https://stat.ripe.net/docs/data-api/ripestat-data-api
+terms: https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions
+notes:
+  en: >-
+    Commercial use needs written permission from the RIPE NCC. If you publish results, name the RIPE NCC as the
+    source, and tell them about research. The blocks of a network cover the last two weeks: the period of a link
+    shows when the block was seen. Blocks that very few networks can see are left out.
+  uk: >-
+    Для комерційного використання потрібен письмовий дозвіл RIPE NCC. Якщо публікуєте результати, вкажіть RIPE NCC
+    як джерело, а про дослідження повідомте їх. Блоки мережі охоплюють останні два тижні: період зв’язку показує,
+    коли блок було видно. Блоки, які бачить дуже мало мереж, не показано.
+contact: passive
+non_commercial: true
+origin: Internet routing
+input:
+  types: [ip, netblock, asn]
+requests:
+  - id: address
+    types: [ip, netblock]
+    url: https://stat.ripe.net/data/network-info/data.json
+    query: { resource: "{{input.value}}" }
+  - id: name
+    types: [asn]
+    url: https://stat.ripe.net/data/as-overview/data.json
+    query: { resource: "{{input.value}}" }
+  - id: blocks
+    types: [asn]
+    url: https://stat.ripe.net/data/announced-prefixes/data.json
+    query: { resource: "{{input.value}}" }
+mapping:
+  - { id: block, request: address, each: $.data, value: $.prefix, type: netblock, relation: part_of, confidence: confirmed }
+  - { request: address, each: $.data, value: "$.asns[*]", type: asn, from: block, relation: announced_by, confidence: confirmed }
+  - { request: name, each: $.data, value: $.holder, property: network_name, confidence: confirmed }
+  # Last two weeks. Prefixes that end earlier are no longer announced.
+  - each: "$.data.prefixes[*]"
+    request: blocks
+    value: $.prefix
+    type: netblock
+    relation: announced_by
+    reverse: true
+    valid_from: $.timelines[0].starttime
+    valid_to: $.timelines[-1].endtime
+    confidence: confirmed
+limits:
+  per_second: 4
+  per_day: 1000

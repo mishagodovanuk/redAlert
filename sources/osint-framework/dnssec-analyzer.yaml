@@ -1,0 +1,14 @@
+schema: 1
+name: "DNSSEC Analyzer"
+kind: link
+description:
+  en: "Verisign's DNSSEC validation tool that checks the DNSSEC chain of trust for a domain."
+categories: ["Domains/DNSSEC"]
+tags: ["free"]
+website: "https://dnssec-analyzer.verisignlabs.com/"
+notes:
+  en: "Best for: DNSSEC chain-of-trust validation.\nTakes: Domain names.\nWho notices: No identification risk; passive DNS lookup."
+contact: passive
+input:
+  types: [domain]
+link: "https://dnssec-analyzer.verisignlabs.com/{{input.value}}"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Birdwatcher"
+kind: link
+description:
+  en: "Open-source Twitter data harvesting and analysis framework for collecting tweets and producing offline analytical artifacts."
+categories: ["Social networks/X (Twitter)"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Local collection and analysis of Twitter datasets at scale.\nTakes: Twitter account targets and API configuration.\nWho notices: Performs direct API/data collection activity from investigator infrastructure."
+contact: active
+input:
+  types: []
+link: "https://github.com/michenriksen/birdwatcher"

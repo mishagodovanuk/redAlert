@@ -1,0 +1,13 @@
+schema: 1
+name: "Historic Aerials"
+kind: link
+description:
+  en: "Historical aerial imagery archive for property and infrastructure change analysis."
+categories: ["Maps"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Comparing land and infrastructure changes over decades.\nTakes: Location and year filters.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://www.historicaerials.com/?javascript=&"

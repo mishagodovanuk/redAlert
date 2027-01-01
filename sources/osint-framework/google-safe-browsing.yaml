@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Safe Browsing"
+kind: link
+description:
+  en: "Google's phishing and malware reporting portal for submitting suspicious URLs for review."
+categories: ["Domains/Reporting bad sites"]
+tags: ["search engine", "free", "can be automated"]
+notes:
+  en: "Best for: Reporting malicious sites to Google and checking URL safety status.\nTakes: URLs.\nWho notices: Google-tracked; searches and submissions aggregated at scale."
+contact: passive
+input:
+  types: [url]
+link: "https://safebrowsing.google.com/"

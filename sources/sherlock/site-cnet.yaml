@@ -1,0 +1,23 @@
+schema: 1
+name: "CNET"
+kind: site
+description:
+  en: "Checks whether CNET has a page with this username."
+  uk: "Перевіряє, чи є на CNET сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.cnet.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-z].*$"
+requests:
+  - id: main
+    url: "https://www.cnet.com/profiles/{{input.value}}/"
+site:
+  page: "https://www.cnet.com/profiles/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

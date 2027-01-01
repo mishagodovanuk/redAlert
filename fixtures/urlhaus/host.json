@@ -1,0 +1,38 @@
+{
+ "query_status": "ok",
+ "urlhaus_reference": "https://urlhaus.abuse.ch/host/harbourlane.example/",
+ "host": "harbourlane.example",
+ "firstseen": "2026-11-02 07:09:01 UTC",
+ "url_count": "2",
+ "blacklists": {
+  "spamhaus_dbl": "not listed",
+  "surbl": "not listed"
+ },
+ "urls": [
+  {
+   "id": "1",
+   "urlhaus_reference": "x",
+   "url": "http://harbourlane.example/invoice.exe",
+   "url_status": "online",
+   "date_added": "2026-11-02 07:09:01 UTC",
+   "threat": "malware_download",
+   "reporter": "someone",
+   "larted": "true",
+   "takedown_time_seconds": null,
+   "tags": [
+    "quayrat",
+    "exe"
+   ]
+  },
+  {
+   "id": "2",
+   "urlhaus_reference": "x",
+   "url": "http://harbourlane.example/old.zip",
+   "url_status": "offline",
+   "date_added": "2026-10-02 07:09:01 UTC",
+   "threat": "malware_download",
+   "reporter": "someone",
+   "tags": null
+  }
+ ]
+}

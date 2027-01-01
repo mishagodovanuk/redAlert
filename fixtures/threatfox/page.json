@@ -1,0 +1,20 @@
+{
+ "query_status": "ok",
+ "data": [
+  {
+   "id": "1",
+   "ioc": "http://harbourlane.example/gate",
+   "threat_type": "botnet_cc",
+   "ioc_type": "url",
+   "malware": "win.quayrat",
+   "malware_printable": "QuayRAT",
+   "malware_alias": null,
+   "confidence_level": 75,
+   "first_seen": "2026-11-02 09:10:23 UTC",
+   "last_seen": null,
+   "reference": null,
+   "reporter": "someone",
+   "tags": null
+  }
+ ]
+}

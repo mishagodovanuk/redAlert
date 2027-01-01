@@ -1,0 +1,13 @@
+schema: 1
+name: "Verif!cation Quiz Bot"
+kind: link
+description:
+  en: "Daily OSINT verification challenges posted on X (Twitter), using a community-driven quiz format for image geolocation and source verification."
+categories: ["Training"]
+tags: ["free", "needs an account"]
+notes:
+  en: "Best for: Community OSINT challenges, image verification techniques, collaborative research.\nTakes: Shared images and verification questions from quizmasters.\nWho notices: No active probing; public community engagement via social replies."
+contact: passive
+input:
+  types: []
+link: "https://x.com/quiztime"

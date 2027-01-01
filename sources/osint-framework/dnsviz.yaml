@@ -1,0 +1,14 @@
+schema: 1
+name: "DNSViz"
+kind: link
+description:
+  en: "DNS and DNSSEC analysis platform that visualizes delegation chains and cryptographic validation paths. Helps diagnose trust and signing issues in domain configurations."
+categories: ["Domains/DNSSEC"]
+tags: ["free"]
+website: "https://dnsviz.net/"
+notes:
+  en: "Best for: Visual DNSSEC validation and DNS misconfiguration analysis.\nTakes: Domain name.\nWho notices: Analysis runs against public DNS infrastructure without direct interaction with domain owners."
+contact: passive
+input:
+  types: [domain]
+link: "https://dnsviz.net/d/{{input.value}}/dnssec/"

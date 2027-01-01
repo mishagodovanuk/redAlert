@@ -1,0 +1,23 @@
+schema: 1
+name: "GitBook"
+kind: site
+description:
+  en: "Checks whether GitBook has a page with this username."
+  uk: "Перевіряє, чи є на GitBook сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://gitbook.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[\\w@-]+?$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.gitbook.io/"
+site:
+  page: "https://{{input.value}}.gitbook.io/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

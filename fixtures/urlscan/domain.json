@@ -1,0 +1,74 @@
+{
+ "results": [
+  {
+   "task": {
+    "visibility": "public",
+    "method": "api",
+    "domain": "www.harbourlane.example",
+    "time": "2026-12-28T16:40:48.627Z",
+    "uuid": "0",
+    "url": "http://www.harbourlane.example/"
+   },
+   "page": {
+    "url": "https://www.harbourlane.example/start",
+    "domain": "www.harbourlane.example",
+    "ip": "192.0.2.7",
+    "asn": "AS64500",
+    "status": "200"
+   },
+   "_id": "0",
+   "sort": [
+    1,
+    "0"
+   ]
+  },
+  {
+   "task": {
+    "visibility": "public",
+    "method": "api",
+    "domain": "lure.example",
+    "time": "2026-12-20T10:00:00.000Z",
+    "uuid": "0",
+    "url": "http://lure.example/"
+   },
+   "page": {
+    "url": "https://harbourlane.example/start",
+    "domain": "harbourlane.example",
+    "ip": "192.0.2.7",
+    "asn": "AS64500",
+    "status": "200"
+   },
+   "_id": "0",
+   "sort": [
+    1,
+    "0"
+   ]
+  },
+  {
+   "task": {
+    "visibility": "public",
+    "method": "api",
+    "domain": "old.harbourlane.example",
+    "time": "2026-12-19T10:00:00.000Z",
+    "uuid": "0",
+    "url": "http://old.harbourlane.example/"
+   },
+   "page": {
+    "url": "https://elsewhere.example/start",
+    "domain": "elsewhere.example",
+    "ip": "198.51.100.9",
+    "asn": "AS64500",
+    "status": "200"
+   },
+   "_id": "0",
+   "sort": [
+    1,
+    "0"
+   ]
+  }
+ ],
+ "total": 3,
+ "took": 8,
+ "has_more": false,
+ "search_date_limit_days": 30
+}

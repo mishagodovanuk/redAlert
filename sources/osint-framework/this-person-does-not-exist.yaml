@@ -1,0 +1,13 @@
+schema: 1
+name: "This Person Does Not Exist"
+kind: link
+description:
+  en: "Generates photorealistic AI-synthesized human faces using StyleGAN2; each page load produces a unique, non-existent person’s portrait."
+categories: ["Privacy/Test identities"]
+tags: ["free"]
+notes:
+  en: "Best for: Creating realistic profile photos for sock puppet accounts or personas.\nWho notices: Purely generative; no data submitted and no real person involved."
+contact: passive
+input:
+  types: []
+link: "https://thispersondoesnotexist.com/"

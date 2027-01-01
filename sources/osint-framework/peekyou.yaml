@@ -1,0 +1,13 @@
+schema: 1
+name: "PeekYou"
+kind: link
+description:
+  en: "Free people search engine indexing over 300 million profiles. Aggregates social media accounts, public records, and web presence into unified profiles."
+categories: ["People/Search"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Finding social media profiles and web presence by name.\nTakes: Name and optional location, or username.\nWho notices: No registration required; all searches use public data."
+contact: passive
+input:
+  types: [username, person, location]
+link: "https://www.peekyou.com/"

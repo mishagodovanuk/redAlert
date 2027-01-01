@@ -1,0 +1,14 @@
+schema: 1
+name: "BuiltWith"
+kind: link
+description:
+  en: "Technology profiling platform that identifies web stacks, frameworks, analytics, and hosting signals."
+categories: ["Domains/Discovery", "Domains/Analytics"]
+tags: ["partly paid", "can be automated"]
+website: "https://builtwith.com/"
+notes:
+  en: "Best for: Website technology stack fingerprinting and ecosystem mapping.\nTakes: Domain or URL.\nWho notices: Returns platform-collected intelligence and does not require direct target probing by the user."
+contact: passive
+input:
+  types: [domain]
+link: "https://builtwith.com/{{input.value}}"

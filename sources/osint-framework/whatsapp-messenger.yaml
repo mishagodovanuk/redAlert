@@ -1,0 +1,13 @@
+schema: 1
+name: "WhatsApp Messenger"
+kind: link
+description:
+  en: "Messaging platform with 2B+ users. End-to-end encrypted, but profile data and metadata are accessible."
+categories: ["Mobile/Apps"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: User verification, profile discovery, status updates, contact verification.\nTakes: Phone numbers, WhatsApp IDs.\nWho notices: No official API for OSINT; third-party tools easily detected and account-banned."
+contact: passive
+input:
+  types: []
+link: "https://www.whatsapp.com/"

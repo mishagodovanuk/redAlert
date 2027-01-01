@@ -1,0 +1,13 @@
+schema: 1
+name: "WhatTheFont"
+kind: link
+description:
+  en: "Image-based font identification service that matches uploaded text images against a large commercial font catalog."
+categories: ["Media and documents/Fonts"]
+tags: ["free"]
+notes:
+  en: "Best for: Identifying unknown fonts from screenshots or photos.\nTakes: Image containing text glyphs.\nWho notices: Only uploaded imagery is analyzed; no interaction with investigation targets."
+contact: passive
+input:
+  types: []
+link: "https://www.myfonts.com/pages/whatthefont/"

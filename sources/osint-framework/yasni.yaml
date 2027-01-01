@@ -1,0 +1,13 @@
+schema: 1
+name: "Yasni"
+kind: link
+description:
+  en: "Free people search engine allowing searches by name, location, profession, company, or skills. Also offers professional Expose profile pages."
+categories: ["People/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Name-based people search with professional context.\nTakes: Name, location, profession, company, or skills.\nWho notices: No registration for searches; account needed for profile creation features."
+contact: passive
+input:
+  types: [person, company, location]
+link: "https://www.yasni.com/"

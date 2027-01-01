@@ -1,0 +1,54 @@
+# Words that many people use as a username. Written by hand for this project, small letters, Latin script only.
+[given]
+aaron abdul abigail adam ada adrian agnes ahmad ahmed aisha alan albert alejandra alejandro aleksandr aleksandra aleksei aleksey alena alessandro alex alexander alexandra alexandre alexei alexey alexis alfred ali alice alicia alina alisa allison alyona alyssa amanda amber amelia amina amir amy ana anastasia anastasiia anastasiya anatolii anatoliy anders andre andrea andreas andrei andres andrew andrey andrii andriy andy angel angela angelina anita ann anna anne annie anthony antoine anton antonio anya april ariana arina arjun artem artur arthur arturo artyom ashley astrid aurora austin ava ayesha
+barbara beata beatrice ben benjamin bernard beth betty bill billy bob bogdan bohdan boris brad bradley brandon brenda brian bruce bruno bryan
+caleb cameron camila carl carla carlos carmen carol caroline catherine cecilia cesar charles charlie charlotte chloe chris christian christina christine christopher cindy claire clara claudia connor craig cristina crystal cynthia
+dan dana daniel daniela danil danielle danila danylo daria darya dasha dave david dean deborah denis dennis denys derek diana diego dima dmitri dmitrii dmitriy dmitry dmytro dominic don donald donna doris dorothy doug douglas dylan
+ed eddie eduardo edward edwin egor ekaterina elena eleanor eli elias elijah elizabeth ella ellen emil emilia emily emma emmanuel eric erica erik ernest ethan eugene eva evan evelyn evgeniy evgeny
+fatima felipe felix fernando filip fiona florian frances francesco francis francisco frank franz fred frederik
+gabriel gabriela galina gary gavin george georgia gerald gerard gina giovanni giulia glenn gloria grace greg gregory grigory guillaume gustavo
+halyna hanna hannah hans harold harry hasan hassan heather hector heidi helen helena helga henri henrik henry hugo hussein
+ian ibrahim ida igor ihor ilya imran ines inga ingrid inna ioana ira irene irina iryna isaac isabel isabella ivan ivana ivanna
+jack jackson jacob jacqueline jade jaime jake jakub james jamie jan jana jane janet janice jared jasmine jason javier jay jean jeff jeffrey jenna jennifer jenny jeremy jerry jesse jessica jesus jill jim jimmy joan joanna joao joe joel johan johanna johannes john johnny jon jonas jonathan jordan jorge jose joseph josh joshua joyce juan judith judy julia julian julie juliet jun justin
+kai karen karina karl karolina kate katarina katherine kathleen kathryn kathy katia katie katja katya keith kelly ken kenneth kenny kevin khalid kim kirill kitty klaus konstantin kostya kristina ksenia kumar kurt kyle kyrylo
+lana lara larisa larry lars laura lauren laurent lea lee lena leo leon leonard leonardo leonid lesia lesya leslie levi liam lidia lily lina linda lisa liza logan lorenzo lori louis louise luca lucas lucia lucy luis luisa luka lukas luke lyudmila liudmyla
+maciej madison magdalena mahmoud maks maksim maksym manuel marc marcel marco marcos marcus margaret maria mariam mariana marie marija marina mario marina mark marko markus marta martha martin martina marty mary maryna masha mateo mathew matt matteo matthew matthias maurice max maxim maya megan mehmet melanie melissa mia michael michal michel michele michelle miguel mike mikhail mila milan milena miriam misha mohamed mohammad mohammed monica monika morgan muhammad mustafa mykhailo mykola mykyta
+nadia nadiia nancy naomi natalia nataliia nataliya natalie natasha nathan neil nick nicolas nicole nikita nikolai nikolay nils nina noah noel nora norman
+oksana olaf oleg oleh oleksandr oleksandra oleksii oleksiy olena olesia olesya olga olha oliver olivia omar oscar osman ostap otto owen
+pablo pamela paola pascal pat patricia patrick paul paula paulo pavel pavlo pedro peggy penny pete peter petr petro petra phil philip philippe pierre piotr polina
+rachel rafael ralph ramon randy raul ray raymond rebecca regina renata rene ricardo richard rick rita rob robert roberto robin rodrigo roger roland roman ron ronald rosa rose ross roy ruben ruslan russell ruth ryan
+sabina sabrina sally sam samantha samira samuel sandra sandy santiago sara sarah sasha saul scott sean sebastian serge sergei sergey sergio serhii serhiy sharon shawn shirley simon simone slava sofia sofiia sofiya sonia sophia sophie stacy stan stanislav stas stefan stefano stella stepan stephanie stephen steve steven stuart sue susan susanna sveta svetlana svitlana sylvia
+tamara tania tanya tara taras tatiana tatyana ted teresa terry tetiana thomas tiffany tim timothy tina tobias todd tom tomas tommy toni tony tracy travis tyler
+ulrich ursula
+vadim vadym valentin valentina valentyna valeria valeriia valerii valeriy vanessa vanya vasily vasyl vera veronica veronika victor victoria viktor viktoria viktoriia vincent violetta vitalii vitaliy vitaly vlad vladimir vladislav vladyslav volodya volodymyr vova
+walter wanda wayne wendy werner will william wolfgang
+xavier xenia yan yana yaroslav yaroslava yegor yehor yelena yevhen yevheniia yulia yuliia yuliya yura yurii yuriy yuri yusuf yves yvonne zach zachary zhanna zoe zoya zoryana
+[family]
+adams allen anderson bailey baker bell bennett bondar bondarenko boyko brown bryant butler campbell carter chen clark collins cook cooper cox cruz davis diaz edwards evans fernandez fischer fisher flores foster garcia gomez gonzalez gray green griffin gupta hall harris hayes henderson hernandez hill hoffmann howard huang hughes ivanenko ivanov ivanova jackson jenkins johnson jones kaya kelly khan klein koval kovalchuk kovalenko kowalski kravchenko kravchuk kumar lee lewis li lin liu long lopez lysenko marchenko martin martinez meyer miller mitchell moore morales moore morgan morris moroz muller murphy myers nelson nguyen novak ortiz park parker patel perez perry petrenko petrov petrova peterson phillips popov popova powell price ramirez reed reyes richardson rivera roberts robinson rodriguez rogers ross rossi rudenko russell sanchez sanders savchenko schmidt schneider schulz scott shah sharma shevchenko shevchuk silva simmons singh smirnov smith stewart sullivan taylor thomas thompson tkachenko tkachuk torres turner walker wang ward washington watson weber white williams wilson wood wright wu yang yilmaz young zhang zhao
+[words]
+account ace admin administrator agent alien alpha anon anonymous angelic apple apollo archer art artist atom author avatar awesome
+baby bad banana bandit bear beast beauty beer beta big bird black blade blaze blue bomber boss bot boy brain bubble buddy bug bunny butterfly
+cake candy captain car cat champion chaos cheese chef cherry chill chicken city cloud cobra code coder coffee comet cookie cool cosmos crazy crow crypto cyber
+dad daddy dark darkness data dead death demo demon design designer dev developer devil diamond digital dj doctor dog dragon dream dreamer duck
+eagle earth easy echo editor elf elite email empire energy engineer epic evil example explorer
+fairy falcon fan fantasy fire fish flash flower fly football forest fox free freedom friend frog fun future
+galaxy gamer gaming geek genius ghost giant girl god gold golden good goose gremlin guest guru
+hacker happy hawk heart hello help hero home honey horse house hunter
+ice icon info inside iron island
+jester joker journey joy juice jungle
+killer king kitten knight koala
+lady legend lemon life light lightning lion live lol lone lost love lover lucky luna lynx
+machine mad magic mail manager mango marketing mars master matrix media mega metal midnight mind mint mom monkey monster moon mouse mr music musician mystery mystic
+nature neo news night ninja nobody noob nova null
+ocean office official omega online orange owl
+panda panther paradise party peace peach penguin phantom phoenix photo photographer photography pilot pirate pixel pizza player poet poison police potato power prince princess pro programmer psycho pumpkin punk puppy purple
+queen
+rabbit racer rain rainbow random raven real rebel red retro rider river robot rock rocket rocky rogue romeo root rose royal runner
+sales sailor samurai school science scorpion secret security shadow shark shop silence silent silver simple singer sky skywalker sleepy smile smoke snake sniper snow soldier solo soul space spark sparrow speed spider spirit sport spring star stone storm stranger strawberry student sugar summer sun sunflower sunny sunshine super support surfer sweet sword
+teacher team tech test tester thunder tiger time titan toxic traveler traveller trader trouble turtle
+ultra unicorn unknown user username
+vampire venom venus victory viking violet viper void vortex
+wanderer warrior water web webmaster werewolf wild wind winner winter witch wizard wolf wonder work world writer
+youth zero zombie zone
+[around]
+a aka an by dear dr hey hi iam im its just mr mrs ms miss my not official ofc only real thats the thereal theofficial this ur xx xxx yo

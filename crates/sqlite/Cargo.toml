@@ -1,0 +1,21 @@
+[package]
+name = "osint-sqlite"
+description = "Compiles SQLite with encryption, for every crate that stores something."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+links = "sqlite3mc"
+
+[build-dependencies]
+cc.workspace = true
+sqlite3mc-src.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true
+sqlite3mc-src.workspace = true
+
+[lints]
+workspace = true

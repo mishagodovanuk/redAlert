@@ -1,0 +1,23 @@
+schema: 1
+name: "TETR.IO"
+kind: site
+description:
+  en: "Checks whether TETR.IO has a page with this username."
+  uk: "Перевіряє, чи є на TETR.IO сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://tetr.io"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://ch.tetr.io/api/users/{{input.value}}"
+site:
+  page: "https://ch.tetr.io/u/{{input.value}}"
+  missing_texts: ["No such user!"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

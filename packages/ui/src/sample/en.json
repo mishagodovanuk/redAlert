@@ -1,0 +1,1801 @@
+{
+ "format": "osint-graph-case",
+ "version": 1,
+ "case": {
+  "details": {
+   "purpose": "A made-up case to try the app. A customer of a shop reported a false login page. Who else is affected, and what belongs together?",
+   "out_of_scope": "Private accounts of people named on the way.",
+   "review": 1811808000000
+  },
+  "entities": [
+   {
+    "id": 1,
+    "type": "domain",
+    "value": "harbour-login.example",
+    "display": "harbour-login.example",
+    "claims": [
+     {
+      "maker": "user",
+      "confidence": "confirmed",
+      "fetched_at": 1794819600000
+     },
+     {
+      "property": "registered",
+      "value": "2026-11-12",
+      "maker": "source",
+      "run": 1,
+      "confidence": "confirmed",
+      "fetched_at": 1794820201800,
+      "reply": 1,
+      "from": 1794441600000
+     },
+     {
+      "property": "registrar",
+      "value": "Example Names",
+      "maker": "source",
+      "run": 1,
+      "confidence": "confirmed",
+      "fetched_at": 1794820201800,
+      "reply": 1
+     },
+     {
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7
+     },
+     {
+      "property": "threat_label",
+      "value": "phishing",
+      "maker": "source",
+      "run": 12,
+      "confidence": "likely",
+      "fetched_at": 1794824401800,
+      "reply": 11,
+      "verdict": true
+     },
+     {
+      "property": "registrar",
+      "value": "Sample Names Inc",
+      "maker": "source",
+      "run": 13,
+      "confidence": "possible",
+      "fetched_at": 1794824521800,
+      "reply": 12
+     },
+     {
+      "property": "marked_as",
+      "value": "suspicious",
+      "maker": "source",
+      "run": 13,
+      "confidence": "likely",
+      "fetched_at": 1794824521800,
+      "reply": 12,
+      "verdict": true
+     }
+    ],
+    "tags": [
+     "important"
+    ],
+    "notes": [
+     {
+      "text": "Reported by a customer: the page asked for the password of the shop.",
+      "at": 1794819900000
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "type": "domain",
+    "value": "harbour-goods.example",
+    "display": "harbour-goods.example",
+    "claims": [
+     {
+      "maker": "user",
+      "confidence": "confirmed",
+      "fetched_at": 1794819720000
+     },
+     {
+      "property": "registered",
+      "value": "2015-03-02",
+      "maker": "source",
+      "run": 2,
+      "confidence": "confirmed",
+      "fetched_at": 1794820261800,
+      "reply": 2,
+      "from": 1425254400000
+     },
+     {
+      "property": "registrar",
+      "value": "Example Registrar",
+      "maker": "source",
+      "run": 2,
+      "confidence": "confirmed",
+      "fetched_at": 1794820261800,
+      "reply": 2
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 3,
+    "type": "company",
+    "value": "?sample:harbour goods ltd",
+    "display": "Harbour Goods Ltd",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 2,
+      "confidence": "confirmed",
+      "fetched_at": 1794820261800,
+      "reply": 2
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 4,
+    "type": "ip",
+    "value": "203.0.113.24",
+    "display": "203.0.113.24",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 3,
+      "confidence": "confirmed",
+      "fetched_at": 1794820321800,
+      "reply": 3
+     },
+     {
+      "property": "open_port",
+      "value": "80",
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7
+     },
+     {
+      "property": "open_port",
+      "value": "443",
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7
+     },
+     {
+      "property": "country",
+      "value": "NL",
+      "maker": "source",
+      "run": 10,
+      "confidence": "likely",
+      "fetched_at": 1794823801800,
+      "reply": 9
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 5,
+    "type": "ip",
+    "value": "198.51.100.80",
+    "display": "198.51.100.80",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 4,
+      "confidence": "confirmed",
+      "fetched_at": 1794820381800,
+      "reply": 4
+     },
+     {
+      "property": "used_by_many",
+      "value": "CDN",
+      "maker": "source",
+      "run": 4,
+      "confidence": "confirmed",
+      "fetched_at": 1794820381800,
+      "reply": 4
+     },
+     {
+      "property": "country",
+      "value": "US",
+      "maker": "source",
+      "run": 11,
+      "confidence": "likely",
+      "fetched_at": 1794823861800,
+      "reply": 10
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 6,
+    "type": "asn",
+    "value": "AS64500",
+    "display": "AS64500",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 7,
+    "type": "domain",
+    "value": "ns1.names.example",
+    "display": "ns1.names.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 1,
+      "confidence": "confirmed",
+      "fetched_at": 1794820201800,
+      "reply": 1
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 8,
+    "type": "email",
+    "value": "desk@parcel-desk.example",
+    "display": "desk@parcel-desk.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 1,
+      "confidence": "confirmed",
+      "fetched_at": 1794820201800,
+      "reply": 1
+     },
+     {
+      "maker": "source",
+      "run": 8,
+      "confidence": "confirmed",
+      "fetched_at": 1794823501800,
+      "reply": 8
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 9,
+    "type": "domain",
+    "value": "parcel-desk.example",
+    "display": "parcel-desk.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7
+     },
+     {
+      "property": "registered",
+      "value": "2026-10-30",
+      "maker": "source",
+      "run": 8,
+      "confidence": "confirmed",
+      "fetched_at": 1794823501800,
+      "reply": 8,
+      "from": 1793318400000
+     }
+    ],
+    "tags": [
+     "follow up"
+    ],
+    "notes": []
+   },
+   {
+    "id": 10,
+    "type": "domain",
+    "value": "bank-help.example",
+    "display": "bank-help.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 11,
+    "type": "file_hash",
+    "value": "6f60c833d3d14aa6dae8a5ebc5158de78d624116d6685db4e9553336480f4d85",
+    "display": "6f60c833d3d14aa6dae8a5ebc5158de78d624116d6685db4e9553336480f4d85",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 12,
+      "confidence": "likely",
+      "fetched_at": 1794824401800,
+      "reply": 11
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 12,
+    "type": "malware",
+    "value": "SampleStealer",
+    "display": "SampleStealer",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 12,
+      "confidence": "likely",
+      "fetched_at": 1794824401800,
+      "reply": 11
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 13,
+    "type": "username",
+    "value": "parcel_desk",
+    "display": "parcel_desk",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 15,
+      "confidence": "possible",
+      "fetched_at": 1794912001800,
+      "reply": 14
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 14,
+    "type": "person",
+    "value": "?sample:max sample",
+    "display": "Max Sample",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 15,
+      "confidence": "possible",
+      "fetched_at": 1794912001800,
+      "reply": 14
+     }
+    ],
+    "tags": [],
+    "notes": [
+     {
+      "text": "Only a name in a forum profile. That does not prove who is behind the pages.",
+      "at": 1794913200000
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "type": "phone",
+    "value": "+12025550143",
+    "display": "+1 202-555-0143",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 15,
+      "confidence": "possible",
+      "fetched_at": 1794912001800,
+      "reply": 14
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 16,
+    "type": "location",
+    "value": "51.9225, 4.47917",
+    "display": "51.9225, 4.47917",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 10,
+      "confidence": "possible",
+      "fetched_at": 1794823801800,
+      "reply": 9
+     },
+     {
+      "property": "name",
+      "value": "Rotterdam",
+      "maker": "source",
+      "run": 10,
+      "confidence": "likely",
+      "fetched_at": 1794823801800,
+      "reply": 9
+     },
+     {
+      "property": "precision",
+      "value": "city",
+      "maker": "source",
+      "run": 10,
+      "confidence": "likely",
+      "fetched_at": 1794823801800,
+      "reply": 9
+     },
+     {
+      "property": "used_by_many",
+      "value": "yes",
+      "maker": "source",
+      "run": 10,
+      "confidence": "likely",
+      "fetched_at": 1794823801800,
+      "reply": 9
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 17,
+    "type": "address",
+    "value": "1 Sample Quay, Odesa",
+    "display": "1 Sample Quay, Odesa",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 2,
+      "confidence": "confirmed",
+      "fetched_at": 1794820261800,
+      "reply": 2
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 18,
+    "type": "location",
+    "value": "46.4775, 30.7326",
+    "display": "46.4775, 30.7326",
+    "claims": [
+     {
+      "maker": "user",
+      "confidence": "confirmed",
+      "fetched_at": 1794824100000
+     },
+     {
+      "property": "name",
+      "value": "Odesa",
+      "maker": "user",
+      "confidence": "confirmed",
+      "fetched_at": 1794824100000
+     },
+     {
+      "property": "precision",
+      "value": "city",
+      "maker": "user",
+      "confidence": "confirmed",
+      "fetched_at": 1794824100000
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 19,
+    "type": "domain",
+    "value": "www.harbour-login.example",
+    "display": "www.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 20,
+    "type": "domain",
+    "value": "mail.harbour-login.example",
+    "display": "mail.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 21,
+    "type": "domain",
+    "value": "account.harbour-login.example",
+    "display": "account.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 22,
+    "type": "domain",
+    "value": "pay.harbour-login.example",
+    "display": "pay.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 23,
+    "type": "domain",
+    "value": "secure.harbour-login.example",
+    "display": "secure.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 24,
+    "type": "domain",
+    "value": "verify.harbour-login.example",
+    "display": "verify.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 25,
+    "type": "domain",
+    "value": "support.harbour-login.example",
+    "display": "support.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 26,
+    "type": "domain",
+    "value": "app.harbour-login.example",
+    "display": "app.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 27,
+    "type": "domain",
+    "value": "help.harbour-login.example",
+    "display": "help.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 28,
+    "type": "domain",
+    "value": "id.harbour-login.example",
+    "display": "id.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 29,
+    "type": "domain",
+    "value": "my.harbour-login.example",
+    "display": "my.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   },
+   {
+    "id": 30,
+    "type": "domain",
+    "value": "sso.harbour-login.example",
+    "display": "sso.harbour-login.example",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6
+     }
+    ],
+    "tags": [],
+    "notes": []
+   }
+  ],
+  "links": [
+   {
+    "id": 1,
+    "from": 1,
+    "to": 8,
+    "relation": "registrant",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 1,
+      "confidence": "confirmed",
+      "fetched_at": 1794820201800,
+      "reply": 1
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "from": 1,
+    "to": 7,
+    "relation": "name_server",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 1,
+      "confidence": "confirmed",
+      "fetched_at": 1794820201800,
+      "reply": 1
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "from": 2,
+    "to": 3,
+    "relation": "registrant",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 2,
+      "confidence": "confirmed",
+      "fetched_at": 1794820261800,
+      "reply": 2
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "from": 3,
+    "to": 17,
+    "relation": "located_in",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 2,
+      "confidence": "confirmed",
+      "fetched_at": 1794820261800,
+      "reply": 2,
+      "from": 1425254400000
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "from": 1,
+    "to": 4,
+    "relation": "resolves_to",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 3,
+      "confidence": "confirmed",
+      "fetched_at": 1794820321800,
+      "reply": 3
+     },
+     {
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "from": 2,
+    "to": 5,
+    "relation": "resolves_to",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 4,
+      "confidence": "confirmed",
+      "fetched_at": 1794820381800,
+      "reply": 4
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "from": 1,
+    "to": 19,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "from": 1,
+    "to": 20,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "from": 1,
+    "to": 21,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "from": 1,
+    "to": 22,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 11,
+    "from": 1,
+    "to": 23,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "from": 1,
+    "to": 24,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 13,
+    "from": 1,
+    "to": 25,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 14,
+    "from": 1,
+    "to": 26,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "from": 1,
+    "to": 27,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "from": 1,
+    "to": 28,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "from": 1,
+    "to": 29,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "from": 1,
+    "to": 30,
+    "relation": "covers",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 5,
+      "confidence": "likely",
+      "fetched_at": 1794820441800,
+      "reply": 5,
+      "from": 1794528000000
+     },
+     {
+      "maker": "source",
+      "run": 6,
+      "confidence": "likely",
+      "fetched_at": 1794820501800,
+      "reply": 6,
+      "from": 1794528000000
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "from": 4,
+    "to": 6,
+    "relation": "announced_by",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7
+     }
+    ]
+   },
+   {
+    "id": 20,
+    "from": 9,
+    "to": 4,
+    "relation": "resolves_to",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7,
+      "from": 1793404800000
+     }
+    ]
+   },
+   {
+    "id": 21,
+    "from": 10,
+    "to": 4,
+    "relation": "resolves_to",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 7,
+      "confidence": "likely",
+      "fetched_at": 1794823201800,
+      "reply": 7,
+      "from": 1794614400000
+     }
+    ]
+   },
+   {
+    "id": 22,
+    "from": 9,
+    "to": 8,
+    "relation": "registrant",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 8,
+      "confidence": "confirmed",
+      "fetched_at": 1794823501800,
+      "reply": 8
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "from": 4,
+    "to": 16,
+    "relation": "located_in",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 10,
+      "confidence": "possible",
+      "fetched_at": 1794823801800,
+      "reply": 9
+     }
+    ]
+   },
+   {
+    "id": 24,
+    "from": 17,
+    "to": 18,
+    "relation": "located_in",
+    "claims": [
+     {
+      "maker": "user",
+      "confidence": "confirmed",
+      "fetched_at": 1794824100000
+     }
+    ]
+   },
+   {
+    "id": 25,
+    "from": 1,
+    "to": 11,
+    "relation": "serves",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 12,
+      "confidence": "likely",
+      "fetched_at": 1794824401800,
+      "reply": 11
+     }
+    ]
+   },
+   {
+    "id": 26,
+    "from": 11,
+    "to": 12,
+    "relation": "identified_as",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 12,
+      "confidence": "likely",
+      "fetched_at": 1794824401800,
+      "reply": 11
+     }
+    ]
+   },
+   {
+    "id": 27,
+    "from": 8,
+    "to": 13,
+    "relation": "related_to",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 15,
+      "confidence": "possible",
+      "fetched_at": 1794912001800,
+      "reply": 14
+     }
+    ]
+   },
+   {
+    "id": 28,
+    "from": 8,
+    "to": 15,
+    "relation": "related_to",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 15,
+      "confidence": "possible",
+      "fetched_at": 1794912001800,
+      "reply": 14
+     }
+    ]
+   },
+   {
+    "id": 29,
+    "from": 8,
+    "to": 14,
+    "relation": "related_to",
+    "claims": [
+     {
+      "maker": "source",
+      "run": 15,
+      "confidence": "possible",
+      "fetched_at": 1794912001800,
+      "reply": 14
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "id": 1,
+    "source": "sample-registry",
+    "source_name": "Sample registry",
+    "revision": 1,
+    "input": 1,
+    "started": 1794820200000,
+    "finished": 1794820201800,
+    "outcome": "found"
+   },
+   {
+    "id": 2,
+    "source": "sample-registry",
+    "source_name": "Sample registry",
+    "revision": 1,
+    "input": 2,
+    "started": 1794820260000,
+    "finished": 1794820261800,
+    "outcome": "found"
+   },
+   {
+    "id": 3,
+    "source": "sample-dns",
+    "source_name": "Sample name server",
+    "revision": 1,
+    "input": 1,
+    "started": 1794820320000,
+    "finished": 1794820321800,
+    "outcome": "found"
+   },
+   {
+    "id": 4,
+    "source": "sample-dns",
+    "source_name": "Sample name server",
+    "revision": 1,
+    "input": 2,
+    "started": 1794820380000,
+    "finished": 1794820381800,
+    "outcome": "found"
+   },
+   {
+    "id": 5,
+    "source": "sample-logs",
+    "source_name": "Sample certificate log",
+    "origin": "Certificate logs",
+    "revision": 1,
+    "input": 1,
+    "started": 1794820440000,
+    "finished": 1794820441800,
+    "outcome": "found"
+   },
+   {
+    "id": 6,
+    "source": "sample-logs-2",
+    "source_name": "Second certificate log",
+    "origin": "Certificate logs",
+    "revision": 1,
+    "input": 1,
+    "started": 1794820500000,
+    "finished": 1794820501800,
+    "outcome": "found"
+   },
+   {
+    "id": 7,
+    "source": "sample-scans",
+    "source_name": "Sample scanner",
+    "revision": 1,
+    "input": 4,
+    "started": 1794823200000,
+    "finished": 1794823201800,
+    "outcome": "found"
+   },
+   {
+    "id": 8,
+    "source": "sample-registry",
+    "source_name": "Sample registry",
+    "revision": 1,
+    "input": 9,
+    "started": 1794823500000,
+    "finished": 1794823501800,
+    "outcome": "found"
+   },
+   {
+    "id": 9,
+    "source": "sample-registry",
+    "source_name": "Sample registry",
+    "revision": 1,
+    "input": 10,
+    "started": 1794823560000,
+    "finished": 1794823561800,
+    "outcome": "could_not_check",
+    "problem": "unavailable"
+   },
+   {
+    "id": 10,
+    "source": "sample-places",
+    "source_name": "Sample location service",
+    "revision": 1,
+    "input": 4,
+    "started": 1794823800000,
+    "finished": 1794823801800,
+    "outcome": "found"
+   },
+   {
+    "id": 11,
+    "source": "sample-places",
+    "source_name": "Sample location service",
+    "revision": 1,
+    "input": 5,
+    "started": 1794823860000,
+    "finished": 1794823861800,
+    "outcome": "found"
+   },
+   {
+    "id": 12,
+    "source": "sample-threats",
+    "source_name": "Sample threat list",
+    "revision": 1,
+    "input": 1,
+    "started": 1794824400000,
+    "finished": 1794824401800,
+    "outcome": "found"
+   },
+   {
+    "id": 13,
+    "source": "sample-scans",
+    "source_name": "Sample scanner",
+    "revision": 1,
+    "input": 1,
+    "started": 1794824520000,
+    "finished": 1794824521800,
+    "outcome": "found"
+   },
+   {
+    "id": 14,
+    "source": "sample-threats",
+    "source_name": "Sample threat list",
+    "revision": 1,
+    "input": 9,
+    "started": 1794824700000,
+    "finished": 1794824701800,
+    "outcome": "nothing_found"
+   },
+   {
+    "id": 15,
+    "source": "sample-forum",
+    "source_name": "Sample forum",
+    "revision": 1,
+    "input": 8,
+    "page": "https://forum.example/members/parcel_desk",
+    "started": 1794912000000,
+    "finished": 1794912001800,
+    "outcome": "found"
+   }
+  ],
+  "merges": [],
+  "graphs": [
+   {
+    "name": "",
+    "positions": [
+     {
+      "entity": 1,
+      "x": 0,
+      "y": 0,
+      "pinned": false
+     },
+     {
+      "entity": 2,
+      "x": -520,
+      "y": -40,
+      "pinned": false
+     },
+     {
+      "entity": 3,
+      "x": -760,
+      "y": 130,
+      "pinned": false
+     },
+     {
+      "entity": 4,
+      "x": 260,
+      "y": 210,
+      "pinned": false
+     },
+     {
+      "entity": 5,
+      "x": -250,
+      "y": -270,
+      "pinned": false
+     },
+     {
+      "entity": 6,
+      "x": 500,
+      "y": 330,
+      "pinned": false
+     },
+     {
+      "entity": 7,
+      "x": 60,
+      "y": -290,
+      "pinned": false
+     },
+     {
+      "entity": 8,
+      "x": 330,
+      "y": -170,
+      "pinned": false
+     },
+     {
+      "entity": 9,
+      "x": 560,
+      "y": -20,
+      "pinned": false
+     },
+     {
+      "entity": 10,
+      "x": 480,
+      "y": 130,
+      "pinned": false
+     },
+     {
+      "entity": 11,
+      "x": 20,
+      "y": 400,
+      "pinned": false
+     },
+     {
+      "entity": 12,
+      "x": 210,
+      "y": 520,
+      "pinned": false
+     },
+     {
+      "entity": 13,
+      "x": 740,
+      "y": -190,
+      "pinned": false
+     },
+     {
+      "entity": 14,
+      "x": 940,
+      "y": -80,
+      "pinned": false
+     },
+     {
+      "entity": 15,
+      "x": 930,
+      "y": -300,
+      "pinned": false
+     },
+     {
+      "entity": 16,
+      "x": 380,
+      "y": 440,
+      "pinned": false
+     },
+     {
+      "entity": 17,
+      "x": -900,
+      "y": 280,
+      "pinned": false
+     },
+     {
+      "entity": 18,
+      "x": -820,
+      "y": 430,
+      "pinned": false
+     },
+     {
+      "entity": 19,
+      "x": -330,
+      "y": 170,
+      "pinned": false
+     },
+     {
+      "entity": 20,
+      "x": -270,
+      "y": 170,
+      "pinned": false
+     },
+     {
+      "entity": 21,
+      "x": -210,
+      "y": 170,
+      "pinned": false
+     },
+     {
+      "entity": 22,
+      "x": -150,
+      "y": 170,
+      "pinned": false
+     },
+     {
+      "entity": 23,
+      "x": -330,
+      "y": 230,
+      "pinned": false
+     },
+     {
+      "entity": 24,
+      "x": -270,
+      "y": 230,
+      "pinned": false
+     },
+     {
+      "entity": 25,
+      "x": -210,
+      "y": 230,
+      "pinned": false
+     },
+     {
+      "entity": 26,
+      "x": -150,
+      "y": 230,
+      "pinned": false
+     },
+     {
+      "entity": 27,
+      "x": -330,
+      "y": 290,
+      "pinned": false
+     },
+     {
+      "entity": 28,
+      "x": -270,
+      "y": 290,
+      "pinned": false
+     },
+     {
+      "entity": 29,
+      "x": -210,
+      "y": 290,
+      "pinned": false
+     },
+     {
+      "entity": 30,
+      "x": -150,
+      "y": 290,
+      "pinned": false
+     }
+    ]
+   },
+   {
+    "name": "Same operator?",
+    "positions": [
+     {
+      "entity": 1,
+      "x": 0,
+      "y": 0,
+      "pinned": false
+     },
+     {
+      "entity": 4,
+      "x": 260,
+      "y": 210,
+      "pinned": false
+     },
+     {
+      "entity": 8,
+      "x": 330,
+      "y": -170,
+      "pinned": false
+     },
+     {
+      "entity": 9,
+      "x": 560,
+      "y": -20,
+      "pinned": false
+     },
+     {
+      "entity": 10,
+      "x": 480,
+      "y": 130,
+      "pinned": false
+     },
+     {
+      "entity": 13,
+      "x": 740,
+      "y": -190,
+      "pinned": false
+     },
+     {
+      "entity": 14,
+      "x": 940,
+      "y": -80,
+      "pinned": false
+     },
+     {
+      "entity": 15,
+      "x": 930,
+      "y": -300,
+      "pinned": false
+     }
+    ]
+   }
+  ],
+  "replies": [
+   {
+    "id": 1,
+    "text": "{\n \"domain\": \"harbour-login.example\",\n \"registered\": \"2026-11-12\",\n \"registrar\": \"Example Names\",\n \"contact\": \"desk@parcel-desk.example\",\n \"name_server\": \"ns1.names.example\"\n}"
+   },
+   {
+    "id": 2,
+    "text": "{\n \"domain\": \"harbour-goods.example\",\n \"registered\": \"2015-03-02\",\n \"registrar\": \"Example Registrar\",\n \"owner\": \"Harbour Goods Ltd\"\n}"
+   },
+   {
+    "id": 3,
+    "text": "harbour-login.example. 300 IN A 203.0.113.24"
+   },
+   {
+    "id": 4,
+    "text": "harbour-goods.example. 300 IN A 198.51.100.80"
+   },
+   {
+    "id": 5,
+    "text": "[\n {\n  \"name\": \"www.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"mail.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"account.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"pay.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"secure.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"verify.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"support.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"app.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"help.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"id.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"my.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"sso.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n }\n]"
+   },
+   {
+    "id": 6,
+    "text": "[\n {\n  \"name\": \"www.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"mail.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"account.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"pay.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"secure.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"verify.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"support.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"app.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"help.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"id.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"my.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n },\n {\n  \"name\": \"sso.harbour-login.example\",\n  \"logged\": \"2026-11-13\"\n }\n]"
+   },
+   {
+    "id": 7,
+    "text": "{\n \"address\": \"203.0.113.24\",\n \"network\": 64500,\n \"names\": {\n  \"harbour-login.example\": \"2026-11-13\",\n  \"parcel-desk.example\": \"2026-10-31\",\n  \"bank-help.example\": \"2026-11-14\"\n },\n \"ports\": [\n  80,\n  443\n ]\n}"
+   },
+   {
+    "id": 8,
+    "text": "{\n \"domain\": \"parcel-desk.example\",\n \"registered\": \"2026-10-30\",\n \"contact\": \"desk@parcel-desk.example\"\n}"
+   },
+   {
+    "id": 9,
+    "text": "{\n \"address\": \"203.0.113.24\",\n \"country\": \"NL\",\n \"city\": \"Rotterdam\",\n \"latitude\": 51.9225,\n \"longitude\": 4.47917\n}"
+   },
+   {
+    "id": 10,
+    "text": "{\n \"address\": \"198.51.100.80\",\n \"country\": \"US\",\n \"city\": \"\"\n}"
+   },
+   {
+    "id": 11,
+    "text": "{\n \"name\": \"harbour-login.example\",\n \"verdict\": \"phishing\",\n \"file\": \"6f60c833d3d14aa6dae8a5ebc5158de78d624116d6685db4e9553336480f4d85\",\n \"family\": \"SampleStealer\"\n}"
+   },
+   {
+    "id": 12,
+    "text": "{\n \"name\": \"harbour-login.example\",\n \"registrar\": \"Sample Names Inc\",\n \"marked\": \"suspicious\"\n}"
+   },
+   {
+    "id": 13,
+    "text": "{\n \"name\": \"parcel-desk.example\",\n \"results\": []\n}"
+   },
+   {
+    "id": 14,
+    "text": "parcel_desk. Contact: desk@parcel-desk.example, +1 202-555-0143. Name: Max Sample"
+   }
+  ]
+ }
+}

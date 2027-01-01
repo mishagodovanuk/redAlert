@@ -1,0 +1,19 @@
+name: Cert Spotter
+kind: http
+accepts: [domain]
+origin: Certificate logs
+request:
+  url: https://api.certspotter.com/v1/issuances
+  query: { domain: "{{input.value}}", include_subdomains: "true", expand: dns_names }
+response:
+  too_many: [429]
+mapping:
+  - { id: cert, each: "$[*]", value: "$.id", type: certificate, relation: secured by, unique: true }
+  - each: "$[*]"
+    value: "$.dns_names[*]"
+    change: [lowercase, strip_wildcard]
+    keep_matching: "(^|\\.){{input.value}}$"
+    type: domain
+    from: cert
+    relation: covers
+    unique: true

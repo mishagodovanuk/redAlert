@@ -1,0 +1,13 @@
+schema: 1
+name: "JS Beautifier"
+kind: link
+description:
+  en: "Open-source JavaScript formatter that rewrites minified or obfuscated code into readable, consistently indented source."
+categories: ["Decoding/Scripts"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Fast readability improvements for packed JavaScript.\nTakes: Minified or obfuscated JavaScript source text.\nWho notices: Typical use is low-risk code formatting through a public web interface."
+contact: passive
+input:
+  types: []
+link: "https://beautifier.io/"

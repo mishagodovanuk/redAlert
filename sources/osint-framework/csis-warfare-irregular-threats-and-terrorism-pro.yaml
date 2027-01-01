@@ -1,0 +1,13 @@
+schema: 1
+name: "CSIS Warfare, Irregular Threats, and Terrorism Program"
+kind: link
+description:
+  en: "Research program analyzing terrorism, cyber threats, and irregular warfare."
+categories: ["Threat intelligence/Extremism"]
+tags: ["free"]
+notes:
+  en: "Best for: Terrorism and threat analysis research.\nTakes: Research topics and reports.\nWho notices: Passive access to public research."
+contact: passive
+input:
+  types: []
+link: "https://www.csis.org/programs/warfare-irregular-threats-and-terrorism-program"

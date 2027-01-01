@@ -1,0 +1,13 @@
+schema: 1
+name: "DNS Twist"
+kind: link
+description:
+  en: "Domain name permutation engine for detecting homograph phishing attacks and typosquatting with fuzzy hashing."
+categories: ["Domains/Look-alike names"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Typosquatting and phishing domain detection.\nTakes: Domain name.\nWho notices: Active DNS queries required; queries can be resource-intensive (300K+ queries for google.com)."
+contact: active
+input:
+  types: []
+link: "https://github.com/elceef/dnstwist"

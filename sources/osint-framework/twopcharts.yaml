@@ -1,0 +1,13 @@
+schema: 1
+name: "Twopcharts"
+kind: link
+description:
+  en: "Legacy Twitter statistics site for ranking active users by geography and language; coverage appears limited and stale."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Legacy exploratory checks of historical Twitter influence rankings.\nTakes: City or language selection.\nWho notices: Data freshness is unclear; treat outputs as historical indicators rather than real-time intelligence."
+contact: passive
+input:
+  types: []
+link: "https://twopcharts.com/"

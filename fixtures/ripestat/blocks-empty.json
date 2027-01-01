@@ -1,0 +1,15 @@
+{
+ "messages": [],
+ "see_also": [],
+ "data_call_name": "announced-prefixes",
+ "cached": false,
+ "status": "ok",
+ "status_code": 200,
+ "time": "2026-12-29T23:14:01.548554",
+ "data": {
+  "prefixes": [],
+  "query_starttime": "2026-12-15T16:00:00",
+  "query_endtime": "2026-12-29T16:00:00",
+  "resource": "64511"
+ }
+}

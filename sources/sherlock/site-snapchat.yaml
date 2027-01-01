@@ -1,0 +1,23 @@
+schema: 1
+name: "Snapchat"
+kind: site
+description:
+  en: "Checks whether Snapchat has a page with this username."
+  uk: "Перевіряє, чи є на Snapchat сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://www.snapchat.com"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-z][a-z-_.]{3,15}"
+requests:
+  - id: main
+    url: "https://www.snapchat.com/add/{{input.value}}"
+site:
+  page: "https://www.snapchat.com/add/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

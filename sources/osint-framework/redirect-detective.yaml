@@ -1,0 +1,13 @@
+schema: 1
+name: "Redirect Detective"
+kind: link
+description:
+  en: "Web tool that traces URL redirect chains and final destinations across multi-hop redirects."
+categories: ["Domains/Discovery"]
+tags: ["free"]
+notes:
+  en: "Best for: Understanding redirect paths and affiliate or cloaking behavior.\nTakes: URL.\nWho notices: Redirect checks are initiated through the service, limiting direct local target interaction."
+contact: passive
+input:
+  types: [url]
+link: "https://redirectdetective.com/"

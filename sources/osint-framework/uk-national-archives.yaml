@@ -1,0 +1,13 @@
+schema: 1
+name: "UK National Archives"
+kind: link
+description:
+  en: "Official online catalog for the UK National Archives providing access to over 32 million records spanning 1,000 years of UK government, legal, and historical documents."
+categories: ["Search engines/Research papers"]
+tags: ["free"]
+notes:
+  en: "Best for: UK historical records, government documents, and legal archives research.\nTakes: Person name, place, date, or record reference.\nWho notices: Searches the public catalog; no account required for browsing though some documents require in-person access."
+contact: passive
+input:
+  types: [person]
+link: "https://discovery.nationalarchives.gov.uk/"

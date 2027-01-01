@@ -1,0 +1,13 @@
+schema: 1
+name: "Osintgram"
+kind: link
+description:
+  en: "Python-based Instagram OSINT toolkit for extracting data from public accounts, including posts, hashtags, and follower relationships."
+categories: ["Social networks/Instagram"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Deep Instagram profile analysis from a local CLI workflow.\nTakes: Instagram username and operator credentials for session access.\nWho notices: Direct interaction with Instagram endpoints can trigger rate limits or account monitoring."
+contact: active
+input:
+  types: []
+link: "https://github.com/Datalux/Osintgram"

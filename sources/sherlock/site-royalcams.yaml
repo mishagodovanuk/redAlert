@@ -1,0 +1,22 @@
+schema: 1
+name: "RoyalCams"
+kind: site
+description:
+  en: "Checks whether RoyalCams has a page with this username."
+  uk: "Перевіряє, чи є на RoyalCams сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://royalcams.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://royalcams.com/profile/{{input.value}}"
+site:
+  page: "https://royalcams.com/profile/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

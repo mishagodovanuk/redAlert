@@ -1,0 +1,13 @@
+schema: 1
+name: "Batch Reverse Geocoding"
+kind: link
+description:
+  en: "Bulk reverse-geocoding workflow that converts coordinate lists into human-readable addresses."
+categories: ["Maps/Coordinates"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Converting large coordinate sets into addresses.\nTakes: Latitude/longitude list.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://www.doogal.co.uk/BatchReverseGeocoding"

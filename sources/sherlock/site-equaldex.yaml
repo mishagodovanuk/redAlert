@@ -1,0 +1,22 @@
+schema: 1
+name: "Equaldex"
+kind: site
+description:
+  en: "Checks whether Equaldex has a page with this username."
+  uk: "Перевіряє, чи є на Equaldex сторінка з цим нікнеймом."
+categories: ["Usernames/Sensitive"]
+website: "https://www.equaldex.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.equaldex.com/user/{{input.value}}"
+site:
+  page: "https://www.equaldex.com/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

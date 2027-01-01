@@ -1,0 +1,14 @@
+schema: 1
+name: "DShield API"
+kind: link
+description:
+  en: "API and database of security events and IPs involved in attacks monitored by SANS."
+categories: ["IP addresses/Blocklists"]
+tags: ["free", "can be automated"]
+website: "https://isc.sans.edu/"
+notes:
+  en: "Best for: Query IPs involved in attacks.\nTakes: IP address.\nWho notices: Passive threat intelligence from SANS monitored networks."
+contact: passive
+input:
+  types: [ip]
+link: "https://isc.sans.edu/ipinfo/{{input.value}}"

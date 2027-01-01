@@ -1,0 +1,13 @@
+schema: 1
+name: "Deutsche Bahn Open-Data-Portal (German)"
+kind: link
+description:
+  en: "German rail open-data portal for station, network, timetable, and real-time transportation datasets."
+categories: ["Transport/Trains"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: German rail infrastructure and schedule intelligence.\nTakes: Station ID, route query, or timetable parameters.\nWho notices: Open government transport data consumption through public endpoints."
+contact: passive
+input:
+  types: []
+link: "https://data.deutschebahn.com/opendata"

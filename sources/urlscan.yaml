@@ -1,0 +1,58 @@
+schema: 1
+name: urlscan.io
+kind: http
+description:
+  en: Finds pages that others had scanned on a domain or IP address. It never starts a scan itself.
+  uk: Знаходить сторінки домену або IP-адреси, які сканували інші. Саме джерело ніколи не запускає сканування.
+icon: url
+categories: [Domains/Reputation, Threat intelligence/Indicators]
+tags: [free key]
+website: https://urlscan.io/
+docs: https://urlscan.io/docs/search/
+terms: https://urlscan.io/terms/
+notes:
+  en: >-
+    Works without a key, but then only for public scans of the last 30 days. A free account gives a key. Commercial use
+    needs written permission. A scan shows a page at one moment, and scanned addresses can be dangerous to open.
+  uk: >-
+    Працює без ключа, але тоді лише з відкритими скануваннями за останні 30 днів. Ключ дає безкоштовний обліковий запис.
+    Для комерційного використання потрібен письмовий дозвіл. Сканування показує сторінку в певну мить, а відкривати
+    проскановані адреси може бути небезпечно.
+contact: passive
+non_commercial: true
+origin: urlscan.io
+input:
+  types: [domain, ip]
+requests:
+  - id: domain
+    types: [domain]
+    url: https://urlscan.io/api/v1/search/
+    query: { q: "page.domain:\"{{input.value}}\" OR task.domain:\"{{input.value}}\"", size: "100" }
+  - id: address
+    types: [ip]
+    url: https://urlscan.io/api/v1/search/
+    query: { q: "page.ip:\"{{input.value}}\"", size: "100" }
+auth:
+  credential: urlscan.io
+  place: header
+  name: API-Key
+  optional: true
+  sign_up: https://urlscan.io/user/signup
+  sample: { type: domain, value: example.com }
+mapping:
+  # Final URL, if within the domain.
+  - { id: host, request: domain, each: "$.results[*]", value: $.page.domain, keep_matching: "(^|\\.){{input.value}}$", type: domain, relation: part_of, reverse: true, confidence: confirmed }
+  - { request: domain, each: "$.results[*]", value: $.page.url, type: url, from: host, relation: url_host, reverse: true, valid_from: $.task.time, valid_to: $.task.time, confidence: confirmed }
+  - { request: domain, each: "$.results[*]", value: $.page.ip, type: ip, from: host, relation: resolves_to, valid_from: $.task.time, valid_to: $.task.time, confidence: confirmed }
+  # Redirects from or to other domains.
+  - { request: domain, each: "$.results[*]", value: $.task.domain, skip_matching: "(^|\\.){{input.value}}$", type: domain, from: host, relation: redirects_to, reverse: true, valid_from: $.task.time, valid_to: $.task.time, confidence: confirmed }
+  - { id: start, request: domain, each: "$.results[*]", value: $.task.domain, keep_matching: "(^|\\.){{input.value}}$", type: domain, relation: part_of, reverse: true, confidence: confirmed }
+  - { request: domain, each: "$.results[*]", value: $.page.domain, skip_matching: "(^|\\.){{input.value}}$", type: domain, from: start, relation: redirects_to, valid_from: $.task.time, valid_to: $.task.time, confidence: confirmed }
+  - { id: site, request: address, each: "$.results[*]", value: $.page.domain, type: domain, relation: resolves_to, reverse: true, valid_from: $.task.time, valid_to: $.task.time, confidence: confirmed }
+  - { request: address, each: "$.results[*]", value: $.page.url, type: url, from: site, relation: url_host, reverse: true, valid_from: $.task.time, valid_to: $.task.time, confidence: confirmed }
+limits:
+  per_second: 1
+  per_minute: 30
+  per_hour: 100
+  per_day: 500
+  keep_hours: 6

@@ -1,0 +1,13 @@
+schema: 1
+name: "IntRec-Pack"
+kind: link
+description:
+  en: "Bash script bundle for automated download, installation, and deployment of 14 OSINT and recon tools."
+categories: ["Tools/Automation"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Streamlined OSINT tool environment setup and deployment.\nWho notices: Wrapper script; opsec depends on installed tools."
+contact: passive
+input:
+  types: []
+link: "https://github.com/NullArray/IntRec-Pack"

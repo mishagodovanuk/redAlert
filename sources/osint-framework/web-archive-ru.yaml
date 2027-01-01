@@ -1,0 +1,13 @@
+schema: 1
+name: "Web Archive-RU"
+kind: link
+description:
+  en: "Regional web archiving service focused on preserving and browsing snapshots of selected websites."
+categories: ["Archives/Web pages"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Supplemental archive checks when mainstream archives lack coverage.\nTakes: URL or keyword.\nWho notices: Operational status requires follow-up verification; use as secondary source until confirmed."
+contact: passive
+input:
+  types: [url]
+link: "https://web-arhive.ru/"

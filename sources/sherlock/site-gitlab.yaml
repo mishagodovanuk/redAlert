@@ -1,0 +1,23 @@
+schema: 1
+name: "GitLab"
+kind: site
+description:
+  en: "Checks whether GitLab has a page with this username."
+  uk: "Перевіряє, чи є на GitLab сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://gitlab.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://gitlab.com/api/v4/users?username={{input.value}}"
+site:
+  page: "https://gitlab.com/{{input.value}}"
+  missing_texts: ["[]"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

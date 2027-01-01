@@ -1,0 +1,13 @@
+schema: 1
+name: "checkip"
+kind: link
+description:
+  en: "Command-line utility for checking local machine IP address and network connectivity."
+categories: ["IP addresses/Traffic analysis"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Display local IP and network info.\nTakes: Local system (no input needed).\nWho notices: Passive system utility; local only."
+contact: passive
+input:
+  types: []
+link: "https://github.com/jreisinger/checkip"

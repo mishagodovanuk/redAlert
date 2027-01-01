@@ -1,0 +1,13 @@
+schema: 1
+name: "Plessas"
+kind: link
+description:
+  en: "Expert-led OSINT training courses by Plessas Experts Network, from fundamentals to intensive hands-on investigation programs."
+categories: ["Training"]
+tags: ["paid", "needs an account"]
+notes:
+  en: "Best for: Professional investigative training, corporate intelligence, legal and compliance investigations.\nTakes: Structured coursework, practical OSINT exercises, and instructor interaction.\nWho notices: Educational environment centered on passive research techniques."
+contact: passive
+input:
+  types: []
+link: "https://plessas.net/online-training"

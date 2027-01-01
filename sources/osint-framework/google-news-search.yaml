@@ -1,0 +1,8 @@
+schema: 1
+name: "Google News Search"
+kind: link
+categories: ["Search engines/News"]
+contact: passive
+input:
+  types: []
+link: "https://news.google.com/news/advanced_news_search"

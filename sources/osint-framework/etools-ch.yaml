@@ -1,0 +1,13 @@
+schema: 1
+name: "eTools.ch"
+kind: link
+description:
+  en: "Swiss privacy-focused metasearch engine aggregating 14+ sources (Google, Bing, Brave, DuckDuckGo, Yandex, etc.) simultaneously. Fast results averaging 0.83 seconds."
+categories: ["Search engines/General"]
+tags: ["free"]
+notes:
+  en: "Best for: Privacy-preserving meta searches, quick result aggregation from multiple engines.\nTakes: Keywords, basic search operators.\nWho notices: Passive OSINT; meta-search aggregator does not store personal data or collect identifying information."
+contact: passive
+input:
+  types: []
+link: "https://www.etools.ch/"

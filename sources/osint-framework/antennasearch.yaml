@@ -1,0 +1,13 @@
+schema: 1
+name: "AntennaSearch"
+kind: link
+description:
+  en: "FCC-backed lookup for antenna structure and tower records used in RF and telecom investigations."
+categories: ["Maps/Mobile networks"]
+tags: ["free"]
+notes:
+  en: "Best for: Identifying nearby antenna structures and tower owners.\nTakes: Location, address, or coordinates.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [address, location]
+link: "https://www.antennasearch.com/"

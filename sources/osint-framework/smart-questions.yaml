@@ -1,0 +1,13 @@
+schema: 1
+name: "Smart Questions"
+kind: link
+description:
+  en: "Foundational guide by Eric S. Raymond on asking effective technical questions in open-source and technical communities."
+categories: ["Training"]
+tags: ["free"]
+notes:
+  en: "Best for: Research methodology, effective questioning, and stronger information-seeking habits.\nTakes: Reader engagement with essay guidelines and practical examples.\nWho notices: Pure methodology reference; no target interaction or probing."
+contact: passive
+input:
+  types: []
+link: "https://www.catb.org/esr/faqs/smart-questions.html"

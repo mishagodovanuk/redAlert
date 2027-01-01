@@ -1,0 +1,23 @@
+[package]
+name = "osint-api"
+description = "Commands, queries and events: the only way for a shell to reach the engine."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# shared contract tests
+test-util = []
+
+[dependencies]
+base64.workspace = true
+osint-engine = { workspace = true, features = ["ts"] }
+osint-model.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+
+[lints]
+workspace = true

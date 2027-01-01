@@ -1,0 +1,13 @@
+schema: 1
+name: "IP Void"
+kind: link
+description:
+  en: "IP reputation and threat intelligence service analyzing blacklist status and security risks."
+categories: ["IP addresses/Reputation"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Check IP reputation and blacklist status.\nTakes: IP address.\nWho notices: Passive reputation lookup; account needed for full data."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.ipvoid.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "OWASP D4N155"
+kind: link
+description:
+  en: "Intelligent OSINT-based wordlist generator that analyzes website content and metadata to create dynamic, context-aware wordlists for penetration testing."
+categories: ["Tools"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Dynamic wordlist generation from target websites, intelligent password cracking.\nTakes: URLs, IP addresses, file-based targets, raw text content; configurable crawling.\nWho notices: Active reconnaissance; involves crawling target websites; aggressive mode uses headless browser."
+contact: active
+input:
+  types: []
+link: "https://github.com/OWASP/D4N155"

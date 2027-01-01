@@ -1,0 +1,22 @@
+schema: 1
+name: "CLIST"
+kind: site
+description:
+  en: "Checks whether CLIST has a page with this username."
+  uk: "Перевіряє, чи є на CLIST сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://clist.by/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://clist.by/coder/{{input.value}}/"
+site:
+  page: "https://clist.by/coder/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

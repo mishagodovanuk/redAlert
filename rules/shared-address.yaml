@@ -1,0 +1,11 @@
+name:
+  en: Several domains at one address
+  uk: Кілька доменів за однією адресою
+description:
+  en: Few domains at one address can mean one operator. At a hosting company, strangers share an address too, so look for a second sign.
+  uk: Кілька доменів за однією адресою можуть означати одного власника. Але в хостинг-компаній адресу ділять і чужі люди, тож шукайте другу ознаку.
+types: [domain]
+common:
+  types: [ip]
+  relations: [resolves_to]
+at_least: 3

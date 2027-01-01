@@ -1,0 +1,13 @@
+schema: 1
+name: "Genymotion"
+kind: link
+description:
+  en: "Cloud-based and desktop Android emulator platform for app testing and forensic analysis. Supports multi-instance deployment and integration with security testing tools."
+categories: ["Mobile/Apps"]
+tags: ["to install", "partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Testing mobile apps, forensic analysis, multi-device simulation.\nTakes: APK files, app bundles.\nWho notices: Genymotion generates detectable device signatures; fingerprinting tools may identify it as emulated."
+contact: active
+input:
+  types: []
+link: "https://www.genymotion.com/"

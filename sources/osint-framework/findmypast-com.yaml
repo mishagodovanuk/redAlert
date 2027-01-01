@@ -1,0 +1,13 @@
+schema: 1
+name: "findmypast.com"
+kind: link
+description:
+  en: "UK-focused genealogy and historical records platform with billions of records covering census, birth, marriage, death, military, and immigration documents."
+categories: ["People/Search"]
+tags: ["paid", "needs an account"]
+notes:
+  en: "Best for: UK and Irish genealogy and historical records research.\nTakes: Name, date of birth, location, or family details.\nWho notices: Subscription required for full record access; free trial available."
+contact: active
+input:
+  types: [person, location]
+link: "https://www.findmypast.com/discover"

@@ -1,0 +1,13 @@
+schema: 1
+name: "WhatWeb"
+kind: link
+description:
+  en: "Open-source fingerprinting scanner for identifying technologies, frameworks, and server-side indicators."
+categories: ["Domains/Analytics"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: CLI-based web technology fingerprinting.\nTakes: Domain or URL.\nWho notices: Directly scans target endpoints and can be noisy depending on scan options."
+contact: active
+input:
+  types: []
+link: "https://github.com/urbanadventurer/WhatWeb"

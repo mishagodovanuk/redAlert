@@ -1,0 +1,13 @@
+schema: 1
+name: "FOCA"
+kind: link
+description:
+  en: "Desktop reconnaissance tool that gathers public documents from target domains and extracts embedded metadata."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Corporate document metadata reconnaissance.\nTakes: Target domains and document repositories.\nWho notices: Performs active collection and download actions that may be logged by target infrastructure."
+contact: active
+input:
+  types: []
+link: "https://github.com/ElevenPaths/FOCA"

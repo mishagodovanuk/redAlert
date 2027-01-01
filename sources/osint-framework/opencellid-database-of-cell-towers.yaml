@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenCellid: Database of Cell Towers"
+kind: link
+description:
+  en: "Open database of cellular tower locations and coverage for mobile network geolocation."
+categories: ["IP addresses/Wireless networks", "Maps/Mobile networks"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Find cellular tower locations and coverage.\nTakes: Cell tower ID or location.\nWho notices: Passive lookup of public cellular network data."
+contact: passive
+input:
+  types: []
+link: "https://opencellid.org/"

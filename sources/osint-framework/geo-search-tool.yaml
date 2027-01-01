@@ -1,0 +1,8 @@
+schema: 1
+name: "Geo Search Tool"
+kind: link
+categories: ["Media and documents/Videos"]
+contact: passive
+input:
+  types: []
+link: "https://youtube.github.io/geo-search-tool/"

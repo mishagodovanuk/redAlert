@@ -1,0 +1,13 @@
+schema: 1
+name: "Twilio Lookup"
+kind: link
+description:
+  en: "Twilio API endpoint for phone intelligence including line type, carrier, and validation data."
+categories: ["Phone numbers"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Programmatic carrier/type validation and fraud controls.\nTakes: Phone number in E.164 format.\nWho notices: API calls are authenticated and logged by the provider account and may be auditable."
+contact: active
+input:
+  types: [phone]
+link: "https://www.twilio.com/lookup"

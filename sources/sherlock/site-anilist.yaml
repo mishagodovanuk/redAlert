@@ -1,0 +1,26 @@
+schema: 1
+name: "Anilist"
+kind: site
+description:
+  en: "Checks whether Anilist has a page with this username."
+  uk: "Перевіряє, чи є на Anilist сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://anilist.co/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[A-Za-z0-9]{2,20}$"
+requests:
+  - id: main
+    url: "https://graphql.anilist.co/"
+    method: post
+    body:
+      json: {"query":"query($name:String){User(name:$name){id}}","variables":{"name":"{{input.value}}"}}
+site:
+  page: "https://anilist.co/user/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

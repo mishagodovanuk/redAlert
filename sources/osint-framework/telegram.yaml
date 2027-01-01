@@ -1,0 +1,14 @@
+schema: 1
+name: "Telegram"
+kind: link
+description:
+  en: "Messaging platform with 700M+ users. Extensive public data through public channels, groups, and user searches."
+categories: ["Mobile/Apps"]
+tags: ["free", "needs an account", "can be automated"]
+website: "https://telegram.org/"
+notes:
+  en: "Best for: User discovery, channel monitoring, group reconnaissance, bot creation for data collection.\nTakes: Usernames, user IDs, chat links, phone numbers.\nWho notices: Public channels and users are accessible without authentication; bot development requires API key."
+contact: passive
+input:
+  types: [username]
+link: "https://t.me/{{input.value}}"

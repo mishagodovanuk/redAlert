@@ -1,0 +1,13 @@
+schema: 1
+name: "Dual Maps"
+kind: link
+description:
+  en: "Dual-pane map viewer for side-by-side comparison of basemaps and imagery."
+categories: ["Maps"]
+tags: ["free"]
+notes:
+  en: "Best for: Comparing two map layers or providers at the same location.\nTakes: Location or coordinates.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://data.mashedworld.com/dualmaps/map.htm"

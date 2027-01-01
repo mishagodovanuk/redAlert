@@ -1,0 +1,13 @@
+schema: 1
+name: "AnnualReports.com"
+kind: link
+description:
+  en: "Free directory of annual reports for thousands of public companies worldwide. Allows browsing and downloading official investor relations documents."
+categories: ["Companies/Annual reports"]
+tags: ["free"]
+notes:
+  en: "Best for: Locating and downloading public company annual reports.\nTakes: Company name or ticker symbol.\nWho notices: Searches are routed through AnnualReports.com servers; no direct contact with target company."
+contact: passive
+input:
+  types: [company]
+link: "https://www.annualreports.com/"

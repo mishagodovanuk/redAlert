@@ -1,0 +1,13 @@
+schema: 1
+name: "cloud_enum"
+kind: link
+description:
+  en: "Multi-cloud enumeration tool that looks for exposed AWS, Azure, and GCP storage assets from target naming patterns."
+categories: ["Cloud/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Rapid discovery of cloud storage exposure across major providers.\nTakes: Company names, domains, and custom keywords/wordlists.\nWho notices: Performs direct enumeration requests against cloud provider endpoints."
+contact: active
+input:
+  types: []
+link: "https://github.com/initstring/cloud_enum"

@@ -1,0 +1,13 @@
+schema: 1
+name: "#totalhash"
+kind: link
+description:
+  en: "Malware Hash Registry that searches against 30+ antivirus databases to validate malware hashes with detection percentage results. Updated daily."
+categories: ["Malware/Search"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Hash validation against 30+ AV engines with detection percentages.\nTakes: MD5 or SHA-1 hash.\nWho notices: No registration required; read-only hash lookups leave minimal traces."
+contact: passive
+input:
+  types: [file_hash]
+link: "https://totalhash.cymru.com/"

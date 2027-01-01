@@ -1,0 +1,90 @@
+schema: 1
+name: ThreatFox
+kind: http
+description:
+  en: Finds domains, addresses and files that others reported as part of a malware attack, and which malware it was.
+  uk: Знаходить домени, адреси та файли, про які повідомили як про частину атаки шкідливого ПЗ, і назву цього ПЗ.
+icon: malware
+categories: [Threat intelligence/Indicators, Domains/Reputation, IP addresses/Reputation]
+tags: [free key]
+website: https://threatfox.abuse.ch/
+docs: https://threatfox.abuse.ch/api/
+terms: https://abuse.ch/terms-of-use/
+notes:
+  en: >-
+    Needs a free key from auth.abuse.ch. The same key works for URLhaus, ThreatFox and MalwareBazaar. For
+    non-commercial use. Reports older than six months are not in it, so nothing found does not mean that something is
+    safe. A search for a domain also finds its subdomains. Do not open the addresses it finds.
+  uk: >-
+    Потрібен безкоштовний ключ з auth.abuse.ch. Той самий ключ підходить для URLhaus, ThreatFox і MalwareBazaar. Для
+    некомерційного використання. Повідомлень, старших за шість місяців, там немає, тож відсутність результатів не
+    означає безпеки. Пошук домену знаходить і його піддомени. Не відкривайте знайдених адрес.
+contact: passive
+non_commercial: true
+origin: ThreatFox
+input:
+  types: [domain, ip, url, file_hash]
+requests:
+  # The search matches substrings, so filter for the exact value below.
+  - id: domain
+    types: [domain]
+    method: post
+    url: https://threatfox-api.abuse.ch/api/v1/
+    body: { json: { query: search_ioc, search_term: "{{input.value}}" } }
+  - id: address
+    types: [ip]
+    method: post
+    url: https://threatfox-api.abuse.ch/api/v1/
+    body: { json: { query: search_ioc, search_term: "{{input.value}}" } }
+  - id: page
+    types: [url]
+    method: post
+    url: https://threatfox-api.abuse.ch/api/v1/
+    body: { json: { query: search_ioc, search_term: "{{input.value}}", exact_match: true } }
+  - id: file
+    types: [file_hash]
+    pattern: ^([0-9a-f]{32}|[0-9a-f]{64})$
+    method: post
+    url: https://threatfox-api.abuse.ch/api/v1/
+    body: { json: { query: search_hash, hash: "{{input.value}}" } }
+auth:
+  credential: abuse.ch
+  place: header
+  name: Auth-Key
+  sign_up: https://auth.abuse.ch/
+  sample: { type: domain, value: example.com }
+response:
+  # Errors have status 200. Unknown ones must not be taken for "nothing found".
+  says:
+    - { value: $.query_status, matches: ^ok$, means: answer }
+    - { value: $.query_status, matches: "^(no_results?|hash_not_found)$", means: nothing_found }
+    - { value: $.query_status, matches: "^(no_api_key|unknown_auth_key|user_blacklisted)$", means: bad_key }
+    - { value: $.query_status, matches: ., means: refused }
+mapping:
+  # URL reports are linked to the URL, the domain may be shared or hacked.
+  - { id: domain, request: domain, each: "$.data[*]", value: $.ioc, change: [{ extract: "^([^/:]+)(?::[0-9]+)?$" }, lowercase], keep_matching: "(^|\\.){{input.value}}$", type: domain, relation: part_of, reverse: true, confidence: confirmed }
+  - { id: domain_host, request: domain, each: "$.data[*]", value: $.ioc, change: [{ extract: "^https?://([^/:?#]+)" }, lowercase], keep_matching: "(^|\\.){{input.value}}$", type: domain, relation: part_of, reverse: true, confidence: confirmed }
+  - { id: domain_page, request: domain, each: "$.data[*]", value: $.ioc, keep_matching: "(?i)^https?://([^/?#@]*\\.)?{{input.value}}(:[0-9]+)?([/?#]|$)", type: url, from: domain_host, relation: url_host, reverse: true, valid_from: $.first_seen, valid_to: $.last_seen, confidence: confirmed }
+  - { request: domain, each: "$.data[*]", value: $.malware_printable, skip_matching: (?i)^unknown, type: malware, from: domain, relation: reported_for, valid_from: $.first_seen, valid_to: $.last_seen }
+  - { request: domain, each: "$.data[*]", value: $.confidence_level, property: source_confidence, verdict: true, from: domain }
+  - { request: domain, each: "$.data[*]", value: $.malware_printable, skip_matching: (?i)^unknown, type: malware, from: domain_page, relation: reported_for, valid_from: $.first_seen, valid_to: $.last_seen }
+  - { request: domain, each: "$.data[*]", value: $.confidence_level, property: source_confidence, verdict: true, from: domain_page }
+  # The input itself: no link, but the parent of the rules below.
+  - { id: address, request: address, each: "$.data[*]", value: $.ioc, change: [{ extract: "^([^/:]+)(?::[0-9]+)?$" }, lowercase], keep_matching: "^{{input.value}}$", type: ip, relation: part_of, confidence: confirmed }
+  - { id: address_host, request: address, each: "$.data[*]", value: $.ioc, change: [{ extract: "^https?://([^/:?#]+)" }, lowercase], keep_matching: "^{{input.value}}$", type: ip, relation: part_of, confidence: confirmed }
+  - { id: address_page, request: address, each: "$.data[*]", value: $.ioc, keep_matching: "(?i)^https?://{{input.value}}(:[0-9]+)?([/?#]|$)", type: url, from: address_host, relation: url_host, reverse: true, valid_from: $.first_seen, valid_to: $.last_seen, confidence: confirmed }
+  - { request: address, each: "$.data[*]", value: $.malware_printable, skip_matching: (?i)^unknown, type: malware, from: address, relation: reported_for, valid_from: $.first_seen, valid_to: $.last_seen }
+  - { request: address, each: "$.data[*]", value: $.confidence_level, property: source_confidence, verdict: true, from: address }
+  - { request: address, each: "$.data[*]", value: $.malware_printable, skip_matching: (?i)^unknown, type: malware, from: address_page, relation: reported_for, valid_from: $.first_seen, valid_to: $.last_seen }
+  - { request: address, each: "$.data[*]", value: $.confidence_level, property: source_confidence, verdict: true, from: address_page }
+  - { request: page, each: "$.data[*]", value: $.malware_printable, skip_matching: (?i)^unknown, type: malware, relation: reported_for, valid_from: $.first_seen, valid_to: $.last_seen }
+  - { request: page, each: "$.data[*]", value: $.confidence_level, property: source_confidence, verdict: true }
+  - { request: file, each: "$.data[*]", value: $.malware_printable, skip_matching: (?i)^unknown, type: malware, relation: identified_as, valid_from: $.first_seen }
+  - { request: file, each: "$.data[*]", value: $.ioc, keep_matching: "^https?://", type: url, relation: related_to, valid_from: $.first_seen }
+  - { request: file, each: "$.data[*]", value: $.ioc, change: [{ extract: "^([0-9.]+):[0-9]+$" }], type: ip, relation: related_to, valid_from: $.first_seen }
+  - { request: file, each: "$.data[*]", value: $.ioc, skip_matching: "[/:]|^[0-9.]+$", type: domain, relation: related_to, valid_from: $.first_seen }
+limits:
+  per_second: 1
+  per_minute: 30
+  retries: 1
+  keep_hours: 6

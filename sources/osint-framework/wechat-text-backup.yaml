@@ -1,0 +1,13 @@
+schema: 1
+name: "wechat-text-backup"
+kind: link
+description:
+  en: "WeChat database decryption and backup utility for exporting local message history into readable text formats."
+categories: ["Messengers/WeChat and LINE"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Decrypting and backing up local WeChat message archives.\nTakes: Local WeChat database files and decryption context.\nWho notices: Performs direct decryption and extraction actions against local account data stores."
+contact: active
+input:
+  types: []
+link: "https://github.com/zhaofeng-shu33/wechat-text-backup"

@@ -1,0 +1,14 @@
+schema: 1
+name: "urlscan.io"
+kind: link
+description:
+  en: "URL and domain analysis service that captures page loads, requests, and security-relevant artifacts."
+categories: ["Domains/Discovery", "IP addresses/Hosts and ports"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://urlscan.io/"
+notes:
+  en: "Best for: Investigating suspicious URLs with scan snapshots and indicators.\nTakes: URL or domain.\nWho notices: Analysis runs on urlscan infrastructure; target contact is performed from their scanners."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://urlscan.io/search/#{{input.value}}"

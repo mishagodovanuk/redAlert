@@ -1,0 +1,24 @@
+schema: 1
+name: "Telegram"
+kind: site
+description:
+  en: "Checks whether Telegram has a page with this username."
+  uk: "Перевіряє, чи є на Telegram сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://t.me/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9_]{3,32}[^_]$"
+requests:
+  - id: main
+    url: "https://t.me/{{input.value}}"
+site:
+  page: "https://t.me/{{input.value}}"
+  missing_texts: ["<title>Telegram Messenger</title>", "If you have <strong>Telegram</strong>, you can contact <a class=\"tgme_username_link\" href=\"tg://resolve?domain="]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

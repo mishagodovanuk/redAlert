@@ -1,0 +1,13 @@
+schema: 1
+name: "GeoSetter"
+kind: link
+description:
+  en: "Windows desktop utility for viewing and editing photo geotags and EXIF/XMP metadata fields in bulk."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Bulk geolocation metadata review and correction.\nTakes: Image files with embedded or missing location metadata.\nWho notices: Local tool; editing metadata is an active modification step."
+contact: passive
+input:
+  types: []
+link: "https://geosetter.de/en/main-en/"

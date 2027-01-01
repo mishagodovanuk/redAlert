@@ -1,0 +1,13 @@
+schema: 1
+name: "Yandex Images"
+kind: link
+description:
+  en: "Reverse image search engine with strong matching for Eastern European and Asian web sources."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding non-Western image sources and modified variants.\nTakes: Image upload or image URL.\nWho notices: Standard search requests to Yandex index; no direct account interaction required."
+contact: passive
+input:
+  types: [url]
+link: "https://yandex.com/images/"

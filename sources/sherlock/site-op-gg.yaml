@@ -1,0 +1,23 @@
+schema: 1
+name: "OP.GG"
+kind: site
+description:
+  en: "Checks whether OP.GG has a page with this username."
+  uk: "Перевіряє, чи є на OP.GG сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://www.op.gg/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^.+-[A-Za-z0-9]+$"
+requests:
+  - id: main
+    url: "https://www.op.gg/summoners/kr/{{input.value}}"
+site:
+  page: "https://www.op.gg/summoners/kr/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

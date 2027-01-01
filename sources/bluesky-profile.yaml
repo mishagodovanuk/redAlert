@@ -1,0 +1,56 @@
+schema: 1
+name: Bluesky profile
+kind: http
+description:
+  en: "Shows what an account on Bluesky says about itself: name, text and the pages it lists. It also finds the account of a domain."
+  uk: "Показує, що обліковий запис у Bluesky повідомляє про себе: ім’я, опис і вказані сторінки. Також знаходить обліковий запис домену."
+icon: account
+categories: [Usernames/Profiles]
+tags: [no key]
+website: https://bsky.app/
+docs: https://docs.bsky.app/docs/api/app-bsky-actor-get-profile
+terms: https://bsky.social/about/support/tos
+notes:
+  en: >-
+    A name without a dot is looked up as name.bsky.social. Whoever uses a domain as a name there has proved to control
+    it, so that link is sure. Everything else was written by the owner of the account and is not checked. An account that
+    is suspended or switched off counts as "could not check".
+  uk: >-
+    Ім’я без крапки шукається як name.bsky.social. Хто користується там доменом як іменем, той довів, що керує ним, тож
+    цей зв’язок надійний. Усе інше написав власник облікового запису, і це ніхто не перевіряє. Заблокований або вимкнений
+    обліковий запис вважається таким, що його не вдалося перевірити.
+contact: passive
+origin: Bluesky
+input:
+  types: [username, account, domain]
+  change:
+    - replace: { find: "^https?://(?:www\\.)?bsky\\.app/profile/([^/?#]+)/?$", with: "${1}" }
+    - replace: { find: "^([a-zA-Z0-9-]+)$", with: "${1}.bsky.social" }
+  pattern: "^(?:did:[a-z]+:[a-zA-Z0-9.:_-]+|[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)+)$"
+requests:
+  - id: profile
+    url: https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile
+    query: { actor: "{{input.value}}" }
+response:
+  # All errors have status 400, only the message differs.
+  says:
+    - { value: $.did, matches: "^did:", means: answer }
+    - { value: $.message, matches: "^Profile not found", means: nothing_found }
+    - { value: $.error, matches: "^Account", means: refused }
+mapping:
+  - { id: account, each: $, value: $.handle, skip_matching: "^https://bsky\\.app/profile/handle\\.invalid$", change: [lowercase, { replace: { find: "^(.+)$", with: "https://bsky.app/profile/${1}" } }], type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.handle, change: [{ extract: "^([^.]+)\\.bsky\\.social$" }], type: username, from: account, relation: has_account, reverse: true, confidence: possible }
+  - { each: $, value: $.handle, skip_matching: "\\.bsky\\.social$", type: domain, from: account, relation: has_account, reverse: true, confidence: confirmed }
+  - { each: $, value: $.displayName, property: name, from: account, confidence: confirmed }
+  - { each: $, value: $.description, property: bio, from: account, confidence: confirmed }
+  - { each: $, value: $.createdAt, change: [date], property: registered, from: account, confidence: confirmed }
+  # Profiles on known sites become accounts, other links URLs. Names are lowercased and twitter.com is mapped
+  # to x.com, so the same account always gets the same address.
+  - { each: "$", value: "$.website", change: [trim, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: lists, confidence: confirmed }
+  - { each: "$", value: "$.website", change: [trim, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: url, from: account, relation: lists, confidence: confirmed }
+  - { each: "$", value: "$.description", change: [split_lines, { split: " " }, { extract: "(https?://[^\\s<>\"]*[^\\s<>\".,;:!?)\\]])" }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: lists, confidence: confirmed }
+  - { each: "$", value: "$.description", change: [split_lines, { split: " " }, { extract: "(https?://[^\\s<>\"]*[^\\s<>\".,;:!?)\\]])" }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: url, from: account, relation: lists, confidence: confirmed }
+limits:
+  per_second: 1
+  per_minute: 60
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "Craigslist Forums"
+kind: link
+description:
+  en: "Craigslist-hosted forum system for public community discussions and region-oriented threads."
+categories: ["Communities/Forums"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Reviewing Craigslist community discussions and regional forum activity.\nTakes: Forum categories, keywords, and regional navigation.\nWho notices: Reads publicly visible forum content and does not require direct messaging or contact with users."
+contact: passive
+input:
+  types: []
+link: "https://forums.craigslist.org/"

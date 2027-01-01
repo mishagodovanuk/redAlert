@@ -1,0 +1,13 @@
+schema: 1
+name: "Web Data Exposure Scanner"
+kind: link
+description:
+  en: "Open-source scanner for detecting exposed web application data and sensitive file disclosures on web servers."
+categories: ["Domains/Vulnerabilities"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Detecting exposed sensitive data on web servers.\nTakes: URLs/domains.\nWho notices: Active scanning may generate server logs and trigger alerts."
+contact: active
+input:
+  types: []
+link: "https://github.com/eduardoit/web-data-exposure-scanner"

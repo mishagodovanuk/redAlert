@@ -1,0 +1,13 @@
+schema: 1
+name: "ImgOps"
+kind: link
+description:
+  en: "Meta-search utility that routes an image to multiple reverse search and forensic services."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Fast multi-engine reverse image analysis from one entry point.\nTakes: Image URL, uploaded file, or pasted image.\nWho notices: Routes images to third-party services, which may log content and request metadata."
+contact: active
+input:
+  types: [url]
+link: "https://imgops.com/"

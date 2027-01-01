@@ -1,0 +1,13 @@
+schema: 1
+name: "BrowserSpy.dk"
+kind: link
+description:
+  en: "Danish browser information and fingerprinting test site that reveals detailed browser capabilities including plugins, fonts, screen properties, and other identifiers."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Detailed browser fingerprint inventory, identifying what data is visible to websites.\nWho notices: Collects detailed browser fingerprint; use only for anonymization setup auditing."
+contact: active
+input:
+  types: []
+link: "https://browserspy.dk/"

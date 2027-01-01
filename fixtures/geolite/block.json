@@ -1,0 +1,58 @@
+{
+ "messages": [
+  [
+   "info",
+   "IPs may map to several places."
+  ]
+ ],
+ "see_also": [],
+ "data_call_name": "maxmind-geo-lite",
+ "cached": false,
+ "status": "ok",
+ "status_code": 200,
+ "time": "2026-12-30T10:00:00.000000",
+ "data": {
+  "located_resources": [
+   {
+    "resource": "192.0.2.0/24",
+    "locations": [
+     {
+      "country": "UA",
+      "city": "Kyiv",
+      "resources": [
+       "192.0.2.0/25"
+      ],
+      "latitude": 50.458,
+      "longitude": 30.5303,
+      "covered_percentage": 100
+     },
+     {
+      "country": "PL",
+      "city": "Warsaw",
+      "resources": [
+       "192.0.2.128/26"
+      ],
+      "latitude": 52.2296,
+      "longitude": 21.0067,
+      "covered_percentage": 100
+     },
+     {
+      "country": "PL",
+      "city": "",
+      "resources": [
+       "192.0.2.192/26"
+      ],
+      "latitude": 52.2394,
+      "longitude": 21.0362,
+      "covered_percentage": 100
+     }
+    ]
+   }
+  ],
+  "result_time": "2026-12-29T00:00:00",
+  "parameters": {
+   "resource": "192.0.2.0/24"
+  },
+  "unknown_percentage": 0
+ }
+}

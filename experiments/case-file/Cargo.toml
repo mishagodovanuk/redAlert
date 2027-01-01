@@ -1,0 +1,19 @@
+[package]
+name = "case-file"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[features]
+default = ["plain"]
+plain = ["rusqlite/bundled"]
+# Links SQLite3 Multiple Ciphers, see README.md.
+cipher = []
+
+[dependencies]
+rusqlite = "0.44"
+
+[profile.release]
+debug = false

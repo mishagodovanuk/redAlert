@@ -1,0 +1,9 @@
+schema: 1
+name: "arXiv.org"
+kind: link
+categories: ["Search engines/Research papers"]
+website: "https://arxiv.org/"
+contact: passive
+input:
+  types: [person]
+link: "https://arxiv.org/search/?searchtype=author&query={{input.value}}"

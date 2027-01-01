@@ -1,0 +1,13 @@
+schema: 1
+name: "Microsoft Copilot"
+kind: link
+description:
+  en: "Microsoft's AI assistant powered by GPT-4 with web search integration; useful for summarizing open-source intelligence and conducting research tasks."
+categories: ["AI/Chat"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: OSINT data summarization, research assistance, document drafting with web search context.\nTakes: Text prompts with optional web search queries.\nWho notices: Microsoft logs conversation data; do not submit personally identifiable information about investigation subjects or sensitive operational content."
+contact: active
+input:
+  types: []
+link: "https://copilot.com/"

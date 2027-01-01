@@ -1,0 +1,23 @@
+schema: 1
+name: "AniWorld"
+kind: site
+description:
+  en: "Checks whether AniWorld has a page with this username."
+  uk: "Перевіряє, чи є на AniWorld сторінка з цим нікнеймом."
+categories: ["Usernames/Videos and streams"]
+website: "https://aniworld.to/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://aniworld.to/user/profil/{{input.value}}"
+site:
+  page: "https://aniworld.to/user/profil/{{input.value}}"
+  missing_texts: ["Nicht gefunden"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

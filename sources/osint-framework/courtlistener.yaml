@@ -1,0 +1,14 @@
+schema: 1
+name: "CourtListener"
+kind: link
+description:
+  en: "Free legal research platform with millions of opinions, dockets, and RECAP data from US federal and appellate courts."
+categories: ["Public records/Courts"]
+tags: ["free", "can be automated"]
+website: "https://courtlistener.com/"
+notes:
+  en: "Best for: Federal court opinion and docket search.\nTakes: Case name, docket number, judge.\nWho notices: Nonprofit legal research platform."
+contact: passive
+input:
+  types: [company, person]
+link: "https://www.courtlistener.com/?q={{input.value}}"

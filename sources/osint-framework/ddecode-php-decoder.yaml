@@ -1,0 +1,13 @@
+schema: 1
+name: "DDecode - PHP Decoder"
+kind: link
+description:
+  en: "Online decoder for layered PHP obfuscation chains such as eval, base64, gzinflate, and related encoding wrappers."
+categories: ["Decoding/Scripts"]
+tags: ["free"]
+notes:
+  en: "Best for: Rapid decoding of obfuscated PHP webshell and malware snippets.\nTakes: Encoded or obfuscated PHP code.\nWho notices: Submitted samples are processed by a third-party server, so sensitive code should be sanitized first."
+contact: active
+input:
+  types: []
+link: "https://ddecode.com/phpdecoder/"

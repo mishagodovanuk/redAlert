@@ -1,0 +1,33 @@
+[package]
+name = "osint-kinds"
+description = "One runner per source kind."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64.workspace = true
+csv.workspace = true
+encoding_rs.workspace = true
+html5ever.workspace = true
+osint-engine.workspace = true
+osint-model.workspace = true
+percent-encoding.workspace = true
+quick-xml.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_json_path.workspace = true
+sha2.workspace = true
+tokio = { workspace = true, features = ["rt"] }
+url.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+serde-saphyr.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "test-util", "time"] }
+
+[lints]
+workspace = true

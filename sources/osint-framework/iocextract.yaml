@@ -1,0 +1,13 @@
+schema: 1
+name: "iocextract"
+kind: link
+description:
+  en: "Python library and CLI tool for rapid IOC extraction with support for obfuscated indicators."
+categories: ["Threat intelligence/Indicators"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: IOC extraction with deobfuscation.\nTakes: Raw text with obfuscated indicators.\nWho notices: Local text parsing without network interaction."
+contact: passive
+input:
+  types: []
+link: "https://github.com/InQuest/iocextract"

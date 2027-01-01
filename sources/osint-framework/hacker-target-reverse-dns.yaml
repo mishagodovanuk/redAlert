@@ -1,0 +1,13 @@
+schema: 1
+name: "Hacker Target - Reverse DNS"
+kind: link
+description:
+  en: "Reverse DNS lookup tool and API finding domain names associated with IP addresses."
+categories: ["IP addresses/Networks"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Reverse DNS lookup of IP addresses.\nTakes: IP address or range.\nWho notices: Passive DNS lookup; includes free API tier."
+contact: passive
+input:
+  types: [ip]
+link: "https://hackertarget.com/reverse-dns-lookup/"

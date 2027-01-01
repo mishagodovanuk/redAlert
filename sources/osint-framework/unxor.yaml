@@ -1,0 +1,13 @@
+schema: 1
+name: "unxor"
+kind: link
+description:
+  en: "Known-plaintext XOR analysis utility for deriving keystreams and recovering original content from encoded samples."
+categories: ["Decoding/XOR"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Known-plaintext XOR cracking against malware and encoded artifacts.\nTakes: XOR-encoded file plus known plaintext fragments.\nWho notices: Local command-line analysis avoids submitting artifacts to remote services."
+contact: passive
+input:
+  types: []
+link: "https://github.com/tomchop/unxor"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Full Page Screen Capture Chrome Extension"
+kind: link
+description:
+  en: "Chrome extension for one-click full-page screenshot capture of entire scrollable page content."
+categories: ["Evidence/Web pages"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Full-page documentation, scrollable content capture, visual evidence.\nTakes: Website URL.\nWho notices: Browser-based passive capture; no traffic interception or modification."
+contact: passive
+input:
+  types: []
+link: "https://github.com/mrcoles/full-page-screen-capture-chrome-extension"

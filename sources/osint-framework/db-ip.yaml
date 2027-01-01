@@ -1,0 +1,14 @@
+schema: 1
+name: "DB-IP"
+kind: link
+description:
+  en: "Lightweight IP geolocation API covering 46M+ IPv4/IPv6 blocks with city-level accuracy."
+categories: ["IP addresses/Location"]
+tags: ["partly paid", "can be automated"]
+website: "https://db-ip.com/"
+notes:
+  en: "Best for: Accurate IP geolocation with developer API.\nTakes: IP address.\nWho notices: Passive database lookup; free API rate limited."
+contact: passive
+input:
+  types: [ip]
+link: "https://db-ip.com/{{input.value}}"

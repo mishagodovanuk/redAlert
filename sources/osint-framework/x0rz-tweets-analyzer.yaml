@@ -1,0 +1,13 @@
+schema: 1
+name: "X0rz Tweets_analyzer"
+kind: link
+description:
+  en: "Python CLI analyzer for profiling Twitter user behavior, including posting rhythm, language distribution, and source-client usage."
+categories: ["Social networks/X (Twitter)"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Behavioral profiling and temporal analysis of Twitter accounts.\nTakes: Twitter username and API credentials.\nWho notices: Requires API-driven collection and can expose investigator infrastructure through API usage patterns."
+contact: active
+input:
+  types: []
+link: "https://github.com/x0rz/tweets_analyzer"

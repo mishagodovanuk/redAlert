@@ -1,0 +1,13 @@
+schema: 1
+name: "Mini Instagram"
+kind: link
+description:
+  en: "Lightweight Instagram client utility used to simplify media viewing and downloading workflows."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Preserving Instagram media for offline review.\nTakes: Instagram profile or post URLs.\nWho notices: Client-side utility; still follow account and platform ToS constraints."
+contact: passive
+input:
+  types: []
+link: "https://mini-for-instagram.en.softonic.com/"

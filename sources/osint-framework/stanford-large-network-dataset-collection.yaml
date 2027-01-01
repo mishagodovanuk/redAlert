@@ -1,0 +1,13 @@
+schema: 1
+name: "Stanford Large Network Dataset Collection"
+kind: link
+description:
+  en: "SNAP repository of graph/network datasets spanning social networks, web graphs, and communication systems."
+categories: ["Archives/Datasets"]
+tags: ["free"]
+notes:
+  en: "Best for: Network analysis modeling and graph-based OSINT experimentation.\nTakes: Dataset selection request.\nWho notices: Public academic data access only; no interaction with investigation targets."
+contact: passive
+input:
+  types: []
+link: "https://snap.stanford.edu/data/#amazon"

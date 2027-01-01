@@ -1,0 +1,13 @@
+schema: 1
+name: "BlueStacks 2"
+kind: link
+description:
+  en: "Free, lightweight Android emulator for desktop. Includes built-in forensic capabilities for data extraction from installed apps."
+categories: ["Mobile/Apps"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Quick Android testing, forensic artifact extraction, app analysis.\nTakes: APK files, installed apps.\nWho notices: Emulator detection possible via device properties and system checks."
+contact: active
+input:
+  types: []
+link: "https://www.bluestacks.com/"

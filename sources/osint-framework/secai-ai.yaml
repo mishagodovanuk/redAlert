@@ -1,0 +1,13 @@
+schema: 1
+name: "SecAI.ai"
+kind: link
+description:
+  en: "Security research platform providing threat intelligence, vulnerability analysis, and cybersecurity insights with focus on emerging threats."
+categories: ["Threat intelligence/Phishing"]
+tags: ["free"]
+notes:
+  en: "Best for: Security research and threat intelligence.\nTakes: Threat indicator or research topic.\nWho notices: Passive threat intelligence platform."
+contact: passive
+input:
+  types: []
+link: "https://secai.ai/research"

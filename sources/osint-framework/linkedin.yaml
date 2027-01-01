@@ -1,0 +1,14 @@
+schema: 1
+name: "LinkedIn"
+kind: link
+description:
+  en: "World's largest professional network with 900+ million members. Provides company pages, employee listings, and professional history data."
+categories: ["Companies/Employees", "Mobile/Apps"]
+tags: ["search engine", "partly paid", "needs an account"]
+website: "https://www.linkedin.com/"
+notes:
+  en: "Best for: Professional background research, employee enumeration, and corporate structure mapping.\nTakes: Person name, company name, or job title.\nWho notices: Profile views may be visible to the target; use private/restricted browsing mode to reduce visibility."
+contact: active
+input:
+  types: [person, company]
+link: "https://www.linkedin.com/search/results/all/?keywords={{input.value}}"

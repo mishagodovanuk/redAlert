@@ -1,0 +1,14 @@
+schema: 1
+name: "Yandex"
+kind: link
+description:
+  en: "Russian search engine with excellent coverage of post-Soviet digital spaces. Supports 20+ advanced operators and provides faster indexing of Russian forums and breach boards than Google."
+categories: ["Search engines/General"]
+tags: ["search engine", "free", "can be automated"]
+website: "https://yandex.com/"
+notes:
+  en: "Best for: Russian/post-Soviet OSINT, faster breach board indexing, regional coverage.\nTakes: Keywords, advanced operators (inurl:, url:, \"\", *, |, lang:, mime:, etc.).\nWho notices: Passive OSINT; valuable for Russian-language sources not well-indexed by Google; extensive operator support."
+contact: passive
+input:
+  types: [domain, email, username, person, company, phone]
+link: "https://yandex.com/search/?text={{input.value}}"

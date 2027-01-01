@@ -1,0 +1,13 @@
+schema: 1
+name: "Catphish"
+kind: link
+description:
+  en: "Red team tool for generating phishing domains using homoglyphs, punycode, and domain manipulation techniques."
+categories: ["Domains/Look-alike names"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Red team phishing domain generation.\nTakes: Target domain.\nWho notices: Generates domains for red team operations; checks domain categorization to evade proxies."
+contact: active
+input:
+  types: []
+link: "https://github.com/ring0lab/catphish"

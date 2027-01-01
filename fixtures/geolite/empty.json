@@ -1,0 +1,22 @@
+{
+ "messages": [
+  [
+   "info",
+   "IPs may map to several places."
+  ]
+ ],
+ "see_also": [],
+ "data_call_name": "maxmind-geo-lite",
+ "cached": false,
+ "status": "ok",
+ "status_code": 200,
+ "time": "2026-12-30T10:00:00.000000",
+ "data": {
+  "located_resources": [],
+  "result_time": "2026-12-29T00:00:00",
+  "parameters": {
+   "resource": "203.0.113.1"
+  },
+  "unknown_percentage": 100
+ }
+}

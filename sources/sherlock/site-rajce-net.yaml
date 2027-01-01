@@ -1,0 +1,23 @@
+schema: 1
+name: "Rajce.net"
+kind: site
+description:
+  en: "Checks whether Rajce.net has a page with this username."
+  uk: "Перевіряє, чи є на Rajce.net сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://www.rajce.idnes.cz/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[\\w@-]+?$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.rajce.idnes.cz/"
+site:
+  page: "https://{{input.value}}.rajce.idnes.cz/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

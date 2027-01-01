@@ -1,0 +1,13 @@
+schema: 1
+name: "Military Grid Reference System Coordinates"
+kind: link
+description:
+  en: "MGRS coordinate conversion utility for military-style grid references."
+categories: ["Maps/Coordinates"]
+tags: ["free"]
+notes:
+  en: "Best for: Converting MGRS values to lat/lon and back.\nTakes: MGRS or decimal coordinate values.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://dominoc925-pages.appspot.com/mapplets/cs_mgrs.html"

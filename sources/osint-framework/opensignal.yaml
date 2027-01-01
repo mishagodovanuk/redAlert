@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenSignal"
+kind: link
+description:
+  en: "Crowdsourced mobile coverage and signal quality map from user telemetry."
+categories: ["Maps/Mobile networks"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Comparing cellular signal quality by carrier and location.\nTakes: Location and carrier filters.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://www.opensignal.com/"

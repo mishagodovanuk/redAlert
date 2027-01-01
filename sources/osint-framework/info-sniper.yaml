@@ -1,0 +1,13 @@
+schema: 1
+name: "Info Sniper"
+kind: link
+description:
+  en: "Multi-field reverse OSINT tool for IP, email, phone lookups with social media enumeration."
+categories: ["IP addresses/Location"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Multi-field reverse lookup (IP/email/phone).\nTakes: IP, email, or phone.\nWho notices: Correlates public data; paid features available."
+contact: passive
+input:
+  types: [ip, email, phone]
+link: "https://www.infosniper.net/"

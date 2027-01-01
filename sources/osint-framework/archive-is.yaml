@@ -1,0 +1,14 @@
+schema: 1
+name: "Archive.is"
+kind: link
+description:
+  en: "On-demand web snapshot service that preserves point-in-time copies of pages and shortens archive links."
+categories: ["Archives/Web pages", "Evidence/Web pages"]
+tags: ["free"]
+website: "https://archive.is/"
+notes:
+  en: "Best for: Capturing and retrieving snapshots of volatile web pages.\nTakes: URL.\nWho notices: Reading existing snapshots is passive; submitting new captures is visible to the archive provider."
+contact: passive
+input:
+  types: [domain, url]
+link: "https://archive.is/search/?q={{input.value}}"

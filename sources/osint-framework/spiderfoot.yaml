@@ -1,0 +1,13 @@
+schema: 1
+name: "SpiderFoot"
+kind: link
+description:
+  en: "Automated OSINT collection tool with 200+ modules for reconnaissance and threat intelligence."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Automated recon, attack surface mapping, threat intelligence.\nTakes: Domain, IP, email, name, phone, subnet.\nWho notices: Some modules actively probe targets. Review module settings before running."
+contact: active
+input:
+  types: []
+link: "https://github.com/smicallef/spiderfoot"

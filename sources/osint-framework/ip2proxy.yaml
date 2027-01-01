@@ -1,0 +1,13 @@
+schema: 1
+name: "IP2Proxy"
+kind: link
+description:
+  en: "Database and lookup service that detects whether an IP address belongs to a proxy, VPN, Tor exit node, or hosting provider to assess anonymization visibility."
+categories: ["Privacy/Browsing"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Checking if your VPN/proxy IP is flagged, verifying anonymization infrastructure quality.\nTakes: IP address.\nWho notices: Passive IP lookup; useful for checking if your exit node IPs are flagged in commercial proxy databases before conducting operations."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.ip2proxy.com/"

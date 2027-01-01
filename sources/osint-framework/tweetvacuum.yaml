@@ -1,0 +1,13 @@
+schema: 1
+name: "TweetVacuum"
+kind: link
+description:
+  en: "Tool for extracting larger Twitter/X timeline archives beyond default on-platform browsing constraints."
+categories: ["Social networks/X (Twitter)"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: Expanded tweet history export.\nTakes: Twitter/X account identifiers.\nWho notices: Collection patterns may be visible through account- or IP-linked activity."
+contact: active
+input:
+  types: []
+link: "https://github.com/UberKitten/TweetVacuum"

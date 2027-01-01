@@ -1,0 +1,13 @@
+schema: 1
+name: "VirtualBox"
+kind: link
+description:
+  en: "Open-source, general-purpose full virtualization software supporting x86_64 hardware across laptops, desktops, servers, and embedded systems."
+categories: ["Tools/Virtual machines"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Desktop and server virtualization; OSINT lab environments.\nTakes: ISO files, VM disk images (VDI, VMDK, VHD).\nWho notices: No inherent privacy features; privacy depends on guest OS and network configuration."
+contact: passive
+input:
+  types: []
+link: "https://www.virtualbox.org/"

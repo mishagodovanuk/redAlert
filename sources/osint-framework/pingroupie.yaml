@@ -1,0 +1,13 @@
+schema: 1
+name: "PinGroupie"
+kind: link
+description:
+  en: "Pinterest group analysis and discovery tool. Tracks Pinterest user statistics, board content, and group discussions."
+categories: ["Social networks/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Pinterest user and board analysis.\nTakes: Pinterest username or board name.\nWho notices: Queries Pinterest's public data; does not require authentication or notify target users."
+contact: passive
+input:
+  types: [username]
+link: "https://pingroupie.com/"

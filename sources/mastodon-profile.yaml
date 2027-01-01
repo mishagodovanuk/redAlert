@@ -1,0 +1,66 @@
+schema: 1
+name: Mastodon profile
+kind: http
+description:
+  en: "Shows what an account on a Mastodon server says about itself: name, text, and the pages it lists, with those that link back."
+  uk: "Показує, що обліковий запис на сервері Mastodon повідомляє про себе: ім’я, опис і вказані сторінки, зокрема ті, що посилаються у відповідь."
+icon: account
+categories: [Usernames/Profiles]
+tags: [no key]
+website: https://joinmastodon.org/
+docs: https://docs.joinmastodon.org/methods/accounts/#lookup
+notes:
+  en: >-
+    Write the name with its server, such as name@mastodon.example. That server is asked directly. It can be small and
+    belong to the person you look up, so the lookup counts as active. A name alone is looked up on the server below.
+    "Linked both ways" means that the server saw a link back from that page, so whoever runs the page agreed. Everything
+    else was written by the owner of the account and is not checked. Each server has its own terms.
+  uk: >-
+    Пишіть ім’я разом із сервером, наприклад name@mastodon.example. Запит піде просто на цей сервер. Він може бути
+    маленьким і належати людині, яку ви шукаєте, тому пошук вважається активним. Саме ім’я шукається на вказаному нижче
+    сервері. «Взаємне посилання» означає, що сервер побачив на тій сторінці посилання у відповідь, тож її власник
+    погодився. Усе інше написав власник облікового запису, і це ніхто не перевіряє. Кожен сервер має власні умови.
+contact: active
+origin: Mastodon
+input:
+  types: [username, account]
+  change:
+    - replace: { find: "^https?://[^/?#]+/@([^/?#@]+@[^/?#@]+)/?$", with: "${1}" }
+    - replace: { find: "^https?://(?:www\\.)?([^/?#:]+)/(?:@|users/)([^/?#@]+)/?$", with: "${2}@${1}" }
+  pattern: "^(?P<name>[a-zA-Z0-9_](?:[a-zA-Z0-9_.-]*[a-zA-Z0-9_])?)(?:@(?P<host>[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)+))?$"
+  params: { server: mastodon.social }
+requests:
+  - id: here
+    types: [username]
+    pattern: "^[^@]+$"
+    url: https://{{param.server}}/api/v1/accounts/lookup
+    query: { acct: "{{input.value}}" }
+  - id: there
+    pattern: "@"
+    url: https://{{input.host}}/api/v1/accounts/lookup
+    query: { acct: "{{input.name}}" }
+response:
+  nothing_found: [404]
+mapping:
+  - { id: account, each: $, value: $.url, change: [lowercase], type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.username, type: username, from: account, relation: has_account, reverse: true, confidence: possible }
+  - { each: $, value: $.display_name, property: name, from: account, confidence: confirmed }
+  - { each: $, value: $.note, change: [{ replace: { find: "<br ?/?>|</p>\\s*<p>", with: "\n" } }, { replace: { find: "<[^>]*>", with: "" } }, { replace: { find: "&lt;", with: "<" } }, { replace: { find: "&gt;", with: ">" } }, { replace: { find: "&quot;", with: "\"" } }, { replace: { find: "&#39;", with: "'" } }, { replace: { find: "&amp;", with: "&" } }], property: bio, from: account, confidence: confirmed }
+  - { each: $, value: $.created_at, change: [date], property: registered, from: account, confidence: confirmed }
+  - { each: $, value: $.bot, keep_matching: "^automated$", change: [{ replace: { find: "^true$", with: automated } }], property: account_type, from: account, confidence: confirmed }
+  - { each: $, value: $.group, keep_matching: "^group$", change: [{ replace: { find: "^true$", with: group } }], property: account_type, from: account, confidence: confirmed }
+  - { each: $, value: $.suspended, keep_matching: "^suspended$", change: [{ replace: { find: "^true$", with: suspended } }], property: status, from: account, confidence: confirmed }
+  - { each: $, value: $.moved.url, change: [lowercase], type: account, from: account, relation: moved_to, confidence: confirmed }
+  # Profiles on known sites become accounts, other links URLs. Names are lowercased and twitter.com is mapped
+  # to x.com, so the same account always gets the same address.
+  - { each: "$", value: "$.note", change: [{ split: "<a " }, { extract: "^[^>]*href=\"(https?://[^\"]+)\"" }, { replace: { find: "&amp;", with: "&" } }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: lists, confidence: confirmed }
+  - { each: "$", value: "$.note", change: [{ split: "<a " }, { extract: "^[^>]*href=\"(https?://[^\"]+)\"" }, { replace: { find: "&amp;", with: "&" } }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$|/tags/[^/]+$", type: url, from: account, relation: lists, confidence: confirmed }
+  - { each: "$", value: "$.fields[?@.verified_at == null].value", change: [{ split: "<a " }, { extract: "^[^>]*href=\"(https?://[^\"]+)\"" }, { replace: { find: "&amp;", with: "&" } }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: lists, confidence: confirmed }
+  - { each: "$", value: "$.fields[?@.verified_at == null].value", change: [{ split: "<a " }, { extract: "^[^>]*href=\"(https?://[^\"]+)\"" }, { replace: { find: "&amp;", with: "&" } }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$|/tags/[^/]+$", type: url, from: account, relation: lists, confidence: confirmed }
+  # Verified by the server through a rel="me" link.
+  - { each: "$", value: "$.fields[?@.verified_at != null].value", change: [{ split: "<a " }, { extract: "^[^>]*href=\"(https?://[^\"]+)\"" }, { replace: { find: "&amp;", with: "&" } }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: linked_both_ways, confidence: confirmed }
+  - { each: "$", value: "$.fields[?@.verified_at != null].value", change: [{ split: "<a " }, { extract: "^[^>]*href=\"(https?://[^\"]+)\"" }, { replace: { find: "&amp;", with: "&" } }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: url, from: account, relation: linked_both_ways, confidence: confirmed }
+limits:
+  per_second: 1
+  per_minute: 30
+  retries: 1

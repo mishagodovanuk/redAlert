@@ -1,0 +1,13 @@
+schema: 1
+name: "Addresses.com"
+kind: link
+description:
+  en: "Free people search engine for name, phone, and address lookups. Basic results are free; detailed reports redirect to Intelius (paid)."
+categories: ["People/Search"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Quick US people and address lookups.\nTakes: Name, phone number, or address.\nWho notices: Free basic searches; detailed reports require Intelius subscription."
+contact: passive
+input:
+  types: [phone, person, address]
+link: "https://www.addresses.com/"

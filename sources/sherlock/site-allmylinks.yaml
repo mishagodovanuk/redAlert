@@ -1,0 +1,24 @@
+schema: 1
+name: "AllMyLinks"
+kind: site
+description:
+  en: "Checks whether AllMyLinks has a page with this username."
+  uk: "Перевіряє, чи є на AllMyLinks сторінка з цим нікнеймом."
+categories: ["Usernames/Personal pages"]
+website: "https://allmylinks.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-z0-9][a-z0-9-]{2,32}$"
+requests:
+  - id: main
+    url: "https://allmylinks.com/{{input.value}}"
+site:
+  page: "https://allmylinks.com/{{input.value}}"
+  missing_texts: ["Page not found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

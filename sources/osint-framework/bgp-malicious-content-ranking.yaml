@@ -1,0 +1,13 @@
+schema: 1
+name: "BGP Malicious Content Ranking"
+kind: link
+description:
+  en: "Platform ranking ASNs and BGP prefixes by malicious content and security threats."
+categories: ["IP addresses/Networks"]
+tags: ["free"]
+notes:
+  en: "Best for: Identify malicious ASNs and networks.\nTakes: ASN or prefix.\nWho notices: Passive threat intelligence from public sources."
+contact: passive
+input:
+  types: [asn, netblock]
+link: "https://bgpranking.circl.lu/"

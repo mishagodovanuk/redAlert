@@ -1,0 +1,30 @@
+{
+ "data": [
+  {
+   "type": "resolution",
+   "id": "192.0.2.7harbourlane.example",
+   "attributes": {
+    "date": 1788220800,
+    "host_name": "harbourlane.example",
+    "ip_address": "192.0.2.7",
+    "resolver": "VirusTotal"
+   }
+  },
+  {
+   "type": "resolution",
+   "id": "198.51.100.9harbourlane.example",
+   "attributes": {
+    "date": 1782864000,
+    "host_name": "harbourlane.example",
+    "ip_address": "198.51.100.9",
+    "resolver": "VirusTotal"
+   }
+  }
+ ],
+ "links": {
+  "self": "x"
+ },
+ "meta": {
+  "count": 2
+ }
+}

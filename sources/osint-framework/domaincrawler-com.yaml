@@ -1,0 +1,13 @@
+schema: 1
+name: "Domaincrawler.com"
+kind: link
+description:
+  en: "Enterprise-grade domain database covering 1.4+ billion registered and unregistered domains with 80+ billion historical records since 2008. Used by brand protection and OSINT professionals."
+categories: ["Domains/Registration"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Large-scale domain research, brand protection monitoring, zone file analysis, market intelligence.\nTakes: Domain name, DNS data, technology stack filters.\nWho notices: Queries aggregated domain database updated every 7 days; no active scanning of targets."
+contact: passive
+input:
+  types: [domain]
+link: "https://domaincrawler.com/"

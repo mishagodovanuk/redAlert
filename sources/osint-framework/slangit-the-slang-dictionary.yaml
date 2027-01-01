@@ -1,0 +1,13 @@
+schema: 1
+name: "Slangit - The Slang Dictionary"
+kind: link
+description:
+  en: "Online slang dictionary focused on modern internet and texting terminology with usage context."
+categories: ["Translation/Text"]
+tags: ["free"]
+notes:
+  en: "Best for: Understanding current online slang and acronym usage.\nTakes: Slang term or abbreviation.\nWho notices: Read-only dictionary queries routed to the provider site."
+contact: passive
+input:
+  types: []
+link: "https://slang.net/"

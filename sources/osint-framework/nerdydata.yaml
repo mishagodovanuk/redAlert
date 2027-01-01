@@ -1,0 +1,13 @@
+schema: 1
+name: "NerdyData"
+kind: link
+description:
+  en: "Source code search engine for website technology reconnaissance that indexes HTML, CSS, and JavaScript across millions of live websites to identify technology and library usage."
+categories: ["Search engines/Code"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Identifying websites using specific technologies, libraries, or code patterns.\nTakes: Code snippet, library name, or technology string.\nWho notices: Searches NerdyData's pre-built index; no direct contact with target websites."
+contact: passive
+input:
+  types: []
+link: "https://www.nerdydata.com/reports/new"

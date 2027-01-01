@@ -1,0 +1,13 @@
+schema: 1
+name: "Scans.io"
+kind: link
+description:
+  en: "Archive of internet-wide scan data including censys scans and other reconnaissance data."
+categories: ["IP addresses/Hosts and ports"]
+tags: ["free"]
+notes:
+  en: "Best for: Historical internet scan data access.\nTakes: IP or domain.\nWho notices: Passive access to historical scanning archives."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://scans.io/"

@@ -1,0 +1,23 @@
+schema: 1
+name: "TryHackMe"
+kind: site
+description:
+  en: "Checks whether TryHackMe has a page with this username."
+  uk: "Перевіряє, чи є на TryHackMe сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://tryhackme.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9.]{1,16}$"
+requests:
+  - id: main
+    url: "https://tryhackme.com/api/v2/public-profile?username={{input.value}}"
+site:
+  page: "https://tryhackme.com/p/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

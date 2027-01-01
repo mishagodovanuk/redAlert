@@ -1,0 +1,13 @@
+schema: 1
+name: "usa-people-search.com"
+kind: link
+description:
+  en: "US people search and background check service accessing public records. Reports are paid with significant consumer complaints about billing."
+categories: ["People/Search"]
+tags: ["paid", "needs an account"]
+notes:
+  en: "Best for: US background checks and people search via public records.\nTakes: Name, address, or phone number.\nWho notices: Paid service ($39.95 per report); bot protection active; low trust ratings."
+contact: active
+input:
+  types: [phone, person, address]
+link: "https://www.usa-people-search.com/"

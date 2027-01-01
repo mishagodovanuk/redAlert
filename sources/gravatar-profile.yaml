@@ -1,0 +1,62 @@
+schema: 1
+name: Gravatar profile
+kind: http
+description:
+  en: "Shows the public profile that belongs to an email address: name, text, place, and the accounts and pages the person lists."
+  uk: "Показує відкритий профіль, який належить адресі пошти: ім’я, опис, місце, а також облікові записи й сторінки, які там указано."
+icon: account
+categories: [Email]
+tags: [no key]
+website: https://gravatar.com/
+docs: https://docs.gravatar.com/rest-api/
+terms: https://automattic.com/tos/
+notes:
+  en: >-
+    Gravatar gets a fingerprint of the address (SHA-256), not the address itself. Whoever knows the address can tell that
+    it was looked up. Only the main address of an account is found, so "nothing found" does not mean that there is no
+    account. The person wrote the profile, and it is not checked. Without a key, Gravatar answers 100 requests an hour and
+    leaves out some of it, such as pages and public contact details. With a key you can raise the limits here to 1,000 an hour.
+    Gravatar does not refuse a wrong key. It answers as if there were none, so the app cannot tell whether a key works.
+  uk: >-
+    Gravatar отримує відбиток адреси (SHA-256), а не саму адресу. Той, хто знає адресу, може зрозуміти, що її шукали.
+    Знаходиться лише основна адреса облікового запису, тож «нічого не знайдено» не означає, що запису немає. Профіль
+    написала сама людина, і його не перевірено. Без ключа Gravatar відповідає на 100 запитів на годину й показує не все,
+    наприклад без сторінок і відкритих контактів. Із ключем тут можна підняти обмеження до 1000 на годину. Неправильний
+    ключ Gravatar не відхиляє, а відповідає так, ніби ключа немає, тож програма не може перевірити, чи ключ працює.
+contact: passive
+origin: Gravatar
+input:
+  types: [email]
+  # Profiles are looked up by the SHA-256 of the lowercase address.
+  change: [trim, lowercase, sha256]
+requests:
+  - id: profile
+    url: https://api.gravatar.com/v3/profiles/{{input.value}}
+    headers: { Accept: application/json }
+auth:
+  credential: Gravatar
+  place: bearer
+  optional: true
+  sign_up: https://gravatar.com/developers/
+  # No key test, as Gravatar ignores invalid keys.
+response:
+  nothing_found: [404]
+mapping:
+  - { id: account, each: $, value: $.profile_url, change: [{ replace: { find: "^http://", with: "https://" } }, lowercase], type: account, relation: has_account, confidence: likely }
+  - { each: $, value: $.display_name, property: name, from: account, confidence: confirmed }
+  - { each: $, value: $.description, property: bio, from: account, confidence: confirmed }
+  - { each: $, value: $.location, property: location, from: account, confidence: confirmed }
+  - { each: $, value: $.company, change: [trim], property: works_at, from: account, confidence: confirmed }
+  - { each: $, value: $.job_title, change: [trim], property: occupation, from: account, confidence: confirmed }
+  - { each: $, value: $.registration_date, change: [date], property: registered, from: account, confidence: confirmed }
+  - { each: $, value: "$.verified_accounts[?@.is_hidden != true].url", change: [{ replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "^https?://", type: account, from: account, relation: lists, confidence: confirmed }
+  # Requires a key. Contact details only if public.
+  - { each: $, value: "$.contact_info['home_phone', 'work_phone', 'cell_phone']", type: phone, from: account, relation: lists, confidence: confirmed }
+  - { each: $, value: $.contact_info.email, type: email, from: account, relation: lists, confidence: confirmed }
+  # Profiles on known sites become accounts, other links URLs.
+  - { each: $, value: "$.links[*].url", change: [{ replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: lists, confidence: confirmed }
+  - { each: $, value: "$.links[*].url", change: [{ replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: url, from: account, relation: lists, confidence: confirmed }
+limits:
+  per_second: 1
+  per_hour: 100
+  retries: 1

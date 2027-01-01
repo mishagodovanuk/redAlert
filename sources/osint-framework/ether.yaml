@@ -1,0 +1,13 @@
+schema: 1
+name: "Ether"
+kind: link
+description:
+  en: "Georgia Tech malware analysis framework using Intel VT hardware virtualization for transparent, stealthy malware analysis resistant to anti-analysis techniques."
+categories: ["Malware/Online analysis"]
+tags: ["free"]
+notes:
+  en: "Best for: Transparent malware analysis resistant to anti-analysis evasion.\nTakes: Executable files, malware samples.\nWho notices: Hosted analysis service; academic research project from Georgia Institute of Technology."
+contact: active
+input:
+  types: []
+link: "https://ether.gtisc.gatech.edu/web_unpack/"

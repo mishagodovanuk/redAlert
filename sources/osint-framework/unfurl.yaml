@@ -1,0 +1,13 @@
+schema: 1
+name: "Unfurl"
+kind: link
+description:
+  en: "Forensic parser that extracts and visualizes metadata components embedded in URLs."
+categories: ["Social networks/TikTok"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: URL parameter and metadata forensics.\nTakes: URLs or encoded URL fragments.\nWho notices: Local analysis mode avoids contacting target platforms during parsing."
+contact: passive
+input:
+  types: []
+link: "https://github.com/obsidianforensics/unfurl"

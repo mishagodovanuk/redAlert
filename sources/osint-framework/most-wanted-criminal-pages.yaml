@@ -1,0 +1,13 @@
+schema: 1
+name: "Most Wanted Criminal Pages"
+kind: link
+description:
+  en: "FBI's official wanted fugitives database featuring the Ten Most Wanted list and expanded fugitive database with photos and details."
+categories: ["Public records/Courts"]
+tags: ["free"]
+notes:
+  en: "Best for: Wanted fugitive identification.\nTakes: Name, photo description.\nWho notices: Official FBI resource."
+contact: passive
+input:
+  types: []
+link: "https://www.fbi.gov/wanted/fugitives"

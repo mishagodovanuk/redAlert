@@ -1,0 +1,13 @@
+schema: 1
+name: "Imgur Search"
+kind: link
+description:
+  en: "Search interface for Imgur-hosted public images, albums, and community media posts."
+categories: ["Media and documents/Images"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Locating reposted images and public gallery content on Imgur.\nTakes: Keyword, tag, or user/gallery query.\nWho notices: Uses public site search and does not directly contact targets."
+contact: passive
+input:
+  types: []
+link: "https://imgur.com/search"

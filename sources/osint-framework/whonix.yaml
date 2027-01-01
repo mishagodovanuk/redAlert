@@ -1,0 +1,13 @@
+schema: 1
+name: "Whonix"
+kind: link
+description:
+  en: "Anonymous operating system using two virtual machines (Gateway/Workstation) enforcing network isolation, making DNS leaks impossible."
+categories: ["Tools/Virtual machines"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Maximum anonymity; Tor-only networking; malware containment; IP leak prevention.\nWho notices: All traffic through Tor via Gateway VM; Workstation isolated from network; prevents DNS/IP leaks."
+contact: active
+input:
+  types: []
+link: "https://www.whonix.org/wiki/Main_Page"

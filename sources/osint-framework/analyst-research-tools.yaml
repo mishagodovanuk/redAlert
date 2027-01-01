@@ -1,0 +1,13 @@
+schema: 1
+name: "Analyst Research Tools"
+kind: link
+description:
+  en: "Comprehensive web-based OSINT platform with 40+ integrated tools for people search, social media analysis, username enumeration, and archive searching."
+categories: ["Tools/Automation"]
+tags: ["free"]
+notes:
+  en: "Best for: Multi-category OSINT: people search, social media, archives, email discovery.\nTakes: Names, emails, usernames, phone numbers, license plates, VINs.\nWho notices: Aggregates public sources passively; no active scanning."
+contact: passive
+input:
+  types: []
+link: "https://analystresearchtools.com"

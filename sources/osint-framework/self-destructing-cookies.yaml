@@ -1,0 +1,13 @@
+schema: 1
+name: "Self-Destructing Cookies"
+kind: link
+description:
+  en: "Firefox extension that automatically deletes cookies when a tab is closed to prevent persistent tracking; functionality now largely covered by Firefox’s built-in Enhanced Tracking Protection."
+categories: ["Privacy/Browsing"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Automatic cookie cleanup to prevent cross-session tracking.\nTakes: Firefox extension installation.\nWho notices: Reduces cookie-based tracking; modern Firefox’s built-in cookie management may provide equivalent protection."
+contact: passive
+input:
+  types: []
+link: "https://addons.mozilla.org/en-US/firefox/addon/self-destructing-cookies/"

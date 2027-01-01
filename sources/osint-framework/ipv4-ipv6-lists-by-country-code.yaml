@@ -1,0 +1,13 @@
+schema: 1
+name: "IPv4/IPv6 lists by country code"
+kind: link
+description:
+  en: "Database of IPv4 and IPv6 address ranges organized by country for geographic IP filtering."
+categories: ["IP addresses/Location"]
+tags: ["free"]
+notes:
+  en: "Best for: Country-level IP enumeration.\nTakes: Country code.\nWho notices: Passive lookup of public IP allocations."
+contact: passive
+input:
+  types: []
+link: "https://github.com/ipverse/"

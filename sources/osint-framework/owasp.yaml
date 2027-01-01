@@ -1,0 +1,8 @@
+schema: 1
+name: "OWASP"
+kind: link
+categories: ["Threat intelligence/Vulnerabilities"]
+contact: passive
+input:
+  types: []
+link: "https://owasp.org/"

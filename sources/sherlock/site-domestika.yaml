@@ -1,0 +1,22 @@
+schema: 1
+name: "Domestika"
+kind: site
+description:
+  en: "Checks whether Domestika has a page with this username."
+  uk: "Перевіряє, чи є на Domestika сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://www.domestika.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.domestika.org/en/{{input.value}}"
+site:
+  page: "https://www.domestika.org/en/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

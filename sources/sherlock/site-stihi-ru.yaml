@@ -1,0 +1,23 @@
+schema: 1
+name: "Stihi.ru"
+kind: site
+description:
+  en: "Checks whether Stihi.ru has a page with this username."
+  uk: "Перевіряє, чи є на Stihi.ru сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://stihi.ru/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://stihi.ru/avtor/{{input.value}}"
+site:
+  page: "https://stihi.ru/avtor/{{input.value}}"
+  missing_texts: ["Автор не найден"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

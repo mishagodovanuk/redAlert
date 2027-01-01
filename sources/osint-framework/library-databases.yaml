@@ -1,0 +1,13 @@
+schema: 1
+name: "Library Databases"
+kind: link
+description:
+  en: "University of Florida Library's A-Z database directory providing access to hundreds of academic databases covering all disciplines; useful as a reference for locating specialized research databases."
+categories: ["Search engines/Research papers"]
+tags: ["free"]
+notes:
+  en: "Best for: Identifying specialized academic databases by subject for deep literature research.\nTakes: Subject area or database name.\nWho notices: Public library guide; no account required for browsing the directory."
+contact: passive
+input:
+  types: []
+link: "https://guides.uflib.ufl.edu/az.php"

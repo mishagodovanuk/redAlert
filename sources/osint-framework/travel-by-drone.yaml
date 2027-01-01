@@ -1,0 +1,13 @@
+schema: 1
+name: "Travel by Drone"
+kind: link
+description:
+  en: "Drone-route and aerial exploration resource useful for planning vantage-aware terrain review."
+categories: ["Maps"]
+tags: ["free"]
+notes:
+  en: "Best for: Planning drone-oriented visual reconnaissance paths.\nTakes: Location and route preferences.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://travelbydrone.com/"

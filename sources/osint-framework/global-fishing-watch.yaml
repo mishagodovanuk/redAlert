@@ -1,0 +1,13 @@
+schema: 1
+name: "Global Fishing Watch"
+kind: link
+description:
+  en: "Nonprofit maritime transparency platform that maps global fishing activity from AIS/VMS-derived signals."
+categories: ["Transport/Ships"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Illegal fishing detection and fisheries activity intelligence.\nTakes: Vessel name/IMO, geography, and date range.\nWho notices: Aggregated environmental and vessel tracking data with read-only access."
+contact: passive
+input:
+  types: []
+link: "https://globalfishingwatch.org"

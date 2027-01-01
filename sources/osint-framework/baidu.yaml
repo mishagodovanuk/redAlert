@@ -1,0 +1,14 @@
+schema: 1
+name: "Baidu"
+kind: link
+description:
+  en: "China's dominant search engine with support for advanced search operators and knowledge graph data. Used for Chinese language and regional OSINT research."
+categories: ["Search engines/General"]
+tags: ["search engine", "free", "can be automated"]
+website: "https://www.baidu.com/"
+notes:
+  en: "Best for: Chinese language OSINT, Chinese market research, regional search coverage.\nTakes: Keywords, operators (inurl:, intitle:, site:, filetype:), language and time filters.\nWho notices: Passive OSINT with emphasis on Chinese content; government monitoring potential within China; broader regional coverage."
+contact: passive
+input:
+  types: [domain, email, username, person, company, phone]
+link: "https://www.baidu.com/s?wd={{input.value}}"

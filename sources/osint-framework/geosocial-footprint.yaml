@@ -1,0 +1,13 @@
+schema: 1
+name: "GeoSocial Footprint"
+kind: link
+description:
+  en: "Geolocation-focused social media analysis service for mapping public location traces and movement patterns."
+categories: ["Social networks/X (Twitter)"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Location and movement pattern analysis.\nTakes: Public social identifiers and geotagged content references.\nWho notices: Use may be logged by the provider and linked to investigator activity."
+contact: active
+input:
+  types: []
+link: "https://geosocialfootprint.com/"

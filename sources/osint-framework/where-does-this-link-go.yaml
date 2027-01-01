@@ -1,0 +1,13 @@
+schema: 1
+name: "Where Does This Link Go?"
+kind: link
+description:
+  en: "Redirect-chain inspector that traces and visualizes final destination paths."
+categories: ["Domains/Short links"]
+tags: ["free"]
+notes:
+  en: "Best for: Tracing redirect chains for suspicious links.\nTakes: URL.\nWho notices: Provides passive redirect tracing before manual browser interaction."
+contact: passive
+input:
+  types: [url]
+link: "https://wheregoes.com/"

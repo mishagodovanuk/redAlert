@@ -1,0 +1,13 @@
+schema: 1
+name: "GHunt"
+kind: link
+description:
+  en: "Offensive Google framework that investigates Google accounts using email addresses to uncover YouTube channels, Google Photos, Maps reviews, and associated artifacts."
+categories: ["Email/Search"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Google account investigation, YouTube/Google Photos OSINT.\nTakes: Gmail address or GAIA ID.\nWho notices: Requires Google login via browser extension; may be detected by Google."
+contact: active
+input:
+  types: []
+link: "https://github.com/mxrch/GHunt"

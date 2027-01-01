@@ -1,0 +1,13 @@
+schema: 1
+name: "Ewhois"
+kind: link
+description:
+  en: "Web WHOIS lookup utility for registration, registrar, and nameserver details."
+categories: ["Domains/Analytics"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick WHOIS lookups.\nTakes: Domain.\nWho notices: Performs standard registration lookups with low operational risk."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.ewhois.com/"

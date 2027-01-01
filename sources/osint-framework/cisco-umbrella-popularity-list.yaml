@@ -1,0 +1,13 @@
+schema: 1
+name: "Cisco Umbrella Popularity List"
+kind: link
+description:
+  en: "Domain popularity ranking based on Cisco Umbrella DNS telemetry."
+categories: ["Domains/Analytics"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Top-domain popularity and DNS trend context.\nTakes: Domain or list lookup.\nWho notices: Consumes published ranking data with low direct exposure."
+contact: passive
+input:
+  types: []
+link: "https://s3-us-west-1.amazonaws.com/umbrella-static/index.html"

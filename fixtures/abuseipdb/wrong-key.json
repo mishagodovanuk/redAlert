@@ -1,0 +1,8 @@
+{
+ "errors": [
+  {
+   "detail": "Authentication failed.",
+   "status": 401
+  }
+ ]
+}

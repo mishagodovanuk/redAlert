@@ -1,0 +1,38 @@
+schema: 1
+name: Shodan InternetDB
+kind: http
+description:
+  en: Shows open ports, host names and possible weaknesses that Shodan saw on an IP address.
+  uk: Показує відкриті порти, імена вузлів і можливі вразливості, які Shodan бачив на IP-адресі.
+icon: ip
+categories: [IP addresses/Hosts and ports]
+tags: [no key]
+website: https://internetdb.shodan.io/
+docs: https://internetdb.shodan.io/docs
+notes:
+  en: >-
+    Free for non-commercial use only. The data is renewed once a week, so a port can be closed by now. Weaknesses are
+    guessed from the version a program names. They are not tested, and many are often fixed already.
+  uk: >-
+    Безкоштовно лише для некомерційного використання. Дані оновлюються раз на тиждень, тож порт уже може бути закритий.
+    Вразливості припущено за версією, яку називає програма. Їх не перевіряли, і багато з них часто вже виправлено.
+contact: passive
+non_commercial: true
+origin: Shodan
+input:
+  types: [ip]
+requests:
+  - id: address
+    url: https://internetdb.shodan.io/{{input.value}}
+response:
+  nothing_found: [404]
+mapping:
+  - { each: $, value: "$.ports[*]", property: open_port }
+  - { each: $, value: "$.cpes[*]", property: software }
+  - { each: $, value: "$.tags[*]", property: marked_as }
+  - { each: $, value: "$.tags[*]", change: [{ extract: ^cdn$ }, { replace: { find: ^cdn$, with: CDN } }], property: used_by_many }
+  - { each: $, value: "$.hostnames[*]", change: [lowercase, trim_dot], type: domain, relation: host_name }
+  - { each: $, value: "$.vulns[*]", type: vulnerability, relation: may_have, confidence: possible }
+limits:
+  per_second: 1
+  keep_hours: 72

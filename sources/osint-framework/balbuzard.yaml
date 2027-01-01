@@ -1,0 +1,13 @@
+schema: 1
+name: "Balbuzard"
+kind: link
+description:
+  en: "Python malware analysis toolkit that extracts indicators and brute-forces common obfuscation patterns including XOR and rotation transforms."
+categories: ["Decoding/XOR"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Automated deobfuscation and indicator extraction from suspicious files.\nTakes: Suspicious binaries and encoded artifact files.\nWho notices: Local toolkit execution supports controlled analysis without remote sample submission."
+contact: passive
+input:
+  types: []
+link: "https://github.com/decalage2/balbuzard"

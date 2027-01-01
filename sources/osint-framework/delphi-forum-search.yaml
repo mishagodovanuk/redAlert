@@ -1,0 +1,13 @@
+schema: 1
+name: "Delphi Forum Search"
+kind: link
+description:
+  en: "Forum platform with searchable user communities across niche interest categories."
+categories: ["Communities/Forums"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Niche forum discovery and historical community thread review.\nTakes: Forum names, categories, and keywords.\nWho notices: Public forum browsing is passive; some communities may require registration for deeper access."
+contact: passive
+input:
+  types: []
+link: "https://www.delphiforums.com/"

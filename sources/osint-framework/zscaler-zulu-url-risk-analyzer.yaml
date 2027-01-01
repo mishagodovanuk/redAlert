@@ -1,0 +1,13 @@
+schema: 1
+name: "Zscaler Zulu URL Risk Analyzer"
+kind: link
+description:
+  en: "Free dynamic risk scoring engine for web content analysis. Assesses URLs from multiple perspectives: content analysis, URL patterns, and host reputation using machine learning."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+notes:
+  en: "Best for: URL risk scoring, web threat detection, malicious content analysis.\nTakes: Website URL.\nWho notices: Uses sandboxing to execute URLs in an isolated environment; may detect analysis activity."
+contact: active
+input:
+  types: [url]
+link: "https://zulu.zscaler.com/"

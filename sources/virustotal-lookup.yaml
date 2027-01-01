@@ -1,0 +1,85 @@
+schema: 1
+name: VirusTotal
+kind: http
+description:
+  en: Shows how many security programs call a file, domain or IP address malicious, and which addresses a domain had.
+  uk: Показує, скільки програм безпеки вважають файл, домен чи IP-адресу шкідливими, і які адреси мав домен.
+icon: file_hash
+categories: [Threat intelligence/Indicators, Domains/Reputation, IP addresses/Reputation]
+tags: [free key]
+website: https://www.virustotal.com/
+docs: https://docs.virustotal.com/reference/overview
+terms: https://docs.virustotal.com/docs/terms-of-service
+notes:
+  en: >-
+    Needs a key from a free account, for non-commercial use. Files are never uploaded, only their hash is looked up. But
+    VirusTotal scans the domains and addresses that you look up and adds them to its data, which others can see. So do not look
+    up anything confidential. "0 programs" does not mean that something is safe.
+  uk: >-
+    Потрібен ключ безкоштовного облікового запису, лише для некомерційного використання. Файли ніколи не надсилаються,
+    перевіряється тільки їхній хеш. Але домени й адреси, які ви перевіряєте, VirusTotal сканує та додає до своїх даних, які
+    бачать інші. Тож не перевіряйте нічого конфіденційного. «0 програм» не означає, що щось безпечне.
+contact: passive
+shares: [domain, ip]
+non_commercial: true
+origin: VirusTotal
+input:
+  types: [file_hash, domain, ip]
+requests:
+  - id: file
+    types: [file_hash]
+    url: https://www.virustotal.com/api/v3/files/{{input.value}}
+  - id: domain
+    types: [domain]
+    url: https://www.virustotal.com/api/v3/domains/{{input.value}}
+    take: { id: $.data.id }
+  # Only for known domains. One page because of the limit of 4 requests per minute.
+  - id: addresses
+    types: [domain]
+    url: https://www.virustotal.com/api/v3/domains/{{domain.id}}/resolutions
+    query: { limit: "40", cursor: "{{page}}" }
+    pages: { by: cursor, next: $.meta.cursor, most: 1 }
+  - id: address
+    types: [ip]
+    url: https://www.virustotal.com/api/v3/ip_addresses/{{input.value}}
+    take: { id: $.data.id }
+  - id: names
+    types: [ip]
+    url: https://www.virustotal.com/api/v3/ip_addresses/{{address.id}}/resolutions
+    query: { limit: "40", cursor: "{{page}}" }
+    pages: { by: cursor, next: $.meta.cursor, most: 1 }
+auth:
+  credential: VirusTotal
+  place: header
+  name: x-apikey
+  sign_up: https://www.virustotal.com/gui/join-us
+  # EICAR test file
+  sample: { type: file_hash, value: 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f }
+response:
+  nothing_found: [404]
+mapping:
+  - { request: file, each: $.data.attributes, value: $.last_analysis_stats.malicious, property: called_malicious, verdict: true, valid_from: $.last_analysis_date, valid_to: $.last_analysis_date, confidence: confirmed }
+  - { request: file, each: $.data.attributes, value: $.last_analysis_stats.suspicious, property: called_suspicious, verdict: true, valid_from: $.last_analysis_date, valid_to: $.last_analysis_date, confidence: confirmed }
+  - { request: file, each: $.data.attributes, value: $.popular_threat_classification.suggested_threat_label, property: threat_label, verdict: true }
+  - { request: file, each: $.data.attributes, value: $.meaningful_name, property: file_name }
+  - { request: file, each: $.data.attributes, value: $.type_description, property: file_type }
+  - { request: file, each: $.data.attributes, value: $.size, property: file_size, confidence: confirmed }
+  - { request: file, each: $.data.attributes, value: $.first_submission_date, change: [date], property: first_seen, confidence: confirmed }
+  - { request: file, each: $.data.attributes, value: "$['md5','sha1','sha256']", type: file_hash, relation: same_file, confidence: confirmed }
+  - { request: domain, each: $.data.attributes, value: $.last_analysis_stats.malicious, property: called_malicious, verdict: true, valid_from: $.last_analysis_date, valid_to: $.last_analysis_date, confidence: confirmed }
+  - { request: domain, each: $.data.attributes, value: $.last_analysis_stats.suspicious, property: called_suspicious, verdict: true, valid_from: $.last_analysis_date, valid_to: $.last_analysis_date, confidence: confirmed }
+  - { request: domain, each: $.data.attributes, value: "$.categories.*", property: category }
+  - { request: domain, each: $.data.attributes, value: $.registrar, property: registrar }
+  - { request: domain, each: $.data.attributes, value: $.creation_date, change: [date], property: registered }
+  # Date of the last resolution, not the first.
+  - { request: addresses, each: "$.data[*].attributes", value: $.ip_address, type: ip, relation: resolves_to, valid_from: $.date, valid_to: $.date, confidence: confirmed }
+  - { request: address, each: $.data.attributes, value: $.last_analysis_stats.malicious, property: called_malicious, verdict: true, valid_from: $.last_analysis_date, valid_to: $.last_analysis_date, confidence: confirmed }
+  - { request: address, each: $.data.attributes, value: $.last_analysis_stats.suspicious, property: called_suspicious, verdict: true, valid_from: $.last_analysis_date, valid_to: $.last_analysis_date, confidence: confirmed }
+  - { request: address, each: $.data.attributes, value: $.country, property: country }
+  - { id: block, request: address, each: $.data.attributes, value: $.network, type: netblock, relation: part_of }
+  - { request: address, each: $.data.attributes, value: $.asn, type: asn, from: block, relation: announced_by }
+  - { request: names, each: "$.data[*].attributes", value: $.host_name, type: domain, relation: resolves_to, reverse: true, valid_from: $.date, valid_to: $.date, confidence: confirmed }
+limits:
+  per_minute: 4
+  per_day: 500
+  retries: 1

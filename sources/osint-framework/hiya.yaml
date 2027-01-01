@@ -1,0 +1,13 @@
+schema: 1
+name: "Hiya"
+kind: link
+description:
+  en: "Caller-ID and spam-protection platform with reverse lookup capabilities and mobile integrations."
+categories: ["Phone numbers"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Spam classification and caller-ID enrichment on mobile workflows.\nTakes: Phone number.\nWho notices: Most checks are service-mediated; advanced features may still be account-tracked."
+contact: passive
+input:
+  types: [phone]
+link: "https://www.hiya.com/"

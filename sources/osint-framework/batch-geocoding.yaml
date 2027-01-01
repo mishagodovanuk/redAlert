@@ -1,0 +1,13 @@
+schema: 1
+name: "Batch Geocoding"
+kind: link
+description:
+  en: "Bulk geocoding workflow that converts large address lists into latitude/longitude pairs."
+categories: ["Maps/Coordinates"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Converting large address datasets to coordinates.\nTakes: Address list (CSV/text).\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://www.doogal.co.uk/BatchGeocoding"

@@ -1,0 +1,13 @@
+schema: 1
+name: "NETR Online"
+kind: link
+description:
+  en: "Nationwide property records portal linking to county assessors and county recorders. Provides property tax, deed, and parcel data."
+categories: ["Public records/Tax"]
+tags: ["free"]
+notes:
+  en: "Best for: County property records aggregation.\nTakes: Address, county name, owner name.\nWho notices: Links to county systems; coverage varies."
+contact: passive
+input:
+  types: [address]
+link: "https://publicrecords.netronline.com/"

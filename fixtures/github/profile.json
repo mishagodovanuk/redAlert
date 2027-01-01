@@ -1,0 +1,15 @@
+{
+ "login": "Olena-Prykladenko",
+ "id": 1,
+ "avatar_url": "https://avatars.example/u/1",
+ "html_url": "https://github.com/Olena-Prykladenko",
+ "type": "User",
+ "name": "Олена Прикладенко",
+ "company": " @harbour-lane ",
+ "blog": "olena.example",
+ "location": "Одеса",
+ "email": "olena@harbourlane.example",
+ "bio": "Boats & maps. See https://harbourlane.example/team, and http://www.twitter.com/Olena_P.",
+ "twitter_username": "Olena_P",
+ "created_at": "2019-03-04T05:06:07Z"
+}

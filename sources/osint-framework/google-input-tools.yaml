@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Input Tools"
+kind: link
+description:
+  en: "Google input method utility for typing and transliteration across many scripts and languages."
+categories: ["Translation/Text"]
+tags: ["free"]
+notes:
+  en: "Best for: Typing non-Latin scripts and transliterated input.\nTakes: Keyboard text and transliteration input.\nWho notices: Used as an input method helper and not for target-facing interaction."
+contact: passive
+input:
+  types: []
+link: "https://www.google.com/inputtools/"

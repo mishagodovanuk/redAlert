@@ -1,0 +1,22 @@
+{
+ "data": [
+  {
+   "type": "resolution",
+   "id": "192.0.2.7harbourlane.example",
+   "attributes": {
+    "date": 1788220800,
+    "host_name": "harbourlane.example",
+    "ip_address": "192.0.2.7",
+    "resolver": "VirusTotal"
+   }
+  }
+ ],
+ "links": {
+  "next": "https://www.virustotal.com/api/v3/x",
+  "self": "x"
+ },
+ "meta": {
+  "count": 60,
+  "cursor": "c1"
+ }
+}

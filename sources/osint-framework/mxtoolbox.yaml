@@ -1,0 +1,14 @@
+schema: 1
+name: "MxToolbox"
+kind: link
+description:
+  en: "Email deliverability diagnostics tool that checks MX records, SPF, DKIM, DMARC configuration, and server health to prevent email delivery issues."
+categories: ["Email/Blocklists"]
+tags: ["free"]
+website: "https://mxtoolbox.com/"
+notes:
+  en: "Best for: Email server diagnostics, deliverability testing, DNS validation.\nTakes: Domain name or email address.\nWho notices: Public DNS lookups and SMTP diagnostics without target alerting."
+contact: passive
+input:
+  types: [domain]
+link: "https://mxtoolbox.com/SuperTool.aspx?action=mx:{{input.value}}&run=toolpage"

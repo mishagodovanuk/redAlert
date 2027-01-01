@@ -1,0 +1,13 @@
+schema: 1
+name: "Bluto"
+kind: link
+description:
+  en: "Recon utility for domain intelligence including DNS records, email patterns, and infrastructure clues."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Initial domain footprinting and asset discovery.\nTakes: Target domain and optional scan switches.\nWho notices: Runs active lookups against target-related infrastructure and third-party services."
+contact: active
+input:
+  types: []
+link: "https://github.com/darryllane/Bluto"

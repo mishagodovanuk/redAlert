@@ -1,0 +1,13 @@
+schema: 1
+name: "APTnotes"
+kind: link
+description:
+  en: "Repository of public documents, whitepapers, and articles about APT campaigns."
+categories: ["Threat intelligence/Feeds"]
+tags: ["free"]
+notes:
+  en: "Best for: APT research and threat analysis.\nTakes: Search APT campaign documents.\nWho notices: Passive access to public threat research."
+contact: passive
+input:
+  types: []
+link: "https://github.com/aptnotes/data"

@@ -1,0 +1,13 @@
+schema: 1
+name: "UN Security Council Consolidated List"
+kind: link
+description:
+  en: "Official UN Security Council list of designated individuals and entities."
+categories: ["Threat intelligence/Extremism"]
+tags: ["free"]
+notes:
+  en: "Best for: UN sanctions verification.\nTakes: Person or entity name.\nWho notices: Passive lookup of official UN data."
+contact: passive
+input:
+  types: [person, company]
+link: "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list"

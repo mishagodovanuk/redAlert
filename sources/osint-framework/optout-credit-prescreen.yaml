@@ -1,0 +1,13 @@
+schema: 1
+name: "OptOut Credit Prescreen"
+kind: link
+description:
+  en: "Official US consumer opt-out service operated by major credit bureaus to remove yourself from pre-screened credit and insurance offer lists."
+categories: ["Privacy/Removing your data"]
+tags: ["free"]
+notes:
+  en: "Best for: Reducing data broker exposure, removing from credit prescreening lists.\nTakes: Personal information (SSN, DOB, address) for opt-out request.\nWho notices: Requires submitting real personal information to major credit bureaus; only use for actual personal privacy protection, not during OSINT operations."
+contact: active
+input:
+  types: []
+link: "https://www.optoutprescreen.com/?rf=t"

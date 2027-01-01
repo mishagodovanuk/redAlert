@@ -1,0 +1,13 @@
+schema: 1
+name: "ExifTool"
+kind: link
+description:
+  en: "Widely used command-line toolkit for reading and writing EXIF, IPTC, XMP, and other metadata formats."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Comprehensive multi-format metadata extraction.\nTakes: Image, video, audio, and document files.\nWho notices: Read operations are passive; write mode modifies source metadata."
+contact: passive
+input:
+  types: []
+link: "https://exiftool.org/"

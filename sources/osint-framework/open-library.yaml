@@ -1,0 +1,13 @@
+schema: 1
+name: "Open Library"
+kind: link
+description:
+  en: "Internet Archive's open catalog of over 3 million books with borrowable digital editions; provides bibliographic data and full-text access for many out-of-print titles."
+categories: ["Search engines/Research papers"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Finding and borrowing digitized books, especially out-of-print or historical publications.\nTakes: Title, author, ISBN, or subject.\nWho notices: Public searches require no account; borrowing requires free registration which logs activity."
+contact: passive
+input:
+  types: []
+link: "https://openlibrary.org/"

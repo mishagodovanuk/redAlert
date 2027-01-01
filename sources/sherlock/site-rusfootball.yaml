@@ -1,0 +1,23 @@
+schema: 1
+name: "RusFootball"
+kind: site
+description:
+  en: "Checks whether RusFootball has a page with this username."
+  uk: "Перевіряє, чи є на RusFootball сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://www.rusfootball.info/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.rusfootball.info/user/{{input.value}}/"
+site:
+  page: "https://www.rusfootball.info/user/{{input.value}}/"
+  missing_texts: ["Пользователь с таким именем не найден"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

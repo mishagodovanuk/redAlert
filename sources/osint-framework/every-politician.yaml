@@ -1,0 +1,13 @@
+schema: 1
+name: "Every Politician"
+kind: link
+description:
+  en: "Open data project aggregating politician information globally. Structured data on politicians, positions, and affiliations."
+categories: ["Public records/Politics", "Companies/Sanctions"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Global politician data and positions.\nTakes: Politician name, country, position.\nWho notices: Crowdsourced open government data."
+contact: passive
+input:
+  types: [person]
+link: "https://everypolitician.org/"

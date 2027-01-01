@@ -1,0 +1,13 @@
+schema: 1
+name: "AltDNS"
+kind: link
+description:
+  en: "Permutation-based DNS tool that generates and resolves alternative subdomains from known names."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Discovering likely subdomain variants through permutations.\nTakes: Known subdomains, wordlist, and target domain.\nWho notices: Performs direct DNS resolution on generated permutations, creating active query footprints."
+contact: active
+input:
+  types: []
+link: "https://github.com/infosec-au/altdns"

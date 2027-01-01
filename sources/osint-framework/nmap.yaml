@@ -1,0 +1,13 @@
+schema: 1
+name: "Nmap"
+kind: link
+description:
+  en: "Open-source network mapping and port scanning tool with OS detection and service version identification."
+categories: ["IP addresses/Hosts and ports"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Network reconnaissance and port scanning.\nTakes: IP range or hostname.\nWho notices: Active scanning tool; generates network traffic."
+contact: active
+input:
+  types: []
+link: "https://nmap.org/download.html"

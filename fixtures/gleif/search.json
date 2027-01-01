@@ -1,0 +1,129 @@
+{
+ "meta": {
+  "goldenCopy": {
+   "publishDate": "2026-12-30T08:00:00Z"
+  },
+  "pagination": {
+   "currentPage": 1,
+   "perPage": 50,
+   "total": 2,
+   "lastPage": 1
+  }
+ },
+ "data": [
+  {
+   "type": "lei-records",
+   "id": "529900HARBOURGOODS01",
+   "attributes": {
+    "lei": "529900HARBOURGOODS01",
+    "entity": {
+     "legalName": {
+      "name": "Harbour Goods B.V.",
+      "language": "en"
+     },
+     "otherNames": [
+      {
+       "name": "Harbour Lane",
+       "language": "en",
+       "type": "TRADING_OR_OPERATING_NAME"
+      }
+     ],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "Sample Quay 1",
+       "Floor 2"
+      ],
+      "addressNumber": null,
+      "mailRouting": null,
+      "city": "Rotterdam",
+      "region": null,
+      "country": "NL",
+      "postalCode": "3011AA"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "Sample Quay 1",
+       "Floor 2"
+      ],
+      "addressNumber": null,
+      "mailRouting": null,
+      "city": "Rotterdam",
+      "region": null,
+      "country": "NL",
+      "postalCode": "3011AA"
+     },
+     "registeredAt": {
+      "id": "RA000463",
+      "other": null
+     },
+     "registeredAs": "24000001",
+     "jurisdiction": "NL",
+     "category": "GENERAL",
+     "status": "ACTIVE",
+     "creationDate": "2015-03-02T00:00:00Z"
+    },
+    "registration": {
+     "initialRegistrationDate": "2018-03-16T00:00:00Z",
+     "status": "ISSUED"
+    },
+    "bic": null
+   }
+  },
+  {
+   "type": "lei-records",
+   "id": "529900HARBOURGOODS02",
+   "attributes": {
+    "lei": "529900HARBOURGOODS02",
+    "entity": {
+     "legalName": {
+      "name": "Harbour Goods GmbH",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "Musterkai 7"
+      ],
+      "addressNumber": null,
+      "mailRouting": null,
+      "city": "Hamburg",
+      "region": null,
+      "country": "DE",
+      "postalCode": "20457"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "Musterkai 7"
+      ],
+      "addressNumber": null,
+      "mailRouting": null,
+      "city": "Hamburg",
+      "region": null,
+      "country": "DE",
+      "postalCode": "20457"
+     },
+     "registeredAt": {
+      "id": "RA000463",
+      "other": null
+     },
+     "registeredAs": "HRB 1",
+     "jurisdiction": "DE",
+     "category": "GENERAL",
+     "status": "INACTIVE",
+     "creationDate": "2015-03-02T00:00:00Z"
+    },
+    "registration": {
+     "initialRegistrationDate": "2018-03-16T00:00:00Z",
+     "status": "ISSUED"
+    },
+    "bic": null
+   }
+  }
+ ]
+}

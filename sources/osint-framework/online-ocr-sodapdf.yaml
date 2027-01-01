@@ -1,0 +1,13 @@
+schema: 1
+name: "Online OCR (SodaPDF)"
+kind: link
+description:
+  en: "SodaPDF's online OCR workflow for converting scanned PDFs and images into searchable text output."
+categories: ["Translation/Text in pictures"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: OCR conversion of scanned PDFs for editing.\nTakes: PDF and image files.\nWho notices: Document files are uploaded to SodaPDF infrastructure for OCR conversion."
+contact: active
+input:
+  types: []
+link: "https://www.sodapdf.com/pdf-tools/ocr-pdf/"

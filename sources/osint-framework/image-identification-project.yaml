@@ -1,0 +1,13 @@
+schema: 1
+name: "Image Identification Project"
+kind: link
+description:
+  en: "Online image recognition service that labels uploaded images with machine-generated tags and confidence scores."
+categories: ["Media and documents/Images"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Quick machine-labeling of unknown image content.\nTakes: Image upload.\nWho notices: Uploaded images are processed on third-party infrastructure."
+contact: active
+input:
+  types: []
+link: "https://www.imageidentify.com/"

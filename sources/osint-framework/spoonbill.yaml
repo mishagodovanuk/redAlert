@@ -1,0 +1,13 @@
+schema: 1
+name: "Spoonbill"
+kind: link
+description:
+  en: "Service that tracks Twitter/X profile changes such as bios, names, and avatars over time."
+categories: ["Social networks/X (Twitter)"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Monitoring profile change history.\nTakes: Twitter/X usernames.\nWho notices: Monitoring is indirect; investigator does not directly engage target accounts."
+contact: passive
+input:
+  types: [username]
+link: "https://spoonbill.io/"

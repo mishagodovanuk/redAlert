@@ -1,0 +1,13 @@
+schema: 1
+name: "Element (Riot.im)"
+kind: link
+description:
+  en: "Open-source Matrix client for decentralized messaging. Limited public data but useful for community monitoring."
+categories: ["Mobile/Apps"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Open community monitoring, channel discovery, user verification.\nTakes: Usernames, community names, room IDs.\nWho notices: Privacy depends on server configuration; public rooms and communities are openly accessible."
+contact: passive
+input:
+  types: []
+link: "https://element.io/"

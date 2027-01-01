@@ -1,0 +1,23 @@
+schema: 1
+name: Page title and links
+kind: script
+description:
+  en: Opens a web page and shows its title, its server, where it leads and the domains it links to.
+  uk: Відкриває вебсторінку й показує її заголовок, сервер, куди вона веде і на які домени посилається.
+icon: link
+categories: [Web pages]
+tags: [no key]
+notes:
+  en: The owner of the page can see your visit. The proxy set in the app does not cover scripts.
+  uk: Власник сторінки може побачити ваш візит. Проксі, заданий у програмі, на скрипти не поширюється.
+contact: active
+input:
+  types: [url]
+  params:
+    local: "no"
+script:
+  program: python
+  arguments: [main.py]
+limits:
+  per_second: 1
+  timeout_seconds: 60

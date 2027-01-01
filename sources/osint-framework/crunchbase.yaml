@@ -1,0 +1,13 @@
+schema: 1
+name: "Crunchbase"
+kind: link
+description:
+  en: "Leading startup and investment intelligence platform tracking company funding rounds, acquisitions, investors, and executive profiles."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Startup funding research, investor mapping, and executive tracking.\nTakes: Company name, person name, or investor name.\nWho notices: Queries processed through Crunchbase servers; aggregates from public and submitted data."
+contact: passive
+input:
+  types: [person, company]
+link: "https://www.crunchbase.com/#/home/index"

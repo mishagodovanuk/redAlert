@@ -1,0 +1,13 @@
+schema: 1
+name: "VAT Number Validation"
+kind: link
+description:
+  en: "EU VIES (VAT Information Exchange System) allows validation of VAT numbers for businesses registered in EU member states."
+categories: ["Companies/Registers and profiles"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Validating EU VAT registration numbers and identifying registered businesses.\nTakes: EU VAT number (country code + number).\nWho notices: Queries processed through the EU VIES system; no direct interaction with the target company."
+contact: passive
+input:
+  types: []
+link: "https://ec.europa.eu/taxation_customs/vies/?locale=en"

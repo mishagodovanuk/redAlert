@@ -1,0 +1,13 @@
+schema: 1
+name: "AlienVault Open Threat Exchange"
+kind: link
+description:
+  en: "Community-driven threat intelligence platform enabling collaborative defense with 180K+ participants sharing 19M+ threats daily."
+categories: ["Domains/Reputation"]
+tags: ["free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Community threat intelligence sharing.\nTakes: Domain, IP, URL, file hash.\nWho notices: Community-sourced intelligence; free API access with registration."
+contact: passive
+input:
+  types: [domain, ip, url, file_hash]
+link: "https://otx.alienvault.com/browse/pulses/"

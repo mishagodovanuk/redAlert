@@ -1,0 +1,143 @@
+{
+ "head": {
+  "vars": [
+   "is",
+   "id",
+   "text",
+   "name",
+   "human",
+   "from",
+   "to"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "is": {
+     "type": "literal",
+     "value": "ceo"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000001"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Harbour Goods"
+    },
+    "from": {
+     "type": "literal",
+     "value": "2010-05-01"
+    },
+    "to": {
+     "type": "literal",
+     "value": "2013-12-31"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "chair"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000020"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Lane Club"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "board"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000021"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Lane Trust"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "founder"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000022"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Lane Works"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "owner"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000023"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Lane Cafe"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "country"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q212"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Ukraine"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "occupation"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q131524"
+    },
+    "name": {
+     "type": "literal",
+     "value": "entrepreneur"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "born"
+    },
+    "text": {
+     "type": "literal",
+     "value": "1970"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "died"
+    },
+    "text": {
+     "type": "literal",
+     "value": "2021-03-04"
+    }
+   }
+  ]
+ }
+}

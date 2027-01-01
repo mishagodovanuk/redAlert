@@ -1,0 +1,8 @@
+schema: 1
+name: "Zenodo"
+kind: link
+categories: ["Search engines/Other"]
+contact: passive
+input:
+  types: []
+link: "https://zenodo.org/"

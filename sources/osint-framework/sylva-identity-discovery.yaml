@@ -1,0 +1,13 @@
+schema: 1
+name: "Sylva Identity Discovery"
+kind: link
+description:
+  en: "Open-source CLI tool for username and identity discovery with branch discovery to expand searches as additional linked identities are uncovered."
+categories: ["Usernames/Search", "Email/Search"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Username enumeration with identity branching.\nTakes: Username.\nWho notices: Makes requests to target platforms to check username existence; external API keys may be used."
+contact: active
+input:
+  types: []
+link: "https://sylva.pfeister.dev/"

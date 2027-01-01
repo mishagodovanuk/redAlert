@@ -1,0 +1,23 @@
+schema: 1
+name: "Smule"
+kind: site
+description:
+  en: "Checks whether Smule has a page with this username."
+  uk: "Перевіряє, чи є на Smule сторінка з цим нікнеймом."
+categories: ["Usernames/Music and sound"]
+website: "https://www.smule.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.smule.com/{{input.value}}"
+site:
+  page: "https://www.smule.com/{{input.value}}"
+  missing_texts: ["Smule | Page Not Found (404)"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

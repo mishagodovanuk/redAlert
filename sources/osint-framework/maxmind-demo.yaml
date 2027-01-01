@@ -1,0 +1,13 @@
+schema: 1
+name: "MaxMind Demo"
+kind: link
+description:
+  en: "Web-based IP geolocation demo with location, ASN, and network data from MaxMind's GeoIP database."
+categories: ["IP addresses/Location"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick IP geolocation.\nTakes: IP address.\nWho notices: Queries MaxMind; submissions logged."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.maxmind.com/en/home"

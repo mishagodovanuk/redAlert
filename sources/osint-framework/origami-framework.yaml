@@ -1,0 +1,13 @@
+schema: 1
+name: "Origami Framework"
+kind: link
+description:
+  en: "Ruby framework for parsing, analyzing, and forging PDF documents. Includes PDF Walker GUI and PDFcop heuristic checker for detecting dangerous PDF content."
+categories: ["Malware/Analysis tools"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: PDF parsing and manipulation for malicious PDF analysis.\nTakes: PDF files, PDF objects, malicious content.\nWho notices: Open-source framework; local installation required; no file uploads."
+contact: passive
+input:
+  types: []
+link: "https://code.google.com/archive/p/origami-pdf/"

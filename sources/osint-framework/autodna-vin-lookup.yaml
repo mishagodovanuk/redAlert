@@ -1,0 +1,13 @@
+schema: 1
+name: "autoDNA VIN Lookup"
+kind: link
+description:
+  en: "Vehicle history lookup platform with records from European and North American markets and paid report expansion."
+categories: ["Transport/Vehicles"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: VIN-based damage, ownership, and service history checks.\nTakes: 17-character VIN.\nWho notices: Passive lookup model; full intelligence requires paid report access."
+contact: passive
+input:
+  types: []
+link: "https://www.autodna.com/"

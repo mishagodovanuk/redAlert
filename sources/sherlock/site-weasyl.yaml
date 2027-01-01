@@ -1,0 +1,23 @@
+schema: 1
+name: "Weasyl"
+kind: site
+description:
+  en: "Checks whether Weasyl has a page with this username."
+  uk: "Перевіряє, чи є на Weasyl сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://www.weasyl.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.weasyl.com/~{{input.value}}"
+site:
+  page: "https://www.weasyl.com/~{{input.value}}"
+  missing_texts: ["This user doesn't seem to be in our database."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

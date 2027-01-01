@@ -1,0 +1,22 @@
+<?xml version="1.0" standalone="yes"?>
+<sdnList xmlns="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/XML">
+  <publshInformation><Publish_Date>12/18/2026</Publish_Date><Record_Count>4</Record_Count></publshInformation>
+  <sdnEntry>
+    <uid>990001</uid><firstName>Oleksiy Volodymyrovych</firstName><lastName>PRYKLADENKO</lastName>
+    <title>Made-up Minister</title><sdnType>Individual</sdnType>
+    <programList><program>EXAMPLE-EO1</program></programList>
+    <nationalityList><nationality><uid>1</uid><country>Ukraine</country><mainEntry>true</mainEntry></nationality></nationalityList>
+    <akaList>
+      <aka><uid>2</uid><type>a.k.a.</type><category>strong</category><lastName>PRIKLADNY</lastName><firstName>Maksym</firstName></aka>
+      <aka><uid>3</uid><type>a.k.a.</type><category>weak</category><lastName>ZRAZOK</lastName></aka>
+    </akaList>
+    <dateOfBirthList><dateOfBirthItem><uid>4</uid><dateOfBirth>12 Mar 1971</dateOfBirth><mainEntry>true</mainEntry></dateOfBirthItem></dateOfBirthList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>990002</uid><lastName>VYMYSHLENKA TRADING LLC</lastName><sdnType>Entity</sdnType>
+    <programList><program>EXAMPLE-EO2</program></programList>
+    <akaList><aka><uid>5</uid><type>f.k.a.</type><category>strong</category><lastName>OOO PRIMERTORG</lastName></aka></akaList>
+    <addressList><address><uid>6</uid><city>Exampleville</city><country>Cyprus</country></address></addressList>
+  </sdnEntry>
+  <sdnEntry><uid>990003</uid><lastName>VYMYSHLENKA</lastName><sdnType>Vessel</sdnType><programList><program>EXAMPLE-EO2</program></programList></sdnEntry>
+</sdnList>

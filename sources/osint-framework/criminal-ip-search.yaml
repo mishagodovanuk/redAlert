@@ -1,0 +1,14 @@
+schema: 1
+name: "Criminal IP Search"
+kind: link
+description:
+  en: "Cyber threat intelligence search engine for exposed assets, domains, vulnerabilities, and risk indicators."
+categories: ["Domains/Discovery", "IP addresses/Hosts and ports"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://www.criminalip.io/"
+notes:
+  en: "Best for: Threat-focused lookup of internet-facing assets and exposures.\nTakes: IP, domain, ASN, CVE, or filter-based threat query.\nWho notices: Searches provider datasets rather than scanning targets directly from analyst infrastructure."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.criminalip.io/asset/report/{{input.value}}"

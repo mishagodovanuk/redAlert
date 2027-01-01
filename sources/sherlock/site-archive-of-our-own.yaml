@@ -1,0 +1,23 @@
+schema: 1
+name: "Archive of Our Own"
+kind: site
+description:
+  en: "Checks whether Archive of Our Own has a page with this username."
+  uk: "Перевіряє, чи є на Archive of Our Own сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://archiveofourown.org/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[^.]*?$"
+requests:
+  - id: main
+    url: "https://archiveofourown.org/users/{{input.value}}"
+site:
+  page: "https://archiveofourown.org/users/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

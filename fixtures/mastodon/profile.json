@@ -1,0 +1,30 @@
+{
+ "id": "1",
+ "username": "Olena",
+ "acct": "Olena",
+ "display_name": "Олена",
+ "locked": false,
+ "bot": false,
+ "group": false,
+ "created_at": "2022-11-05T00:00:00.000Z",
+ "note": "<p>Boats &amp; maps<br />Also <a href=\"https://guild.example/tags/boats\" class=\"mention hashtag\" rel=\"tag\">#<span>boats</span></a></p><p>With <a href=\"https://other.example/@Marko\" class=\"u-url mention\">@<span>Marko</span></a></p>",
+ "url": "https://guild.example/@Olena",
+ "uri": "https://guild.example/users/Olena",
+ "fields": [
+  {
+   "name": "Site",
+   "value": "<a href=\"https://harbourlane.example/?a=1&amp;b=2\" rel=\"me nofollow noopener\" target=\"_blank\"><span class=\"invisible\">https://</span>harbourlane.example</a>",
+   "verified_at": "2023-01-02T03:04:05.000+00:00"
+  },
+  {
+   "name": "Code",
+   "value": "<a href=\"https://github.com/Olena-Prykladenko\" rel=\"me nofollow noopener\">github.com/Olena-Prykladenko</a>",
+   "verified_at": null
+  },
+  {
+   "name": "City",
+   "value": "Одеса",
+   "verified_at": null
+  }
+ ]
+}

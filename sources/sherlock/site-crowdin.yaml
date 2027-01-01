@@ -1,0 +1,23 @@
+schema: 1
+name: "Crowdin"
+kind: site
+description:
+  en: "Checks whether Crowdin has a page with this username."
+  uk: "Перевіряє, чи є на Crowdin сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://crowdin.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9._-]{2,255}$"
+requests:
+  - id: main
+    url: "https://crowdin.com/profile/{{input.value}}"
+site:
+  page: "https://crowdin.com/profile/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

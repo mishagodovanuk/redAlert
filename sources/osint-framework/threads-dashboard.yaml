@@ -1,0 +1,13 @@
+schema: 1
+name: "Threads Dashboard"
+kind: link
+description:
+  en: "Analytics and insights platform for Threads accounts using the official API. Tracks audience demographics, engagement metrics, and historical posting data."
+categories: ["Social networks/Threads"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Threads account analytics and engagement investigation.\nTakes: Threads username or account URL.\nWho notices: Retrieves data via Meta's official Threads API; no direct contact with the target account."
+contact: passive
+input:
+  types: [username]
+link: "https://www.threadsdashboard.com/"

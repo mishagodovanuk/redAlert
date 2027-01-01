@@ -1,0 +1,14 @@
+schema: 1
+name: "TikTok"
+kind: link
+description:
+  en: "Manual TikTok profile URL pattern for direct lookup of public account pages."
+categories: ["Social networks/TikTok"]
+tags: ["free"]
+website: "https://www.tiktok.com/"
+notes:
+  en: "Best for: Fast manual TikTok profile checks.\nTakes: TikTok username inserted into the URL.\nWho notices: Direct visits are observable by platform infrastructure; use caution when logged in."
+contact: active
+input:
+  types: [username]
+link: "https://www.tiktok.com/@{{input.value}}"

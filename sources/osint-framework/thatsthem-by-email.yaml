@@ -1,0 +1,14 @@
+schema: 1
+name: "ThatsThem by email"
+kind: link
+description:
+  en: "Reverse email lookup tool that searches a database of hundreds of millions of emails to reveal name, address, phone number, and public records associated with an email address."
+categories: ["Email/Search"]
+tags: ["partly paid"]
+website: "https://thatsthem.com/"
+notes:
+  en: "Best for: Reverse email lookup, person identification.\nTakes: Email address.\nWho notices: Queries ThatsThem's public database without alerting the target."
+contact: passive
+input:
+  types: [email]
+link: "https://thatsthem.com/email/{{input.value}}"

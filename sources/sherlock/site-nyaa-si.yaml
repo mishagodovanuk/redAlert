@@ -1,0 +1,22 @@
+schema: 1
+name: "Nyaa.si"
+kind: site
+description:
+  en: "Checks whether Nyaa.si has a page with this username."
+  uk: "Перевіряє, чи є на Nyaa.si сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://nyaa.si/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://nyaa.si/user/{{input.value}}"
+site:
+  page: "https://nyaa.si/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

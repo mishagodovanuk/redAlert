@@ -1,0 +1,13 @@
+schema: 1
+name: "Public Buckets"
+kind: link
+description:
+  en: "Search interface for publicly indexed cloud object storage buckets and files across multiple providers."
+categories: ["Cloud/Storage"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Investigating exposed bucket contents without running local scanners.\nTakes: Keywords, domains, filenames, and object metadata filters.\nWho notices: Queries an existing index rather than probing target infrastructure directly."
+contact: passive
+input:
+  types: [domain]
+link: "https://buckets.grayhatwarfare.com/"

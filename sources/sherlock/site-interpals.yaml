@@ -1,0 +1,22 @@
+schema: 1
+name: "InterPals"
+kind: site
+description:
+  en: "Checks whether InterPals has a page with this username."
+  uk: "Перевіряє, чи є на InterPals сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.interpals.net/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.interpals.net/{{input.value}}"
+site:
+  page: "https://www.interpals.net/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

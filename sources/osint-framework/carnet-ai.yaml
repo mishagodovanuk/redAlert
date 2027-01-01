@@ -1,0 +1,13 @@
+schema: 1
+name: "Carnet.ai"
+kind: link
+description:
+  en: "AI vehicle image recognition platform that identifies make/model/generation from submitted photos."
+categories: ["Transport/Vehicles"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Vehicle identification from images in visual OSINT cases.\nTakes: Vehicle image file or image URL.\nWho notices: Image submission to hosted inference service without direct interaction with vehicle operators."
+contact: passive
+input:
+  types: [url]
+link: "https://carnet.ai/"

@@ -1,0 +1,53 @@
+{
+  "about": "Single messages of a script. The app and docs/scripts.schema.json must agree on each. The good ones are read one after the other, so later ones can use the ids of earlier ones.",
+  "good": [
+    { "type": "ready", "protocol": 1 },
+    { "type": "log", "text": "hi" },
+    { "type": "from_the_future", "kind": 5 },
+    { "type": "entity", "id": "a", "kind": "ip", "value": "192.0.2.1", "relation": "resolves_to", "new_field": [] },
+    { "type": "entity", "id": 2, "kind": "company", "value": "Example Ltd", "register": "gb", "number": 123, "relation": "registrant", "reverse": true, "share": "25-50", "confidence": "possible" },
+    { "type": "entity", "kind": "my_own_type", "value": true, "properties": { "port": [22, 443], "open": true, "name": "x" } },
+    { "type": "entity", "kind": "ip", "value": "no address" },
+    { "type": "link", "from": "input", "to": "a", "relation": "uses", "valid_from": "2026-01-02", "valid_to": "2026-02-03T10:00:00Z" },
+    { "type": "link", "from": 2, "to": "a", "relation": "owned_by", "share": 75, "confidence": "confirmed" },
+    { "type": "property", "of": "input", "name": "note", "value": 5 }
+  ],
+  "last": [
+    { "type": "done" },
+    { "type": "error" },
+    { "type": "error", "code": "rate_limited", "text": "slow down", "retry_after": 7 },
+    { "type": "error", "code": "my_own" }
+  ],
+  "bad": [
+    "text",
+    5,
+    [],
+    {},
+    { "kind": "ip", "value": "192.0.2.1" },
+    { "type": 5 },
+    { "type": "entity", "value": "x" },
+    { "type": "entity", "kind": "ip" },
+    { "type": "entity", "kind": "Not A Type", "value": "x" },
+    { "type": "entity", "kind": "", "value": "x" },
+    { "type": "entity", "kind": "ip", "value": null },
+    { "type": "entity", "kind": "ip", "value": ["192.0.2.1"] },
+    { "type": "entity", "kind": "ip", "value": "192.0.2.1", "id": "input" },
+    { "type": "entity", "kind": "ip", "value": "192.0.2.1", "id": "" },
+    { "type": "entity", "kind": "ip", "value": "192.0.2.1", "confidence": "sure" },
+    { "type": "entity", "kind": "ip", "value": "192.0.2.1", "reverse": "yes" },
+    { "type": "entity", "kind": "ip", "value": "192.0.2.1", "relation": 5 },
+    { "type": "entity", "kind": "ip", "value": "192.0.2.1", "properties": ["x"] },
+    { "type": "entity", "kind": "company", "value": "A", "register": "a:b", "number": "1" },
+    { "type": "entity", "kind": "company", "value": "A", "register": "?a", "number": "1" },
+    { "type": "entity", "kind": "company", "value": "A", "register": " ", "number": "1" },
+    { "type": "link", "from": "input", "to": "input" },
+    { "type": "link", "from": "input", "relation": "r" },
+    { "type": "link", "from": "input", "to": "input", "relation": " " },
+    { "type": "property", "of": "input", "name": "", "value": "x" },
+    { "type": "property", "of": "input", "name": "x" },
+    { "type": "property", "name": "x", "value": "x" },
+    { "type": "error", "code": 5 },
+    { "type": "error", "retry_after": -1 },
+    { "type": "error", "retry_after": 1.5 }
+  ]
+}

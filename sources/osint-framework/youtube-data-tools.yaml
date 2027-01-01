@@ -1,0 +1,8 @@
+schema: 1
+name: "YouTube Data Tools"
+kind: link
+categories: ["Media and documents/Videos"]
+contact: passive
+input:
+  types: []
+link: "https://ytdt.digitalmethods.net/"

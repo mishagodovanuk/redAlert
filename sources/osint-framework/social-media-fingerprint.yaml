@@ -1,0 +1,13 @@
+schema: 1
+name: "Social Media Fingerprint"
+kind: link
+description:
+  en: "Browser-based tool that detects which social media platforms you are currently logged into by exploiting cross-origin image loading timing differences."
+categories: ["Privacy/Removing your data"]
+tags: ["free"]
+notes:
+  en: "Best for: Checking social media session exposure, verifying browser compartmentalization effectiveness.\nWho notices: Detects your active social media sessions locally in-browser; use to verify that OSINT browser profiles are properly isolated from personal accounts."
+contact: active
+input:
+  types: []
+link: "https://robinlinus.com/socialmedia-leak/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "HoneyDB"
+kind: link
+description:
+  en: "Honeypot network providing real-time IoT and server threat intelligence via REST API."
+categories: ["Threat intelligence/Feeds"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: IoT honeypot intelligence.\nTakes: IP address or attack queries.\nWho notices: Passive honeypot-based intelligence."
+contact: passive
+input:
+  types: [ip]
+link: "https://honeydb.io/"

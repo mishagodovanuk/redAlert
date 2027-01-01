@@ -1,0 +1,22 @@
+schema: 1
+name: "Changelog"
+kind: site
+description:
+  en: "Checks whether Changelog has a page with this username."
+  uk: "Перевіряє, чи є на Changelog сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://changelog.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://changelog.com/person/{{input.value}}"
+site:
+  page: "https://changelog.com/person/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

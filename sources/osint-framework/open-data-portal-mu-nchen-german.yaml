@@ -1,0 +1,13 @@
+schema: 1
+name: "Open-Data-Portal München (German)"
+kind: link
+description:
+  en: "City of Munich open data portal with 331+ datasets. Provides administrative data from Munich government at city level."
+categories: ["Public records"]
+tags: ["free"]
+notes:
+  en: "Best for: Munich municipal administrative data.\nTakes: Dataset name, category, keyword.\nWho notices: Official Munich city data portal."
+contact: passive
+input:
+  types: []
+link: "https://opendata.muenchen.de/"

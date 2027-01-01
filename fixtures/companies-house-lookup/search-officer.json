@@ -1,0 +1,17 @@
+{
+ "kind": "search#officers",
+ "total_results": 1,
+ "items": [
+  {
+   "title": "Ada SAMPLE",
+   "description": "Total number of appointments 3 - Born March 1970",
+   "date_of_birth": {
+    "month": 3,
+    "year": 1970
+   },
+   "links": {
+    "self": "/officers/aB3-xY_z9Qw/appointments"
+   }
+  }
+ ]
+}

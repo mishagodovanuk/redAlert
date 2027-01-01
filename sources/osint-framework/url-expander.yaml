@@ -1,0 +1,13 @@
+schema: 1
+name: "URL Expander"
+kind: link
+description:
+  en: "Link resolver for unshortening and inspecting redirect destination chains."
+categories: ["Domains/Short links"]
+tags: ["free"]
+notes:
+  en: "Best for: Resolving opaque short links.\nTakes: Shortened URL.\nWho notices: Primarily destination resolution with low direct operational exposure."
+contact: passive
+input:
+  types: [url]
+link: "https://urlex.org/"

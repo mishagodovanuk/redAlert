@@ -1,0 +1,13 @@
+schema: 1
+name: "The World Bank Open Data Catalog"
+kind: link
+description:
+  en: "World Bank open development data portal with datasets on economics, demographics, and global development indicators."
+categories: ["Public records"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Development data and statistics.\nTakes: Country, indicator, dataset name.\nWho notices: Official World Bank datasets."
+contact: passive
+input:
+  types: []
+link: "https://datacatalog.worldbank.org/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "LocaBrowser.com"
+kind: link
+description:
+  en: "Browser geolocation testing tool that checks what location data your browser exposes via the HTML5 Geolocation API to websites."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Testing browser geolocation exposure, verifying location permission settings.\nWho notices: Requests and logs your browser’s geolocation; verify location masking is working before conducting location-sensitive OSINT."
+contact: active
+input:
+  types: []
+link: "https://www.locabrowser.com/"

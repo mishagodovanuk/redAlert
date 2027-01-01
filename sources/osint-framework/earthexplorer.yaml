@@ -1,0 +1,13 @@
+schema: 1
+name: "EarthExplorer"
+kind: link
+description:
+  en: "USGS portal for Landsat, Sentinel, and other earth observation datasets."
+categories: ["Maps"]
+tags: ["free", "needs an account"]
+notes:
+  en: "Best for: Downloading historical and multispectral satellite datasets.\nTakes: AOI, date range, and dataset criteria.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://earthexplorer.usgs.gov/"

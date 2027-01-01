@@ -1,0 +1,14 @@
+schema: 1
+name: "ICIJ Offshore Leaks Database"
+kind: link
+description:
+  en: "Searchable database of 800,000+ offshore entities from ICIJ investigations including Panama Papers, Paradise Papers, and Pandora Papers."
+categories: ["Companies/Ownership"]
+tags: ["free", "can be automated"]
+website: "https://offshoreleaks.icij.org/"
+notes:
+  en: "Best for: Tracing offshore company structures and hidden ownership from leaked documents.\nTakes: Person name, company name, address, or jurisdiction.\nWho notices: Public database queries; no notification to subjects. Bulk data also available for download."
+contact: passive
+input:
+  types: [company, person, address]
+link: "https://offshoreleaks.icij.org/search?q={{input.value}}"

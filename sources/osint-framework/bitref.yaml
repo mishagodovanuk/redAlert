@@ -1,0 +1,13 @@
+schema: 1
+name: "BitRef"
+kind: link
+description:
+  en: "Bitcoin address balance checker and transaction analyzer supporting address clustering, mempool data, mining statistics, and developer API."
+categories: ["Cryptocurrency/Bitcoin", "Cryptocurrency/Tracing"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Bitcoin address balance lookup and transaction analysis.\nTakes: Bitcoin address, transaction ID, or block hash.\nWho notices: Public blockchain query via web interface; no account required for basic lookups."
+contact: passive
+input:
+  types: []
+link: "https://bitref.com/"

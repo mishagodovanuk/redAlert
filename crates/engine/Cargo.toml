@@ -1,0 +1,32 @@
+[package]
+name = "osint-engine"
+description = "Use cases, scheduler, mapping and the ports that adapters implement."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+ts = ["dep:ts-rs", "osint-model/ts"]
+
+[dependencies]
+base64.workspace = true
+csv.workspace = true
+osint-model.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+tokio-util.workspace = true
+ts-rs = { workspace = true, optional = true }
+unicode-normalization.workspace = true
+url.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+schema: 1
+name: "RAND Terrorism Research"
+kind: link
+description:
+  en: "RAND Corporation's collection of research and analysis on terrorism topics."
+categories: ["Threat intelligence/Extremism"]
+tags: ["free"]
+notes:
+  en: "Best for: Terrorism research and policy analysis.\nTakes: Search for terrorism research.\nWho notices: Passive access to public research."
+contact: passive
+input:
+  types: []
+link: "https://www.rand.org/topics/terrorism.html"

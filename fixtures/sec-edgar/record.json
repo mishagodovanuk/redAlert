@@ -1,0 +1,57 @@
+{
+ "cik": "0000900001",
+ "entityType": "operating",
+ "sic": "5090",
+ "sicDescription": "Wholesale-Misc Durable Goods",
+ "name": "Harbour Goods Inc.",
+ "tickers": [
+  "HRBG",
+  "HRBGP"
+ ],
+ "exchanges": [
+  "NYSE",
+  "NYSE"
+ ],
+ "lei": null,
+ "website": "",
+ "phone": "555-0100",
+ "addresses": {
+  "mailing": {
+   "street1": "PO BOX 1",
+   "city": "SAMPLETOWN"
+  },
+  "business": {
+   "street1": "1 SAMPLE STREET",
+   "street2": null,
+   "city": "SAMPLETOWN",
+   "stateOrCountry": "DE",
+   "zipCode": "00000"
+  }
+ },
+ "stateOfIncorporation": "DE",
+ "stateOfIncorporationDescription": "DE",
+ "formerNames": [
+  {
+   "name": "Harbour Trading Inc.",
+   "from": "2001-01-01T00:00:00.000Z",
+   "to": "2009-06-30T00:00:00.000Z"
+  }
+ ],
+ "filings": {
+  "recent": {
+   "accessionNumber": [
+    "0000900001-26-000002",
+    "0000900001-26-000001"
+   ],
+   "filingDate": [
+    "2026-11-05",
+    "2026-08-04"
+   ],
+   "form": [
+    "10-Q",
+    "10-Q"
+   ]
+  },
+  "files": []
+ }
+}

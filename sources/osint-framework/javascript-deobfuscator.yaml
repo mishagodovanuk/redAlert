@@ -1,0 +1,13 @@
+schema: 1
+name: "JavaScript Deobfuscator"
+kind: link
+description:
+  en: "Firefox add-on for inspecting and deobfuscating JavaScript in-browser during page analysis and script review."
+categories: ["Decoding/Scripts"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Browser-native JavaScript deobfuscation during web investigations.\nTakes: JavaScript loaded in Firefox pages or pasted script content.\nWho notices: Browser execution context can run page scripts and trackers while analyzing content."
+contact: active
+input:
+  types: []
+link: "https://addons.mozilla.org/en-US/firefox/addon/javascript-deobfuscator/"

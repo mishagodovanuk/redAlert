@@ -1,0 +1,13 @@
+schema: 1
+name: "AutoRef (EU)"
+kind: link
+description:
+  en: "European VIN and plate intelligence service with free and paid tiers for technical vehicle profile data."
+categories: ["Transport/Vehicles"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: EU vehicle specification lookup and plate-to-VIN workflows.\nTakes: European VIN or license plate number.\nWho notices: Passive web queries with quota limits on the free tier."
+contact: passive
+input:
+  types: []
+link: "https://www.autoref.eu/en"

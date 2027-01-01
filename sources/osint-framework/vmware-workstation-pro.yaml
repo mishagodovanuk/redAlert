@@ -1,0 +1,13 @@
+schema: 1
+name: "VMware Workstation Pro"
+kind: link
+description:
+  en: "Free lightweight desktop virtualization application for running multiple operating systems on a single computer without rebooting."
+categories: ["Tools/Virtual machines"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: Desktop virtualization for personal/educational use.\nTakes: ISO/VM files.\nWho notices: No inherent privacy enhancement; privacy depends on guest OS configuration."
+contact: passive
+input:
+  types: []
+link: "https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion"

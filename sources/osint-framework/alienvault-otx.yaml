@@ -1,0 +1,14 @@
+schema: 1
+name: "AlienVault OTX"
+kind: link
+description:
+  en: "Crowd-sourced threat intelligence platform with 180K+ participants sharing 19M+ daily threats."
+categories: ["Threat intelligence/Feeds"]
+tags: ["free", "needs an account", "can be automated"]
+website: "https://otx.alienvault.com/"
+notes:
+  en: "Best for: Community threat intelligence.\nTakes: IOC, domain, IP, or search query.\nWho notices: Passive community threat data sharing."
+contact: passive
+input:
+  types: [domain, ip, file_hash, malware, vulnerability]
+link: "https://otx.alienvault.com/browse/global/pulses?q={{input.value}}"

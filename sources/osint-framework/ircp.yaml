@@ -1,0 +1,13 @@
+schema: 1
+name: "IRCP"
+kind: link
+description:
+  en: "Python-based IRC probing utility for scanning servers and collecting network/channel metadata."
+categories: ["Communities/IRC"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: IRC server enumeration and protocol-level reconnaissance.\nTakes: Target ranges, IRC ports, and server parameters.\nWho notices: Actively connects to IRC services and may be detectable by network monitoring and server logs."
+contact: active
+input:
+  types: []
+link: "https://github.com/internet-relay-chat/IRCP"

@@ -1,0 +1,14 @@
+schema: 1
+name: "Twitter Image Search"
+kind: link
+description:
+  en: "Manual X/Twitter query template for finding tweets containing images for a target keyword or account."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+website: "https://twitter.com/"
+notes:
+  en: "Best for: Finding image-containing tweets by keyword or operator.\nTakes: Edited URL query (keyword, account, and search operators).\nWho notices: Searches public timeline content; no direct engagement with targets."
+contact: passive
+input:
+  types: [username, person, company, domain]
+link: "https://x.com/search?q={{input.value}}&f=media"

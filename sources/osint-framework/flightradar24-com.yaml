@@ -1,0 +1,13 @@
+schema: 1
+name: "Flightradar24.com"
+kind: link
+description:
+  en: "Global real-time flight tracking platform built on ADS-B and radar feeds with airport and route intelligence views."
+categories: ["Transport/Aircraft"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Aircraft movement monitoring and flight status intelligence.\nTakes: Flight number, aircraft registration, or airport code.\nWho notices: Passive monitoring of broadcast and aggregated flight telemetry."
+contact: passive
+input:
+  types: []
+link: "https://www.flightradar24.com/"

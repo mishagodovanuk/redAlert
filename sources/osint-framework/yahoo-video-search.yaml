@@ -1,0 +1,8 @@
+schema: 1
+name: "Yahoo Video Search"
+kind: link
+categories: ["Media and documents/Videos"]
+contact: passive
+input:
+  types: []
+link: "https://video.search.yahoo.com/"

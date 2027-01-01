@@ -1,0 +1,13 @@
+schema: 1
+name: "ID Ransomware"
+kind: link
+description:
+  en: "Free ransomware identification tool that analyzes ransom notes and encrypted file samples to identify variants and provide decryption guidance. Detects 1181+ ransomware types."
+categories: ["Malware/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Ransomware identification and victim support.\nTakes: Ransom note file, encrypted file sample, ransom email address.\nWho notices: File uploads provide victim privacy options to protect personal data exposure."
+contact: passive
+input:
+  types: []
+link: "https://id-ransomware.malwarehunterteam.com/"

@@ -1,0 +1,63 @@
+schema: 1
+name: crt.sh
+kind: http
+description:
+  en: Finds certificates that were issued for a domain, and the host names in them.
+  uk: Знаходить сертифікати, видані для домену, та імена вузлів у них.
+icon: certificate
+categories: [Domains]
+tags: [no key]
+website: https://crt.sh/
+notes:
+  en: >-
+    A free service that is often slow or overloaded. It publishes no terms or limits for automatic use, so the
+    limits here are careful. A name in a certificate does not have to exist any more.
+  uk: >-
+    Безкоштовний сервіс, який часто повільний або перевантажений. Він не публікує умов чи обмежень для
+    автоматичного використання, тому обмеження тут обережні. Ім’я в сертифікаті може вже не існувати.
+contact: passive
+origin: Certificate logs
+input:
+  types: [domain]
+requests:
+  - id: certificates
+    url: https://crt.sh/
+    query: { q: "%.{{input.value}}", output: json }
+mapping:
+  - id: certificate
+    each: $[*]
+    value: $.serial_number
+    # Short serial numbers such as 1000 are not unique and would connect unrelated domains.
+    keep_matching: ^[0-9A-Fa-f]{16,}$
+    type: certificate
+    relation: secured_by
+    valid_from: $.not_before
+    valid_to: $.not_after
+    confidence: confirmed
+  - each: $[*]
+    value: $.name_value
+    change: [split_lines, lowercase, strip_wildcard]
+    # Certificates often cover unrelated domains.
+    keep_matching: (^|\.){{input.value}}$
+    type: domain
+    from: certificate
+    relation: covers
+    valid_from: $.not_before
+    valid_to: $.not_after
+    confidence: confirmed
+  # Names from certificates with a short serial number are linked to the domain.
+  - each: $[?length(@.serial_number) < 16]
+    value: $.name_value
+    change: [split_lines, lowercase, strip_wildcard]
+    keep_matching: (^|\.){{input.value}}$
+    type: domain
+    relation: related_to
+    valid_from: $.not_before
+    valid_to: $.not_after
+    confidence: confirmed
+limits:
+  per_minute: 5
+  retries: 2
+  timeout_seconds: 90
+  largest_reply_mb: 50
+fallback: certspotter

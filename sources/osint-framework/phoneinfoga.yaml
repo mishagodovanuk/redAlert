@@ -1,0 +1,13 @@
+schema: 1
+name: "PhoneInfoga"
+kind: link
+description:
+  en: "Go-based phone number reconnaissance framework validating numbers and aggregating metadata from phone directories, search engines, and reputation databases."
+categories: ["Tools/Automation"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Phone number validation and intelligence gathering.\nTakes: Phone numbers.\nWho notices: Queries public sources passively; no real-time tracking."
+contact: passive
+input:
+  types: []
+link: "https://github.com/sundowndev/PhoneInfoga"

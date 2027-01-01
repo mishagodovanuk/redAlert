@@ -1,0 +1,13 @@
+schema: 1
+name: "Frida"
+kind: link
+description:
+  en: "Open-source dynamic instrumentation toolkit. Injects JavaScript to intercept and modify app behavior at runtime."
+categories: ["Mobile/Device analysis"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Runtime behavior analysis, API call interception, encryption bypass, behavior modification.\nTakes: Running app processes, method signatures, target functions.\nWho notices: Requires rooted/jailbroken device or emulator; app-level detection is possible."
+contact: active
+input:
+  types: []
+link: "https://frida.re/"

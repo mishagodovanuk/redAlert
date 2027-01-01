@@ -1,0 +1,13 @@
+schema: 1
+name: "True Caller"
+kind: link
+description:
+  en: "Caller identification platform and mobile app for reverse lookup and spam-call context."
+categories: ["Phone numbers", "Mobile/Apps"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Caller-ID enrichment and spam reputation checks.\nTakes: Phone number.\nWho notices: Lookups are mediated by the platform; typical usage does not directly notify the target."
+contact: passive
+input:
+  types: [phone]
+link: "https://www.truecaller.com/"

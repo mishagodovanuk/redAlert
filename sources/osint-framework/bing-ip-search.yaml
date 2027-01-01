@@ -1,0 +1,14 @@
+schema: 1
+name: "Bing IP Search"
+kind: link
+description:
+  en: "Bing search operator for finding domains and subdomains hosted on a specific IP address."
+categories: ["IP addresses/Neighbours"]
+tags: ["search engine", "free"]
+website: "https://www.bing.com/"
+notes:
+  en: "Best for: Find domains on IP using Bing index.\nTakes: IP address.\nWho notices: Passive search using Bing's public index."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.bing.com/search?q=ip%3A{{input.value}}"

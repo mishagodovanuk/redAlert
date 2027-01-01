@@ -1,0 +1,14 @@
+schema: 1
+name: "Tumblr"
+kind: link
+description:
+  en: "Blogging and social network platform with tagging system. Supports keyword and tag-based content search."
+categories: ["Social networks/Other"]
+tags: ["free"]
+website: "https://www.tumblr.com/"
+notes:
+  en: "Best for: Finding content and user profiles by tag or keyword across Tumblr.\nTakes: Search terms, tags, or keywords.\nWho notices: Searches public content through Tumblr's search interface; searches are not attributed to specific users."
+contact: passive
+input:
+  types: [username]
+link: "https://www.tumblr.com/{{input.value}}"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Fiddler"
+kind: link
+description:
+  en: "Web debugging proxy that monitors, inspects, and logs HTTPS/WebSocket traffic between a computer and the internet for analysis."
+categories: ["Evidence/Web pages"]
+tags: ["to install", "partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Network traffic analysis, web debugging, protocol inspection.\nTakes: HTTP/HTTPS traffic.\nWho notices: Network-level traffic capture; may require target awareness and can trigger security alarms."
+contact: active
+input:
+  types: []
+link: "https://www.telerik.com/download/fiddler"

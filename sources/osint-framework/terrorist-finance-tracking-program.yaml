@@ -1,0 +1,13 @@
+schema: 1
+name: "Terrorist Finance Tracking Program"
+kind: link
+description:
+  en: "U.S. Treasury program tracking terrorist financing and money laundering."
+categories: ["Threat intelligence/Extremism"]
+tags: ["free"]
+notes:
+  en: "Best for: Terrorist financing intelligence.\nTakes: Financial or entity information.\nWho notices: Government resource access."
+contact: passive
+input:
+  types: []
+link: "https://home.treasury.gov/policy-issues/terrorism-and-illicit-finance/terrorist-finance-tracking-program-tftp"

@@ -1,0 +1,13 @@
+schema: 1
+name: "One Million Tweet Map"
+kind: link
+description:
+  en: "Interactive map for viewing recent geolocated tweets and filtering by keyword and region."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free"]
+notes:
+  en: "Best for: Real-time geolocated tweet monitoring.\nTakes: Keyword, map area, and time filters.\nWho notices: Read-only web usage with no direct target interaction required."
+contact: passive
+input:
+  types: []
+link: "https://onemilliontweetmap.com/"

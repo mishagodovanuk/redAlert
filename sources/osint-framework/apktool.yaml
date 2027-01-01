@@ -1,0 +1,13 @@
+schema: 1
+name: "APKtool"
+kind: link
+description:
+  en: "Open-source tool for reverse engineering Android apps. Decompiles APKs to extract resources and bytecode."
+categories: ["Mobile/App analysis"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: APK decompilation, resource extraction, smali code analysis, app structure analysis.\nTakes: APK files.\nWho notices: Local analysis only; operates offline on APK files."
+contact: passive
+input:
+  types: []
+link: "https://apktool.org/"

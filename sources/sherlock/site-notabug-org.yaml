@@ -1,0 +1,22 @@
+schema: 1
+name: "NotABug.org"
+kind: site
+description:
+  en: "Checks whether NotABug.org has a page with this username."
+  uk: "Перевіряє, чи є на NotABug.org сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://notabug.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://notabug.org/{{input.value}}/followers"
+site:
+  page: "https://notabug.org/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "DeepfakeBench"
+kind: link
+description:
+  en: "Benchmark framework for deepfake detection with multiple datasets and standardized evaluation pipelines."
+categories: ["Fact checking/Fake media"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Comparing deepfake detector performance across common benchmarks.\nTakes: Deepfake datasets and benchmark configs.\nWho notices: Research framework executed locally without required external submissions."
+contact: passive
+input:
+  types: []
+link: "https://github.com/SCLBD/DeepfakeBench"

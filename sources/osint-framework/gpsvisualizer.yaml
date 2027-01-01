@@ -1,0 +1,13 @@
+schema: 1
+name: "GPSVisualizer"
+kind: link
+description:
+  en: "Coordinate and GPS utility for mapping, conversion, and geocoding operations."
+categories: ["Maps/Coordinates"]
+tags: ["free"]
+notes:
+  en: "Best for: Converting and visualizing GPS/coordinate inputs.\nTakes: Coordinates, GPX/KML/CSV, or addresses.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [address, location]
+link: "https://www.gpsvisualizer.com/geocode"

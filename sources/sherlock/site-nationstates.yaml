@@ -1,0 +1,23 @@
+schema: 1
+name: "NationStates"
+kind: site
+description:
+  en: "Checks whether NationStates has a page with this username."
+  uk: "Перевіряє, чи є на NationStates сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://nationstates.net"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://nationstates.net/nation={{input.value}}"
+site:
+  page: "https://nationstates.net/nation={{input.value}}"
+  missing_texts: ["Was this your nation? It may have ceased to exist due to inactivity, but can rise again!"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

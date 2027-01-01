@@ -1,0 +1,13 @@
+schema: 1
+name: "VX Vault"
+kind: link
+description:
+  en: "Active collection of malware samples and related data shared among security researchers and malware analysts for threat intelligence."
+categories: ["Malware/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Access to active malware sample collections.\nTakes: Web interface browsing, malware sample queries.\nWho notices: Web-based browsing interface; no registration typically required."
+contact: passive
+input:
+  types: []
+link: "https://vxvault.net/ViriList.php"

@@ -1,0 +1,13 @@
+schema: 1
+name: "OWASP Maryam"
+kind: link
+description:
+  en: "Modular OWASP OSINT framework with footprinting and search modules for multi-source reconnaissance."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Scriptable multi-module OSINT reconnaissance workflows.\nTakes: Domain, IP, email, username, or module-specific query terms.\nWho notices: Can issue direct queries and module-driven probes depending on selected workflow."
+contact: active
+input:
+  types: []
+link: "https://github.com/saeeddhqan/Maryam"

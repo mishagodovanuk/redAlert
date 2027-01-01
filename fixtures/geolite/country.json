@@ -1,0 +1,38 @@
+{
+ "messages": [
+  [
+   "info",
+   "IPs may map to several places."
+  ]
+ ],
+ "see_also": [],
+ "data_call_name": "maxmind-geo-lite",
+ "cached": false,
+ "status": "ok",
+ "status_code": 200,
+ "time": "2026-12-30T10:00:00.000000",
+ "data": {
+  "located_resources": [
+   {
+    "resource": "198.51.100.7",
+    "locations": [
+     {
+      "country": "DE",
+      "city": "",
+      "resources": [
+       "198.51.100.0/24"
+      ],
+      "latitude": 51.2993,
+      "longitude": 9.491,
+      "covered_percentage": 100
+     }
+    ]
+   }
+  ],
+  "result_time": "2026-12-29T00:00:00",
+  "parameters": {
+   "resource": "198.51.100.7"
+  },
+  "unknown_percentage": 0
+ }
+}

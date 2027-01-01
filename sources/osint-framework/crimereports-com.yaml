@@ -1,0 +1,13 @@
+schema: 1
+name: "CrimeReports.com"
+kind: link
+description:
+  en: "Real-time crime reporting map aggregating incident data from law enforcement agencies. Interactive map with searchable crime statistics."
+categories: ["Public records/Courts"]
+tags: ["free"]
+notes:
+  en: "Best for: Crime incident mapping.\nTakes: Address or area.\nWho notices: Public law enforcement data."
+contact: passive
+input:
+  types: [address]
+link: "https://crimereports.com"

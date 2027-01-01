@@ -1,0 +1,13 @@
+schema: 1
+name: "ROADtools"
+kind: link
+description:
+  en: "Azure AD exploration framework for dumping tenant objects, principals, and permissions to support attack-path and privilege analysis."
+categories: ["Cloud/Discovery"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Enumerating Azure AD objects and privilege relationships.\nTakes: Azure AD tenant context and authentication tokens/credentials.\nWho notices: Interacts directly with Microsoft Graph and Azure AD endpoints."
+contact: active
+input:
+  types: []
+link: "https://github.com/dirkjanm/roadtools"

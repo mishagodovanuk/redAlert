@@ -1,0 +1,13 @@
+schema: 1
+name: "Signal Private Messenger"
+kind: link
+description:
+  en: "End-to-end encrypted messaging app with 40M+ users. Limited OSINT value due to privacy-first design."
+categories: ["Mobile/Apps"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: Identity verification, account discovery via phone/email, community research.\nTakes: Phone numbers, email addresses, usernames.\nWho notices: Very limited information exposure; encrypted content not accessible."
+contact: passive
+input:
+  types: []
+link: "https://signal.org/"

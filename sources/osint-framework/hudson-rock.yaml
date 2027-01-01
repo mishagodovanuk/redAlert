@@ -1,0 +1,13 @@
+schema: 1
+name: "Hudson Rock"
+kind: link
+description:
+  en: "Infostealer threat intelligence platform that searches a database of compromised devices and stolen credentials to identify if emails have been exposed via malware infections."
+categories: ["Email/Known breaches"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Infostealer detection, breach assessment, device compromise verification.\nTakes: Email address, domain, username, or IP.\nWho notices: Queries public infostealer database compiled from malware captures."
+contact: passive
+input:
+  types: [domain, ip, email, username]
+link: "https://www.hudsonrock.com/threat-intelligence-cybercrime-tools"

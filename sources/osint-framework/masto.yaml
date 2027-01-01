@@ -1,0 +1,13 @@
+schema: 1
+name: "Masto"
+kind: link
+description:
+  en: "Python-based Mastodon OSINT tool for investigating user accounts across instances. Retrieves profile details, toots, followers, and account metadata."
+categories: ["Social networks/Fediverse"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Mastodon user profile investigation and account analysis.\nTakes: Mastodon username and instance (e.g., user@mastodon.social).\nWho notices: Makes API requests directly to the target Mastodon instance; instance admins can see request logs."
+contact: active
+input:
+  types: []
+link: "https://github.com/C3n7ral051nt4g3ncy/Masto"

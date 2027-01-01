@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Patent Search"
+kind: link
+description:
+  en: "Google's searchable patent database covering US, EU, WIPO and other international patents. Full-text search with categorization."
+categories: ["Public records/Patents"]
+tags: ["free"]
+notes:
+  en: "Best for: International patent research.\nTakes: Patent number, inventor, keyword, CPC.\nWho notices: Google service tracks searches."
+contact: passive
+input:
+  types: [person, company]
+link: "https://patents.google.com/"

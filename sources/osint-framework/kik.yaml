@@ -1,0 +1,13 @@
+schema: 1
+name: "Kik"
+kind: link
+description:
+  en: "Messaging app with 300M+ registered users. Public username search and profile visibility."
+categories: ["Mobile/Apps"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: User discovery, profile analysis, public username search.\nTakes: Usernames, user handles.\nWho notices: Public search available; less monitored than major platforms."
+contact: passive
+input:
+  types: []
+link: "https://www.kik.com/"

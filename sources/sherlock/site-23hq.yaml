@@ -1,0 +1,22 @@
+schema: 1
+name: "23HQ"
+kind: site
+description:
+  en: "Checks whether 23HQ has a page with this username."
+  uk: "Перевіряє, чи є на 23HQ сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://www.23hq.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.23hq.com/{{input.value}}"
+site:
+  page: "https://www.23hq.com/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

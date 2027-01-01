@@ -1,0 +1,13 @@
+schema: 1
+name: "GitLeaks"
+kind: link
+description:
+  en: "Open-source SAST tool for detecting hardcoded secrets, API keys, passwords, and credentials in git repositories and file systems using customizable regex-based detection rules."
+categories: ["Search engines/Code"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Scanning git repositories for hardcoded secrets, API keys, and leaked credentials.\nTakes: Git repository path, remote URL, or file system path.\nWho notices: Remote scans require cloning the target repository; clone activity may be logged by the hosting platform."
+contact: active
+input:
+  types: []
+link: "https://github.com/gitleaks/gitleaks"

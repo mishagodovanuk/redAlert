@@ -1,0 +1,13 @@
+schema: 1
+name: "BIN Base"
+kind: link
+description:
+  en: "Business Identification Number database for company registration lookups. Provides business registration and compliance information."
+categories: ["Public records/Tax"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Business registration verification.\nTakes: Company name or BIN.\nWho notices: Commercial company database."
+contact: passive
+input:
+  types: []
+link: "https://www.buybindatabase.binbase.com/"

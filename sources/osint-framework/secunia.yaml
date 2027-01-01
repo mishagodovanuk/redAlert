@@ -1,0 +1,8 @@
+schema: 1
+name: "Secunia"
+kind: link
+categories: ["Threat intelligence/Vulnerabilities"]
+contact: passive
+input:
+  types: []
+link: "https://secuniaresearch.flexerasoftware.com/community/research/"

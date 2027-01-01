@@ -1,0 +1,14 @@
+schema: 1
+name: "DomainTools Whois"
+kind: link
+description:
+  en: "Enterprise-grade WHOIS API with decades of historical domain data and rapid query response. The industry leader for threat intelligence and domain tracking."
+categories: ["Domains/Registration"]
+tags: ["paid", "needs an account", "can be automated"]
+website: "https://whois.domaintools.com/"
+notes:
+  en: "Best for: Historical WHOIS research, threat actor tracking, enterprise domain intelligence.\nTakes: Domain name or IP address.\nWho notices: Queries cached WHOIS data; no direct contact with target infrastructure."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://whois.domaintools.com/{{input.value}}"

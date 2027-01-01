@@ -1,0 +1,13 @@
+schema: 1
+name: "hostintel - keithjjones Github"
+kind: link
+description:
+  en: "Modular Python application to collect host and malicious IP intelligence."
+categories: ["Threat intelligence/Feeds"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Host intelligence gathering.\nTakes: IP, FQDN, or domain name.\nWho notices: Local tool for passive host analysis."
+contact: passive
+input:
+  types: []
+link: "https://github.com/keithjjones/hostintel"

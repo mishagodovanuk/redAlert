@@ -1,0 +1,55 @@
+# Answers a native dialog of the given process (used by desktop-window.mjs). Without a button name the dialog
+# is closed.
+param([int]$Process, [string]$Title, [string]$Button, [string]$Picture)
+$ErrorActionPreference = "Stop"
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
+Add-Type -ReferencedAssemblies System.Drawing @"
+using System; using System.Drawing; using System.Runtime.InteropServices;
+public static class Shot {
+  [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr w, IntPtr dc, uint flags);
+  [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr w, out Rect r);
+  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+  [DllImport("user32.dll")] static extern bool PostMessage(IntPtr w, uint message, IntPtr a, IntPtr b);
+  public static void Press(IntPtr button) { PostMessage(button, 0x00F5, IntPtr.Zero, IntPtr.Zero); }
+  struct Rect { public int L, T, R, B; }
+  public static void Take(IntPtr w, string file) {
+    Rect r; GetWindowRect(w, out r);
+    // Right after it opened it can still be without a size.
+    for (int i = 0; i < 20 && r.R <= r.L; i++) { System.Threading.Thread.Sleep(100); GetWindowRect(w, out r); }
+    using (var b = new Bitmap(r.R - r.L, r.B - r.T)) {
+      using (var g = Graphics.FromImage(b)) { var dc = g.GetHdc(); PrintWindow(w, dc, 2); g.ReleaseHdc(dc); }
+      b.Save(file);
+    }
+  }
+}
+"@
+[void][Shot]::SetProcessDPIAware()
+$ui = [System.Windows.Automation.AutomationElement]
+$scope = [System.Windows.Automation.TreeScope]
+function Test-Is($property, $value) { New-Object System.Windows.Automation.PropertyCondition($property, $value) }
+$mine = Test-Is $ui::ProcessIdProperty $Process
+$named = New-Object System.Windows.Automation.AndCondition($mine, (Test-Is $ui::NameProperty $Title), (Test-Is $ui::ControlTypeProperty ([System.Windows.Automation.ControlType]::Window)))
+$question = $null
+for ($i = 0; $i -lt 40 -and -not $question; $i++) {
+  Start-Sleep -Milliseconds 200
+  foreach ($top in $ui::RootElement.FindAll($scope::Children, $mine)) {
+    $question = $top.FindFirst($scope::Subtree, $named)
+    if ($question) { break }
+  }
+}
+if (-not $question) { throw "no question" }
+Start-Sleep -Milliseconds 300
+if ($Picture) { [Shot]::Take([IntPtr]$question.Current.NativeWindowHandle, $Picture) }
+# Buttons are exposed as panes, so check the class name.
+$buttons = $question.FindAll($scope::Descendants, (Test-Is $ui::ClassNameProperty "CCPushButton"))
+$names = @($buttons | ForEach-Object { $_.Current.Name })
+$texts = @($question.FindAll($scope::Descendants, (Test-Is $ui::ControlTypeProperty ([System.Windows.Automation.ControlType]::Text))) | ForEach-Object { $_.Current.Name })
+if ($Button) {
+  $found = $buttons | Where-Object { $_.Current.Name -eq $Button } | Select-Object -First 1
+  if (-not $found) { throw "no such button" }
+  [Shot]::Press([IntPtr]$found.Current.NativeWindowHandle)
+} else {
+  $question.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
+}
+$out = ConvertTo-Json -Compress @{ buttons = $names; text = ($texts -join "`n") }
+[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($out))

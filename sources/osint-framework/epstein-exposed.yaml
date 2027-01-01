@@ -1,0 +1,13 @@
+schema: 1
+name: "Epstein Exposed"
+kind: link
+description:
+  en: "Comprehensive searchable database of Epstein case documents including court records, flight logs, emails, and financial records."
+categories: ["Public records/Courts"]
+tags: ["free"]
+notes:
+  en: "Best for: Epstein case document research.\nTakes: Name, document type, keyword.\nWho notices: Public records aggregation; includes network analysis."
+contact: passive
+input:
+  types: []
+link: "https://epsteinexposed.com/"

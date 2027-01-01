@@ -1,0 +1,13 @@
+schema: 1
+name: "Comms Analyzer Toolbox"
+kind: link
+description:
+  en: "Open-source toolkit for forensic analysis of communication archives with Elasticsearch/Kibana dashboards for message timelines and pattern analysis."
+categories: ["Messengers"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Email/SMS chat archive forensics and timeline analysis.\nTakes: Communication exports and structured message datasets.\nWho notices: Performs local analysis on collected datasets and does not contact targets by default."
+contact: passive
+input:
+  types: []
+link: "https://github.com/bitsofinfo/comms-analyzer-toolbox"

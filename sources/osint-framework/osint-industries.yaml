@@ -1,0 +1,13 @@
+schema: 1
+name: "OSINT Industries"
+kind: link
+description:
+  en: "Account linking service that extracts all registered accounts tied to an email or phone across 500+ platforms including social media, messaging apps, and lifestyle services."
+categories: ["Email/Search", "Messengers"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Account enumeration, breach detection, digital footprint mapping.\nTakes: Email address, phone number, username, or crypto wallet.\nWho notices: Scours public websites and databases without contacting the target."
+contact: passive
+input:
+  types: [email, username, phone]
+link: "https://www.osint.industries/"

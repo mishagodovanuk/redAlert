@@ -1,0 +1,13 @@
+schema: 1
+name: "Valkyrie File Analysis"
+kind: link
+description:
+  en: "Cloud-based verdict-driven malware analysis platform from Comodo using static analysis (450+ unpackers), dynamic analysis, and optional human expert analysis for unknown files."
+categories: ["Malware/Online analysis"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Advanced malware analysis with human expert review option.\nTakes: Files (all types), URLs.\nWho notices: File uploads required; expert analysis available for premium users."
+contact: active
+input:
+  types: [url]
+link: "https://consumer.valkyrie.comodo.com/"

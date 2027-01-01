@@ -1,0 +1,22 @@
+schema: 1
+name: "YouTube"
+kind: site
+description:
+  en: "Checks whether YouTube has a page with this username."
+  uk: "Перевіряє, чи є на YouTube сторінка з цим нікнеймом."
+categories: ["Usernames/Videos and streams"]
+website: "https://www.youtube.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.youtube.com/@{{input.value}}"
+site:
+  page: "https://www.youtube.com/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

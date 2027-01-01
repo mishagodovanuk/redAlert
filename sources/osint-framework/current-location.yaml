@@ -1,0 +1,13 @@
+schema: 1
+name: "Current Location"
+kind: link
+description:
+  en: "Location-based photo discovery tool that aggregates geotagged images from public platforms on an interactive map."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Discovering geotagged photos near a location of interest.\nTakes: Map location, coordinates, or browser geolocation.\nWho notices: Queries publicly indexed geotagged photos; no direct interaction with uploaders."
+contact: passive
+input:
+  types: [location]
+link: "https://current-location.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Global EDGE Resource Directory"
+kind: link
+description:
+  en: "MSU GlobalEdge curated directory of international business resources, organized by topic including trade, investment, finance, and country data."
+categories: ["Companies/Registers and profiles"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding international business intelligence resources and databases by topic.\nTakes: Topic or resource category (browsed from directory).\nWho notices: Reference directory; no interaction with targets."
+contact: passive
+input:
+  types: []
+link: "https://globaledge.msu.edu/global-resources"

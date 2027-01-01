@@ -1,0 +1,13 @@
+schema: 1
+name: "Bitcoin Who's Who"
+kind: link
+description:
+  en: "Bitcoin address profiling and scam reporting platform with community-driven address tagging for fraud detection and wallet identification."
+categories: ["Cryptocurrency/Bitcoin", "Cryptocurrency/Tracing"]
+tags: ["free"]
+notes:
+  en: "Best for: Bitcoin address scam reports and community tagging.\nTakes: Bitcoin address, wallet identifier, or transaction hash.\nWho notices: Direct lookup of public blockchain data; no registration required for basic queries."
+contact: passive
+input:
+  types: []
+link: "https://www.bitcoinwhoswho.com/"

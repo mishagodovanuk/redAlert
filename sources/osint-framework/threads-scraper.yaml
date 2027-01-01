@@ -1,0 +1,13 @@
+schema: 1
+name: "Threads-Scraper"
+kind: link
+description:
+  en: "Python browser automation tool that scrapes public Threads posts and profiles without authentication, outputting structured data in JSON, CSV, or XML. Last updated July 2023."
+categories: ["Social networks/Threads"]
+tags: ["to install", "free", "unreliable"]
+notes:
+  en: "Best for: Bulk extraction of Threads posts for offline analysis.\nTakes: Threads profile URL or post URL.\nWho notices: Scrapes Threads directly; depends on site structure and may trigger rate limiting."
+contact: active
+input:
+  types: []
+link: "https://github.com/Zeeshanahmad4/Threads-Scraper"

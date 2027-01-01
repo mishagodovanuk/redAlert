@@ -1,0 +1,23 @@
+schema: 1
+name: "NICommunityForum"
+kind: site
+description:
+  en: "Checks whether NICommunityForum has a page with this username."
+  uk: "Перевіряє, чи є на NICommunityForum сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.native-instruments.com/forum/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://community.native-instruments.com/profile/{{input.value}}"
+site:
+  page: "https://community.native-instruments.com/profile/{{input.value}}"
+  missing_texts: ["The page you were looking for could not be found."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

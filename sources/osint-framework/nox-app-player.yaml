@@ -1,0 +1,13 @@
+schema: 1
+name: "Nox App Player"
+kind: link
+description:
+  en: "Free Android emulator with support for multiple Android versions and root access. Used for app analysis and testing."
+categories: ["Mobile/Apps"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Android version testing, app analysis, rooted device simulation.\nTakes: APK files, apps.\nWho notices: Detectable via emulator checks; includes obvious emulator markers."
+contact: active
+input:
+  types: []
+link: "https://www.bignox.com/"

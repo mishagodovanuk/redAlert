@@ -1,0 +1,16 @@
+{"op":"case.create","args":{"name":"First lookup"}}
+{"op":"entity.add","args":{"type":"domain","value":"example.com"}}
+{"op":"source.list","args":{}}
+{"op":"run.start","args":{"source":"dns","entity":1}}
+{"op":"run.start","args":{"source":"rdap","entity":1}}
+{"op":"run.start","args":{"source":"crtsh","entity":1,"limit":20}}
+{"op":"job.wait","args":{"job":1}}
+{"op":"job.wait","args":{"job":2}}
+{"op":"job.wait","args":{"job":3}}
+{"op":"job.wait","args":{"job":3}}
+{"op":"job.wait","args":{"job":3}}
+{"op":"job.wait","args":{"job":3}}
+{"op":"run.list","args":{}}
+{"op":"entity.list","args":{}}
+{"op":"link.list","args":{}}
+{"op":"entity.get","args":{"entity":1}}

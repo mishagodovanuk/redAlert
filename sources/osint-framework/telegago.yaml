@@ -1,0 +1,13 @@
+schema: 1
+name: "Telegago"
+kind: link
+description:
+  en: "Telegram-focused search interface built on Google CSE to discover public channels, groups, and related pages."
+categories: ["Messengers/Telegram"]
+tags: ["free"]
+notes:
+  en: "Best for: Keyword discovery across publicly indexed Telegram content.\nTakes: Keyword search terms.\nWho notices: Uses indexed search results and does not require direct interaction with target accounts."
+contact: passive
+input:
+  types: []
+link: "https://tools.osintnewsletter.com/osint-tools/telegago-telegram"

@@ -1,0 +1,13 @@
+schema: 1
+name: "TV Closed Caption Search"
+kind: link
+description:
+  en: "Internet Archive TV News collection for searching closed-caption text across broadcast recordings."
+categories: ["Archives"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Finding broadcast mentions by keyword and time period.\nTakes: Keyword, program, channel, or date range.\nWho notices: Queries public archived broadcasts without interacting with monitored subjects."
+contact: passive
+input:
+  types: []
+link: "https://archive.org/details/tv"

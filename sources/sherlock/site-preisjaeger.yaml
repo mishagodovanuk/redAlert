@@ -1,0 +1,22 @@
+schema: 1
+name: "Preisjaeger"
+kind: site
+description:
+  en: "Checks whether Preisjaeger has a page with this username."
+  uk: "Перевіряє, чи є на Preisjaeger сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.preisjaeger.at/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.preisjaeger.at/profile/{{input.value}}"
+site:
+  page: "https://www.preisjaeger.at/profile/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

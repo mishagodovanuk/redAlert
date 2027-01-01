@@ -1,0 +1,13 @@
+schema: 1
+name: "Maltiverse"
+kind: link
+description:
+  en: "Threat intelligence platform aggregating 100+ sources with real-time IOC scoring."
+categories: ["Threat intelligence/Feeds"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: IOC aggregation and scoring.\nTakes: IOC or threat indicator.\nWho notices: Passive aggregation of threat data."
+contact: passive
+input:
+  types: []
+link: "https://maltiverse.com/"

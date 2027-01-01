@@ -1,0 +1,13 @@
+schema: 1
+name: "Arkham Intelligence"
+kind: link
+description:
+  en: "AI-powered blockchain intelligence platform mapping 300+ million address labels and 150K+ entity pages using proprietary Ultra system for entity deanonymization and fund-flow tracking."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Institutional-grade cryptocurrency entity mapping and fund-flow analysis.\nTakes: Cryptocurrency address, entity name, or organization identifier.\nWho notices: Aggregates on-chain and off-chain intelligence; registered users leave account footprint. Government and institutional adoption."
+contact: active
+input:
+  types: []
+link: "https://intel.arkm.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "AIHIT"
+kind: link
+description:
+  en: "B2B company intelligence platform providing data on millions of businesses including executives, contact information, and company profiles."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Company executive discovery and B2B contact data enrichment.\nTakes: Company name or domain.\nWho notices: Queries routed through AIHIT servers; aggregates from web sources."
+contact: passive
+input:
+  types: [domain, company]
+link: "https://www.aihitdata.com/"

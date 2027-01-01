@@ -1,0 +1,13 @@
+schema: 1
+name: "Docket Alarm"
+kind: link
+description:
+  en: "Federal and state litigation docket tracking and analysis. Free PACER alternative with real-time docket updates and case tracking."
+categories: ["Public records/Courts"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Litigation docket tracking.\nTakes: Case name or docket number.\nWho notices: Incorporates free and paid PACER data."
+contact: passive
+input:
+  types: []
+link: "https://docketalarm.com"

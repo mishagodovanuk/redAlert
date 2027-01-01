@@ -1,0 +1,23 @@
+schema: 1
+name: "F-List"
+kind: site
+description:
+  en: "Checks whether F-List has a page with this username."
+  uk: "Перевіряє, чи є на F-List сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://www.f-list.net/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.f-list.net/c/{{input.value}}"
+site:
+  page: "https://www.f-list.net/c/{{input.value}}"
+  missing_texts: ["No such character exists.", "The specified character name has invalid characters."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

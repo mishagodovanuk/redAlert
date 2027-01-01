@@ -1,0 +1,13 @@
+schema: 1
+name: "XRay"
+kind: link
+description:
+  en: "Go-based network reconnaissance tool that automates subdomain enumeration via DNS brute force, integrates Shodan for port discovery, and gathers banner information with web UI visualization."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Automated subdomain discovery with banner grabbing, open port enumeration, Shodan integration.\nTakes: Domain name, subdomain wordlist, Shodan API key (optional), ViewDNS API key (optional).\nWho notices: Performs DNS brute force for subdomain enumeration and makes banner grabbing connections to discovered services."
+contact: active
+input:
+  types: []
+link: "https://github.com/evilsocket/xray"

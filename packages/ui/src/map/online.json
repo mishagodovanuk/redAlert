@@ -1,0 +1,6 @@
+{
+  "address": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "credit": "© OpenStreetMap contributors",
+  "credit_page": "https://www.openstreetmap.org/copyright",
+  "deepest": 19
+}

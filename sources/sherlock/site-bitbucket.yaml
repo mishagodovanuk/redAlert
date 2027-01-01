@@ -1,0 +1,23 @@
+schema: 1
+name: "BitBucket"
+kind: site
+description:
+  en: "Checks whether BitBucket has a page with this username."
+  uk: "Перевіряє, чи є на BitBucket сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://bitbucket.org/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9-_]{1,30}$"
+requests:
+  - id: main
+    url: "https://bitbucket.org/{{input.value}}/"
+site:
+  page: "https://bitbucket.org/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

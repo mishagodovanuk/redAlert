@@ -1,0 +1,13 @@
+schema: 1
+name: "Just Delete Me"
+kind: link
+description:
+  en: "Directory of direct links to account deletion pages for hundreds of online services, rated by deletion difficulty to help with digital footprint removal."
+categories: ["Privacy/Removing your data"]
+tags: ["free"]
+notes:
+  en: "Best for: Removing digital footprint, deleting OSINT research accounts, cleaning up persona accounts.\nTakes: Service name search.\nWho notices: Reference directory only; actual account deletion requires interacting with each service directly."
+contact: passive
+input:
+  types: []
+link: "https://backgroundchecks.org/justdeleteme/"

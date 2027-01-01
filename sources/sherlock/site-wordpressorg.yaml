@@ -1,0 +1,23 @@
+schema: 1
+name: "WordPressOrg"
+kind: site
+description:
+  en: "Checks whether WordPressOrg has a page with this username."
+  uk: "Перевіряє, чи є на WordPressOrg сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://wordpress.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://profiles.wordpress.org/{{input.value}}/"
+site:
+  page: "https://profiles.wordpress.org/{{input.value}}/"
+  moved_is_missing: true
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

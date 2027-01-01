@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Safe Browsing API"
+kind: link
+description:
+  en: "Google's free API detecting malicious URLs and phishing sites with protection across billions of devices."
+categories: ["Domains/Reputation"]
+tags: ["free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Malware and phishing URL detection.\nTakes: URL or domain.\nWho notices: Free for non-commercial use; commercial use requires Web Risk API (paid)."
+contact: passive
+input:
+  types: []
+link: "https://developers.google.com/safe-browsing/?csw=1"

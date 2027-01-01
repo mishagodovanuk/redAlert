@@ -1,0 +1,13 @@
+schema: 1
+name: "FaceForensics++"
+kind: link
+description:
+  en: "Academic deepfake forensics dataset with manipulated video samples, masks, and aligned benchmarks."
+categories: ["Fact checking/Fake media"]
+tags: ["free", "needs an account"]
+notes:
+  en: "Best for: Training and benchmarking deepfake detection models.\nTakes: Registration request and dataset usage context.\nWho notices: Dataset access requires form submission but does not require uploading investigative targets."
+contact: passive
+input:
+  types: []
+link: "https://www.faceforensics.com/"

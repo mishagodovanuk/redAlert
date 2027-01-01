@@ -1,0 +1,14 @@
+schema: 1
+name: "StartPage"
+kind: link
+description:
+  en: "Privacy-centric proxy search engine that strips identifying data before querying Google/Bing and provides anonymous view to visited websites through proxy servers."
+categories: ["Search engines/General"]
+tags: ["search engine", "partly paid"]
+website: "https://www.startpage.com/"
+notes:
+  en: "Best for: Privacy-preserving Google searches, anonymous browsing through proxy.\nTakes: Keywords, Google operators (forwarded through proxy).\nWho notices: Passive OSINT with added anonymity layer; completely hides identity from destination sites via proxy servers."
+contact: passive
+input:
+  types: [domain, email, username, person, company, phone]
+link: "https://www.startpage.com/sp/search?query={{input.value}}"

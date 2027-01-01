@@ -1,0 +1,13 @@
+schema: 1
+name: "Exiv2"
+kind: link
+description:
+  en: "Cross-platform library and CLI for reading and modifying EXIF, IPTC, XMP, and ICC metadata."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Programmatic metadata parsing and editing pipelines.\nTakes: Image files with embedded metadata.\nWho notices: Read operations are passive; write actions alter evidence files."
+contact: passive
+input:
+  types: []
+link: "https://exiv2.org/"

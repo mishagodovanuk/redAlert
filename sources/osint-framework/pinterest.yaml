@@ -1,0 +1,14 @@
+schema: 1
+name: "Pinterest"
+kind: link
+description:
+  en: "Visual discovery platform with 460M+ users. Used for lifestyle, location, and interest-based profiling."
+categories: ["Mobile/Apps"]
+tags: ["search engine", "free", "needs an account", "can be automated"]
+website: "https://www.pinterest.com/"
+notes:
+  en: "Best for: Interest profiling, location discovery, lifestyle analysis, image reverse search.\nTakes: Usernames, pins, boards, images.\nWho notices: Passive reconnaissance; less aggressively monitored than Facebook or LinkedIn."
+contact: passive
+input:
+  types: [username]
+link: "https://www.pinterest.com/{{input.value}}/"

@@ -1,0 +1,29 @@
+name: RDAP
+kind: http
+accepts: [domain]
+request:
+  server_lookup:
+    url: https://data.iana.org/rdap/dns.json
+    rows: "$.services[*]"
+    keys: "$[0][*]"
+    server: "$[1][0]"
+    match: domain_suffix
+  url: "{{server}}domain/{{input.value}}"
+  headers: { Accept: application/rdap+json }
+  timeout_seconds: 30
+response:
+  nothing_found: [404]
+  too_many: [429]
+mapping:
+  - { each: "$", value: "$.events[?@.eventAction=='registration'].eventDate", property: registered }
+  - { each: "$", value: "$.events[?@.eventAction=='expiration'].eventDate", property: expires }
+  - { each: "$.nameservers[*]", value: "$.ldhName", change: [lowercase, trim_dot], type: domain, relation: name server }
+  # Contacts are nested lists (jCard) inside entities, which can sit inside other entities.
+  - { each: "$..entities[?@.roles[?@=='registrar']]", value: "$.vcardArray[1][?@[0]=='fn'][3]", property: registrar }
+  - { each: "$..entities[?@.roles[?@=='abuse']]", value: "$.vcardArray[1][?@[0]=='email'][3]", change: [lowercase], type: email, relation: abuse contact }
+  - each: "$..entities[?@.roles[?@=='registrant']]"
+    value: "$.vcardArray[1][?@[0]=='fn'][3]"
+    skip_matching: "(?i)redacted|privacy|not disclosed"
+    type: person
+    relation: registrant
+    confidence: likely

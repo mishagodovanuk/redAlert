@@ -1,0 +1,22 @@
+{
+ "company_name": "HARBOUR GOODS LTD",
+ "company_number": "01234567",
+ "company_status": "dissolved",
+ "date_of_creation": "2010-05-01",
+ "date_of_cessation": "2024-02-06",
+ "previous_company_names": [
+  {
+   "name": "HARBOUR LANE LTD",
+   "effective_from": "2010-05-01",
+   "ceased_on": "2012-01-01"
+  }
+ ],
+ "sic_codes": [
+  "46900"
+ ],
+ "registered_office_address": {
+  "address_line_1": "1 Sample Street",
+  "locality": "London",
+  "postal_code": "X1 1XX"
+ }
+}

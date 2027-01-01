@@ -1,0 +1,13 @@
+schema: 1
+name: "oletools"
+kind: link
+description:
+  en: "Python toolkit for analyzing OLE and Office documents, including macro extraction and suspicious object detection."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Office document security triage and embedded code inspection.\nTakes: OLE/OOXML/RTF Office documents.\nWho notices: Malicious samples can trigger security tooling; run analysis in isolated environments."
+contact: active
+input:
+  types: []
+link: "https://github.com/decalage2/oletools"

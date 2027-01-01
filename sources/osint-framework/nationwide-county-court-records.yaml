@@ -1,0 +1,13 @@
+schema: 1
+name: "Nationwide County Court Records"
+kind: link
+description:
+  en: "Directory and aggregator linking to county court record systems across the United States. Provides navigation to local court databases."
+categories: ["Public records/Courts"]
+tags: ["free"]
+notes:
+  en: "Best for: Locating county court records.\nTakes: County name and state.\nWho notices: Aggregator of public court links."
+contact: passive
+input:
+  types: []
+link: "https://www.publicrecordscenter.com/onlinecourtrecords.htm"

@@ -1,0 +1,23 @@
+schema: 1
+name: "Freelancer"
+kind: site
+description:
+  en: "Checks whether Freelancer has a page with this username."
+  uk: "Перевіряє, чи є на Freelancer сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://www.freelancer.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.freelancer.com/api/users/0.1/users?usernames%5B%5D={{input.value}}&compact=true"
+site:
+  page: "https://www.freelancer.com/u/{{input.value}}"
+  missing_texts: ["\"users\":{{input.value}}"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

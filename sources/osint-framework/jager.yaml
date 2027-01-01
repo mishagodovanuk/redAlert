@@ -1,0 +1,13 @@
+schema: 1
+name: "Jager"
+kind: link
+description:
+  en: "Python IOC aggregation and analysis tool for collecting and organizing security indicators."
+categories: ["Threat intelligence/Indicators"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: IOC collection and aggregation.\nTakes: IOC feeds or indicator lists.\nWho notices: Local processing of public feeds."
+contact: passive
+input:
+  types: []
+link: "https://github.com/sroberts/jager"

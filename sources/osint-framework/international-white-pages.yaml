@@ -1,0 +1,13 @@
+schema: 1
+name: "International White Pages"
+kind: link
+description:
+  en: "WAYP.com is an international white pages and business directory aggregating contact listings from multiple countries."
+categories: ["Companies/Registers and profiles"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: International business and personal contact lookups by country.\nTakes: Name, business name, or phone number.\nWho notices: Lookup queries routed through WAYP servers; no direct contact with listed individuals."
+contact: passive
+input:
+  types: [phone, company]
+link: "https://www.wayp.com/"

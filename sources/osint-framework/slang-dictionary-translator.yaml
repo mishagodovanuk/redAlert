@@ -1,0 +1,13 @@
+schema: 1
+name: "Slang Dictionary & Translator"
+kind: link
+description:
+  en: "NoSlang provides internet slang definitions and reverse translation for common texting shorthand."
+categories: ["Translation/Text"]
+tags: ["free"]
+notes:
+  en: "Best for: Decoding internet slang and text abbreviations.\nTakes: Slang terms or plain-language text.\nWho notices: Lookup-based dictionary usage without direct interaction with investigation targets."
+contact: passive
+input:
+  types: []
+link: "https://www.noslang.com/"

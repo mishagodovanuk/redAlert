@@ -1,0 +1,45 @@
+{
+  "hash": "5b3e71f1303e2faf124dc338aff703ce675b97320ce470d9ecc987d0108d6c8c",
+  "display_name": "Олена Прикладенко",
+  "profile_url": "https://gravatar.com/OlenaPrykladenko",
+  "avatar_url": "https://0.gravatar.com/avatar/5b3e71f1303e2faf124dc338aff703ce675b97320ce470d9ecc987d0108d6c8c",
+  "avatar_alt_text": "",
+  "location": "Одеса",
+  "description": "Boats & maps.",
+  "job_title": "Boat builder",
+  "company": "Harbour Lane",
+  "verified_accounts": [],
+  "pronunciation": "",
+  "pronouns": "",
+  "header_image": "",
+  "background_color": "",
+  "timezone": "Europe/Kyiv",
+  "languages": [],
+  "first_name": "Олена",
+  "last_name": "Прикладенко",
+  "is_organization": false,
+  "links": [
+    {
+      "label": "Work",
+      "url": "https://harbourlane.example/team"
+    },
+    {
+      "label": "Chat",
+      "url": "https://guild.example/@Olena"
+    }
+  ],
+  "interests": [],
+  "payments": {
+    "links": [],
+    "crypto_wallets": []
+  },
+  "contact_info": {
+    "work_phone": "+44 20 7946 0000",
+    "email": "hello@harbourlane.example",
+    "contact_form": ""
+  },
+  "gallery": [],
+  "number_verified_accounts": 0,
+  "last_profile_edit": null,
+  "registration_date": "2019-03-04T05:06:07Z"
+}

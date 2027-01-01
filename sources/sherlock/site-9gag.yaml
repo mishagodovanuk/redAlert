@@ -1,0 +1,22 @@
+schema: 1
+name: "9GAG"
+kind: site
+description:
+  en: "Checks whether 9GAG has a page with this username."
+  uk: "Перевіряє, чи є на 9GAG сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://www.9gag.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.9gag.com/u/{{input.value}}"
+site:
+  page: "https://www.9gag.com/u/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

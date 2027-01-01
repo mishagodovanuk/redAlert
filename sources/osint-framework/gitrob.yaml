@@ -1,0 +1,13 @@
+schema: 1
+name: "Gitrob"
+kind: link
+description:
+  en: "CLI tool for reconnaissance on GitHub organizations and users; clones repositories and scans commit history for sensitive files, exposed credentials, and configuration data."
+categories: ["Search engines/Code"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: GitHub organization reconnaissance for exposed secrets and sensitive files in commit history.\nTakes: GitHub username or organization name.\nWho notices: Directly queries the GitHub API and clones repositories; API activity is logged and may alert security monitoring."
+contact: active
+input:
+  types: []
+link: "https://github.com/michenriksen/gitrob"

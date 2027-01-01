@@ -1,0 +1,13 @@
+schema: 1
+name: "IFTTT"
+kind: link
+description:
+  en: "No-code automation platform connecting 900+ apps and services with trigger-action applets for automating workflows and data collection."
+categories: ["Tools/Automation"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Automation and notification workflows for social media monitoring.\nTakes: Multiple app integrations (triggers from services like Twitter/X, webhooks, RSS).\nWho notices: Cloud-based service; logs all activities; only for passive automation."
+contact: passive
+input:
+  types: []
+link: "https://ifttt.com/"

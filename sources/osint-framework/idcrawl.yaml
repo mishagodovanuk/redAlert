@@ -1,0 +1,13 @@
+schema: 1
+name: "IDCrawl"
+kind: link
+description:
+  en: "Free people search aggregator that finds social media profiles, photos, and public records across major platforms including Instagram, Facebook, and LinkedIn."
+categories: ["People/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Aggregated people search across social media and public records.\nTakes: Name, username, phone, or email.\nWho notices: Cloudflare-protected; no registration required."
+contact: passive
+input:
+  types: [email, username, phone, person]
+link: "https://www.idcrawl.com/"

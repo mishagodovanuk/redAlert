@@ -1,0 +1,13 @@
+schema: 1
+name: "Wiktionary"
+kind: link
+description:
+  en: "Collaborative multilingual dictionary and translation reference hosted by the Wikimedia ecosystem."
+categories: ["Translation/Text"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Word definitions, etymology, and multilingual term translation.\nTakes: Words and phrases.\nWho notices: Public lookup traffic only; occasional access friction was observed during automated checks."
+contact: passive
+input:
+  types: []
+link: "https://en.wiktionary.org/"

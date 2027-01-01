@@ -1,0 +1,14 @@
+schema: 1
+name: "Project Honey Pot addresses"
+kind: link
+description:
+  en: "Global honeypot network collecting spam and attack data with IP reputation service."
+categories: ["IP addresses/Blocklists"]
+tags: ["partly paid", "can be automated"]
+website: "https://www.projecthoneypot.org/"
+notes:
+  en: "Best for: Check IP for spam and attack history.\nTakes: IP address.\nWho notices: Passive lookup of honeypot-collected threat data."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.projecthoneypot.org/ip_{{input.value}}"

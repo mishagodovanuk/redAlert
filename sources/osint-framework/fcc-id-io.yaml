@@ -1,0 +1,8 @@
+schema: 1
+name: "FCC ID.io"
+kind: link
+categories: ["Public records"]
+contact: passive
+input:
+  types: []
+link: "https://fccid.io/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "BoardReader"
+kind: link
+description:
+  en: "Forum search engine that indexes discussions across message boards and community platforms."
+categories: ["Communities/Forums"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Finding forum threads and topic-centric discussion history.\nTakes: Keywords, forum names, and topical queries.\nWho notices: Searches indexed forum content and avoids direct interaction with target forum users."
+contact: passive
+input:
+  types: []
+link: "https://boardreader.com/"

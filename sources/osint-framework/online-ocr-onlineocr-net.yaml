@@ -1,0 +1,13 @@
+schema: 1
+name: "Online OCR (onlineocr.net)"
+kind: link
+description:
+  en: "Browser OCR service for converting scanned images and PDFs to editable document formats."
+categories: ["Media and documents/Images", "Translation/Text in pictures"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Quick OCR to Word, Excel, or plain text.\nTakes: Image files and PDFs.\nWho notices: User files are uploaded for cloud-side OCR processing."
+contact: active
+input:
+  types: []
+link: "https://www.onlineocr.net/"

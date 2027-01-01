@@ -1,0 +1,13 @@
+schema: 1
+name: "Waybackpack"
+kind: link
+description:
+  en: "Command-line tool for bulk downloading archived captures from the Internet Archive Wayback Machine."
+categories: ["Archives/Web pages"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Batch export of historical snapshots for offline analysis.\nTakes: Domain/URL and optional date filters.\nWho notices: Automated queries hit archive APIs and can generate identifiable traffic patterns if used at scale."
+contact: passive
+input:
+  types: []
+link: "https://github.com/jsvine/waybackpack"

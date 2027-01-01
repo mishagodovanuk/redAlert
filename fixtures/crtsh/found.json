@@ -1,0 +1,6 @@
+[
+ {"issuer_ca_id":1,"issuer_name":"C=XX, O=Harbour Trust, CN=H1","common_name":"harbourlane.example","name_value":"harbourlane.example\n*.harbourlane.example\nShop.harbourlane.example","id":1,"entry_timestamp":"2026-01-30T10:00:01.1","not_before":"2026-01-30T00:00:00","not_after":"2026-04-30T23:59:59","serial_number":"0a1b2c3d4e5f60718293"},
+ {"issuer_ca_id":1,"issuer_name":"C=XX, O=Harbour Trust, CN=H1","common_name":"harbourlane.example","name_value":"harbourlane.example","id":2,"entry_timestamp":"2026-01-30T10:00:02.1","not_before":"2026-01-30T00:00:00","not_after":"2026-04-30T23:59:59","serial_number":"0a1b2c3d4e5f60718293"},
+ {"issuer_ca_id":2,"issuer_name":"C=XX, O=Quay CA, CN=Q","common_name":"mail.harbourlane.example","name_value":"mail.harbourlane.example\nother-harbourlane.example\nunrelated.example\nadmin@harbourlane.example","id":3,"entry_timestamp":"2026-02-01T10:00:00","not_before":"2026-02-01T00:00:00","not_after":"2026-05-01T23:59:59","serial_number":"0c2d3e4f5a6b70819203"},
+ {"issuer_ca_id":3,"issuer_name":"C=XX, O=Old CA, CN=O","common_name":"old.harbourlane.example","name_value":"old.harbourlane.example\nharbourlane.example\nunrelated.example","id":4,"entry_timestamp":"2014-02-01T10:00:00","not_before":"2014-02-01T00:00:00","not_after":"2015-02-01T23:59:59","serial_number":"1000"}
+]

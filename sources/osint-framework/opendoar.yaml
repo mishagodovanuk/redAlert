@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenDOAR"
+kind: link
+description:
+  en: "Global directory of open-access repositories with over 6,000 academic repositories from 130+ countries; useful for locating institutional repositories and discipline-specific archives."
+categories: ["Search engines/Research papers"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding open-access repositories by institution, country, or subject discipline.\nTakes: Institution name, country, or subject area.\nWho notices: Searches OpenDOAR's directory; no direct contact with listed repositories."
+contact: passive
+input:
+  types: []
+link: "https://www.opendoar.org/search.php"

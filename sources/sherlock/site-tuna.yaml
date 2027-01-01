@@ -1,0 +1,25 @@
+schema: 1
+name: "Tuna"
+kind: site
+description:
+  en: "Checks whether Tuna has a page with this username."
+  uk: "Перевіряє, чи є на Tuna сторінка з цим нікнеймом."
+categories: ["Usernames/Music and sound"]
+website: "https://tuna.voicemod.net/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-z0-9]{3,40}$"
+requests:
+  - id: main
+    url: "https://tuna.voicemod.net/user/{{input.value}}"
+response:
+  nothing_found: [500]
+site:
+  page: "https://tuna.voicemod.net/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

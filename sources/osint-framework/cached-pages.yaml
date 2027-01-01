@@ -1,0 +1,13 @@
+schema: 1
+name: "Cached Pages"
+kind: link
+description:
+  en: "Web cache lookup utility that surfaces archived and cached versions of a target page from multiple sources."
+categories: ["Archives/Web pages"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding recent cached copies of pages that changed or disappeared.\nTakes: URL.\nWho notices: Queries third-party caches and archives without contacting the target site directly."
+contact: passive
+input:
+  types: [url]
+link: "https://www.cachedpages.com/"

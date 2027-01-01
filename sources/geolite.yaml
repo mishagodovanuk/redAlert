@@ -1,0 +1,51 @@
+schema: 1
+name: IP location (GeoLite2)
+kind: http
+description:
+  en: Shows in which country, and often near which city, an IP address or address block is used.
+  uk: Показує, у якій країні, а часто й біля якого міста використовується IP-адреса чи блок адрес.
+icon: location
+categories: [IP addresses/Location]
+tags: [no key]
+website: https://www.maxmind.com/
+docs: https://stat.ripe.net/docs/data-api/api-endpoints/maxmind-geo-lite
+terms: https://www.maxmind.com/en/geolite2/eula
+notes:
+  en: >-
+    An estimate of MaxMind, passed on by RIPEstat. It says where an address block is mostly used, not where a person
+    or a server is, and it can be wrong by hundreds of kilometres. If no city is known, only the country is added,
+    because the coordinates then mean nothing more. Read the licence of MaxMind before you use it for anything but
+    your own work. This product includes GeoLite2 data created by MaxMind.
+  uk: >-
+    Оцінка MaxMind, яку передає RIPEstat. Вона показує, де блок адрес здебільшого використовують, а не де перебуває
+    людина чи сервер, і може помилятися на сотні кілометрів. Якщо місто невідоме, додається лише країна, бо
+    координати тоді не означають нічого більшого. Перш ніж використовувати дані не лише для власної роботи,
+    прочитайте ліцензію MaxMind. Цей продукт містить дані GeoLite2, створені MaxMind.
+contact: passive
+non_commercial: true
+origin: MaxMind GeoLite2
+input:
+  types: [ip, netblock]
+requests:
+  - id: place
+    url: https://stat.ripe.net/data/maxmind-geo-lite/data.json
+    query: { resource: "{{input.value}}" }
+mapping:
+  - { each: "$.data.located_resources[*].locations[*]", value: $.country, property: country, confidence: likely }
+  # Without a city the coordinates are the centre of the country.
+  - id: place
+    each: "$.data.located_resources[*].locations[?@.city != '']"
+    value: "$['latitude','longitude']"
+    join: ", "
+    keep_matching: ^-?\d+(\.\d+)?, -?\d+(\.\d+)?$
+    type: location
+    relation: located_in
+    confidence: possible
+  - { each: "$.data.located_resources[*].locations[?@.city != '']", value: $.city, from: place, property: name, confidence: likely }
+  - { each: "$.data.located_resources[*].locations[?@.city != '']", value: $.country, from: place, property: country, confidence: likely }
+  - { each: "$.data.located_resources[*].locations[?@.city != '']", value: $.city, change: [{ replace: { find: ^.*$, with: city } }], from: place, property: precision, confidence: likely }
+  # Shared by everything in the city, so not a connection.
+  - { each: "$.data.located_resources[*].locations[?@.city != '']", value: $.city, change: [{ replace: { find: ^.*$, with: "yes" } }], from: place, property: used_by_many, confidence: likely }
+limits:
+  per_second: 4
+  per_day: 1000

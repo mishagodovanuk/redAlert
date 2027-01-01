@@ -1,0 +1,13 @@
+schema: 1
+name: "Browser Leaks"
+kind: link
+description:
+  en: "Comprehensive browser privacy and security testing suite covering IP, DNS, WebRTC, canvas fingerprinting, font enumeration, and dozens of other browser data leakage vectors."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Deep browser fingerprint analysis, identifying all data leak vectors before OSINT operations.\nWho notices: Sends comprehensive fingerprint data to their servers; use to audit your anonymization setup but not during live operations."
+contact: active
+input:
+  types: []
+link: "https://browserleaks.com/"

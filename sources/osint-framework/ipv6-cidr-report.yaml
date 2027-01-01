@@ -1,0 +1,13 @@
+schema: 1
+name: "IPv6 CIDR Report"
+kind: link
+description:
+  en: "CIDR block analysis tool for IPv6 address ranges and subnet enumeration."
+categories: ["IP addresses/Networks"]
+tags: ["free"]
+notes:
+  en: "Best for: IPv6 CIDR block analysis.\nTakes: IPv6 CIDR block.\nWho notices: Passive analysis of IPv6 allocation data."
+contact: passive
+input:
+  types: [netblock]
+link: "https://www.cidr-report.org/v6/as2.0/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Tosint"
+kind: link
+description:
+  en: "Telegram OSINT script for profiling bots, extracting public metadata, and correlating related infrastructure clues."
+categories: ["Messengers/Telegram"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Telegram bot reconnaissance and metadata extraction.\nTakes: Telegram bot usernames, links, or identifiers.\nWho notices: Performs direct queries to Telegram services for target resolution and metadata retrieval."
+contact: active
+input:
+  types: []
+link: "https://github.com/drego85/tosint"

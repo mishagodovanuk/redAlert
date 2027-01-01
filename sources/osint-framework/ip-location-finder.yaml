@@ -1,0 +1,13 @@
+schema: 1
+name: "IP Location Finder"
+kind: link
+description:
+  en: "Web-based tool for IP geolocation with maps and detailed location information."
+categories: ["IP addresses/Location"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick IP location with maps.\nTakes: IP address.\nWho notices: Passive lookup; no notification to target."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.iplocation.net/"

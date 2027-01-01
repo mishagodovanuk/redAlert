@@ -1,0 +1,13 @@
+name: Domain overview
+description:
+  en: Registration, name servers, addresses and subdomains of a domain, and then who runs the addresses. Needs no key.
+  uk: Реєстрація, сервери імен, адреси й піддомени домену, а потім хто керує цими адресами. Ключ не потрібен.
+input: [domain]
+steps:
+  - sources: [rdap, dns, crtsh]
+  - sources: [ripestat, internetdb]
+    types: [ip]
+    most: 10
+  - sources: [rdap]
+    types: [asn]
+    most: 5

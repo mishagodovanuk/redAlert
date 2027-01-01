@@ -1,0 +1,13 @@
+schema: 1
+name: "Sherlock"
+kind: link
+description:
+  en: "Python CLI tool that hunts down social media accounts by username across 400+ social networks. Supports Tor routing, proxy configuration, and CSV/XLSX export."
+categories: ["Usernames/Search"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Mass username enumeration across 400+ sites.\nTakes: Username(s).\nWho notices: Directly queries each target site to check username existence; supports Tor/proxy for anonymity."
+contact: active
+input:
+  types: []
+link: "https://github.com/sherlock-project/sherlock"

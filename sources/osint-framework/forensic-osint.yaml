@@ -1,0 +1,13 @@
+schema: 1
+name: "Forensic OSINT"
+kind: link
+description:
+  en: "Chrome extension for full-page web capture with evidence preservation; timestamps and disclosure-ready exports for legal investigations."
+categories: ["Evidence/Web pages"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Evidence capture, legal documentation, case-level review.\nTakes: Website URL.\nWho notices: Browser-based evidence tool; creates timestamped records suitable for disclosure."
+contact: passive
+input:
+  types: []
+link: "https://www.forensicosint.com/"

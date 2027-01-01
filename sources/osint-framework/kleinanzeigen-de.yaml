@@ -1,0 +1,13 @@
+schema: 1
+name: "Kleinanzeigen.de"
+kind: link
+description:
+  en: "Germany's largest classified ads platform (formerly eBay Kleinanzeigen) for vehicles, real estate, electronics, and general merchandise."
+categories: ["Classifieds"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: German classifieds investigations, German-speaking subject research, vehicle and property fraud research.\nTakes: Search keywords, category, German city/region.\nWho notices: Browsing is passive; account needed to contact sellers, which exposes your identity."
+contact: passive
+input:
+  types: []
+link: "https://www.kleinanzeigen.de/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Visual Genome"
+kind: link
+description:
+  en: "Structured image dataset linking objects, attributes, and scene graph relationships for visual understanding research."
+categories: ["Archives/Datasets"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Image relationship analysis and multimodal data research.\nTakes: Dataset query or download request.\nWho notices: Academic dataset access with no direct investigative target interaction."
+contact: passive
+input:
+  types: []
+link: "https://visualgenome.org/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Bot Scout"
+kind: link
+description:
+  en: "Service tracking bot signatures (names, IPs, emails) to prevent automated spam and abuse."
+categories: ["Threat intelligence/Feeds"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Bot and spam detection.\nTakes: IP, email, or username.\nWho notices: Passive honeypot-based detection."
+contact: passive
+input:
+  types: [ip, email, username]
+link: "https://botscout.com/"

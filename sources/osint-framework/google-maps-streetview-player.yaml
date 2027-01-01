@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Maps Streetview Player"
+kind: link
+description:
+  en: "Street View path playback utility for reviewing route-level imagery sequences."
+categories: ["Maps/Map tools"]
+tags: ["free"]
+notes:
+  en: "Best for: Walking through street-level imagery along a route.\nTakes: Street View route or map location.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://brianfolts.com/driver/"

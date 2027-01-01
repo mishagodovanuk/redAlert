@@ -1,0 +1,13 @@
+schema: 1
+name: "Overview"
+kind: link
+description:
+  en: "Self-hosted document analysis and management platform for investigating large document collections through search, tagging, and plugin-based analysis with full data privacy."
+categories: ["Tools"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Large-scale document analysis, investigative research, institutional document management.\nTakes: Document uploads (supports large collections), project-based organization, multi-user.\nWho notices: Self-hosted solution; complete data control; no external transmission required."
+contact: passive
+input:
+  types: []
+link: "https://github.com/overview/overview-local"

@@ -1,0 +1,10 @@
+schema: 1
+name: "OneDrive"
+kind: link
+categories: ["Media and documents/Documents"]
+tags: ["search engine"]
+website: "https://www.google.com/"
+contact: passive
+input:
+  types: [domain, email, username, person, company]
+link: "https://www.google.com/search?q=site%3Aonedrive.live.com+{{input.value}}"

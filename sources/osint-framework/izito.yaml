@@ -1,0 +1,13 @@
+schema: 1
+name: "iZito"
+kind: link
+description:
+  en: "Metasearch engine aggregating results from multiple sources including Wikipedia, videos, news, and products. Designed to support non-linear search behavior with multi-column display."
+categories: ["Search engines/General"]
+tags: ["free"]
+notes:
+  en: "Best for: Multi-type searches (web, video, news, products in one overview), quick result aggregation.\nTakes: Keywords, basic operators.\nWho notices: Passive aggregation of public search results; combines multiple result types."
+contact: passive
+input:
+  types: []
+link: "https://www.izito.com/"

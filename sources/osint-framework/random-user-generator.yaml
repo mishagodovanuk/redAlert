@@ -1,0 +1,13 @@
+schema: 1
+name: "Random User Generator"
+kind: link
+description:
+  en: "Open-source API that generates randomized user profiles including names, photos, addresses, and credentials for development and OSINT persona building."
+categories: ["Privacy/Test identities"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Bulk persona generation, test account data, application seeding.\nTakes: Nationality, gender, quantity, and field filters via API or web.\nWho notices: API-based generation with no data retention; all output is synthetic."
+contact: passive
+input:
+  types: []
+link: "https://randomuser.me/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Joe APK Analyzer"
+kind: link
+description:
+  en: "Part of Joe Sandbox suite; performs dynamic and static analysis of Android Application Packages to detect malicious behavior and generate detailed analysis reports."
+categories: ["Malware/Online analysis"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Android malware analysis with dynamic behavior monitoring.\nTakes: Android APK files.\nWho notices: File uploads to external sandbox; free tier has limitations."
+contact: active
+input:
+  types: []
+link: "https://www.apk-analyzer.net/"

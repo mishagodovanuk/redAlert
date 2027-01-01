@@ -1,0 +1,11 @@
+name:
+  en: One certificate for many names
+  uk: Один сертифікат для багатьох імен
+description:
+  en: Whoever asks for a certificate has to control every name in it, so the names often belong together. Hosting companies also put the names of different customers into one certificate.
+  uk: Хто замовляє сертифікат, має контролювати кожне ім’я в ньому, тож ці імена часто пов’язані. Але хостинг-компанії теж вписують в один сертифікат імена різних клієнтів.
+types: [domain]
+common:
+  types: [certificate]
+  relations: [secured_by, covers]
+at_least: 3

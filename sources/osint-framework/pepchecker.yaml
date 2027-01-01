@@ -1,0 +1,13 @@
+schema: 1
+name: "PepChecker"
+kind: link
+description:
+  en: "PEP and sanctions screening tool offering checks against comprehensive PEP lists and global sanctions databases with a free tier of limited searches."
+categories: ["Companies/Sanctions"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Screening individuals against PEP lists and international sanctions databases.\nTakes: Person name.\nWho notices: Web-based queries; registration required for workspace features. Subjects are not notified."
+contact: passive
+input:
+  types: [person]
+link: "https://pepchecker.com"

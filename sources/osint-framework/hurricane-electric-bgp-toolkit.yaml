@@ -1,0 +1,14 @@
+schema: 1
+name: "Hurricane Electric BGP Toolkit"
+kind: link
+description:
+  en: "BGP and network routing analysis tools including AS to prefix lookup and BGP prefix information."
+categories: ["IP addresses/Networks"]
+tags: ["free"]
+website: "https://bgp.he.net/"
+notes:
+  en: "Best for: BGP analysis and routing intelligence.\nTakes: ASN, IP range, or prefix.\nWho notices: Passive lookup of public BGP data."
+contact: passive
+input:
+  types: [ip, asn, netblock, company, domain]
+link: "https://bgp.he.net/search?search%5Bsearch%5D={{input.value}}&commit=Search"

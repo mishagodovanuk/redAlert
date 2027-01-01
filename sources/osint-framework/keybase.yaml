@@ -1,0 +1,14 @@
+schema: 1
+name: "Keybase"
+kind: link
+description:
+  en: "Platform for cryptographic identity verification, linking social media accounts, PGP keys, and cryptocurrency addresses to a single profile. Acquired by Zoom in 2020 but still operational."
+categories: ["Usernames/Single sites"]
+tags: ["free", "can be automated"]
+website: "https://keybase.io/"
+notes:
+  en: "Best for: Looking up verified social accounts, PGP keys, and crypto wallets tied to a username.\nTakes: Username.\nWho notices: Public profile lookups are passive web requests. No login required to view profiles."
+contact: passive
+input:
+  types: [username]
+link: "https://keybase.io/{{input.value}}"

@@ -1,0 +1,9 @@
+schema: 1
+name: "Pastebin OSINT Harvester"
+kind: link
+categories: ["Media and documents/Documents"]
+tags: ["to install"]
+contact: passive
+input:
+  types: []
+link: "https://github.com/needmorecowbell/sniff-paste"

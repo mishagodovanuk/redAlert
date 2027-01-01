@@ -1,0 +1,13 @@
+schema: 1
+name: "Reddit Onions"
+kind: link
+description:
+  en: "Subreddit for .onion service discussion, availability reports, and tool recommendations."
+categories: ["Dark web"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Tracking .onion ecosystem changes via community reports.\nTakes: Posts, comments, and subreddit search terms.\nWho notices: Content consumption is passive; authenticated interactions are attributable to Reddit accounts."
+contact: passive
+input:
+  types: []
+link: "https://www.reddit.com/r/onions/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Commercial Register - Worldwide"
+kind: link
+description:
+  en: "Canton of St. Gallen (Switzerland) official commercial register, providing a searchable database of businesses registered in the canton."
+categories: ["Companies/Registers and profiles"]
+tags: ["free"]
+notes:
+  en: "Best for: Searching Swiss corporate registry for businesses registered in St. Gallen.\nTakes: Company name or registration number.\nWho notices: Government registry query; no interaction with the target entity."
+contact: passive
+input:
+  types: [company]
+link: "https://www.sg.ch/recht/handelsregister-notariate.html"

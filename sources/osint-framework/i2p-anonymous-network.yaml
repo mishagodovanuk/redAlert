@@ -1,0 +1,13 @@
+schema: 1
+name: "I2P Anonymous Network"
+kind: link
+description:
+  en: "I2P is an anonymous overlay network supporting eepsites, messaging, and peer-to-peer services."
+categories: ["Dark web/Programs"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Accessing and hosting services inside the I2P anonymity network.\nTakes: Local I2P router traffic and destination lookups.\nWho notices: Garlic routing and distributed peers obscure endpoint relationships."
+contact: passive
+input:
+  types: []
+link: "https://i2p.net/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Reverse.report"
+kind: link
+description:
+  en: "Comprehensive reverse lookup tool for IP to domain, email, and phone number associations."
+categories: ["IP addresses/Networks"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Reverse IP and domain lookups.\nTakes: IP address or domain.\nWho notices: Passive lookup of DNS and WHOIS data."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://reverse.report/"

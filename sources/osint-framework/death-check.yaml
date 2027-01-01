@@ -1,0 +1,13 @@
+schema: 1
+name: "Death Check"
+kind: link
+description:
+  en: "Directory of online death indexes, obituaries, and cemetery records. Aggregates links to state and national obituary databases."
+categories: ["Public records/Births and deaths"]
+tags: ["free"]
+notes:
+  en: "Best for: Death record and obituary lookup.\nTakes: Name, location, date range.\nWho notices: Aggregator of public death records."
+contact: passive
+input:
+  types: [person]
+link: "https://www.deathindexes.com/"

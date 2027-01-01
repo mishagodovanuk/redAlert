@@ -1,0 +1,13 @@
+schema: 1
+name: "DefiLlama"
+kind: link
+description:
+  en: "DeFi analytics platform aggregating Total Value Locked (TVL), yields, protocol revenue, and fees across 7000+ protocols on 500+ chains."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: DeFi protocol TVL comparison and yield aggregation across chains.\nTakes: Protocol name, chain identifier, or yield pool search.\nWho notices: Public DeFi data aggregation; no registration required for dashboard viewing. API access available for extended queries."
+contact: passive
+input:
+  types: []
+link: "https://defillama.com/"

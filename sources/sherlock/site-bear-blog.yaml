@@ -1,0 +1,23 @@
+schema: 1
+name: "Bear Blog"
+kind: site
+description:
+  en: "Checks whether Bear Blog has a page with this username."
+  uk: "Перевіряє, чи є на Bear Blog сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://bearblog.dev/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9][a-zA-Z0-9-]*$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.bearblog.dev/"
+site:
+  page: "https://{{input.value}}.bearblog.dev/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,14 @@
+schema: 1
+name: "Flickr"
+kind: link
+description:
+  en: "Photo hosting platform that often preserves useful image metadata and geotags for OSINT workflows."
+categories: ["Media and documents/Images", "Mobile/Apps"]
+tags: ["partly paid", "can be automated"]
+website: "https://www.flickr.com/"
+notes:
+  en: "Best for: Image metadata and geolocation investigation.\nTakes: Usernames, tags, photo links, map regions.\nWho notices: Public browsing is generally low-risk; API and account use may be logged."
+contact: passive
+input:
+  types: [username]
+link: "https://www.flickr.com/people/{{input.value}}"

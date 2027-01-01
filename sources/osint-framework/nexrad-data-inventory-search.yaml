@@ -1,0 +1,13 @@
+schema: 1
+name: "NEXRAD Data Inventory Search"
+kind: link
+description:
+  en: "NOAA/NCDC index for searching archived NEXRAD radar datasets."
+categories: ["Maps"]
+tags: ["free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Locating radar archives for weather-event correlation.\nTakes: Radar station, date, and query filters.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://www.ncdc.noaa.gov/nexradinv/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "TweeterID"
+kind: link
+description:
+  en: "Bidirectional converter between X/Twitter usernames and numeric account IDs for correlation and API-ready pivots."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free"]
+notes:
+  en: "Best for: Converting Twitter handles to numeric IDs (and reverse).\nTakes: Twitter username or numeric Twitter ID.\nWho notices: Performs lookup against public account metadata through a third-party web interface."
+contact: passive
+input:
+  types: [username]
+link: "https://tweeterid.com/"

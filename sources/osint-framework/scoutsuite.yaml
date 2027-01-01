@@ -1,0 +1,13 @@
+schema: 1
+name: "ScoutSuite"
+kind: link
+description:
+  en: "Multi-cloud auditing tool that inventories cloud resources and highlights security risks in an interactive HTML report."
+categories: ["Cloud/Configuration"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Snapshot-style multi-cloud security posture reviews.\nTakes: Cloud account credentials and provider-specific profile configuration.\nWho notices: Collects cloud metadata directly from provider APIs using granted credentials."
+contact: active
+input:
+  types: []
+link: "https://github.com/nccgroup/ScoutSuite"

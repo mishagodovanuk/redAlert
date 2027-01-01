@@ -1,0 +1,13 @@
+schema: 1
+name: "Instya"
+kind: link
+description:
+  en: "eCommerce product search engine and shopping discovery platform. NOT suitable for general web OSINT research - category mismatch with Search Engines."
+categories: ["Search engines/General"]
+tags: ["free"]
+notes:
+  en: "Best for: Product research, shopping comparisons, eCommerce OSINT only.\nTakes: Product names, shopping categories.\nWho notices: Category mismatch - primarily an eCommerce/shopping search engine, not general web OSINT; consider moving to commerce category."
+contact: passive
+input:
+  types: []
+link: "https://www.instya.com/"

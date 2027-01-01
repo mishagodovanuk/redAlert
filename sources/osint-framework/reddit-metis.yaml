@@ -1,0 +1,14 @@
+schema: 1
+name: "Reddit Metis"
+kind: link
+description:
+  en: "Reddit user analyzer summarizing posting behavior, language patterns, and subreddit activity."
+categories: ["Social networks/Reddit"]
+tags: ["free"]
+website: "https://redditmetis.com/"
+notes:
+  en: "Best for: Reddit user behavior profiling.\nTakes: Reddit username.\nWho notices: Reads public Reddit data without direct interaction with target users."
+contact: passive
+input:
+  types: [username]
+link: "https://redditmetis.com/user/{{input.value}}"

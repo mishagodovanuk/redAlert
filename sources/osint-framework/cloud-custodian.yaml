@@ -1,0 +1,13 @@
+schema: 1
+name: "Cloud Custodian"
+kind: link
+description:
+  en: "Policy-as-code engine for cloud governance and security that can detect and remediate risky cloud configurations."
+categories: ["Cloud/Configuration"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Automated cloud governance and continuous configuration enforcement.\nTakes: Cloud account credentials and YAML policy definitions.\nWho notices: Uses cloud APIs directly and can trigger enforcement actions when configured."
+contact: active
+input:
+  types: []
+link: "https://github.com/cloud-custodian/cloud-custodian"

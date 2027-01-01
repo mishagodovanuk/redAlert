@@ -1,0 +1,13 @@
+schema: 1
+name: "PDF My URL"
+kind: link
+description:
+  en: "Converts web pages into downloadable PDF captures for documentation and evidence preservation."
+categories: ["Archives/Web pages"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Generating quick PDF evidence captures of web pages.\nTakes: URL.\nWho notices: Third-party conversion service processes submitted URLs; target is typically fetched by the service backend."
+contact: passive
+input:
+  types: [url]
+link: "https://pdfmyurl.com/"

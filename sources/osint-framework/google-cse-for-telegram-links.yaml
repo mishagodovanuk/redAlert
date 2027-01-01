@@ -1,0 +1,13 @@
+schema: 1
+name: "Google CSE for Telegram links"
+kind: link
+description:
+  en: "Preconfigured Google Custom Search Engine focused on public Telegram links and channel discovery."
+categories: ["Messengers/Telegram"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding public Telegram channels and groups by keyword.\nTakes: Keyword search terms.\nWho notices: Queries are sent to Google CSE rather than directly to Telegram services."
+contact: passive
+input:
+  types: []
+link: "https://cse.google.com/cse?cx=006368593537057042503:efxu7xprihg"

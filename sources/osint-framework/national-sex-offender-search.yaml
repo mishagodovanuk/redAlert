@@ -1,0 +1,13 @@
+schema: 1
+name: "National Sex Offender Search"
+kind: link
+description:
+  en: "Official National Sex Offender Public Website aggregating state registry data. Comprehensive multi-state sex offender search tool."
+categories: ["Public records/Courts"]
+tags: ["free"]
+notes:
+  en: "Best for: National sex offender search.\nTakes: Name, address, jurisdiction.\nWho notices: Official government aggregator."
+contact: passive
+input:
+  types: []
+link: "https://www.nsopw.gov/"

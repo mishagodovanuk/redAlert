@@ -1,0 +1,13 @@
+schema: 1
+name: "SunCalc.net"
+kind: link
+description:
+  en: "Solar position calculator for estimating time and orientation from shadows in imagery."
+categories: ["Maps/Finding a place"]
+tags: ["free"]
+notes:
+  en: "Best for: Shadow-based time and location validation.\nTakes: Date/time and coordinates.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://suncalc.net/"

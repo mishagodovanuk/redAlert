@@ -1,0 +1,23 @@
+schema: 1
+name: "Packagist"
+kind: site
+description:
+  en: "Checks whether Packagist has a page with this username."
+  uk: "Перевіряє, чи є на Packagist сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://packagist.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://packagist.org/packages/{{input.value}}/"
+site:
+  page: "https://packagist.org/packages/{{input.value}}/"
+  moved_is_missing: true
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,8 @@
+schema: 1
+name: "The Open Syllabus Project"
+kind: link
+categories: ["Search engines/Research papers"]
+contact: passive
+input:
+  types: []
+link: "https://www.opensyllabus.org/"

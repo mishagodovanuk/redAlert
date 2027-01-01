@@ -1,0 +1,13 @@
+schema: 1
+name: "Next Caller"
+kind: link
+description:
+  en: "Caller-identification and spam intelligence service for reverse lookup workflows."
+categories: ["Phone numbers"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Commercial caller-ID enrichment and number intelligence.\nTakes: Phone number.\nWho notices: Account-based commercial lookups are provider-logged and attributable to operator credentials."
+contact: active
+input:
+  types: [phone]
+link: "https://nextcaller.com/"

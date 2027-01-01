@@ -1,0 +1,13 @@
+schema: 1
+name: "Vessel Finder"
+kind: link
+description:
+  en: "Global AIS vessel tracking service for ship positions, voyage progress, and historical movement review."
+categories: ["Transport/Ships"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Worldwide ship tracking and port-call timeline analysis.\nTakes: Vessel name, IMO, MMSI, or geographic area.\nWho notices: Passive maritime telemetry consumption through aggregated AIS feeds."
+contact: passive
+input:
+  types: []
+link: "https://www.vesselfinder.com/"

@@ -1,0 +1,8 @@
+schema: 1
+name: "NewsNow.co.uk"
+kind: link
+categories: ["Search engines/News"]
+contact: passive
+input:
+  types: []
+link: "https://www.newsnow.co.uk/h/"

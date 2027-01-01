@@ -1,0 +1,13 @@
+schema: 1
+name: "NC Salary DB"
+kind: link
+description:
+  en: "Official North Carolina state employee salary database. Published by Office of State Controller for transparency."
+categories: ["Public records/Government"]
+tags: ["free"]
+notes:
+  en: "Best for: NC public employee salary lookup.\nTakes: Employee name, agency.\nWho notices: Official state publication."
+contact: passive
+input:
+  types: [person]
+link: "https://www.ncosc.gov/public-information/state-employee-salary-database"

@@ -1,0 +1,13 @@
+schema: 1
+name: "UrlQuery.net"
+kind: link
+description:
+  en: "Free online URL scanner that analyzes webpages for malware, suspicious elements, and phishing threats. Provides comprehensive threat detection reports with threat briefs on emerging campaigns."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+notes:
+  en: "Best for: URL reputation scanning, malware detection, phishing detection, threat analysis.\nTakes: URL or webpage.\nWho notices: Visits and analyzes the submitted URL; the target server may detect the scan."
+contact: active
+input:
+  types: [url]
+link: "https://urlquery.net/"

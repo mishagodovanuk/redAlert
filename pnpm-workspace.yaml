@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+# 3 days
+minimumReleaseAge: 4320
+# packages allowed to run install scripts
+allowBuilds:
+  esbuild: false

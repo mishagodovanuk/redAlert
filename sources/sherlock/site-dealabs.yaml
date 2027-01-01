@@ -1,0 +1,24 @@
+schema: 1
+name: "Dealabs"
+kind: site
+description:
+  en: "Checks whether Dealabs has a page with this username."
+  uk: "Перевіряє, чи є на Dealabs сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.dealabs.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "[a-z0-9]{4,16}"
+requests:
+  - id: main
+    url: "https://www.dealabs.com/profile/{{input.value}}"
+site:
+  page: "https://www.dealabs.com/profile/{{input.value}}"
+  missing_texts: ["La page que vous essayez"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,23 @@
+schema: 1
+name: "Gradle"
+kind: site
+description:
+  en: "Checks whether Gradle has a page with this username."
+  uk: "Перевіряє, чи є на Gradle сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://gradle.org/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]$"
+requests:
+  - id: main
+    url: "https://plugins.gradle.org/u/{{input.value}}"
+site:
+  page: "https://plugins.gradle.org/u/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "Ollama"
+kind: link
+description:
+  en: "Local LLM runner that enables privacy-preserving AI inference on personal hardware by downloading and running open-source models like Llama 3, Mistral, and Gemma."
+categories: ["AI/Chat"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Private AI analysis of sensitive OSINT data, local document processing without cloud exposure.\nTakes: Text prompts, documents (via integration), API calls.\nWho notices: Runs entirely on local hardware; no data leaves your machine. Ideal for sensitive investigations requiring AI analysis."
+contact: passive
+input:
+  types: []
+link: "https://ollama.com/"

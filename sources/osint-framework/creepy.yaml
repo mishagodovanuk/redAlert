@@ -1,0 +1,9 @@
+schema: 1
+name: "Creepy"
+kind: link
+categories: ["Media and documents/Images"]
+tags: ["to install"]
+contact: passive
+input:
+  types: []
+link: "https://github.com/ilektrojohn/creepy"

@@ -1,0 +1,13 @@
+schema: 1
+name: "ADS-B Exchange"
+kind: link
+description:
+  en: "Large community-driven unfiltered ADS-B flight tracking network with broad global aircraft coverage."
+categories: ["Transport/Aircraft"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Unfiltered aircraft tracking and historical flight pattern analysis.\nTakes: Aircraft identifier, registration, hex code, or location.\nWho notices: Consumes broadcast telemetry from receiver networks without active interaction."
+contact: passive
+input:
+  types: []
+link: "https://www.adsbexchange.com/"

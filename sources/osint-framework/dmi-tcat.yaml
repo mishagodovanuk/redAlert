@@ -1,0 +1,13 @@
+schema: 1
+name: "DMI-TCAT"
+kind: link
+description:
+  en: "Twitter Capture and Analysis Toolset for collecting and analyzing Twitter datasets using self-hosted infrastructure."
+categories: ["Social networks/X (Twitter)"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Large-scale Twitter collection and analysis.\nTakes: API credentials plus search terms, handles, or tracking filters.\nWho notices: Requires authenticated API collection and self-hosted data processing."
+contact: active
+input:
+  types: []
+link: "https://github.com/digitalmethodsinitiative/dmi-tcat"

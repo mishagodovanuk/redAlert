@@ -1,0 +1,13 @@
+schema: 1
+name: "EZR OSINT Sidebar"
+kind: link
+description:
+  en: "Chrome extension providing integrated OSINT tools in a browser sidebar; extracts and documents images, emails, IPs, and metadata from web content."
+categories: ["Evidence/Web pages"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: OSINT data extraction, metadata analysis, investigation documentation.\nTakes: Web content, images, emails, IP addresses.\nWho notices: Aggregates public OSINT data via sidebar-based information extraction; no active probing."
+contact: passive
+input:
+  types: []
+link: "https://chromewebstore.google.com/detail/ezr-osint-sidebar/joagbbgciboooipadijeaoidjjigdmof"

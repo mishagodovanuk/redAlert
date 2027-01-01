@@ -1,0 +1,19 @@
+{
+ "cpes": [
+  "cpe:/a:harbour:httpd:2.4.7"
+ ],
+ "hostnames": [
+  "WWW.harbourlane.example"
+ ],
+ "ip": "192.0.2.7",
+ "ports": [
+  22,
+  443
+ ],
+ "tags": [
+  "cloud"
+ ],
+ "vulns": [
+  "CVE-2014-0160"
+ ]
+}

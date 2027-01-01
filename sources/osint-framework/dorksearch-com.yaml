@@ -1,0 +1,13 @@
+schema: 1
+name: "dorksearch.com"
+kind: link
+description:
+  en: "Web-based Google dork builder and search tool that integrates with Shodan, Censys, and GitHub for comprehensive OSINT searches."
+categories: ["Search engines/Tools"]
+tags: ["search engine", "free", "can be automated"]
+notes:
+  en: "Best for: Building complex Google dorks with API cross-referencing.\nTakes: Target domain, keywords, dork parameters.\nWho notices: Constructs and executes Google dork queries; API integrations may send queries to third-party services."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.dorksearch.com/"

@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "goldenCopy": {
+   "publishDate": "2026-12-30T08:00:00Z"
+  },
+  "pagination": {
+   "currentPage": 1,
+   "perPage": 50,
+   "total": 1,
+   "lastPage": 1
+  }
+ },
+ "data": [
+  {
+   "type": "lei-records",
+   "id": "529900HARBOURSHIPS01",
+   "attributes": {
+    "lei": "529900HARBOURSHIPS01",
+    "entity": {
+     "legalName": {
+      "name": "Harbour Ships B.V.",
+      "language": "en"
+     },
+     "otherNames": [],
+     "transliteratedOtherNames": [],
+     "legalAddress": {
+      "language": "en",
+      "addressLines": [
+       "Sample Quay 1"
+      ],
+      "addressNumber": null,
+      "mailRouting": null,
+      "city": "Rotterdam",
+      "region": null,
+      "country": "NL",
+      "postalCode": "3011AA"
+     },
+     "headquartersAddress": {
+      "language": "en",
+      "addressLines": [
+       "Sample Quay 1"
+      ],
+      "addressNumber": null,
+      "mailRouting": null,
+      "city": "Rotterdam",
+      "region": null,
+      "country": "NL",
+      "postalCode": "3011AA"
+     },
+     "registeredAt": {
+      "id": "RA000463",
+      "other": null
+     },
+     "registeredAs": "24000001",
+     "jurisdiction": "NL",
+     "category": "GENERAL",
+     "status": "ACTIVE",
+     "creationDate": "2015-03-02T00:00:00Z"
+    },
+    "registration": {
+     "initialRegistrationDate": "2018-03-16T00:00:00Z",
+     "status": "ISSUED"
+    },
+    "bic": null
+   }
+  }
+ ]
+}

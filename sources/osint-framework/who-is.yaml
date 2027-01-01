@@ -1,0 +1,14 @@
+schema: 1
+name: "Who.is"
+kind: link
+description:
+  en: "Comprehensive WHOIS and RDAP lookup service with large database of domain registration, DNS records, and IP information. Provides both current and historical data."
+categories: ["Domains/Registration"]
+tags: ["free"]
+website: "https://who.is/"
+notes:
+  en: "Best for: Domain registration research, WHOIS lookups, RDAP queries, IP tracking.\nTakes: Domain name or IP address.\nWho notices: Queries public WHOIS and RDAP databases; does not perform active scanning."
+contact: passive
+input:
+  types: [domain]
+link: "https://who.is/whois/{{input.value}}"

@@ -1,0 +1,13 @@
+schema: 1
+name: "dnstwister"
+kind: link
+description:
+  en: "Web-based domain permutation tool with free lookup and paid monitoring plans for typosquatting detection."
+categories: ["Domains/Look-alike names"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Typosquatting monitoring.\nTakes: Domain name.\nWho notices: Active DNS queries required for variant checking; paid plans enable continuous monitoring."
+contact: active
+input:
+  types: [domain]
+link: "https://dnstwister.com/"

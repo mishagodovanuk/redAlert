@@ -1,0 +1,13 @@
+schema: 1
+name: "Cambridge Dictionary"
+kind: link
+description:
+  en: "Dictionary and learner reference platform with translation support across multiple language pairs."
+categories: ["Translation/Text"]
+tags: ["free"]
+notes:
+  en: "Best for: Word-level translation and bilingual dictionary lookups.\nTakes: Words and short phrases.\nWho notices: Lookup requests are standard dictionary queries and do not contact investigation targets."
+contact: passive
+input:
+  types: []
+link: "https://dictionary.cambridge.org/"

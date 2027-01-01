@@ -1,0 +1,13 @@
+schema: 1
+name: "Awesome OSINT"
+kind: link
+description:
+  en: "Large curated OSINT resource list covering investigation tools, techniques, and training references."
+categories: ["Messengers"]
+tags: ["free"]
+notes:
+  en: "Best for: Broad OSINT tool discovery and methodology reference.\nTakes: Manual browsing by topic.\nWho notices: Reference index only; OPSEC depends on the external resources selected."
+contact: passive
+input:
+  types: []
+link: "https://github.com/jivoi/awesome-osint"

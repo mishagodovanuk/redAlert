@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenCNAM API"
+kind: link
+description:
+  en: "CNAM lookup API for resolving caller-name metadata from North American numbers."
+categories: ["Phone numbers"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Programmatic caller-name enrichment in telecom workflows.\nTakes: US/Canada phone number.\nWho notices: Authenticated API usage is logged and billable per account or subscription terms."
+contact: active
+input:
+  types: [phone]
+link: "https://api.opencnam.com/v2/phone/+19073372323"

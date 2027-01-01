@@ -1,0 +1,13 @@
+schema: 1
+name: "Public Register Online"
+kind: link
+description:
+  en: "Online directory for accessing annual reports and financial documents from companies that participate in the service."
+categories: ["Companies/Annual reports"]
+tags: ["free"]
+notes:
+  en: "Best for: Requesting hard copy or digital annual reports from participating companies.\nTakes: Company name.\nWho notices: Lookup requests go through the service's servers; no direct contact with target company."
+contact: passive
+input:
+  types: [company]
+link: "https://www.annualreportservice.com/"

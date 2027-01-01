@@ -1,0 +1,13 @@
+schema: 1
+name: "VinDecodr"
+kind: link
+description:
+  en: "Free VIN decoder for quick extraction of standard vehicle characteristics from 17-character VIN values."
+categories: ["Transport/Vehicles"]
+tags: ["free"]
+notes:
+  en: "Best for: Rapid vehicle specification lookup from VIN values.\nTakes: 17-character VIN.\nWho notices: Simple public decoder workflow with no active probing against external systems."
+contact: passive
+input:
+  types: []
+link: "https://vindecodr.com/"

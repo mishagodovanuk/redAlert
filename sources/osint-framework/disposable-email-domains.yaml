@@ -1,0 +1,13 @@
+schema: 1
+name: "Disposable Email Domains"
+kind: link
+description:
+  en: "Community-maintained blocklist of 5,000+ disposable email domains with allowlist support and multi-language implementation examples. Used by PyPI and other projects."
+categories: ["Email/Verification"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Detecting disposable and temporary email addresses during verification.\nTakes: Domain name to check against the blocklist.\nWho notices: Local list comparison; no external requests made during lookup."
+contact: passive
+input:
+  types: []
+link: "https://github.com/disposable-email-domains/disposable-email-domains"

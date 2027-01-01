@@ -1,0 +1,23 @@
+schema: 1
+name: "HackerOne"
+kind: site
+description:
+  en: "Checks whether HackerOne has a page with this username."
+  uk: "Перевіряє, чи є на HackerOne сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://hackerone.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://hackerone.com/{{input.value}}"
+site:
+  page: "https://hackerone.com/{{input.value}}"
+  missing_texts: ["Page not found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

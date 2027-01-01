@@ -1,0 +1,13 @@
+schema: 1
+name: "PolitiFact"
+kind: link
+description:
+  en: "Fact-checking publication that rates political claims and documents supporting evidence."
+categories: ["Fact checking"]
+tags: ["free"]
+notes:
+  en: "Best for: Verifying political statements and tracing source-backed ratings.\nTakes: Public claims from politicians and media figures.\nWho notices: Public read-only use does not interact with targets directly."
+contact: passive
+input:
+  types: []
+link: "https://www.politifact.com/"

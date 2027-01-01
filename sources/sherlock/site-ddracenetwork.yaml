@@ -1,0 +1,22 @@
+schema: 1
+name: "DDRaceNetwork"
+kind: site
+description:
+  en: "Checks whether DDRaceNetwork has a page with this username."
+  uk: "Перевіряє, чи є на DDRaceNetwork сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://ddnet.org"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://ddnet.org/players/{{input.value}}"
+site:
+  page: "https://ddnet.org/players/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

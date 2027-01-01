@@ -1,0 +1,23 @@
+schema: 1
+name: "Kakao Chat"
+kind: site
+description:
+  en: "Checks whether Kakao Chat has a page with this username."
+  uk: "Перевіряє, чи є на Kakao Chat сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://open.kakao.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://open.kakao.com/me/{{input.value}}"
+site:
+  page: "https://open.kakao.com/me/{{input.value}}"
+  missing_texts: ["This chatroom is no longer available."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

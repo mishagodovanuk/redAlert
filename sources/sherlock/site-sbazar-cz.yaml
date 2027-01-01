@@ -1,0 +1,22 @@
+schema: 1
+name: "Sbazar.cz"
+kind: site
+description:
+  en: "Checks whether Sbazar.cz has a page with this username."
+  uk: "Перевіряє, чи є на Sbazar.cz сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.sbazar.cz/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.sbazar.cz/{{input.value}}"
+site:
+  page: "https://www.sbazar.cz/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

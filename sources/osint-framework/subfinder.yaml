@@ -1,0 +1,13 @@
+schema: 1
+name: "Subfinder"
+kind: link
+description:
+  en: "Fast passive subdomain discovery utility that aggregates results from many curated OSINT and API-backed sources."
+categories: ["Cloud/Discovery"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Passive subdomain enumeration for cloud asset inventorying.\nTakes: Domain name and optional API credentials for data sources.\nWho notices: Uses third-party data sources by default and avoids active probing unless paired with other tools."
+contact: passive
+input:
+  types: []
+link: "https://github.com/projectdiscovery/subfinder"

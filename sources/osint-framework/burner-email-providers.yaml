@@ -1,0 +1,13 @@
+schema: 1
+name: "Burner Email Providers"
+kind: link
+description:
+  en: "Curated list of temporary email service domains with API references and detection library implementations across multiple languages."
+categories: ["Email/Verification"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Identifying burner email providers for integration into custom investigation tools.\nTakes: Email domain.\nWho notices: Local list comparison; MIT licensed for integration use."
+contact: passive
+input:
+  types: []
+link: "https://github.com/wesbos/burner-email-providers"

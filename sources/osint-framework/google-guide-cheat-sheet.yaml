@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Guide Cheat Sheet"
+kind: link
+description:
+  en: "Quick-reference cheat sheet for Google search operators and advanced search syntax from Google Guide."
+categories: ["Search engines/Guides"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick lookup of Google search operator syntax.\nWho notices: Static reference page; no queries executed or data submitted."
+contact: passive
+input:
+  types: []
+link: "https://www.googleguide.com/help/calculator.html"

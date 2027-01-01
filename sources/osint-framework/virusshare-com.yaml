@@ -1,0 +1,13 @@
+schema: 1
+name: "VirusShare.com"
+kind: link
+description:
+  en: "Repository of 111+ million live malware samples provided for security researchers, incident responders, forensic analysts, and researchers."
+categories: ["Malware/Search"]
+tags: ["free", "needs an account"]
+notes:
+  en: "Best for: Bulk access to malware sample collections for research and analysis.\nTakes: MD5 hash, account credentials.\nWho notices: Registration required; no direct execution occurs; passive hash lookup available."
+contact: passive
+input:
+  types: [file_hash]
+link: "https://virusshare.com/"

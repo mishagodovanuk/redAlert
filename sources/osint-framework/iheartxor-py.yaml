@@ -1,0 +1,13 @@
+schema: 1
+name: "iheartxor.py"
+kind: link
+description:
+  en: "Python script for brute-forcing XOR-obfuscated strings within defined boundaries to reveal hidden text in malware samples."
+categories: ["Decoding/XOR"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Targeted extraction of XOR-obfuscated strings from binaries.\nTakes: Binary data, dumps, or encoded string segments.\nWho notices: Offline local script execution keeps sample handling under analyst control."
+contact: passive
+input:
+  types: []
+link: "https://hooked-on-mnemonics.blogspot.com/p/iheartxor.html"

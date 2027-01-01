@@ -1,0 +1,22 @@
+schema: 1
+name: "Last.fm"
+kind: site
+description:
+  en: "Checks whether Last.fm has a page with this username."
+  uk: "Перевіряє, чи є на Last.fm сторінка з цим нікнеймом."
+categories: ["Usernames/Music and sound"]
+website: "https://last.fm/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://last.fm/user/{{input.value}}"
+site:
+  page: "https://last.fm/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

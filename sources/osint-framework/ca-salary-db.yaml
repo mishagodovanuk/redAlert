@@ -1,0 +1,13 @@
+schema: 1
+name: "CA Salary DB"
+kind: link
+description:
+  en: "Comprehensive California government salary database covering state, local, schools, universities, and special districts."
+categories: ["Public records/Government"]
+tags: ["free"]
+notes:
+  en: "Best for: California public employee salary lookup.\nTakes: Name, employer, position.\nWho notices: Transparency-focused public records."
+contact: passive
+input:
+  types: [person]
+link: "https://transparentcalifornia.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Phone Validator"
+kind: link
+description:
+  en: "Number-validation utility focused on format, line-type, and carrier checks."
+categories: ["Phone numbers"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Phone format/type validation before deeper pivots.\nTakes: Phone number.\nWho notices: Validation query against provider datasets with no direct target interaction."
+contact: passive
+input:
+  types: [phone]
+link: "https://www.phonevalidator.com/"

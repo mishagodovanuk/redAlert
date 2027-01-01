@@ -1,0 +1,23 @@
+schema: 1
+name: "Typeracer"
+kind: site
+description:
+  en: "Checks whether Typeracer has a page with this username."
+  uk: "Перевіряє, чи є на Typeracer сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://typeracer.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://data.typeracer.com/pit/profile?user={{input.value}}"
+site:
+  page: "https://data.typeracer.com/pit/profile?user={{input.value}}"
+  missing_texts: ["Profile Not Found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

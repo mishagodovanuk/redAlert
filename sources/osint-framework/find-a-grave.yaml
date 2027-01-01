@@ -1,0 +1,13 @@
+schema: 1
+name: "Find A Grave"
+kind: link
+description:
+  en: "Largest online cemetery database with 615M+ grave records from 250M+ graves in 500K+ cemeteries worldwide."
+categories: ["Public records/Births and deaths"]
+tags: ["free"]
+notes:
+  en: "Best for: Cemetery and burial record search.\nTakes: Name, cemetery, location.\nWho notices: User-contributed genealogical data."
+contact: passive
+input:
+  types: [person]
+link: "https://www.findagrave.com/"

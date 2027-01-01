@@ -1,0 +1,13 @@
+schema: 1
+name: "beaconDB"
+kind: link
+description:
+  en: "Open geolocation database for Wi-Fi/Bluetooth/cell beacons used in location inference."
+categories: ["Maps/Mobile networks"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Beacon and AP-based geolocation without major platform lock-in.\nTakes: BSSID/cell IDs or coordinates.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://beacondb.net/"

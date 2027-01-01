@@ -1,0 +1,13 @@
+schema: 1
+name: "Blockonomics"
+kind: link
+description:
+  en: "Bitcoin payment API and OSINT platform providing address monitoring, wallet balance tracking, and transaction alerts for developers and enterprises."
+categories: ["Cryptocurrency/Bitcoin"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Bitcoin payment integration and address monitoring for developers.\nTakes: Bitcoin address, webhook configuration, or payment tracking setup.\nWho notices: Uses public blockchain data; API keys required for monitoring features but basic lookups are unrestricted."
+contact: passive
+input:
+  types: []
+link: "https://www.blockonomics.co/"

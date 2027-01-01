@@ -1,0 +1,20 @@
+{
+ "data": {
+  "id": "192.0.2.7",
+  "type": "ip_address",
+  "attributes": {
+   "as_owner": "Harbour Networks",
+   "asn": 64500,
+   "country": "NL",
+   "network": "192.0.2.0/24",
+   "last_analysis_date": 1788220800,
+   "last_analysis_stats": {
+    "harmless": 60,
+    "malicious": 3,
+    "suspicious": 2,
+    "timeout": 0,
+    "undetected": 25
+   }
+  }
+ }
+}

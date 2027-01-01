@@ -1,0 +1,13 @@
+schema: 1
+name: "GeoSpy"
+kind: link
+description:
+  en: "AI-assisted image geolocation tool for estimating where a photo was taken."
+categories: ["Maps/Finding a place"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Rapid initial geolocation hypotheses from photos.\nTakes: Image file.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://geospy.ai/"

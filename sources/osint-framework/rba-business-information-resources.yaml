@@ -1,0 +1,13 @@
+schema: 1
+name: "RBA - Business Information Resources"
+kind: link
+description:
+  en: "Curated directory maintained by Researching Business Activities, linking to free and paid business information sources organized by category."
+categories: ["Companies/Registers and profiles"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding specialized business intelligence resources and databases by topic.\nTakes: Topic or category (browsed from directory).\nWho notices: Reference directory; no direct interaction with targets."
+contact: passive
+input:
+  types: []
+link: "https://www.rba.co.uk/sources/"

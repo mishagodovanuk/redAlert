@@ -1,0 +1,22 @@
+schema: 1
+name: "social.tchncs.de"
+kind: site
+description:
+  en: "Checks whether social.tchncs.de has a page with this username."
+  uk: "Перевіряє, чи є на social.tchncs.de сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://social.tchncs.de/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://social.tchncs.de/api/v1/accounts/lookup?acct={{input.value}}"
+site:
+  page: "https://social.tchncs.de/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

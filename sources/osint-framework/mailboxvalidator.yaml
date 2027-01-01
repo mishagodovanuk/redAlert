@@ -1,0 +1,13 @@
+schema: 1
+name: "MailboxValidator"
+kind: link
+description:
+  en: "Email verification API that validates email deliverability, detects catch-all addresses, and provides risk scoring for bulk email list cleaning."
+categories: ["Email/Verification"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Email validation, list cleaning, bounce prevention.\nTakes: Email addresses or bulk lists.\nWho notices: Server-based verification without sending emails."
+contact: passive
+input:
+  types: [email]
+link: "https://www.mailboxvalidator.com/demo"

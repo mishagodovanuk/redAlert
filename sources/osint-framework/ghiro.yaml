@@ -1,0 +1,8 @@
+schema: 1
+name: "Ghiro"
+kind: link
+categories: ["Media and documents/Images"]
+contact: passive
+input:
+  types: []
+link: "https://getghiro.org/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Breadcrumbs.app"
+kind: link
+description:
+  en: "Community-powered blockchain analytics platform with fund-flow visualization (PathFinder), address investigation, and crypto transaction network mapping."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Crypto fund-flow visualization and transaction relationship mapping.\nTakes: Cryptocurrency address (Bitcoin, Ethereum, or other supported chains).\nWho notices: Public blockchain data visualization; graph relationships may indicate investigation interest to observers."
+contact: passive
+input:
+  types: []
+link: "https://www.breadcrumbs.app/"

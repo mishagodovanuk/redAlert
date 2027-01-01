@@ -1,0 +1,13 @@
+schema: 1
+name: "Urlwatch"
+kind: link
+description:
+  en: "Open-source Python CLI tool for monitoring webpages and feeds for changes. Supports multiple filters, reporters, and scheduled checks via local automation."
+categories: ["Domains/Watching for changes"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Self-hosted web page change monitoring automation.\nTakes: URLs, feeds, and local watch configuration.\nWho notices: Can run locally or on controlled infrastructure, allowing investigators to manage request origin and monitoring cadence."
+contact: passive
+input:
+  types: []
+link: "https://github.com/thp/urlwatch"

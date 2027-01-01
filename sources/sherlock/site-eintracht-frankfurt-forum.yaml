@@ -1,0 +1,25 @@
+schema: 1
+name: "Eintracht Frankfurt Forum"
+kind: site
+description:
+  en: "Checks whether Eintracht Frankfurt Forum has a page with this username."
+  uk: "Перевіряє, чи є на Eintracht Frankfurt Forum сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://community.eintracht.de/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[^.]*?$"
+requests:
+  - id: main
+    url: "https://community.eintracht.de/fans/{{input.value}}"
+response:
+  nothing_found: [500]
+site:
+  page: "https://community.eintracht.de/fans/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

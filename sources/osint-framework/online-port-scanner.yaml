@@ -1,0 +1,13 @@
+schema: 1
+name: "Online Port scanner"
+kind: link
+description:
+  en: "Web-based port scanner checking open ports on target IP addresses without installation."
+categories: ["IP addresses/Hosts and ports", "IP addresses/Networks"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick port scanning without tools.\nTakes: IP address and port range.\nWho notices: Active port scanning; limited to common ports on free tier."
+contact: active
+input:
+  types: [ip]
+link: "https://portscanner.online/"

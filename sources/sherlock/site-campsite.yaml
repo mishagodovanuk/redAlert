@@ -1,0 +1,22 @@
+schema: 1
+name: "Campsite"
+kind: site
+description:
+  en: "Checks whether Campsite has a page with this username."
+  uk: "Перевіряє, чи є на Campsite сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://campsite.bio/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://campsite.bio/{{input.value}}"
+site:
+  page: "https://campsite.bio/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

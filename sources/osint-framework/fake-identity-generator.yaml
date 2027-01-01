@@ -1,0 +1,13 @@
+schema: 1
+name: "Fake Identity Generator"
+kind: link
+description:
+  en: "Generates random fake identities including names, addresses, and personal details for use in anonymous account creation and persona testing."
+categories: ["Privacy/Test identities"]
+tags: ["free"]
+notes:
+  en: "Best for: Persona creation, anonymous account registration, test data.\nWho notices: Passive tool with no data submission; generated identities are synthetic with no real-person ties."
+contact: passive
+input:
+  types: []
+link: "https://backgroundchecks.org/justdeleteme/fake-identity-generator/"

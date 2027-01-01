@@ -1,0 +1,13 @@
+schema: 1
+name: "certgraph"
+kind: link
+description:
+  en: "CLI tool that crawls SSL certificates via Certificate Transparency logs to create a directed graph of domain relationships. Supports multiple drivers including crt.sh, Censys, HTTPS, and SMTP."
+categories: ["Domains/Certificates"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Certificate mapping, domain relationship discovery, hostname enumeration via SSL certificates.\nTakes: Hostname or domain name.\nWho notices: Default HTTPS driver can make connections to hosts; alternative drivers query CT logs passively. Use CT drivers for stealth."
+contact: passive
+input:
+  types: []
+link: "https://github.com/lanrat/certgraph"

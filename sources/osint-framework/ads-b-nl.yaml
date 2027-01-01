@@ -1,0 +1,13 @@
+schema: 1
+name: "ADS-B.NL"
+kind: link
+description:
+  en: "Netherlands-focused ADS-B tracking portal with emphasis on military and regional aviation movements."
+categories: ["Transport/Aircraft"]
+tags: ["free"]
+notes:
+  en: "Best for: European and military aircraft movement monitoring.\nTakes: Aircraft registration, military callsign, or track query.\nWho notices: Aggregates publicly broadcast ADS-B data in a read-only interface."
+contact: passive
+input:
+  types: []
+link: "https://www.ads-b.nl/index.php?pageno=9999"

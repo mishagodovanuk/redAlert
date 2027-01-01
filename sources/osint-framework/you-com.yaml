@@ -1,0 +1,13 @@
+schema: 1
+name: "You.com"
+kind: link
+description:
+  en: "AI-powered search engine and assistant that combines web search with LLM-generated responses and source citations for research tasks."
+categories: ["AI"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: AI-assisted web research, summarizing search results, multi-source research aggregation.\nTakes: Search queries or conversational prompts.\nWho notices: Queries are logged; account required for advanced features. Do not submit sensitive subject information."
+contact: active
+input:
+  types: []
+link: "https://you.com/"

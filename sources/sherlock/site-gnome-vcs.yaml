@@ -1,0 +1,24 @@
+schema: 1
+name: "GNOME VCS"
+kind: site
+description:
+  en: "Checks whether GNOME VCS has a page with this username."
+  uk: "Перевіряє, чи є на GNOME VCS сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://gitlab.gnome.org/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9_.][a-zA-Z0-9_.-]{0,253}[a-zA-Z0-9_-]$"
+requests:
+  - id: main
+    url: "https://gitlab.gnome.org/{{input.value}}"
+site:
+  page: "https://gitlab.gnome.org/{{input.value}}"
+  missing_texts: ["<title>Sign in"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

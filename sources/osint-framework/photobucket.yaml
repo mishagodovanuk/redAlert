@@ -1,0 +1,13 @@
+schema: 1
+name: "Photobucket"
+kind: link
+description:
+  en: "Long-running image hosting platform with public galleries and legacy web-hosted photo content."
+categories: ["Media and documents/Images"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Finding legacy hosted images and user gallery artifacts.\nTakes: Keyword, user, or gallery search.\nWho notices: Investigations remain on public gallery pages and search views."
+contact: passive
+input:
+  types: []
+link: "https://photobucket.com/"

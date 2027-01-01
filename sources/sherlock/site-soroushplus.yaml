@@ -1,0 +1,24 @@
+schema: 1
+name: "SoroushPlus"
+kind: site
+description:
+  en: "Checks whether SoroushPlus has a page with this username."
+  uk: "Перевіряє, чи є на SoroushPlus сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://splus.ir/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9_]+$"
+requests:
+  - id: main
+    url: "https://splus.ir/{{input.value}}"
+site:
+  page: "https://splus.ir/{{input.value}}"
+  missing_texts: [">اطلاعات مرتبط با لینک یافت نشد.</div>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

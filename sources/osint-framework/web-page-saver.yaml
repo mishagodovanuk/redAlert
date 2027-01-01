@@ -1,0 +1,13 @@
+schema: 1
+name: "Web Page Saver"
+kind: link
+description:
+  en: "Browser extension for saving complete webpages as single HTML files for offline access and evidence preservation."
+categories: ["Evidence/Web pages"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Document preservation, offline access, evidence capture.\nTakes: Webpage URL.\nWho notices: Passive local document capture; no network activity after the initial page save."
+contact: passive
+input:
+  types: []
+link: "https://www.magnetforensics.com/resources/web-page-saver/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "OSINT Analyser"
+kind: link
+description:
+  en: "Open-source OSINT data aggregation and AI analysis tool that collects information from multiple sources and uses LLMs to generate intelligence summaries."
+categories: ["AI"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Automated OSINT aggregation with AI-powered analysis and reporting.\nTakes: Target identifier (username, domain, IP, etc.).\nWho notices: Queries multiple external OSINT sources; active tool that may alert targets depending on configured modules."
+contact: active
+input:
+  types: []
+link: "https://github.com/joestanding/osint-analyser"

@@ -1,0 +1,14 @@
+schema: 1
+name: "Hunter"
+kind: link
+description:
+  en: "Email finder and verifier that discovers business email addresses from company domains, names, and social profiles with up to 98% accuracy rate."
+categories: ["Email/Search"]
+tags: ["partly paid", "can be automated"]
+website: "https://hunter.io/"
+notes:
+  en: "Best for: Business email discovery, email verification.\nTakes: Domain name, person name, or company info.\nWho notices: Queries Hunter's database of public emails; does not contact targets."
+contact: passive
+input:
+  types: [domain]
+link: "https://hunter.io/search/{{input.value}}"

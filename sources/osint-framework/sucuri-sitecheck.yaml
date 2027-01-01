@@ -1,0 +1,14 @@
+schema: 1
+name: "Sucuri SiteCheck"
+kind: link
+description:
+  en: "Free remote website scanner that checks for malware, security threats, blacklisting, and vulnerabilities. Detects outdated CMS versions, insecure configurations, and security anomalies."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+website: "https://sitecheck.sucuri.net/"
+notes:
+  en: "Best for: Website malware scanning, vulnerability detection, security assessment.\nTakes: Website URL.\nWho notices: Remotely visits the website to check source code and security; may be detectable by WAF/IDS."
+contact: active
+input:
+  types: [domain]
+link: "https://sitecheck.sucuri.net/results/{{input.value}}"

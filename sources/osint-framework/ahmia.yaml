@@ -1,0 +1,13 @@
+schema: 1
+name: "Ahmia"
+kind: link
+description:
+  en: "Well-known Tor search engine indexing onion services with clearnet accessibility for discovery workflows."
+categories: ["Dark web/Search"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Primary onion search and service discovery.\nTakes: Search keywords.\nWho notices: Query activity is mediated by Ahmia rather than direct probing of each destination."
+contact: passive
+input:
+  types: []
+link: "https://ahmia.fi/"

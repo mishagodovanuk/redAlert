@@ -1,0 +1,21 @@
+{
+ "query_status": "ok",
+ "md5_hash": "0123456789abcdef0123456789abcdef",
+ "sha256_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+ "file_type": "exe",
+ "file_size": "62118",
+ "signature": "QuayRAT",
+ "firstseen": "2026-11-02 07:10:00",
+ "lastseen": "2026-11-03 07:10:00",
+ "url_count": "1",
+ "urls": [
+  {
+   "url_id": "1",
+   "url": "http://harbourlane.example/invoice.exe",
+   "url_status": "online",
+   "filename": "invoice.exe",
+   "firstseen": "2026-11-02",
+   "lastseen": null
+  }
+ ]
+}

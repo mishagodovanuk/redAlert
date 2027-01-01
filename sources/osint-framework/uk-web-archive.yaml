@@ -1,0 +1,13 @@
+schema: 1
+name: "UK Web Archive"
+kind: link
+description:
+  en: "British Library-led archive preserving selected UK websites and related national web heritage content."
+categories: ["Archives/Web pages"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Accessing preserved UK web content and historical domain captures.\nTakes: URL, title, topic, or keyword.\nWho notices: Service availability has been unstable following cyberattack-related disruptions."
+contact: passive
+input:
+  types: [url]
+link: "https://www.webarchive.org.uk/ukwa/"

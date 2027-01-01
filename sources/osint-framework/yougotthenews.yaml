@@ -1,0 +1,8 @@
+schema: 1
+name: "YouGotTheNews"
+kind: link
+categories: ["Search engines/News"]
+contact: passive
+input:
+  types: []
+link: "https://yougotthenews.com/"

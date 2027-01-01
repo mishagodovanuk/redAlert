@@ -1,0 +1,13 @@
+schema: 1
+name: "Email to Address"
+kind: link
+description:
+  en: "Melissa.com's data quality and verification service that validates and enriches email addresses with supplementary contact information."
+categories: ["Email/Search", "People/Search"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Email validation, address enrichment.\nTakes: Email addresses, contact data.\nWho notices: Data verification service; does not perform reconnaissance."
+contact: passive
+input:
+  types: [email, phone, person, address]
+link: "https://www.melissa.com/"

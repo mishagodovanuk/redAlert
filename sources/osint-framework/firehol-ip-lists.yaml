@@ -1,0 +1,13 @@
+schema: 1
+name: "FireHOL IP Lists"
+kind: link
+description:
+  en: "Collection of firewall-friendly IP lists for blocking malicious and spam sources."
+categories: ["IP addresses/Blocklists", "Threat intelligence/Feeds"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Block malicious/spam IP sources.\nTakes: IP address or list download.\nWho notices: Passive lookup of public IP reputation lists."
+contact: passive
+input:
+  types: []
+link: "https://iplists.firehol.org/"

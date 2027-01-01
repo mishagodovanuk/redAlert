@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "description": "__MSG_description__",
+  "version": "0.1.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5gfdFcOgCBNvlftyiWFD5DrZDlKZT8o9y2LsHIJQhtcbFNM36m3unyTtGAHLTHQRjhwHNOOmCfxF6Z00S1e+NoTP2HCjY/nPykAljB45uF7V7Yrbc8ynIk897iS7tfiZwz7ob79Ba3xHqHUHx9onoubKPRT4F1WlGRDJLijhZ7qDEmXvF9Md3lSGW/nY1szW6AASPm0Y+RUnhJJTfNBugbLqG2hAVKzZPJYE5F9Lc6xw7zLmcfiLI/G2UiCPw9iPBKIsZQCanLQNFOhoxlXW497VqnJa0985pcLHTjPqSlryGRYMRrSNloT7NiZfLFgji7bqWeeAEyXNobKFSg443wIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_title__"
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "icons": {
+    "32": "icons/32.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'"
+  }
+}

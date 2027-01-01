@@ -1,0 +1,13 @@
+schema: 1
+name: "Treeverse"
+kind: link
+description:
+  en: "Thread visualization tool for exploring conversation trees on supported social platforms."
+categories: ["Social networks/Bluesky"]
+tags: ["free"]
+notes:
+  en: "Best for: Conversation structure mapping.\nTakes: Post or thread URLs.\nWho notices: Public-content visualization without direct target interaction."
+contact: passive
+input:
+  types: []
+link: "https://treeverse.app/"

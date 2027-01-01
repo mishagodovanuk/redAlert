@@ -1,0 +1,13 @@
+schema: 1
+name: "Cryptome"
+kind: link
+description:
+  en: "Long-running disclosure archive hosting leaked or hard-to-find government, intelligence, and policy documents."
+categories: ["Archives"]
+tags: ["free"]
+notes:
+  en: "Best for: Searching historical leaked documents and primary-source disclosures.\nTakes: Keyword or document browsing.\nWho notices: Read-only document access with standard web logging by host infrastructure."
+contact: passive
+input:
+  types: []
+link: "https://cryptome.org/"

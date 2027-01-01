@@ -1,0 +1,13 @@
+schema: 1
+name: "easyWhois"
+kind: link
+description:
+  en: "Free domain WHOIS lookup and DNS tools service. Now operated under the DomainHelp platform, providing domain registration information and DNS lookups."
+categories: ["Domains/Registration"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick domain WHOIS lookups and DNS checks.\nTakes: Domain name.\nWho notices: Queries public WHOIS and DNS data; does not contact the target domain."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.easywhois.com/"

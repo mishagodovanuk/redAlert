@@ -1,0 +1,13 @@
+schema: 1
+name: "Top.gg"
+kind: link
+description:
+  en: "Large Discord bot and app discovery platform with ranking, filtering, and listing data."
+categories: ["Messengers/Discord"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Discord bot ranking analysis and app discovery.\nTakes: Bot names, tags, and search filters.\nWho notices: Uses public listing data and does not require direct target interaction for standard browsing."
+contact: passive
+input:
+  types: []
+link: "https://top.gg/"

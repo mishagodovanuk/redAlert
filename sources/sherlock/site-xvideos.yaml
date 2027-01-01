@@ -1,0 +1,22 @@
+schema: 1
+name: "Xvideos"
+kind: site
+description:
+  en: "Checks whether Xvideos has a page with this username."
+  uk: "Перевіряє, чи є на Xvideos сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://xvideos.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://xvideos.com/profiles/{{input.value}}"
+site:
+  page: "https://xvideos.com/profiles/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

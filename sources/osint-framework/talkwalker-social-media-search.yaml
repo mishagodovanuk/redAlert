@@ -1,0 +1,13 @@
+schema: 1
+name: "Talkwalker Social Media Search"
+kind: link
+description:
+  en: "Enterprise social media monitoring and search platform. Tracks mentions across social networks, forums, and news sources with sentiment analysis."
+categories: ["Social networks/Search"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Enterprise-grade social media monitoring and trend analysis.\nTakes: Keywords, brands, or topics.\nWho notices: Searches aggregated social data; registration required for full features."
+contact: passive
+input:
+  types: []
+link: "https://www.talkwalker.com/social-media-analytics-search"

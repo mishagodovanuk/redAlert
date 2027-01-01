@@ -1,0 +1,13 @@
+schema: 1
+name: "ThreatPinch Lookup"
+kind: link
+description:
+  en: "Browser extension and Python tool for enriching IOCs with real-time threat intelligence."
+categories: ["Threat intelligence/Indicators"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Indicator enrichment.\nTakes: IOC or domain/IP/hash.\nWho notices: Passive lookup of public threat intel APIs."
+contact: passive
+input:
+  types: []
+link: "https://github.com/cloudtracer/ThreatPinchLookup"

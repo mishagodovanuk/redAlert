@@ -1,0 +1,14 @@
+schema: 1
+name: "LittleSis"
+kind: link
+description:
+  en: "Free database mapping relationships between powerful people and organizations, tracking political donors, lobbyists, board members, and corporate networks."
+categories: ["Companies/Registers and profiles"]
+tags: ["free", "can be automated"]
+website: "https://littlesis.org/"
+notes:
+  en: "Best for: Mapping power relationships between corporations, politicians, and elites.\nTakes: Person name, organization, or entity.\nWho notices: Queries processed through LittleSis servers; data sourced from public records."
+contact: passive
+input:
+  types: [company, person]
+link: "https://littlesis.org/search?q={{input.value}}"

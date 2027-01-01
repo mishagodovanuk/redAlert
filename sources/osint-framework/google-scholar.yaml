@@ -1,0 +1,14 @@
+schema: 1
+name: "Google Scholar"
+kind: link
+description:
+  en: "Multidisciplinary academic search engine indexing journal articles, theses, books, conference papers, and patents; includes citation counts and related work discovery."
+categories: ["Search engines/Research papers"]
+tags: ["free"]
+website: "https://scholar.google.com/"
+notes:
+  en: "Best for: Comprehensive academic literature discovery with citation tracking across all disciplines.\nTakes: Author, paper title, keyword, or institution.\nWho notices: Searches are logged by Google; results reflect Google's index with no direct contact to journals or authors."
+contact: passive
+input:
+  types: [person]
+link: "https://scholar.google.com/scholar?q={{input.value}}"

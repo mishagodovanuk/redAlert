@@ -1,0 +1,22 @@
+schema: 1
+name: "Coda"
+kind: site
+description:
+  en: "Checks whether Coda has a page with this username."
+  uk: "Перевіряє, чи є на Coda сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://coda.io/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://coda.io/@{{input.value}}"
+site:
+  page: "https://coda.io/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

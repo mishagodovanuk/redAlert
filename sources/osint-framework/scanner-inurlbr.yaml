@@ -1,0 +1,9 @@
+schema: 1
+name: "Scanner-inurlbr"
+kind: link
+categories: ["Search engines/Tools"]
+tags: ["to install"]
+contact: passive
+input:
+  types: []
+link: "https://github.com/googleinurl/SCANNER-INURLBR"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Disposable Emails Registry"
+kind: link
+description:
+  en: "Searchable registry of disposable email domains with bulk download support for threat intelligence integration."
+categories: ["Email/Verification"]
+tags: ["free"]
+notes:
+  en: "Best for: Bulk blocking and threat intelligence integration for disposable email detection.\nTakes: Domain name or bulk list download.\nWho notices: Static list download; community-sourced submissions, no external lookups required."
+contact: passive
+input:
+  types: [domain]
+link: "https://disposable-emails.github.io/"

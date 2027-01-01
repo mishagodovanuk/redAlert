@@ -1,0 +1,13 @@
+schema: 1
+name: "FamilySearch.org"
+kind: link
+description:
+  en: "Free genealogy platform operated by The Church of Jesus Christ of Latter-day Saints with billions of historical records, family trees, and digitized documents worldwide."
+categories: ["People/Search"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Free genealogy research and historical record access.\nTakes: Name, date, place, or family relationships.\nWho notices: Basic search is free without login; account needed for Family Tree features."
+contact: passive
+input:
+  types: [person]
+link: "https://familysearch.org/search/"

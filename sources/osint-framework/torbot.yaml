@@ -1,0 +1,13 @@
+schema: 1
+name: "TorBot"
+kind: link
+description:
+  en: "Python-based crawler for discovering and indexing .onion links and related metadata."
+categories: ["Dark web/Discovery"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Automated dark web crawling and onion link collection.\nTakes: Seed onion links and crawl configuration.\nWho notices: Crawling generates repeated target requests that can be detected by destination services."
+contact: active
+input:
+  types: []
+link: "https://github.com/DedSecInside/TorBot"

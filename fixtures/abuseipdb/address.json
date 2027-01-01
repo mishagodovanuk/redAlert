@@ -1,0 +1,20 @@
+{
+ "data": {
+  "ipAddress": "192.0.2.7",
+  "isPublic": true,
+  "ipVersion": 4,
+  "isWhitelisted": false,
+  "abuseConfidenceScore": 87,
+  "countryCode": "NL",
+  "usageType": "Data Center/Web Hosting/Transit",
+  "isp": "Harbour Networks",
+  "domain": "harbourlane.example",
+  "hostnames": [
+   "www.harbourlane.example"
+  ],
+  "isTor": true,
+  "totalReports": 14,
+  "numDistinctUsers": 5,
+  "lastReportedAt": "2026-12-20T20:55:14+00:00"
+ }
+}

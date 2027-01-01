@@ -1,0 +1,13 @@
+schema: 1
+name: "EyeWitness"
+kind: link
+description:
+  en: "Open-source tool for automated website screenshotting, service header collection, and default credential identification."
+categories: ["Domains/Tools"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Visual site enumeration and credential identification.\nTakes: URL lists.\nWho notices: HTTP requests visible in target server logs; screenshots leave network footprint."
+contact: passive
+input:
+  types: []
+link: "https://github.com/ChrisTruncer/EyeWitness"

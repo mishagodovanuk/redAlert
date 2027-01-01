@@ -1,0 +1,13 @@
+schema: 1
+name: "Kali Linux OS"
+kind: link
+description:
+  en: "Open-source Debian-based distribution with 600+ pre-installed security tools for penetration testing, security research, and reverse engineering."
+categories: ["Tools/Virtual machines"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Penetration testing; security research; red team operations; OSINT research.\nWho notices: Designed for active security testing; opsec depends on network configuration."
+contact: passive
+input:
+  types: []
+link: "https://www.kali.org/"

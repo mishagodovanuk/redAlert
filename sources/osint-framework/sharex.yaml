@@ -1,0 +1,13 @@
+schema: 1
+name: "ShareX"
+kind: link
+description:
+  en: "Free and open-source screenshot and screen recording tool for Windows supporting 80+ upload destinations and extensive automation workflows."
+categories: ["Evidence/Screen"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Screenshot documentation, screen recording, quick sharing.\nTakes: Screen region or full screen.\nWho notices: Open-source screen capture tool; supports local storage and optional cloud uploads."
+contact: passive
+input:
+  types: []
+link: "https://getsharex.com/"

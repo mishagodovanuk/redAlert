@@ -1,0 +1,13 @@
+schema: 1
+name: "XMRChain.net"
+kind: link
+description:
+  en: "Minimal Monero blockchain explorer with no JavaScript, cookies, or tracking; available via Tor with focus on privacy and open-source design."
+categories: ["Cryptocurrency/Monero"]
+tags: ["free"]
+notes:
+  en: "Best for: Monero transaction lookup with privacy-first design (Tor-accessible).\nTakes: Monero transaction ID, block height, or block hash.\nWho notices: No tracking or analytics; Tor-accessible for anonymous browsing. Inherent Monero privacy limits address tracing."
+contact: passive
+input:
+  types: []
+link: "https://xmrchain.net/"

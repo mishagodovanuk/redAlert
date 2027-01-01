@@ -1,0 +1,14 @@
+schema: 1
+name: "utrace"
+kind: link
+description:
+  en: "IP geolocation and reverse DNS lookup tool with network traceroute visualization."
+categories: ["IP addresses/Location"]
+tags: ["free"]
+website: "https://en.utrace.de/"
+notes:
+  en: "Best for: IP location and traceroute.\nTakes: IP or hostname.\nWho notices: Traceroute is active; geolocation is passive."
+contact: active
+input:
+  types: [ip, domain]
+link: "https://en.utrace.de/?query={{input.value}}"

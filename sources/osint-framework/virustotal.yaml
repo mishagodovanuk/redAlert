@@ -1,0 +1,14 @@
+schema: 1
+name: "VirusTotal"
+kind: link
+description:
+  en: "Multi-engine file and URL scanner that aggregates results from 70+ antivirus engines and threat feeds."
+categories: ["Malware/Online analysis"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://www.virustotal.com/"
+notes:
+  en: "Best for: Malware analysis, URL reputation, file hash lookups.\nTakes: File, file hash, URL, domain, IP address.\nWho notices: Uploaded files become visible to other VirusTotal users. Hash lookups are private."
+contact: passive
+input:
+  types: [domain, ip, file_hash]
+link: "https://www.virustotal.com/gui/search/{{input.value}}"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Verification Handbook"
+kind: link
+description:
+  en: "Reference handbook for journalists covering verification methodologies for digital investigations."
+categories: ["Fact checking"]
+tags: ["free"]
+notes:
+  en: "Best for: Learning repeatable verification workflows for UGC and breaking news.\nTakes: Verification learning needs and workflow questions.\nWho notices: Static documentation site with no investigative target interaction."
+contact: passive
+input:
+  types: []
+link: "https://verificationhandbook.com/"

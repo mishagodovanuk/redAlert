@@ -1,0 +1,13 @@
+schema: 1
+name: "Flickr Hive Mind"
+kind: link
+description:
+  en: "Advanced Flickr search and data-mining interface for tags, users, text, and date filters."
+categories: ["Media and documents/Images"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Targeted Flickr dataset discovery and batch result review.\nTakes: Tags, usernames, free text, date constraints.\nWho notices: Queries public Flickr data through a third-party interface."
+contact: passive
+input:
+  types: [username]
+link: "https://flickrhivemind.net/"

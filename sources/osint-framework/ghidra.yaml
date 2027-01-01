@@ -1,0 +1,13 @@
+schema: 1
+name: "Ghidra"
+kind: link
+description:
+  en: "Free and open-source reverse engineering framework from NSA for analyzing compiled software. Includes disassembly, decompilation, scripting, and interactive graphing for malware analysis."
+categories: ["Malware"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Reverse engineering and static malware analysis.\nTakes: Executable files (ELF, PE, Mach-O, raw binaries), multiple architectures.\nWho notices: Local desktop application; no file uploads; open-source from NSA."
+contact: passive
+input:
+  types: []
+link: "https://github.com/NationalSecurityAgency/ghidra"

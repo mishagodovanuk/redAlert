@@ -1,0 +1,23 @@
+schema: 1
+name: "Crevado"
+kind: site
+description:
+  en: "Checks whether Crevado has a page with this username."
+  uk: "Перевіряє, чи є на Crevado сторінка з цим нікнеймом."
+categories: ["Usernames/Personal pages"]
+website: "https://crevado.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[\\w@-]+?$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.crevado.com"
+site:
+  page: "https://{{input.value}}.crevado.com"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "Treinposities (Dutch trains)"
+kind: link
+description:
+  en: "OpenRailwayMap-based interface focused on the Netherlands, visualizing real-time train positions and enabling lookup of historical train movements."
+categories: ["Transport/Trains"]
+tags: ["free"]
+notes:
+  en: "Best for: Real-time and historical Dutch train tracking.\nTakes: Train series number, rolling stock number, or map interaction.\nWho notices: Public-facing interface aggregating open and crowd-sourced rail data; no interaction with targets required."
+contact: passive
+input:
+  types: []
+link: "https://treinposities.nl/"

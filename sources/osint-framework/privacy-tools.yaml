@@ -1,0 +1,13 @@
+schema: 1
+name: "Privacy Tools"
+kind: link
+description:
+  en: "Privacy-focused tool recommendation site covering encrypted messaging, VPNs, browsers, operating systems, and email providers; now largely redirects to Privacy Guides."
+categories: ["Privacy/Removing your data"]
+tags: ["free"]
+notes:
+  en: "Best for: Privacy tool discovery, OPSEC toolkit building.\nWho notices: Reference site only. Note: privacytools.io has gone through ownership changes; privacyguides.org is the community-maintained successor."
+contact: passive
+input:
+  types: []
+link: "https://www.privacytools.io/"

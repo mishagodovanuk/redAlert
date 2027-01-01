@@ -1,0 +1,14 @@
+name:
+  en: Registered together on the same name servers
+  uk: Зареєстровані разом на тих самих серверах імен
+description:
+  en: Domains of one campaign are often bought on the same day at the same company. Large companies sell many names a day, so this alone says little.
+  uk: Домени однієї кампанії часто купують в один день в однієї компанії. Великі компанії продають багато імен щодня, тож сама собою ця ознака слабка.
+types: [domain]
+common:
+  types: [domain]
+  relations: [name_server]
+at_least: 2
+dates:
+  first: { thing: registered }
+  days: 2

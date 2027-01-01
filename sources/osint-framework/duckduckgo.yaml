@@ -1,0 +1,14 @@
+schema: 1
+name: "DuckDuckGo"
+kind: link
+description:
+  en: "Privacy-focused search engine that doesn't track users or store personal data. Processes ~3 billion queries monthly with enhanced privacy protections and tracker blocking."
+categories: ["Search engines/General"]
+tags: ["partly paid"]
+website: "https://duckduckgo.com/"
+notes:
+  en: "Best for: Privacy-preserving searches, tracking-free OSINT research, European results.\nTakes: Keywords, basic search operators (site:, intitle:, filetype:), natural language.\nWho notices: Passive OSINT with enhanced privacy; proxies results to prevent tracking by destination sites; no user profiling."
+contact: passive
+input:
+  types: [domain, ip, url, email, username, person, company, address, phone]
+link: "https://duckduckgo.com/?q={{input.value}}"

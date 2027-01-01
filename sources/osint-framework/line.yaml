@@ -1,0 +1,13 @@
+schema: 1
+name: "LINE"
+kind: link
+description:
+  en: "Messaging app with 200M+ users, dominant in Asia. User search and public profile visibility."
+categories: ["Mobile/Apps"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Asian market user discovery, profile analysis, account verification.\nTakes: User IDs, phone numbers, LINE accounts.\nWho notices: Public profile search available; varies by region and privacy settings."
+contact: passive
+input:
+  types: []
+link: "https://line.me/"

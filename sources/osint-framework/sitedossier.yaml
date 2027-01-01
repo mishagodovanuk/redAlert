@@ -1,0 +1,14 @@
+schema: 1
+name: "Sitedossier"
+kind: link
+description:
+  en: "Domain dossier aggregator with WHOIS, DNS, and linked infrastructure context."
+categories: ["Domains/Analytics"]
+tags: ["free"]
+website: "https://www.sitedossier.com/"
+notes:
+  en: "Best for: Quick domain intelligence aggregation.\nTakes: Domain or IP.\nWho notices: Aggregates public records and indexed data with limited operator exposure."
+contact: passive
+input:
+  types: [domain]
+link: "http://www.sitedossier.com/site/{{input.value}}"

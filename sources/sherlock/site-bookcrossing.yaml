@@ -1,0 +1,22 @@
+schema: 1
+name: "Bookcrossing"
+kind: site
+description:
+  en: "Checks whether Bookcrossing has a page with this username."
+  uk: "Перевіряє, чи є на Bookcrossing сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://www.bookcrossing.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.bookcrossing.com/mybookshelf/{{input.value}}/"
+site:
+  page: "https://www.bookcrossing.com/mybookshelf/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

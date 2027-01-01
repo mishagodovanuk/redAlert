@@ -1,0 +1,22 @@
+schema: 1
+name: "LinuxFR.org"
+kind: site
+description:
+  en: "Checks whether LinuxFR.org has a page with this username."
+  uk: "Перевіряє, чи є на LinuxFR.org сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://linuxfr.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://linuxfr.org/users/{{input.value}}"
+site:
+  page: "https://linuxfr.org/users/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

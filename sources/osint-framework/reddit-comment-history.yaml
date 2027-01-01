@@ -1,0 +1,13 @@
+schema: 1
+name: "Reddit Comment History"
+kind: link
+description:
+  en: "Visualization utility for reviewing Reddit account comment history and timing patterns."
+categories: ["Social networks/Reddit"]
+tags: ["free"]
+notes:
+  en: "Best for: Comment activity timeline analysis.\nTakes: Reddit username.\nWho notices: Analyzes publicly accessible Reddit comment data."
+contact: passive
+input:
+  types: [username]
+link: "https://roadtolarissa.com/javascript/reddit-comment-visualizer/"

@@ -1,0 +1,23 @@
+schema: 1
+name: "Motherless"
+kind: site
+description:
+  en: "Checks whether Motherless has a page with this username."
+  uk: "Перевіряє, чи є на Motherless сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://motherless.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://motherless.com/m/{{input.value}}"
+site:
+  page: "https://motherless.com/m/{{input.value}}"
+  missing_texts: ["no longer a member"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

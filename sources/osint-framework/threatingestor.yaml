@@ -1,0 +1,13 @@
+schema: 1
+name: "ThreatIngestor"
+kind: link
+description:
+  en: "Modular IOC ingestion platform for automated threat indicator extraction from multiple sources."
+categories: ["Threat intelligence/Indicators"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Automated IOC collection and enrichment.\nTakes: Multiple threat feeds and RSS sources.\nWho notices: Passive aggregation of public threat feeds."
+contact: passive
+input:
+  types: []
+link: "https://github.com/InQuest/ThreatIngestor"

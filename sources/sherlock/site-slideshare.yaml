@@ -1,0 +1,23 @@
+schema: 1
+name: "SlideShare"
+kind: site
+description:
+  en: "Checks whether SlideShare has a page with this username."
+  uk: "Перевіряє, чи є на SlideShare сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://slideshare.net/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://slideshare.net/{{input.value}}"
+site:
+  page: "https://slideshare.net/{{input.value}}"
+  missing_texts: ["<title data-next-head=\"\">Page no longer exists</title>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

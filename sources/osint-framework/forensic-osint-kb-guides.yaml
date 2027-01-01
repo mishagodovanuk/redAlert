@@ -1,0 +1,13 @@
+schema: 1
+name: "Forensic OSINT KB Guides"
+kind: link
+description:
+  en: "Knowledge base of digital forensics guides for evidence capture and court-admissible documentation, including web capture and metadata analysis."
+categories: ["Training"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Digital evidence preservation, chain-of-custody documentation, court-ready OSINT reporting.\nTakes: Target URLs or digital media requiring forensic capture.\nWho notices: Evidence collection focus; requires proper methodology for investigative and legal contexts."
+contact: passive
+input:
+  types: []
+link: "https://www.forensicosint.com/osint-guide"

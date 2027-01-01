@@ -1,0 +1,13 @@
+schema: 1
+name: "HLR Lookup Portal"
+kind: link
+description:
+  en: "HLR lookup service for telecom reachability, network, and carrier status checks."
+categories: ["Phone numbers"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Mobile carrier/HLR validation and route intelligence.\nTakes: Mobile number (E.164).\nWho notices: Telecom lookup transactions are provider-recorded and typically require business credentials."
+contact: active
+input:
+  types: [phone]
+link: "https://www.hlr-lookups.com/en/start"

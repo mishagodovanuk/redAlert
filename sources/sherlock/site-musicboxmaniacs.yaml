@@ -1,0 +1,22 @@
+schema: 1
+name: "MusicboxManiacs"
+kind: site
+description:
+  en: "Checks whether MusicboxManiacs has a page with this username."
+  uk: "Перевіряє, чи є на MusicboxManiacs сторінка з цим нікнеймом."
+categories: ["Usernames/Music and sound"]
+website: "https://musicboxmaniacs.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://musicboxmaniacs.com/people/{{input.value}}/"
+site:
+  page: "https://musicboxmaniacs.com/people/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

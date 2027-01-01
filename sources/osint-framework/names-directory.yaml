@@ -1,0 +1,13 @@
+schema: 1
+name: "Names Directory"
+kind: link
+description:
+  en: "Searchable database of 1B+ name combinations collected from public sources. Allows bidirectional lookup to find first names by surname or surnames by first name."
+categories: ["Usernames/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding name combinations and frequency data for a given first or last name.\nTakes: First name or surname.\nWho notices: Queries a static public database; no contact with any target individual."
+contact: passive
+input:
+  types: [person]
+link: "https://namesdir.com/"

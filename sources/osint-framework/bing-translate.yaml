@@ -1,0 +1,13 @@
+schema: 1
+name: "Bing Translate"
+kind: link
+description:
+  en: "Microsoft's neural translation service for text and web content across 100+ languages."
+categories: ["Translation/Text"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Quick translation of text and webpages.\nTakes: Text or website URL.\nWho notices: Submitted text is processed on Microsoft servers."
+contact: active
+input:
+  types: [url]
+link: "https://translator.bing.com/"

@@ -1,0 +1,22 @@
+schema: 1
+name: "Modrinth"
+kind: site
+description:
+  en: "Checks whether Modrinth has a page with this username."
+  uk: "Перевіряє, чи є на Modrinth сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://modrinth.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api.modrinth.com/v2/user/{{input.value}}"
+site:
+  page: "https://modrinth.com/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "Yik Yak"
+kind: link
+description:
+  en: "Anonymous location-based social network. Public posts visible by location, useful for community sentiment and event tracking."
+categories: ["Mobile/Apps"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: Location-based event monitoring, community sentiment analysis, anonymity assessment.\nTakes: Location coordinates, proximity radius.\nWho notices: Designed for anonymity; minimal PII exposure, but location data and timing can reveal patterns."
+contact: passive
+input:
+  types: []
+link: "https://www.yikyak.com/"

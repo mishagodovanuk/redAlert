@@ -1,0 +1,13 @@
+schema: 1
+name: "Whitepages Reverse Phone"
+kind: link
+description:
+  en: "Reverse phone lookup product from Whitepages for US-focused identity and contact attribution."
+categories: ["Phone numbers"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: US reverse-phone attribution and address correlation.\nTakes: Phone number (primarily US).\nWho notices: Lookup occurs through a commercial data broker interface without direct target contact."
+contact: passive
+input:
+  types: [phone]
+link: "https://www.whitepages.com/reverse-phone"

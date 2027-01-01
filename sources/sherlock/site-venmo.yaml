@@ -1,0 +1,23 @@
+schema: 1
+name: "Venmo"
+kind: site
+description:
+  en: "Checks whether Venmo has a page with this username."
+  uk: "Перевіряє, чи є на Venmo сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://venmo.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://account.venmo.com/u/{{input.value}}"
+site:
+  page: "https://account.venmo.com/u/{{input.value}}"
+  missing_texts: ["Venmo | Page Not Found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

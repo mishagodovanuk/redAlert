@@ -1,0 +1,23 @@
+schema: 1
+name: "Inkbunny"
+kind: site
+description:
+  en: "Checks whether Inkbunny has a page with this username."
+  uk: "Перевіряє, чи є на Inkbunny сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://inkbunny.net/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://inkbunny.net/{{input.value}}"
+site:
+  page: "https://inkbunny.net/{{input.value}}"
+  missing_texts: ["User not found.", "404 Not Found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

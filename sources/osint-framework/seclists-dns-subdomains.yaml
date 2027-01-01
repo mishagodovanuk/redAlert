@@ -1,0 +1,13 @@
+schema: 1
+name: "SecLists DNS Subdomains"
+kind: link
+description:
+  en: "Community-maintained DNS wordlist collection used to power subdomain brute-force workflows."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Supplying high-quality DNS wordlists for enumeration tools.\nTakes: Domain and chosen wordlist file used in external tooling.\nWho notices: Repository itself is passive; OPSEC impact depends on how the lists are used."
+contact: passive
+input:
+  types: []
+link: "https://github.com/danielmiessler/SecLists/tree/master/Discovery/DNS"

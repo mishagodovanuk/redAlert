@@ -1,0 +1,13 @@
+schema: 1
+name: "ClearWebStats.com"
+kind: link
+description:
+  en: "Public site-statistics index showing traffic and rank snapshots for domains."
+categories: ["Domains/Analytics"]
+tags: ["free"]
+notes:
+  en: "Best for: Lightweight web popularity lookups.\nTakes: Domain.\nWho notices: Uses provider-collected analytics rather than direct target scanning."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.clearwebstats.com/"

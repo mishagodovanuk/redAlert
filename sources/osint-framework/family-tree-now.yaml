@@ -1,0 +1,13 @@
+schema: 1
+name: "Family Tree Now"
+kind: link
+description:
+  en: "People-search aggregator that can pivot from phone numbers to identity and relationship records."
+categories: ["Phone numbers"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Phone-to-person and household/relative pivoting.\nTakes: Phone number.\nWho notices: Search is platform-mediated and generally does not involve direct interaction with targets."
+contact: passive
+input:
+  types: [phone, person]
+link: "https://www.familytreenow.com/"

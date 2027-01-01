@@ -1,0 +1,13 @@
+schema: 1
+name: "Napalm FTP"
+kind: link
+description:
+  en: "FTP indexer and search engine with over 329 million files indexed across 1,200+ FTP servers; supports advanced filtering by file type, size, and server location."
+categories: ["Search engines/Files"]
+tags: ["free"]
+notes:
+  en: "Best for: Large-scale FTP file discovery across hundreds of indexed public servers.\nTakes: Filename, file type, or keyword.\nWho notices: Searches Napalm FTP's index; no direct connection to target FTP servers during search."
+contact: passive
+input:
+  types: []
+link: "https://www.searchftps.net/"

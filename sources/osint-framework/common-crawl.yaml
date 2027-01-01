@@ -1,0 +1,13 @@
+schema: 1
+name: "Common Crawl"
+kind: link
+description:
+  en: "Open repository of large-scale web crawl data published as monthly WARC datasets."
+categories: ["Archives/Web pages"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Large-scale historical web content mining and corpus analysis.\nTakes: CC index query, URL, domain, or WARC request.\nWho notices: Reads published crawl datasets and indexes; no direct interaction with target systems."
+contact: passive
+input:
+  types: [domain, url]
+link: "https://commoncrawl.org/"

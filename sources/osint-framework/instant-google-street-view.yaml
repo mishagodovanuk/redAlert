@@ -1,0 +1,13 @@
+schema: 1
+name: "Instant Google Street View"
+kind: link
+description:
+  en: "Fast launcher for jumping directly into Google Street View at precise locations."
+categories: ["Maps"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Quick street-level reconnaissance from an address or coordinate.\nTakes: Address, place, or coordinates.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [address, location]
+link: "https://www.instantstreetview.com/"

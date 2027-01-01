@@ -1,0 +1,8 @@
+schema: 1
+name: "EarthCam"
+kind: link
+categories: ["Media and documents/Webcams"]
+contact: passive
+input:
+  types: []
+link: "https://www.earthcam.com/"

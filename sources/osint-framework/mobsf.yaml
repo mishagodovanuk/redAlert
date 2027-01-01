@@ -1,0 +1,13 @@
+schema: 1
+name: "MobSF"
+kind: link
+description:
+  en: "Open-source mobile security framework for static and dynamic analysis. Comprehensive vulnerability scanning and artifact extraction."
+categories: ["Mobile/App analysis"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Comprehensive mobile app security analysis, vulnerability assessment, artifact extraction, compliance testing.\nTakes: APK files, IPA files, source code.\nWho notices: Can be deployed locally or on private infrastructure for analysis."
+contact: passive
+input:
+  types: []
+link: "https://github.com/MobSF/Mobile-Security-Framework-MobSF"

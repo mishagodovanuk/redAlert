@@ -1,0 +1,29 @@
+{
+  "name": "osint-graph",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "oxlint --deny-warnings packages tools addon",
+    "test": "pnpm -r run test",
+    "build": "pnpm --filter @osint/ui build",
+    "check:rules": "node tools/check-rules.mjs && node tools/notices.mjs --check",
+    "check:desktop": "node tools/check-desktop.mjs",
+    "check:addon": "node tools/check-addon.mjs",
+    "check:live": "node tools/check-live.mjs",
+    "check:scripts": "node tools/check-scripts.mjs",
+    "release": "node tools/release.mjs",
+    "fuzz": "node tools/fuzz.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "ajv": "8.21.0",
+    "oxlint": "^1.99.0",
+    "topojson-client": "3.1.0",
+    "topojson-server": "3.0.1",
+    "topojson-simplify": "3.0.3"
+  }
+}

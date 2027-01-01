@@ -1,0 +1,19 @@
+{
+ "data": {
+  "networkAddress": "192.0.2.0",
+  "netmask": "255.255.255.0",
+  "minAddress": "192.0.2.0",
+  "maxAddress": "192.0.2.255",
+  "numPossibleHosts": 256,
+  "addressSpaceDesc": "Example",
+  "reportedAddress": [
+   {
+    "ipAddress": "192.0.2.7",
+    "numReports": 14,
+    "mostRecentReport": "2026-12-20T20:55:14+00:00",
+    "abuseConfidenceScore": 87,
+    "countryCode": "NL"
+   }
+  ]
+ }
+}

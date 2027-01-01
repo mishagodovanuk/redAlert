@@ -1,0 +1,23 @@
+schema: 1
+name: "Blogger"
+kind: site
+description:
+  en: "Checks whether Blogger has a page with this username."
+  uk: "Перевіряє, чи є на Blogger сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://www.blogger.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z][a-zA-Z0-9_-]*$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.blogspot.com"
+site:
+  page: "https://{{input.value}}.blogspot.com"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

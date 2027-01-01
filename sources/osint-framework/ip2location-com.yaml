@@ -1,0 +1,13 @@
+schema: 1
+name: "IP2Location.com"
+kind: link
+description:
+  en: "Commercial IP geolocation service with free demo and database. Provides location, proxy detection, and network data."
+categories: ["IP addresses/Location"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Accurate geolocation with proxy detection.\nTakes: IP address.\nWho notices: Passive database lookup; free tier limited."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.ip2location.com/demo"

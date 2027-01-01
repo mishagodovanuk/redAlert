@@ -1,0 +1,13 @@
+schema: 1
+name: "DocMind AI"
+kind: link
+description:
+  en: "Open-source local LLM-powered document analysis tool for querying and summarizing documents using locally running language models via LangChain."
+categories: ["AI"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Private document analysis, querying sensitive documents without cloud exposure.\nTakes: PDF and text document files.\nWho notices: Runs entirely locally; no data is sent to external servers, making it suitable for sensitive document analysis."
+contact: passive
+input:
+  types: []
+link: "https://github.com/BjornMelin/docmind-ai-llm"

@@ -1,0 +1,13 @@
+schema: 1
+name: "JoeSandbox Document Analyzer"
+kind: link
+description:
+  en: "Hosted automated malware analysis service that performs dynamic and static analysis of files including Office documents, PDFs, and executables with comprehensive behavioral reporting."
+categories: ["Malware/Online analysis"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Comprehensive malware analysis with behavioral insights and threat scoring.\nTakes: Executable files, documents, PDFs, URLs, APKs (Max 30MB free tier).\nWho notices: File uploads are processed on external sandbox; free tier limited to 30 submissions/month."
+contact: active
+input:
+  types: [url]
+link: "https://www.joesandbox.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "ThatsThem"
+kind: link
+description:
+  en: "Free people search engine with 2.2 billion indexed names. Provides reverse phone, email, address, and IP lookups alongside standard name searches."
+categories: ["People/Search"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Quick free people lookups by name, address, phone, email, or IP.\nTakes: Name, address, phone number, email, or IP address.\nWho notices: Free tier has daily lookup limits; no account required for basic searches."
+contact: passive
+input:
+  types: [ip, email, phone, person, address]
+link: "https://thatsthem.com/name-address-search"

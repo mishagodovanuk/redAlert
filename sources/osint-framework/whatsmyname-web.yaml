@@ -1,0 +1,13 @@
+schema: 1
+name: "WhatsMyName Web"
+kind: link
+description:
+  en: "Free web-based OSINT username enumeration tool that searches for a specified username across 1500+ websites and platforms simultaneously, returning direct links to matching profiles."
+categories: ["Usernames/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick web-based username enumeration across social media, forums, gaming platforms, and professional networks.\nTakes: Username.\nWho notices: Makes HTTP requests to each target site to check for username existence, however it does it from WhatsMyName infrastructure."
+contact: active
+input:
+  types: [username]
+link: "https://whatsmyname.app/"

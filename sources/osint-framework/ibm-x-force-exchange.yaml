@@ -1,0 +1,14 @@
+schema: 1
+name: "IBM X-Force Exchange"
+kind: link
+description:
+  en: "Collaborative threat intelligence platform with malware, vulnerability, and campaign data."
+categories: ["Threat intelligence/Feeds"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://exchange.xforce.ibmcloud.com/"
+notes:
+  en: "Best for: Malware and threat intelligence.\nTakes: IOC, domain, or malware sample.\nWho notices: Passive querying of threat database."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://exchange.xforce.ibmcloud.com/search/{{input.value}}"

@@ -1,0 +1,33 @@
+schema: 1
+name: DNS
+kind: dns
+description:
+  en: Asks the name server of your computer for the records of a domain, or for the name of an IP address.
+  uk: Запитує в сервера імен вашого комп’ютера записи домену або ім’я IP-адреси.
+icon: globe
+categories: [Domains]
+tags: [no key]
+docs: https://www.rfc-editor.org/rfc/rfc1035
+notes:
+  en: The owner of the domain can see that somebody asked, but usually not who.
+  uk: Власник домену може побачити, що хтось робив запит, але зазвичай не бачить, хто саме.
+contact: passive
+input:
+  types: [domain, ip]
+dns:
+  records: [A, AAAA, MX, NS, TXT, CNAME, SOA, CAA, PTR]
+mapping:
+  - { each: "$[?@.type=='A' || @.type=='AAAA']", value: $.value, type: ip, relation: resolves_to, confidence: confirmed }
+  - { each: "$[?@.type=='CNAME']", value: $.value, change: [trim_dot], type: domain, relation: alias_of, confidence: confirmed }
+  - { each: "$[?@.type=='MX']", value: $.value, change: [trim_dot], type: domain, relation: mail_handled_by, confidence: confirmed }
+  - { each: "$[?@.type=='NS']", value: $.value, change: [trim_dot], type: domain, relation: name_server, confidence: confirmed }
+  # PTR records can claim any name, so this isn't confirmed.
+  - { each: "$[?@.type=='PTR']", value: $.value, change: [trim_dot], type: domain, relation: host_name, confidence: likely }
+  - { each: "$[?@.type=='TXT']", value: $.value, property: txt, confidence: confirmed }
+  - { each: "$[?@.type=='SOA']", value: $.value, property: soa, confidence: confirmed }
+  - { each: "$[?@.type=='CAA']", value: $.value, property: caa, confidence: confirmed }
+limits:
+  per_second: 20
+  retries: 2
+  timeout_seconds: 15
+  keep_hours: 1

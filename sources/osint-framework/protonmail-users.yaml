@@ -1,0 +1,14 @@
+schema: 1
+name: "ProtonMail users"
+kind: link
+description:
+  en: "Queries ProtonMail's HKP-compatible PGP key server to look up the public key for a ProtonMail username. A successful response confirms the account exists."
+categories: ["Usernames/Single sites"]
+tags: ["free", "can be automated"]
+website: "https://api.protonmail.ch/"
+notes:
+  en: "Best for: Confirming whether a ProtonMail username exists and retrieving its PGP public key.\nTakes: ProtonMail username (appended with @protonmail.com).\nWho notices: Unauthenticated API query to ProtonMail's public key server. Target user is not notified. Enables user enumeration."
+contact: passive
+input:
+  types: [username]
+link: "https://api.protonmail.ch/pks/lookup?op=index&search={{input.value}}%40protonmail.com"

@@ -1,0 +1,13 @@
+schema: 1
+name: "World Aeronautical Database"
+kind: link
+description:
+  en: "Reference database for airport, airline, and aircraft metadata to support aviation intelligence lookups."
+categories: ["Transport/Aircraft"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Aviation reference checks for airports, airlines, and aircraft.\nTakes: Airport code, airline, aircraft type, or route context.\nWho notices: Public aviation reference retrieval with no target interaction."
+contact: passive
+input:
+  types: []
+link: "https://worldaerodata.com/"

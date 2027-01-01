@@ -1,0 +1,8 @@
+schema: 1
+name: "Leaked Cables"
+kind: link
+categories: ["Media and documents/Documents"]
+contact: passive
+input:
+  types: []
+link: "https://search.wikileaks.org/plusd/"

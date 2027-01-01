@@ -1,0 +1,24 @@
+schema: 1
+name: "Code Snippet Wiki"
+kind: site
+description:
+  en: "Checks whether Code Snippet Wiki has a page with this username."
+  uk: "Перевіряє, чи є на Code Snippet Wiki сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://codesnippets.fandom.com"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[^\\s_#<>\\[\\]|{}/@:%&?=+]([^#<>\\[\\]|{}/@:%&?=+]{0,83}[^\\s_#<>\\[\\]|{}/@:%&?=+])?$"
+requests:
+  - id: main
+    url: "https://codesnippets.fandom.com/api.php?action=query&list=users&format=json&ususers={{input.value}}"
+site:
+  page: "https://codesnippets.fandom.com/wiki/User:{{input.value}}"
+  missing_texts: ["\"missing\":\"\"", "\"invalid\":\"\""]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

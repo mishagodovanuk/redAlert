@@ -1,0 +1,13 @@
+schema: 1
+name: "World Legal Information Institute"
+kind: link
+description:
+  en: "International legal database aggregating laws, regulations, and court decisions from 140+ countries. Free access to legal documents."
+categories: ["Public records/Courts"]
+tags: ["free"]
+notes:
+  en: "Best for: International legal research.\nTakes: Jurisdiction, case name, statute.\nWho notices: Academic/government source."
+contact: passive
+input:
+  types: []
+link: "https://worldlii.org"

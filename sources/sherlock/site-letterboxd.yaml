@@ -1,0 +1,23 @@
+schema: 1
+name: "Letterboxd"
+kind: site
+description:
+  en: "Checks whether Letterboxd has a page with this username."
+  uk: "Перевіряє, чи є на Letterboxd сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://letterboxd.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://letterboxd.com/{{input.value}}"
+site:
+  page: "https://letterboxd.com/{{input.value}}"
+  missing_texts: ["Sorry, we can’t find the page you’ve requested."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

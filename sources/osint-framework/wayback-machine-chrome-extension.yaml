@@ -1,0 +1,13 @@
+schema: 1
+name: "Wayback Machine Chrome Extension"
+kind: link
+description:
+  en: "Browser extension that detects missing pages and loads historical versions from the Wayback Machine."
+categories: ["Archives/Web pages"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Fast archive lookups while browsing dead or changed pages.\nTakes: Current tab URL or missing page request.\nWho notices: Extension requests archive data through Internet Archive endpoints and may log usage telemetry."
+contact: passive
+input:
+  types: []
+link: "https://chrome.google.com/webstore/detail/wayback-machine/fpnmgdkabkmnadcjpehmlllkndpkmiak"

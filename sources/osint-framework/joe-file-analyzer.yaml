@@ -1,0 +1,13 @@
+schema: 1
+name: "Joe File Analyzer"
+kind: link
+description:
+  en: "Part of Joe Sandbox suite; performs hybrid code analysis of PE files on Windows with detailed behavioral and system interaction reporting."
+categories: ["Malware/Online analysis"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: PE file malware analysis with system interaction tracking.\nTakes: PE executable files (.exe, .dll, etc.).\nWho notices: File uploads to Joe Sandbox infrastructure; free tier has submission limits."
+contact: active
+input:
+  types: []
+link: "https://www.file-analyzer.net/"

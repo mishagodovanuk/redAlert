@@ -1,0 +1,8 @@
+schema: 1
+name: "wayparam"
+kind: link
+categories: ["Search engines/Tools"]
+contact: passive
+input:
+  types: []
+link: "https://github.com/aleff-github/wayparam"

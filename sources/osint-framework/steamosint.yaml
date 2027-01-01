@@ -1,0 +1,13 @@
+schema: 1
+name: "SteamOSINT"
+kind: link
+description:
+  en: "Python tool for OSINT on Steam user profiles. Collects public profile data including games owned, achievements, playtime, and trade history."
+categories: ["Social networks/Games"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Steam account investigation and user profile analysis.\nTakes: Steam username or profile URL.\nWho notices: Queries Steam's public API and web interface; requests are visible in Steam community logs."
+contact: active
+input:
+  types: []
+link: "https://github.com/Frontline-Femmes/Steam-OSINT"

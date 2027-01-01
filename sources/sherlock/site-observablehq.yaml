@@ -1,0 +1,22 @@
+schema: 1
+name: "ObservableHQ"
+kind: site
+description:
+  en: "Checks whether ObservableHQ has a page with this username."
+  uk: "Перевіряє, чи є на ObservableHQ сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://observablehq.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api.observablehq.com/user/@{{input.value}}"
+site:
+  page: "https://observablehq.com/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

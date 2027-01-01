@@ -1,0 +1,13 @@
+schema: 1
+name: "Mr.Looquer IOC Feed - 1st Dual Stack Threat Feed"
+kind: link
+description:
+  en: "Threat intelligence feed providing IOC data with IPv4/IPv6 dual stack support."
+categories: ["Threat intelligence/Feeds"]
+tags: ["free"]
+notes:
+  en: "Best for: IOC threat feed access.\nTakes: Feed subscription.\nWho notices: Passive threat feed consumption."
+contact: passive
+input:
+  types: []
+link: "https://iocfeed.mrlooquer.com/"

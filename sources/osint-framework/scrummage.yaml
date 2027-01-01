@@ -1,0 +1,13 @@
+schema: 1
+name: "Scrummage"
+kind: link
+description:
+  en: "Python/Flask OSINT aggregator centralizing search plugins for blockchain, domains, breaches, darkweb, threat intelligence, IP geolocation, and social media."
+categories: ["Tools/Automation"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: Multi-source OSINT aggregation via unified web interface.\nTakes: Search queries across plugin-specific data types.\nWho notices: Depends on underlying search plugins; includes passive and active queries."
+contact: active
+input:
+  types: []
+link: "https://github.com/matamorphosis/Scrummage"

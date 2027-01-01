@@ -1,0 +1,13 @@
+schema: 1
+name: "AWSBucketDump"
+kind: link
+description:
+  en: "Python tool that enumerates AWS S3 buckets and optionally downloads accessible objects using keyword and pattern-based discovery."
+categories: ["Cloud/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Targeted S3 bucket discovery and object collection.\nTakes: AWS account naming patterns, keywords, and optional wordlists.\nWho notices: Actively sends requests to S3 endpoints and can download objects."
+contact: active
+input:
+  types: []
+link: "https://github.com/jordanpotti/AWSBucketDump"

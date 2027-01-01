@@ -1,0 +1,13 @@
+schema: 1
+name: "IP2WHOIS"
+kind: link
+description:
+  en: "Free WHOIS lookup service for domain names and IP addresses, providing registration details, registrant information, location data, and API access."
+categories: ["Domains/Registration"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Domain and IP WHOIS lookups, registrant research.\nTakes: Domain name or IP address.\nWho notices: Queries public WHOIS databases; does not contact the target."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://www.ip2whois.com"

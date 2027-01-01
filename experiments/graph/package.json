@@ -1,0 +1,1 @@
+{"name":"graph-experiment","private":true,"type":"module","scripts":{"build":"esbuild main.js --bundle --minify --format=esm --outfile=dist/bundle.js","test":"node run.mjs"},"dependencies":{"@sigma/node-image":"^4.0.3","esbuild":"0.28.2","graphology":"0.26.0","graphology-layout-forceatlas2":"0.10.1","graphology-types":"0.24.8","sigma":"^4.1.4"}}

@@ -1,0 +1,13 @@
+schema: 1
+name: "The Inmate Locator"
+kind: link
+description:
+  en: "Federal Bureau of Prisons official inmate search tool. Covers federal inmates incarcerated from 1982 to present with daily updates."
+categories: ["Public records/Courts", "Public records/Births and deaths"]
+tags: ["free"]
+notes:
+  en: "Best for: Federal inmate location.\nTakes: Name or BOP register number.\nWho notices: Official federal database."
+contact: passive
+input:
+  types: [person]
+link: "https://www.bop.gov/inmateloc/"

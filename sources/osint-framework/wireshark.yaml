@@ -1,0 +1,13 @@
+schema: 1
+name: "Wireshark"
+kind: link
+description:
+  en: "Open-source network packet analyzer for deep packet inspection and network troubleshooting."
+categories: ["IP addresses/Traffic analysis"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Network packet analysis and protocol debugging.\nTakes: Network traffic capture file.\nWho notices: Tool-dependent; passive capture or active sniffing possible."
+contact: passive
+input:
+  types: []
+link: "https://www.wireshark.org/download.html"

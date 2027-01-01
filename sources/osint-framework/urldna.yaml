@@ -1,0 +1,13 @@
+schema: 1
+name: "urlDNA"
+kind: link
+description:
+  en: "URL intelligence service for investigating domains, redirects, and related reputation indicators."
+categories: ["Domains/Discovery"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Quick URL/domain triage and intelligence pivoting.\nTakes: URL or domain.\nWho notices: Uses service-side analysis and historical datasets instead of direct local probing."
+contact: passive
+input:
+  types: [domain, url]
+link: "https://urldna.io"

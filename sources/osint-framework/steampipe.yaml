@@ -1,0 +1,13 @@
+schema: 1
+name: "Steampipe"
+kind: link
+description:
+  en: "SQL interface over cloud APIs and services, enabling ad hoc querying of AWS, Azure, GCP, and many other data sources."
+categories: ["Cloud/Configuration"]
+tags: ["to install", "partly paid", "can be automated"]
+notes:
+  en: "Best for: SQL-driven cloud inventory and security query workflows.\nTakes: SQL queries and plugin connections to cloud/provider APIs.\nWho notices: Executes API-backed queries against connected cloud accounts."
+contact: active
+input:
+  types: []
+link: "https://github.com/turbot/steampipe"

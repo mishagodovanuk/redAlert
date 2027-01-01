@@ -1,0 +1,14 @@
+schema: 1
+name: "OpenStreetMap"
+kind: link
+description:
+  en: "Open-source global map edited by the community and widely reused in OSINT workflows."
+categories: ["Maps"]
+tags: ["free", "can be automated"]
+website: "https://www.openstreetmap.org/"
+notes:
+  en: "Best for: Open basemap and geospatial reference without vendor lock-in.\nTakes: Location query or coordinates.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [address, location]
+link: "https://www.openstreetmap.org/search?query={{input.value}}"

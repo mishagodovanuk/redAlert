@@ -1,0 +1,13 @@
+schema: 1
+name: "TCP/IP Utils - Domain Neighbors"
+kind: link
+description:
+  en: "Find all domains on the same IP and subdomain information via reverse IP lookups."
+categories: ["IP addresses/Neighbours"]
+tags: ["free"]
+notes:
+  en: "Best for: Identify related domains on same IP.\nTakes: Domain or IP.\nWho notices: Passive DNS and IP lookup data."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://dnslytics.com/"

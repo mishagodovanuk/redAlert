@@ -1,0 +1,14 @@
+schema: 1
+name: "OpenSanctions"
+kind: link
+description:
+  en: "Aggregated database of sanctioned entities, politically exposed persons, and persons of criminal interest from 329 global data sources."
+categories: ["Companies/Sanctions", "Threat intelligence/Extremism"]
+tags: ["partly paid", "can be automated"]
+website: "https://www.opensanctions.org/"
+notes:
+  en: "Best for: Bulk sanctions and PEP screening across consolidated global watchlists.\nTakes: Person or entity name.\nWho notices: Passive lookups against a public database; API usage requires an account and is logged."
+contact: passive
+input:
+  types: [company, person]
+link: "https://www.opensanctions.org/search/?q={{input.value}}"

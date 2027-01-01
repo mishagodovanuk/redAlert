@@ -1,0 +1,14 @@
+schema: 1
+name: "StatsCrop"
+kind: link
+description:
+  en: "Website statistics portal with traffic rank snapshots and related metadata."
+categories: ["Domains/Analytics"]
+tags: ["free"]
+website: "https://www.statscrop.com/"
+notes:
+  en: "Best for: Quick website popularity snapshots.\nTakes: Domain.\nWho notices: Reads provider-side metrics without direct target interaction by the user."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.statscrop.com/www/{{input.value}}"

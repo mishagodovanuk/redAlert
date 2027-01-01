@@ -1,0 +1,13 @@
+schema: 1
+name: "Snapper"
+kind: link
+description:
+  en: "Open-source Linux-based tool for automated batch website screenshotting and file capture across multiple hosts."
+categories: ["Evidence/Web pages"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Batch website screenshots, post-reconnaissance documentation.\nTakes: URLs or host lists.\nWho notices: Open-source passive screenshot capture tool; sends HTTP requests to targets during capture."
+contact: passive
+input:
+  types: []
+link: "https://github.com/dxa4481/Snapper"

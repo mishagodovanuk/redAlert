@@ -1,0 +1,13 @@
+schema: 1
+name: "Timeline JS3"
+kind: link
+description:
+  en: "Open-source JavaScript timeline tool by Knight Lab that creates interactive multimedia timelines from Google Sheets or JSON data."
+categories: ["Evidence"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Event documentation, chronological narrative, historical timeline creation.\nTakes: Google Sheet or JSON data.\nWho notices: Web-based timeline visualization; published timelines may be publicly accessible."
+contact: passive
+input:
+  types: []
+link: "https://timeline.knightlab.com/"

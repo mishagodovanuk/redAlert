@@ -1,0 +1,22 @@
+schema: 1
+name: "MyAnimeList"
+kind: site
+description:
+  en: "Checks whether MyAnimeList has a page with this username."
+  uk: "Перевіряє, чи є на MyAnimeList сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://myanimelist.net/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://myanimelist.net/profile/{{input.value}}"
+site:
+  page: "https://myanimelist.net/profile/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

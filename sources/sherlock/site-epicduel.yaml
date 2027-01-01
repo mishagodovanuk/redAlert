@@ -1,0 +1,23 @@
+schema: 1
+name: "EpicDuel"
+kind: site
+description:
+  en: "Checks whether EpicDuel has a page with this username."
+  uk: "Перевіряє, чи є на EpicDuel сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://epicduel.artix.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://epicduel.artix.com/charpage.asp?id={{input.value}}"
+site:
+  page: "https://epicduel.artix.com/charpage.asp?id={{input.value}}"
+  missing_texts: ["Search by Character Name"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

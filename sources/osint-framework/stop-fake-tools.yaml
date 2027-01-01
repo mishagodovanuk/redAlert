@@ -1,0 +1,13 @@
+schema: 1
+name: "Stop Fake Tools"
+kind: link
+description:
+  en: "Ukrainian anti-disinformation initiative publishing fact-checks, analysis, and media literacy resources."
+categories: ["Fact checking"]
+tags: ["free"]
+notes:
+  en: "Best for: Investigating Ukraine-focused propaganda and disinformation narratives.\nTakes: Claims, narratives, and media artifacts related to regional information operations.\nWho notices: Read-only consumption of published reporting and educational content."
+contact: passive
+input:
+  types: []
+link: "http://www.stopfake.org/"

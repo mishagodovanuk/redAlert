@@ -1,0 +1,22 @@
+schema: 1
+name: "Championat"
+kind: site
+description:
+  en: "Checks whether Championat has a page with this username."
+  uk: "Перевіряє, чи є на Championat сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://www.championat.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.championat.com/user/{{input.value}}"
+site:
+  page: "https://www.championat.com/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

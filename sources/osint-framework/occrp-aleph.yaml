@@ -1,0 +1,14 @@
+schema: 1
+name: "OCCRP Aleph"
+kind: link
+description:
+  en: "Global archive of research material for investigative reporting, aggregating public records, court filings, company registries, and leaks from 200+ sources."
+categories: ["Companies/Ownership"]
+tags: ["free", "needs an account", "can be automated"]
+website: "https://aleph.occrp.org/"
+notes:
+  en: "Best for: Cross-referencing persons and companies across public records, leaks, and investigative datasets.\nTakes: Person name, company name, or document keywords.\nWho notices: Registration required for full access; queries are logged by OCCRP but subjects are not notified."
+contact: passive
+input:
+  types: [company, person]
+link: "https://aleph.occrp.org/search?q={{input.value}}"

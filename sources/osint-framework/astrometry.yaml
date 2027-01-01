@@ -1,0 +1,13 @@
+schema: 1
+name: "Astrometry"
+kind: link
+description:
+  en: "Astrometry.net solves star-field images to estimate where and when a photo was taken."
+categories: ["Maps/Finding a place"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Geolocating night sky photos by star patterns.\nTakes: Astronomical image.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://nova.astrometry.net/"

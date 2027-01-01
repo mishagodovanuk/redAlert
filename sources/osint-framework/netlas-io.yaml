@@ -1,0 +1,13 @@
+schema: 1
+name: "Netlas.io"
+kind: link
+description:
+  en: "Comprehensive internet scanning platform with OSINT, DNS, and WHOIS data. Free tier: 50 requests/day."
+categories: ["IP addresses/Hosts and ports"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Internet asset reconnaissance with web, DNS, WHOIS.\nTakes: IP, domain, ASN.\nWho notices: Passive scanning with account-based rate limits."
+contact: passive
+input:
+  types: [domain, ip, asn]
+link: "https://netlas.io/"

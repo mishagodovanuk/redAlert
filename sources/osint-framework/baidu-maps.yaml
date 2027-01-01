@@ -1,0 +1,13 @@
+schema: 1
+name: "Baidu Maps"
+kind: link
+description:
+  en: "Major Chinese mapping platform with strong POI and routing coverage in mainland China."
+categories: ["Maps"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Geolocation and POI discovery in mainland China.\nTakes: Address, place name, or coordinates.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [address, location]
+link: "https://map.baidu.com/"

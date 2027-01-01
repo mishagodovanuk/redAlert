@@ -1,0 +1,14 @@
+schema: 1
+name: "Amazon Usernames"
+kind: link
+description:
+  en: "Google dork that searches Amazon.com for pages associated with a specific username, surfacing public profiles, wishlists, and reviews."
+categories: ["Usernames/Single sites"]
+tags: ["search engine", "free"]
+website: "https://www.google.com/"
+notes:
+  en: "Best for: Finding Amazon public profiles, wishlists, and review activity by username.\nTakes: Username (inserted into Google search query).\nWho notices: Query goes to Google, not Amazon directly. Google may log the search but the target is not alerted."
+contact: passive
+input:
+  types: [username]
+link: "https://www.google.com/search?q=site%3Aamazon.com+{{input.value}}"

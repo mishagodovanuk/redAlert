@@ -1,0 +1,13 @@
+schema: 1
+name: "Panopticlick"
+kind: link
+description:
+  en: "EFF browser fingerprinting test (now Cover Your Tracks at coveryourtracks.eff.org) that measures how uniquely identifiable your browser is across the web."
+categories: ["Privacy/Removing your data"]
+tags: ["free"]
+notes:
+  en: "Best for: Measuring browser fingerprint uniqueness, testing tracker blocking effectiveness.\nWho notices: EFF’s canonical browser fingerprint test; visit via Tor/VPN to test anonymization. URL now redirects to coveryourtracks.eff.org."
+contact: active
+input:
+  types: []
+link: "https://panopticlick.eff.org/"

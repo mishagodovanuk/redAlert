@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export xmlns="http://eu.europa.ec/fpi/fsd/export" generationDate="2026-12-22T14:32:01.123+01:00" globalFileId="1">
+  <sanctionEntity designationDetails="" euReferenceNumber="EU.99001.01" logicalId="1">
+    <remark>This person is made up.</remark>
+    <regulation regulationType="amendment" publicationDate="2022-02-25" programme="EXAMPLE" numberTitle="2022/1"><publicationUrl>https://eur-lex.example/1</publicationUrl></regulation>
+    <subjectType code="person" classificationCode="P"/>
+    <nameAlias firstName="Олексій" lastName="Прикладенко" wholeName="Олексій Прикладенко" function="Made-up minister" nameLanguage="UK" strong="true"/>
+    <nameAlias firstName="Oleksii" lastName="Prykladenko" wholeName="Oleksii Prykladenko" function="" nameLanguage="EN" strong="true"/>
+    <nameAlias firstName="" lastName="" wholeName="Zrazok" function="" nameLanguage="" strong="false"/>
+    <citizenship countryIso2Code="UA" countryDescription="UKRAINE"/>
+    <birthdate circa="false" year="1971" birthdate="1971-03-12" countryIso2Code="00"/>
+  </sanctionEntity>
+  <sanctionEntity designationDetails="" euReferenceNumber="EU.99002.02" logicalId="2">
+    <regulation regulationType="regulation" publicationDate="2022-03-01" programme="EXAMPLE" numberTitle="2022/2"><publicationUrl>https://eur-lex.example/2</publicationUrl></regulation>
+    <subjectType code="enterprise" classificationCode="E"/>
+    <nameAlias firstName="" lastName="" wholeName="Beispiel Handels GmbH" function="" nameLanguage="DE" strong="true"/>
+    <address city="Exampleville" countryIso2Code="CY"/>
+  </sanctionEntity>
+</export>

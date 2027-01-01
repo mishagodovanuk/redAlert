@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Advanced Search"
+kind: link
+description:
+  en: "Dedicated interface to Google's advanced search operators. Makes complex queries easier to construct without memorizing dork syntax through visual form-based interface."
+categories: ["Search engines/General"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Guided advanced searches, learning Google operators, constructing complex queries visually.\nTakes: Form-based parameters (date range, language, file type, domain, safe search, reading level).\nWho notices: Same passive OSINT as Google; educational tool for learning operator syntax; helps build effective dork queries."
+contact: passive
+input:
+  types: []
+link: "https://www.google.com/advanced_search"

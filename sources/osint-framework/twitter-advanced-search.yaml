@@ -1,0 +1,13 @@
+schema: 1
+name: "Twitter Advanced Search"
+kind: link
+description:
+  en: "Built-in X/Twitter advanced search interface supporting operator-based filtering for users, terms, dates, and engagement constraints."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free"]
+notes:
+  en: "Best for: Targeted discovery of public tweets with complex filters.\nTakes: Search operators and filter parameters (keywords, accounts, dates, media flags).\nWho notices: Uses native search features without direct interaction with target accounts."
+contact: passive
+input:
+  types: []
+link: "https://x.com/search-advanced"

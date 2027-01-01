@@ -1,0 +1,23 @@
+schema: 1
+name: "Bazar.cz"
+kind: site
+description:
+  en: "Checks whether Bazar.cz has a page with this username."
+  uk: "Перевіряє, чи є на Bazar.cz сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.bazar.cz/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.bazar.cz/{{input.value}}/"
+site:
+  page: "https://www.bazar.cz/{{input.value}}/"
+  moved_is_missing: true
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

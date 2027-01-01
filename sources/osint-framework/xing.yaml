@@ -1,0 +1,13 @@
+schema: 1
+name: "XING"
+kind: link
+description:
+  en: "European professional networking platform popular in German-speaking countries. Provides company profiles, employee listings, and career data. Requires registration to view profiles."
+categories: ["Companies/Employees"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Professional background research for German and European contacts.\nTakes: Person name or company name.\nWho notices: Profile views may be visible to the target; use private browsing to reduce exposure."
+contact: active
+input:
+  types: [person, company]
+link: "https://www.xing.com/"

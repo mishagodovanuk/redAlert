@@ -1,0 +1,14 @@
+schema: 1
+name: "Instagram"
+kind: link
+description:
+  en: "Main Instagram platform used for public profile, hashtag, and location OSINT collection."
+categories: ["Media and documents/Images", "Mobile/Apps"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://www.instagram.com/"
+notes:
+  en: "Best for: Social profiling and image discovery.\nTakes: Usernames, hashtags, locations.\nWho notices: Viewing public content is low-friction, but platform telemetry and account controls still apply."
+contact: passive
+input:
+  types: [username]
+link: "https://www.instagram.com/{{input.value}}/"

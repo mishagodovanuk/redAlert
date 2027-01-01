@@ -1,0 +1,7 @@
+name: Threat check
+description:
+  en: Asks sources of threat reports whether they know something. Sources without a key are left out.
+  uk: Питає джерела звітів про загрози, чи їм щось відомо. Джерела без ключа пропускаються.
+input: [domain, ip, url, file_hash]
+steps:
+  - sources: [urlhaus, threatfox, malwarebazaar, abuseipdb]

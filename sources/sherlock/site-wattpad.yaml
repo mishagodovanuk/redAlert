@@ -1,0 +1,22 @@
+schema: 1
+name: "Wattpad"
+kind: site
+description:
+  en: "Checks whether Wattpad has a page with this username."
+  uk: "Перевіряє, чи є на Wattpad сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://www.wattpad.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.wattpad.com/api/v3/users/{{input.value}}/"
+site:
+  page: "https://www.wattpad.com/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

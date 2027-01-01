@@ -1,0 +1,14 @@
+schema: 1
+name: "SimilarWeb"
+kind: link
+description:
+  en: "Digital intelligence platform for traffic estimates, referrals, and audience insights."
+categories: ["Domains/Analytics"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://www.similarweb.com/"
+notes:
+  en: "Best for: Competitor traffic and referral analysis.\nTakes: Domain.\nWho notices: Relies on provider-side datasets and panels; no active probing required by user."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.similarweb.com/website/{{input.value}}/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Regrid (US Only)"
+kind: link
+description:
+  en: "Interactive property mapping and parcel data tool covering most US counties. Provides parcel boundaries, assessment data, and ownership information."
+categories: ["Public records/Property"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Parcel mapping and property boundaries.\nTakes: Address, parcel number, or map coordinates.\nWho notices: US-only coverage; free tier limited."
+contact: passive
+input:
+  types: [address]
+link: "https://regrid.com"

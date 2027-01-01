@@ -1,0 +1,13 @@
+schema: 1
+name: "subreddits"
+kind: link
+description:
+  en: "Subreddit discovery index for identifying communities by topic and interest area."
+categories: ["Social networks/Reddit"]
+tags: ["free"]
+notes:
+  en: "Best for: Topic-based subreddit discovery.\nTakes: Topic keywords or category browsing.\nWho notices: Public index browsing with no direct target engagement."
+contact: passive
+input:
+  types: []
+link: "https://subreddits.org/"

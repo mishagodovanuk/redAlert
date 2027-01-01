@@ -1,0 +1,23 @@
+schema: 1
+name: "Instapaper"
+kind: site
+description:
+  en: "Checks whether Instapaper has a page with this username."
+  uk: "Перевіряє, чи є на Instapaper сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://www.instapaper.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.instapaper.com/data/profile/{{input.value}}?page=1"
+site:
+  page: "https://www.instapaper.com/p/{{input.value}}"
+  missing_texts: ["<title>Instapaper</title>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

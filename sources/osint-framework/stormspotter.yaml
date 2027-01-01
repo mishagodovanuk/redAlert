@@ -1,0 +1,13 @@
+schema: 1
+name: "Stormspotter"
+kind: link
+description:
+  en: "Graph-based Azure reconnaissance platform that maps cloud attack paths and trust relationships using Neo4j-backed visualization."
+categories: ["Cloud/Discovery"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Visual analysis of Azure attack paths and privilege chains.\nTakes: Azure subscription/tenant metadata collected by collectors.\nWho notices: Collection phase performs authenticated queries against Azure APIs."
+contact: active
+input:
+  types: []
+link: "https://github.com/Azure/Stormspotter"

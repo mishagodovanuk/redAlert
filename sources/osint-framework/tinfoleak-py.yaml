@@ -1,0 +1,13 @@
+schema: 1
+name: "Tinfoleak.py"
+kind: link
+description:
+  en: "Python command-line tool for collecting Twitter/X account intelligence and metadata from target profiles."
+categories: ["Social networks/X (Twitter)"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: CLI-based Twitter metadata collection.\nTakes: Twitter/X usernames or profile identifiers.\nWho notices: Direct requests to platform endpoints expose source IP and request patterns."
+contact: active
+input:
+  types: []
+link: "https://github.com/vaguileradiaz/tinfoleak"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Neighbor Report"
+kind: link
+description:
+  en: "Neighborhood and property statistics including crime data, schools, and community information. Aggregates public data into neighborhood profiles."
+categories: ["Public records/Property"]
+tags: ["free"]
+notes:
+  en: "Best for: Neighborhood demographics and safety.\nTakes: Address or zip code.\nWho notices: Public aggregator, no footprint concerns."
+contact: passive
+input:
+  types: [address]
+link: "https://neighbor.report/"

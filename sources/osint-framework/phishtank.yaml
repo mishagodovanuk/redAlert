@@ -1,0 +1,13 @@
+schema: 1
+name: "PhishTank"
+kind: link
+description:
+  en: "Community-driven phishing URL database where users submit and verify suspected phishing sites."
+categories: ["Threat intelligence/Phishing"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Phishing site verification.\nTakes: Phishing URL or suspected malicious site.\nWho notices: Passive lookup of community-reported database."
+contact: passive
+input:
+  types: [url]
+link: "https://www.phishtank.com/"

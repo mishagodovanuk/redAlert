@@ -1,0 +1,13 @@
+schema: 1
+name: "Word Reference"
+kind: link
+description:
+  en: "Bilingual dictionary platform with conjugation tables, forum context, and language-pair references."
+categories: ["Translation/Text"]
+tags: ["free"]
+notes:
+  en: "Best for: Word-level translation with conjugation and usage context.\nTakes: Words and short phrases.\nWho notices: Dictionary lookups are passive requests and do not engage targets."
+contact: passive
+input:
+  types: []
+link: "https://www.wordreference.com/"

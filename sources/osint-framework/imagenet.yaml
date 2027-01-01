@@ -1,0 +1,13 @@
+schema: 1
+name: "ImageNet"
+kind: link
+description:
+  en: "Large-scale labeled image dataset used for computer vision and image classification research."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Reference classification sets and ML-oriented visual taxonomy work.\nTakes: Category/synset browsing and dataset queries.\nWho notices: Academic dataset access with no direct subject engagement."
+contact: passive
+input:
+  types: []
+link: "https://image-net.org/"

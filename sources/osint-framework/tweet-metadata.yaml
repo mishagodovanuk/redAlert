@@ -1,0 +1,13 @@
+schema: 1
+name: "Tweet Metadata"
+kind: link
+description:
+  en: "Reference document and workflow aid for interpreting metadata fields embedded in tweet payloads and exports."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free"]
+notes:
+  en: "Best for: Understanding tweet metadata fields for forensic analysis.\nTakes: Tweet JSON/export data and metadata field references.\nWho notices: Documentation resource only; does not query live targets directly."
+contact: passive
+input:
+  types: []
+link: "https://www.wsj.com/public/resources/documents/TweetMetadata.pdf"

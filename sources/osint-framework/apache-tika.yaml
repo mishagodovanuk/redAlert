@@ -1,0 +1,13 @@
+schema: 1
+name: "Apache Tika"
+kind: link
+description:
+  en: "Apache content analysis framework for extracting metadata and text across a very broad set of file formats."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Scalable metadata extraction across heterogeneous document sets.\nTakes: Documents, archives, media, and structured file types.\nWho notices: Operational exposure depends on deployment mode (local vs server-based processing)."
+contact: passive
+input:
+  types: []
+link: "https://tika.apache.org/"

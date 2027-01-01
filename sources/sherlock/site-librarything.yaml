@@ -1,0 +1,23 @@
+schema: 1
+name: "LibraryThing"
+kind: site
+description:
+  en: "Checks whether LibraryThing has a page with this username."
+  uk: "Перевіряє, чи є на LibraryThing сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://www.librarything.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.librarything.com/profile/{{input.value}}"
+site:
+  page: "https://www.librarything.com/profile/{{input.value}}"
+  missing_texts: ["<p>Error: This user doesn't exist</p>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

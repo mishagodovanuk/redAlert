@@ -1,0 +1,13 @@
+schema: 1
+name: "goblob"
+kind: link
+description:
+  en: "Go-based Azure blob storage enumeration utility designed for fast discovery of publicly exposed containers and blobs."
+categories: ["Cloud/Storage"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Enumerating Azure blob container exposure quickly.\nTakes: Target naming patterns and optional custom wordlists.\nWho notices: Sends direct requests to Azure storage endpoints during enumeration."
+contact: active
+input:
+  types: []
+link: "https://github.com/Macmod/goblob"

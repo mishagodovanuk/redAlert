@@ -1,0 +1,13 @@
+schema: 1
+name: "Censys"
+kind: link
+description:
+  en: "Internet-wide scanner and search engine for hosts, certificates, and services."
+categories: ["Domains/Certificates"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Certificate discovery, host enumeration, exposure monitoring.\nTakes: Domain, IP, certificate fingerprint, search query.\nWho notices: Queries pre-scanned data. Does not probe the target directly."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://censys.com/"

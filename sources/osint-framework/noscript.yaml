@@ -1,0 +1,13 @@
+schema: 1
+name: "NoScript"
+kind: link
+description:
+  en: "Firefox/Chrome security extension that blocks JavaScript, Java, Flash, and other active content by default to prevent browser fingerprinting and code execution from untrusted sites."
+categories: ["Privacy/Browsing"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Browser hardening, preventing JavaScript-based fingerprinting and tracking during OSINT.\nTakes: Browser extension installation.\nWho notices: Reduces active fingerprinting surface significantly; some OSINT tools require JavaScript and may need temporary whitelisting."
+contact: passive
+input:
+  types: []
+link: "https://noscript.net/"

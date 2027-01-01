@@ -1,0 +1,8 @@
+schema: 1
+name: "yasiv-youtube"
+kind: link
+categories: ["Media and documents/Videos"]
+contact: passive
+input:
+  types: []
+link: "https://yasiv.com/youtube/"

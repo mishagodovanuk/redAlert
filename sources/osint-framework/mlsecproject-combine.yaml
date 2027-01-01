@@ -1,0 +1,13 @@
+schema: 1
+name: "mlsecproject / combine"
+kind: link
+description:
+  en: "Tool for gathering and normalizing threat intelligence feeds from public sources."
+categories: ["Threat intelligence/Feeds"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Threat feed aggregation.\nTakes: Multiple threat intelligence feeds.\nWho notices: Local processing of public feeds."
+contact: passive
+input:
+  types: []
+link: "https://github.com/mlsecproject/combine"

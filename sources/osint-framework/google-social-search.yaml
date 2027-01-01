@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Social Search"
+kind: link
+description:
+  en: "Google-powered social media search using advanced operators. Provided through Social Searcher's integration."
+categories: ["Social networks/Search"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Advanced social media search using Google operators.\nTakes: Google search operators + social media keywords.\nWho notices: Uses Google search index; no direct contact with target accounts."
+contact: passive
+input:
+  types: []
+link: "https://www.social-searcher.com/google-social-search/"

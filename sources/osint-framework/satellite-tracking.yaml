@@ -1,0 +1,13 @@
+schema: 1
+name: "Satellite Tracking"
+kind: link
+description:
+  en: "Satellite orbit tracking entry point for monitoring spacecraft position, trajectory, and pass predictions."
+categories: ["Transport"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Space object and satellite movement monitoring.\nTakes: Satellite name, NORAD ID, or orbital element query.\nWho notices: Uses public orbital datasets and tracking visualizations without active targeting."
+contact: passive
+input:
+  types: []
+link: "https://www.n2yo.com/"

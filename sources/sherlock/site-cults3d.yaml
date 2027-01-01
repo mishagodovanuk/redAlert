@@ -1,0 +1,23 @@
+schema: 1
+name: "Cults3D"
+kind: site
+description:
+  en: "Checks whether Cults3D has a page with this username."
+  uk: "Перевіряє, чи є на Cults3D сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://cults3d.com/en"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://cults3d.com/en/users/{{input.value}}/creations"
+site:
+  page: "https://cults3d.com/en/users/{{input.value}}/creations"
+  missing_texts: ["Oh dear, this page is not working!"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

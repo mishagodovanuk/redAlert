@@ -1,0 +1,10 @@
+name: DNS
+kind: dns
+accepts: [domain]
+# The runner turns every answer into { type, value, priority? }, so mapping works as for any other source.
+records: [A, AAAA, MX, NS, TXT]
+mapping:
+  - { each: "$[?@.type=='A' || @.type=='AAAA']", value: "$.value", type: ip, relation: resolves to }
+  - { each: "$[?@.type=='MX']", value: "$.value", change: [lowercase, trim_dot], type: domain, relation: mail handled by }
+  - { each: "$[?@.type=='NS']", value: "$.value", change: [lowercase, trim_dot], type: domain, relation: name server }
+  - { each: "$[?@.type=='TXT']", value: "$.value", property: txt }

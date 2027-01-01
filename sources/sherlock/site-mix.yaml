@@ -1,0 +1,22 @@
+schema: 1
+name: "Mix"
+kind: site
+description:
+  en: "Checks whether Mix has a page with this username."
+  uk: "Перевіряє, чи є на Mix сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://mix.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://mix.com/{{input.value}}"
+site:
+  page: "https://mix.com/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

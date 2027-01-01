@@ -1,0 +1,23 @@
+schema: 1
+name: "Flipboard"
+kind: site
+description:
+  en: "Checks whether Flipboard has a page with this username."
+  uk: "Перевіряє, чи є на Flipboard сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://flipboard.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^([a-zA-Z0-9_]){1,15}$"
+requests:
+  - id: main
+    url: "https://flipboard.com/@{{input.value}}"
+site:
+  page: "https://flipboard.com/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

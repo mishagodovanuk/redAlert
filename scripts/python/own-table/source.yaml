@@ -1,0 +1,22 @@
+schema: 1
+name: My own table
+kind: script
+description:
+  en: Looks up domains and companies in a CSV file on your computer. The setting "table" is its complete path.
+  uk: Шукає домени й компанії у файлі CSV на вашому комп’ютері. Параметр «table» — це його повний шлях.
+icon: company
+categories: [Companies]
+tags: [no key]
+notes:
+  en: Without a path it uses the made-up table beside the script. Keep your own table outside the folder of the script, or every change to it asks for permission again.
+  uk: Без шляху використовується вигадана таблиця поруч зі скриптом. Тримайте власну таблицю поза текою скрипта, інакше кожна її зміна знову потребуватиме дозволу.
+contact: passive
+input:
+  types: [domain, company]
+  params:
+    table: ""
+script:
+  program: python
+  arguments: [main.py]
+limits:
+  timeout_seconds: 30

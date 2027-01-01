@@ -1,0 +1,13 @@
+schema: 1
+name: "WebRTC Leak Test"
+kind: link
+description:
+  en: "Tests whether WebRTC is exposing your real IP address even when using a VPN, as WebRTC can bypass VPN tunnels and reveal local and public IPs."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Detecting WebRTC IP leaks in browsers, verifying WebRTC disable effectiveness.\nWho notices: Uses WebRTC in your browser to detect leaks; revealing your real IPs to the testing service is expected during this test."
+contact: active
+input:
+  types: []
+link: "https://www.perfect-privacy.com/webrtc-leaktest/"

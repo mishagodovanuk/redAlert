@@ -1,0 +1,13 @@
+schema: 1
+name: "US Patent Office Search"
+kind: link
+description:
+  en: "Official US Patent and Trademark Office searchable patent database. Covers US patents and applications."
+categories: ["Public records/Patents"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: US patent search.\nTakes: Patent number, inventor name, keyword.\nWho notices: Official USPTO database."
+contact: passive
+input:
+  types: [person]
+link: "https://www.uspto.gov/patents/search"

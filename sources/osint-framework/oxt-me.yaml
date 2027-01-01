@@ -1,0 +1,13 @@
+schema: 1
+name: "OXT.me"
+kind: link
+description:
+  en: "Bitcoin blockchain analysis platform providing address probability scoring, transaction graph visualization, and timeline-based balance analysis for privacy research."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["free"]
+notes:
+  en: "Best for: Bitcoin address privacy analysis and transaction probability scoring.\nTakes: Bitcoin address or transaction hash.\nWho notices: Public blockchain analysis without registration; part of Samourai Wallet ecosystem."
+contact: passive
+input:
+  types: []
+link: "https://oxt.me/"

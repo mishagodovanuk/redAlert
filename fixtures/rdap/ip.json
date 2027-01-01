@@ -1,0 +1,6 @@
+{"objectClassName":"ip network","handle":"192.0.2.0 - 192.0.2.255","startAddress":"192.0.2.0","endAddress":"192.0.2.255","name":"HARBOUR-NET","country":"XX","status":["active"],
+ "events":[{"eventAction":"registration","eventDate":"2003-03-17T12:15:57Z"}],
+ "entities":[
+  {"roles":["registrant"],"vcardArray":["vcard",[["fn",{},"text","Harbour Networks"],["kind",{},"text","org"]]]},
+  {"roles":["registrant"],"vcardArray":["vcard",[["fn",{},"text","HARBOUR-MNT"],["kind",{},"text","individual"]]]},
+  {"roles":["abuse"],"vcardArray":["vcard",[["fn",{},"text","Operations"],["kind",{},"text","group"],["email",{},"text","abuse@harbour.example"]]]}]}

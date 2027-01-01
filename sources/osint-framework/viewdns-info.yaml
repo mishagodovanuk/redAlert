@@ -1,0 +1,14 @@
+schema: 1
+name: "ViewDNS.info"
+kind: link
+description:
+  en: "Comprehensive DNS lookup and WHOIS service providing detailed DNS records, reverse IP lookups, reverse WHOIS searches, and API access for automated queries."
+categories: ["Domains/Registration"]
+tags: ["free", "can be automated"]
+website: "https://viewdns.info/"
+notes:
+  en: "Best for: DNS reconnaissance, reverse IP and reverse WHOIS lookups, historical DNS tracking.\nTakes: Domain name, IP address, registrant name/email, nameserver.\nWho notices: Queries public DNS and WHOIS data; does not perform active probing of targets."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://viewdns.info/reverseip/?host={{input.value}}&t=1"

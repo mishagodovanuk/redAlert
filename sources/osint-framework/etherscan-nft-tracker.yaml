@@ -1,0 +1,13 @@
+schema: 1
+name: "Etherscan NFT Tracker"
+kind: link
+description:
+  en: "NFT-specific section of Etherscan for tracking ERC-721 and ERC-1155 token transfers, marketplace activities, and collection-level statistics."
+categories: ["Cryptocurrency/NFT"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Ethereum NFT transaction tracking and collection analysis.\nTakes: NFT contract address, collection name, or transaction hash.\nWho notices: Subset of Etherscan; same passive analysis of public Ethereum NFT data."
+contact: passive
+input:
+  types: []
+link: "https://etherscan.io/nft"

@@ -1,0 +1,13 @@
+schema: 1
+name: "WatchThatPage"
+kind: link
+description:
+  en: "Web-based page monitoring platform that detects content changes and notifies users by email. Useful for tracking updates on websites without RSS feeds."
+categories: ["Domains/Watching for changes"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Monitoring static web pages for updates over time.\nTakes: Web page URL and watch configuration.\nWho notices: Page checks originate from WatchThatPage systems instead of directly from the investigator."
+contact: passive
+input:
+  types: [url]
+link: "https://watchthatpage.com/"

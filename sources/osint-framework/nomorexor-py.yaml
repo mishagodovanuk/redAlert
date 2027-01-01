@@ -1,0 +1,13 @@
+schema: 1
+name: "NoMoreXOR.py"
+kind: link
+description:
+  en: "Python utility for recovering long XOR keys using character frequency heuristics and YARA-assisted pattern matching."
+categories: ["Decoding/XOR"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Recovering long XOR keys in malware binaries.\nTakes: Malware sample or obfuscated binary content.\nWho notices: Operates locally and is suitable for isolated malware analysis environments."
+contact: passive
+input:
+  types: []
+link: "https://github.com/hiddenillusion/NoMoreXOR"

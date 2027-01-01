@@ -1,0 +1,13 @@
+schema: 1
+name: "SciCheck"
+kind: link
+description:
+  en: "FactCheck.org section dedicated to scientific and health misinformation analysis."
+categories: ["Fact checking"]
+tags: ["free"]
+notes:
+  en: "Best for: Validating scientific and medical claims in public discourse.\nTakes: Scientific or health-related claims.\nWho notices: Standard web consumption with no required interaction with investigated subjects."
+contact: passive
+input:
+  types: []
+link: "https://factcheck.org/scicheck/"

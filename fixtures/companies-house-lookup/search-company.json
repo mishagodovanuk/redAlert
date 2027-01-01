@@ -1,0 +1,26 @@
+{
+ "kind": "search#companies",
+ "total_results": 2,
+ "items": [
+  {
+   "title": "HARBOUR GOODS LTD",
+   "company_number": "01234567",
+   "company_status": "active",
+   "date_of_creation": "2010-05-01",
+   "address": {
+    "locality": "London",
+    "postal_code": "X1 1XX"
+   },
+   "description": "01234567 - Incorporated on 1 May 2010"
+  },
+  {
+   "title": "HARBOUR GOODS (SCOTLAND) LTD",
+   "company_number": "SC123456",
+   "company_status": "dissolved",
+   "date_of_creation": "2001-01-01",
+   "address": {
+    "locality": "Leith"
+   }
+  }
+ ]
+}

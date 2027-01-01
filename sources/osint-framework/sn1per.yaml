@@ -1,0 +1,13 @@
+schema: 1
+name: "Sn1per"
+kind: link
+description:
+  en: "Automated reconnaissance and penetration testing framework combining multiple scanning tools for full-scope target enumeration."
+categories: ["Domains/Vulnerabilities"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Full-scope pentest automation and recon.\nTakes: Target domains or IPs.\nWho notices: Generates significant network traffic and alerts; high IDS/WAF detection risk."
+contact: active
+input:
+  types: []
+link: "https://github.com/1N3/Sn1per"

@@ -1,0 +1,13 @@
+schema: 1
+name: "World Monitor"
+kind: link
+description:
+  en: "AI-powered geopolitical event monitoring and intelligence platform that tracks global news and events relevant to national security and business risk."
+categories: ["AI"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Geopolitical OSINT, global event monitoring, early warning intelligence gathering.\nTakes: Topic, region, or entity keywords for monitoring.\nWho notices: Passive monitoring of publicly available news; queries are submitted to their platform."
+contact: passive
+input:
+  types: []
+link: "https://www.worldmonitor.app/"

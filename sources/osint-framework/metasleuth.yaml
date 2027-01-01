@@ -1,0 +1,13 @@
+schema: 1
+name: "MetaSleuth"
+kind: link
+description:
+  en: "Cross-chain cryptocurrency tracking and AML platform supporting 13 blockchains with fund-tracing through mixers using time/amount heuristics and network analysis."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Cross-chain fund tracking and mixer analysis for compliance investigations.\nTakes: Cryptocurrency address across supported chains (Bitcoin, Ethereum, Solana, TRON, Polygon, etc.).\nWho notices: Active investigation platform; registered use may be logged. Used by compliance teams and law enforcement."
+contact: active
+input:
+  types: []
+link: "https://metasleuth.io/"

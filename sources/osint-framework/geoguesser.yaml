@@ -1,0 +1,13 @@
+schema: 1
+name: "GeoGuesser"
+kind: link
+description:
+  en: "Geography game for geolocation OSINT training; users observe visual clues in Street View panoramas to guess locations worldwide."
+categories: ["Training"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Geolocation skills, visual intelligence analysis, landmark identification.\nTakes: Street View imagery, map interface.\nWho notices: No active reconnaissance; purely observational gameplay using public imagery."
+contact: passive
+input:
+  types: []
+link: "https://www.geoguessr.com/"

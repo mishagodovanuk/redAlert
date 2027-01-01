@@ -1,0 +1,13 @@
+schema: 1
+name: "JonDonym"
+kind: link
+description:
+  en: "Anonymization verification tool from the JonDonym project that checks IP, browser headers, cookies, and other identifiers for privacy leaks."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Comprehensive anonymization verification, browser privacy audit.\nWho notices: Reveals current network and browser data to their servers during the check; use only to verify anonymization."
+contact: active
+input:
+  types: []
+link: "https://ip-check.info/?lang=en"

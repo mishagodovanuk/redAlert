@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Messages between the OSINT graph app and a script",
+  "description": "One message in a line, version 1 of the protocol, experimental until version 1.0 of the app. Every message is either from the app or from the script. Described in scripts.md. Fields and messages that are not listed here are allowed and ignored.",
+  "anyOf": [{ "$ref": "#/$defs/from_app" }, { "$ref": "#/$defs/from_script" }],
+  "$defs": {
+    "from_app": {
+      "description": "What the app sends.",
+      "oneOf": [{ "$ref": "#/$defs/hello" }, { "$ref": "#/$defs/run" }, { "$ref": "#/$defs/cancel" }]
+    },
+    "from_script": {
+      "description": "What the script sends. Check your own output against this one.",
+      "oneOf": [
+        { "$ref": "#/$defs/ready" },
+        { "$ref": "#/$defs/entity" },
+        { "$ref": "#/$defs/link" },
+        { "$ref": "#/$defs/property" },
+        { "$ref": "#/$defs/error" },
+        { "$ref": "#/$defs/log" },
+        { "$ref": "#/$defs/done" },
+        { "$ref": "#/$defs/unknown" }
+      ]
+    },
+
+    "hello": {
+      "description": "The first message.",
+      "type": "object",
+      "properties": { "type": { "const": "hello" }, "protocol": { "type": "integer", "minimum": 1 } },
+      "required": ["type", "protocol"]
+    },
+    "run": {
+      "description": "Asks for one lookup. It is sent after the script said that it is ready.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "run" },
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": { "$ref": "#/$defs/kind" },
+            "value": { "type": "string", "minLength": 1 },
+            "register": { "description": "Only for a person or company known by an official number.", "type": "string" },
+            "number": { "type": "string" }
+          },
+          "required": ["type", "value"]
+        },
+        "params": { "description": "The extra settings of the source.", "type": "object", "additionalProperties": { "type": "string" } },
+        "limit": { "description": "The most results that are of use.", "type": "integer", "minimum": 1 },
+        "key": { "description": "Only if the source has a key, and one is saved.", "type": "string" }
+      },
+      "required": ["type", "input", "params", "limit"]
+    },
+    "cancel": {
+      "description": "Stop. The script has two seconds to end by itself.",
+      "type": "object",
+      "properties": { "type": { "const": "cancel" } },
+      "required": ["type"]
+    },
+
+    "ready": {
+      "description": "Has to come first.",
+      "type": "object",
+      "properties": { "type": { "const": "ready" }, "protocol": { "const": 1 } },
+      "required": ["type"]
+    },
+    "entity": {
+      "description": "Something that was found.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "entity" },
+        "kind": { "$ref": "#/$defs/kind" },
+        "value": { "$ref": "#/$defs/text" },
+        "relation": { "description": "How it is linked with what was looked up. Without it, it is added without a link.", "type": "string" },
+        "reverse": { "description": "The link goes from the found one to what was looked up.", "type": "boolean" },
+        "id": {
+          "description": "A name to use in later messages, each only once.",
+          "allOf": [{ "$ref": "#/$defs/name" }, { "not": { "const": "input" } }]
+        },
+        "properties": {
+          "description": "Facts about it.",
+          "type": "object",
+          "additionalProperties": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "array", "items": { "$ref": "#/$defs/text" } }] }
+        },
+        "register": { "description": "For a person or company: who gives out the number.", "type": "string", "pattern": "^\\s*[^:?\\s][^:]*$" },
+        "number": { "$ref": "#/$defs/text" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "valid_from": { "$ref": "#/$defs/moment" },
+        "valid_to": { "$ref": "#/$defs/moment" },
+        "share": { "$ref": "#/$defs/share" }
+      },
+      "required": ["type", "kind", "value"]
+    },
+    "link": {
+      "description": "Joins two things that were named before.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "link" },
+        "from": { "$ref": "#/$defs/name" },
+        "to": { "$ref": "#/$defs/name" },
+        "relation": { "$ref": "#/$defs/filled" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "valid_from": { "$ref": "#/$defs/moment" },
+        "valid_to": { "$ref": "#/$defs/moment" },
+        "share": { "$ref": "#/$defs/share" }
+      },
+      "required": ["type", "from", "to", "relation"]
+    },
+    "property": {
+      "description": "One fact about something that was named before.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "property" },
+        "of": { "$ref": "#/$defs/name" },
+        "name": { "$ref": "#/$defs/filled" },
+        "value": { "$ref": "#/$defs/text" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "valid_from": { "$ref": "#/$defs/moment" },
+        "valid_to": { "$ref": "#/$defs/moment" }
+      },
+      "required": ["type", "of", "name", "value"]
+    },
+    "error": {
+      "description": "Ends the lookup. What was found before is kept.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "error" },
+        "code": {
+          "description": "Any other code is shown as a failure of the script.",
+          "type": "string",
+          "examples": ["needs_key", "bad_key", "not_accepted", "rate_limited", "refused", "unavailable", "timed_out", "script_failed"]
+        },
+        "text": { "description": "Says more. Only the first 300 characters are shown.", "type": "string" },
+        "retry_after": { "description": "Seconds.", "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      },
+      "required": ["type"]
+    },
+    "log": {
+      "description": "Shown only in the test and in the evidence.",
+      "type": "object",
+      "properties": { "type": { "const": "log" }, "text": { "type": "string" } },
+      "required": ["type"]
+    },
+    "done": {
+      "description": "Ends the lookup well.",
+      "type": "object",
+      "properties": { "type": { "const": "done" } },
+      "required": ["type"]
+    },
+    "unknown": {
+      "description": "Ignored, so that newer scripts still work.",
+      "type": "object",
+      "properties": { "type": { "type": "string", "not": { "enum": ["ready", "entity", "link", "property", "error", "log", "done"] } } },
+      "required": ["type"]
+    },
+
+    "kind": {
+      "description": "One of the types of the app, or one of your own.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$",
+      "examples": ["domain", "ip", "asn", "netblock", "url", "certificate", "email", "username", "account", "person", "company", "address", "location", "phone", "file_hash", "malware", "vulnerability"]
+    },
+    "text": { "description": "A text, or a number or yes and no written as one.", "type": ["string", "number", "boolean"] },
+    "filled": { "type": "string", "pattern": "\\S" },
+    "name": { "description": "The id of an entity, or input for what was looked up.", "type": ["string", "number"], "minLength": 1 },
+    "confidence": { "description": "It is likely if this is left out.", "enum": ["possible", "likely", "confirmed"] },
+    "moment": { "description": "When it was true, such as 2026-01-31 or 2026-01-31T10:00:00Z. One that cannot be read is left out.", "$ref": "#/$defs/text" },
+    "share": { "description": "How much is owned, in percent, such as 75 or 25-50.", "type": ["string", "number"] }
+  }
+}

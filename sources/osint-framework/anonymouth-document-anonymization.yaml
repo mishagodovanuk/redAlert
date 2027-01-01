@@ -1,0 +1,13 @@
+schema: 1
+name: "Anonymouth - Document Anonymization"
+kind: link
+description:
+  en: "Java-based authorship anonymization tool that analyzes and modifies writing style features to reduce stylometric identification of document authors."
+categories: ["Privacy"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Anonymizing written documents, reducing authorship attribution risk in sensitive reports.\nTakes: Text documents for stylometric analysis and rewriting guidance.\nWho notices: Runs locally; no data leaves the machine. Project is unmaintained (last active ~2017) but functional for academic and research use."
+contact: passive
+input:
+  types: []
+link: "https://github.com/psal/anonymouth"

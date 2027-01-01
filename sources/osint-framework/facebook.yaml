@@ -1,0 +1,14 @@
+schema: 1
+name: "Facebook"
+kind: link
+description:
+  en: "Major social network with over 2 billion users. Primary target for social OSINT and profile reconnaissance."
+categories: ["Mobile/Apps"]
+tags: ["search engine", "free", "needs an account", "can be automated"]
+website: "https://www.facebook.com/"
+notes:
+  en: "Best for: Profile reconnaissance, relationship mapping, photo analysis, location tracking.\nTakes: Usernames, profile URLs, phone numbers, email addresses.\nWho notices: Facebook monitors and blocks suspicious activity patterns; tool-based scraping is easily detected."
+contact: active
+input:
+  types: [username]
+link: "https://www.facebook.com/{{input.value}}"

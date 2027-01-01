@@ -1,0 +1,13 @@
+schema: 1
+name: "SynapsInt"
+kind: link
+description:
+  en: "Unified web-based OSINT research platform supporting domain, IP, SSL, analytics, email, phone, and social media lookups with subdomain enumeration."
+categories: ["Domains/Subdomains"]
+tags: ["free"]
+notes:
+  en: "Best for: Unified OSINT research, subdomain discovery, multi-vector intelligence gathering.\nTakes: Domain, IP, email, phone, username, CVE ID.\nWho notices: Aggregates publicly available information from multiple sources; no direct target contact."
+contact: passive
+input:
+  types: [domain, ip, email, username, phone, vulnerability]
+link: "https://synapsint.com"

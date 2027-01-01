@@ -1,0 +1,13 @@
+schema: 1
+name: "Buzzfile"
+kind: link
+description:
+  en: "US company database providing business profiles, SIC codes, employee counts, and contact information for millions of US businesses."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: US business lookup by name, location, or industry classification.\nTakes: Company name, location, or SIC code.\nWho notices: Queries processed through Buzzfile servers; aggregates from public records."
+contact: passive
+input:
+  types: [company, location]
+link: "https://www.buzzfile.com/Home/Basic"

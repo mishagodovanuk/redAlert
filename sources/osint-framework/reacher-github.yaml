@@ -1,0 +1,13 @@
+schema: 1
+name: "Reacher Github"
+kind: link
+description:
+  en: "Open-source Rust-based email verification API that checks email deliverability without sending messages, detecting catch-all and disposable addresses."
+categories: ["Email/Verification"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Email verification, bounce detection, list cleaning.\nTakes: Email address.\nWho notices: Verifies email existence through MTA queries without sending mail."
+contact: passive
+input:
+  types: []
+link: "https://github.com/reacherhq/check-if-email-exists"

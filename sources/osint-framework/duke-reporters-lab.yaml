@@ -1,0 +1,13 @@
+schema: 1
+name: "Duke Reporters' Lab"
+kind: link
+description:
+  en: "Duke University journalism lab tracking global fact-checking initiatives, tools, and ecosystem trends."
+categories: ["Fact checking"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding and benchmarking fact-checking organizations worldwide.\nTakes: Research queries on fact-checking organizations and projects.\nWho notices: Read-only research portal with standard website analytics."
+contact: passive
+input:
+  types: []
+link: "https://reporterslab.org/"

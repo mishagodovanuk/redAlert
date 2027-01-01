@@ -1,0 +1,13 @@
+schema: 1
+name: "VAT Research"
+kind: link
+description:
+  en: "Netherlands tax authorities (Belastingdienst) database. Allows VAT number verification through VIES system."
+categories: ["Public records/Tax"]
+tags: ["free"]
+notes:
+  en: "Best for: Dutch VAT number verification.\nTakes: VAT number or company name.\nWho notices: Official Dutch tax authority."
+contact: passive
+input:
+  types: [company]
+link: "https://www.belastingdienst.nl/"

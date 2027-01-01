@@ -1,0 +1,13 @@
+schema: 1
+name: "Joe Sandbox Url Analyzer"
+kind: link
+description:
+  en: "Deep URL and document analysis using real browser execution in isolated environments. Detects malware, phishing, and suspicious behavior with detailed system/network monitoring."
+categories: ["Domains/Reputation"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Malware/phishing analysis, URL behavior detection, deep web threat investigation.\nTakes: URL or document file.\nWho notices: Executes URLs in real browsers; detectable by advanced anti-analysis techniques."
+contact: active
+input:
+  types: [url]
+link: "https://www.url-analyzer.net/"

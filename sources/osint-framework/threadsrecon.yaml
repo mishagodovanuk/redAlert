@@ -1,0 +1,13 @@
+schema: 1
+name: "ThreadsRecon"
+kind: link
+description:
+  en: "Python OSINT tool for Threads profile analysis including sentiment analysis, network visualization, and automated PDF reporting."
+categories: ["Social networks/Threads"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Threads profile investigation with sentiment and network analysis.\nTakes: Threads username.\nWho notices: Makes direct requests to Threads to collect profile and post data for analysis."
+contact: active
+input:
+  types: []
+link: "https://github.com/offseq/threadsrecon"

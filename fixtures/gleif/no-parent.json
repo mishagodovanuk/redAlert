@@ -1,0 +1,19 @@
+{
+ "meta": {
+  "goldenCopy": {
+   "publishDate": "2026-12-30T08:00:00Z"
+  }
+ },
+ "data": {
+  "type": "reporting-exceptions",
+  "id": "x",
+  "attributes": {
+   "validFrom": null,
+   "validTo": null,
+   "lei": "529900HARBOURHOLD001",
+   "category": "DIRECT_ACCOUNTING_CONSOLIDATION_PARENT",
+   "reason": "NATURAL_PERSONS",
+   "reference": null
+  }
+ }
+}

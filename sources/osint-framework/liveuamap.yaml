@@ -1,0 +1,13 @@
+schema: 1
+name: "LiveUaMap"
+kind: link
+description:
+  en: "Conflict/event mapping platform that geolocates incidents from public reporting."
+categories: ["Maps/Map tools"]
+tags: ["free"]
+notes:
+  en: "Best for: Conflict and crisis event geolocation tracking.\nTakes: Region and event filters.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://liveuamap.com/"

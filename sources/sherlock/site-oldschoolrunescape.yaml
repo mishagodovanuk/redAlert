@@ -1,0 +1,23 @@
+schema: 1
+name: "OldSchoolRunescape"
+kind: site
+description:
+  en: "Checks whether OldSchoolRunescape has a page with this username."
+  uk: "Перевіряє, чи є на OldSchoolRunescape сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://oldschool.runescape.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://secure.runescape.com/m=hiscore_oldschool/hiscorepersonal.ws?user1={{input.value}}"
+site:
+  page: "https://secure.runescape.com/m=hiscore_oldschool/hiscorepersonal.ws?user1={{input.value}}"
+  missing_texts: ["No player"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,23 @@
+schema: 1
+name: "Slant"
+kind: site
+description:
+  en: "Checks whether Slant has a page with this username."
+  uk: "Перевіряє, чи є на Slant сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://www.slant.co/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^.{2,32}$"
+requests:
+  - id: main
+    url: "https://www.slant.co/users/{{input.value}}"
+site:
+  page: "https://www.slant.co/users/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

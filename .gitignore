@@ -1,0 +1,17 @@
+# build output
+target/
+node_modules/
+dist/
+*.tsbuildinfo
+apps/desktop/gen/
+
+# local files
+.env
+.env.*
+*.log
+
+# cases and libraries
+*.osint-case
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

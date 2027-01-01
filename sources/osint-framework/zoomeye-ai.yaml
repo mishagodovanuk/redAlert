@@ -1,0 +1,13 @@
+schema: 1
+name: "ZoomEye.ai"
+kind: link
+description:
+  en: "Cyberspace search engine indexing internet-connected devices, services, and vulnerabilities globally. Provides AI-powered search via ZoomEyeGPT with support for ZoomEye dorks for targeted reconnaissance."
+categories: ["Domains/Discovery"]
+tags: ["search engine", "partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Internet device discovery, service enumeration, vulnerability mapping, attack surface assessment.\nTakes: Domain, IP, port, service, or natural language query.\nWho notices: Queries ZoomEye's pre-scanned internet data; does not probe targets during search."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://www.zoomeye.ai/"

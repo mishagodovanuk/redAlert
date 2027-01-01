@@ -1,0 +1,14 @@
+schema: 1
+name: "Hybrid Analysis"
+kind: link
+description:
+  en: "Free automated malware analysis service powered by CrowdStrike Falcon Sandbox. Combines runtime data with memory dump analysis to extract execution pathways and IOCs for evasive malware."
+categories: ["Malware/Online analysis"]
+tags: ["partly paid", "can be automated"]
+website: "https://hybrid-analysis.com/"
+notes:
+  en: "Best for: Advanced malware behavior analysis and evasion detection.\nTakes: Files (30MB max free tier), URLs, APKs (up to 30 per month free).\nWho notices: Free tier limited to 30 uploads/month; file uploads to external sandbox infrastructure."
+contact: active
+input:
+  types: [file_hash, domain, ip]
+link: "https://hybrid-analysis.com/search?query={{input.value}}"

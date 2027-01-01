@@ -1,0 +1,14 @@
+schema: 1
+name: "Blocklist.de"
+kind: link
+description:
+  en: "Community-contributed blocklist of IP addresses involved in attacks and malicious activity."
+categories: ["IP addresses/Blocklists"]
+tags: ["free", "can be automated"]
+website: "https://www.blocklist.de/"
+notes:
+  en: "Best for: Check IP blacklist status.\nTakes: IP address.\nWho notices: Passive lookup of community blocklist."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.blocklist.de/en/view.html?ip={{input.value}}"

@@ -1,0 +1,1 @@
+{"version":"1.0","services":[[["test","invalid"],["http://plain.registry.example/","https://rdap.registry.example/v1/"]],[["example"],["https://rdap.pier.example/"]],[["lane.example"],["https://rdap.lane.example"]]]}

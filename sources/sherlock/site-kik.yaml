@@ -1,0 +1,23 @@
+schema: 1
+name: "Kik"
+kind: site
+description:
+  en: "Checks whether Kik has a page with this username."
+  uk: "Перевіряє, чи є на Kik сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://kik.me/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://ws2.kik.com/user/{{input.value}}"
+site:
+  page: "https://kik.me/{{input.value}}"
+  missing_texts: ["The page you requested was not found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

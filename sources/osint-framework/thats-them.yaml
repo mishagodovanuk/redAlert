@@ -1,0 +1,13 @@
+schema: 1
+name: "Thats Them"
+kind: link
+description:
+  en: "Free people search engine aggregating data from 50+ sources. Supports lookups by name, address, phone number, or email."
+categories: ["Usernames/Search"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: People search by name, email, phone, or address.\nTakes: Name, email address, phone number, or physical address.\nWho notices: Searches are routed through ThatsThem's servers; the target is not alerted."
+contact: passive
+input:
+  types: [email, phone, address]
+link: "https://thatsthem.com/"

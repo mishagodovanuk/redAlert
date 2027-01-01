@@ -1,0 +1,23 @@
+schema: 1
+name: "NN.ru"
+kind: site
+description:
+  en: "Checks whether NN.ru has a page with this username."
+  uk: "Перевіряє, чи є на NN.ru сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.nn.ru/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[\\w@-]+?$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.www.nn.ru/"
+site:
+  page: "https://{{input.value}}.www.nn.ru/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

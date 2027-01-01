@@ -1,0 +1,13 @@
+schema: 1
+name: "Hugging Face AI Detector"
+kind: link
+description:
+  en: "Community-hosted AI text detector on Hugging Face Spaces that classifies text as AI-generated or human-written using open-source models."
+categories: ["AI/Detecting AI content"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Quick AI text classification using open-source models.\nTakes: Text input.\nWho notices: Hosted on Hugging Face Spaces; availability may vary as community spaces can go offline. Text submitted to their servers."
+contact: active
+input:
+  types: []
+link: "https://huggingface.co/spaces/umm-maybe/AI_Detector"

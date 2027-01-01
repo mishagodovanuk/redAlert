@@ -1,0 +1,24 @@
+schema: 1
+name: "TikTok"
+kind: site
+description:
+  en: "Checks whether TikTok has a page with this username."
+  uk: "Перевіряє, чи є на TikTok сторінка з цим нікнеймом."
+categories: ["Usernames/Videos and streams"]
+website: "https://www.tiktok.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.tiktok.com/@{{input.value}}"
+site:
+  page: "https://www.tiktok.com/@{{input.value}}"
+  missing_texts: ["\"statusCode\":10221"]
+  blocked_texts: ["Govt. of India decided to block 59 apps"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

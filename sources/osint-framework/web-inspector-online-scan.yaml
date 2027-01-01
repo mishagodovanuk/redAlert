@@ -1,0 +1,13 @@
+schema: 1
+name: "Web Inspector Online Scan"
+kind: link
+description:
+  en: "Free cloud-based website malware scanner with daily automated scanning and blacklist checking capabilities."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+notes:
+  en: "Best for: Website malware scanning.\nTakes: Website URL.\nWho notices: Active scanning required; connects to target website to analyze content."
+contact: active
+input:
+  types: [url]
+link: "https://www.webinspector.com/website-malware-scanner/"

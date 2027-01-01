@@ -1,0 +1,13 @@
+schema: 1
+name: "Page2Images"
+kind: link
+description:
+  en: "Website screenshot and full-page capture API that converts URLs to images for various devices including desktop, mobile, and tablet."
+categories: ["Evidence/Web pages"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Website documentation, responsive testing, visual archiving.\nTakes: Domain URL.\nWho notices: Remote screenshot capture via third-party service; passive documentation with no direct interaction."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.page2images.com/URL-Live-Website-Screenshot-Generator"

@@ -1,0 +1,22 @@
+schema: 1
+name: "OpenAI Community"
+kind: site
+description:
+  en: "Checks whether OpenAI Community has a page with this username."
+  uk: "Перевіряє, чи є на OpenAI Community сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://community.openai.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://community.openai.com/u/{{input.value}}.json"
+site:
+  page: "https://community.openai.com/u/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

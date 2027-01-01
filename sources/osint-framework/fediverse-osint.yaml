@@ -1,0 +1,13 @@
+schema: 1
+name: "Fediverse_OSINT"
+kind: link
+description:
+  en: "Python CLI tool for checking whether a domain belongs to the Fediverse and hunting usernames across discoverable Fediverse servers."
+categories: ["Social networks/Fediverse"]
+tags: ["to install", "free", "unreliable"]
+notes:
+  en: "Best for: Cross-instance Fediverse user and content search.\nTakes: Username or search terms.\nWho notices: Queries multiple Fediverse instances directly; requests may be logged by instance administrators."
+contact: active
+input:
+  types: []
+link: "https://github.com/cyfinoid/fediverse_osint"

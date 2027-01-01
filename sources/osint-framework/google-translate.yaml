@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Translate"
+kind: link
+description:
+  en: "Google's web translation platform covering hundreds of languages for text and website translation."
+categories: ["Translation/Text"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Quick translation across broad language coverage.\nTakes: Text, documents, speech, or website URL.\nWho notices: Submitted content is processed by Google services."
+contact: active
+input:
+  types: [url]
+link: "https://translate.google.com/"

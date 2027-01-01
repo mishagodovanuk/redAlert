@@ -1,0 +1,13 @@
+schema: 1
+name: "HERE Maps"
+kind: link
+description:
+  en: "Enterprise-grade mapping platform with routing and global cartographic coverage."
+categories: ["Maps"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Commercial-grade map and route analysis.\nTakes: Address, coordinates, or route parameters.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [address, location]
+link: "https://maps.here.com/"

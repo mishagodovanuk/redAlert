@@ -1,0 +1,22 @@
+schema: 1
+name: "YesWeHack"
+kind: site
+description:
+  en: "Checks whether YesWeHack has a page with this username."
+  uk: "Перевіряє, чи є на YesWeHack сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://yeswehack.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://yeswehack.com/hunters/{{input.value}}"
+site:
+  page: "https://yeswehack.com/hunters/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

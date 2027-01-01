@@ -1,0 +1,13 @@
+schema: 1
+name: "Visual Site Mapper"
+kind: link
+description:
+  en: "Site-crawling mapper used to visualize website structure and page relationships."
+categories: ["Domains/Analytics"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Generating website structure maps.\nTakes: Domain or URL seed.\nWho notices: Actively crawls target pages and generates repeated requests."
+contact: active
+input:
+  types: []
+link: "https://github.com/alentum/sitemapper-nodejs"

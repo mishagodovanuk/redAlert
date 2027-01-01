@@ -1,0 +1,13 @@
+schema: 1
+name: "theHarvester"
+kind: link
+description:
+  en: "Command-line tool for gathering emails, subdomains, IPs, and URLs from public sources."
+categories: ["Email/Search", "Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Email harvesting, subdomain enumeration, passive recon.\nTakes: Domain name.\nWho notices: Queries third-party search engines and APIs. Does not contact the target directly."
+contact: passive
+input:
+  types: []
+link: "https://github.com/laramies/theHarvester"

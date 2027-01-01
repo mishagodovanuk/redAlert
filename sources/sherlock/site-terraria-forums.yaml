@@ -1,0 +1,23 @@
+schema: 1
+name: "Terraria Forums"
+kind: site
+description:
+  en: "Checks whether Terraria Forums has a page with this username."
+  uk: "Перевіряє, чи є на Terraria Forums сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://forums.terraria.org/index.php"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://forums.terraria.org/index.php?search/42798315/&c[users]={{input.value}}&o=relevance"
+site:
+  page: "https://forums.terraria.org/index.php?search/42798315/&c[users]={{input.value}}&o=relevance"
+  missing_texts: ["The following members could not be found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

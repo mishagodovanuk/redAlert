@@ -1,0 +1,23 @@
+schema: 1
+name: "Gettr"
+kind: site
+description:
+  en: "Checks whether Gettr has a page with this username."
+  uk: "Перевіряє, чи є на Gettr сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://gettr.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api.gettr.com/s/uinf/{{input.value}}"
+site:
+  page: "https://gettr.com/user/{{input.value}}"
+  missing_texts: ["E_USER_NOTFOUND"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

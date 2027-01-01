@@ -1,0 +1,13 @@
+schema: 1
+name: "Naver (Korean)"
+kind: link
+description:
+  en: "Korea-focused mapping platform with strong local POI and transit coverage."
+categories: ["Maps"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Geolocation and POI analysis in South Korea.\nTakes: Address/place query or coordinates.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://map.naver.com/p/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "slack-intelbot"
+kind: link
+description:
+  en: "Slack bot that enriches indicators such as domains, IPs, and hashes by querying external threat intelligence services."
+categories: ["Messengers/Slack"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: In-channel IOC enrichment for threat intelligence triage.\nTakes: Indicators posted in Slack and configured API credentials.\nWho notices: Queries third-party intelligence APIs; no direct interaction with investigation targets by default."
+contact: passive
+input:
+  types: []
+link: "https://github.com/pun1sh3r/slack-intelbot"

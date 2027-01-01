@@ -1,0 +1,13 @@
+schema: 1
+name: "Pikker.ee Cuckoo Sandbox"
+kind: link
+description:
+  en: "Public instance of Cuckoo Sandbox malware analysis system hosted in Estonia. Provides automated dynamic analysis with detailed result reporting for submitted files."
+categories: ["Malware/Online analysis"]
+tags: ["free"]
+notes:
+  en: "Best for: Free automated dynamic malware analysis with detailed behavioral reports.\nTakes: Executable files, documents, archives.\nWho notices: Public instance; files uploaded to external infrastructure; Estonian-hosted."
+contact: active
+input:
+  types: []
+link: "https://sandbox.pikker.ee/"

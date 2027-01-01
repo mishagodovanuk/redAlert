@@ -1,0 +1,13 @@
+schema: 1
+name: "gdns"
+kind: link
+description:
+  en: "Google DNS-focused command-line tool for DNS lookup and domain record exploration."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Quick DNS enumeration via Google DNS services.\nTakes: Domain and query options.\nWho notices: Issues active DNS lookup requests that may be observable at resolver level."
+contact: active
+input:
+  types: []
+link: "https://github.com/hrbrmstr/gdns"

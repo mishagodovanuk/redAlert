@@ -1,0 +1,14 @@
+schema: 1
+name: "Bing"
+kind: link
+description:
+  en: "Microsoft's search engine with advanced search operators and API capabilities. Supports many of the same operators as Google, providing alternative search coverage."
+categories: ["Search engines/General"]
+tags: ["search engine", "free", "can be automated"]
+website: "https://www.bing.com/"
+notes:
+  en: "Best for: Alternative to Google, regional results, academic content, supplementary searches.\nTakes: Keywords, search operators (site:, intitle:, filetype:, inurl:, AND, NOT, etc.).\nWho notices: Passive OSINT; Bing Search API is being retired by Microsoft on August 11, 2026; limited future API availability."
+contact: passive
+input:
+  types: [domain, ip, url, email, username, person, company, address, phone]
+link: "https://www.bing.com/search?q={{input.value}}"

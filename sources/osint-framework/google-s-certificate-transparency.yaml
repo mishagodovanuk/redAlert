@@ -1,0 +1,13 @@
+schema: 1
+name: "Google's Certificate Transparency"
+kind: link
+description:
+  en: "Directory of all known Certificate Transparency logs monitored by Chrome and other browsers. Browse CT log records to discover issued certificates, identify unauthorized domain certificates, and monitor for certificate misuse."
+categories: ["Domains/Certificates"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Certificate discovery, unauthorized cert detection, domain monitoring.\nTakes: Domain name or certificate fingerprint.\nWho notices: Queries public certificate logs without contacting the target domain."
+contact: passive
+input:
+  types: [domain]
+link: "https://github.com/google/certificate-transparency-community-site/blob/master/docs/google/known-logs.md"

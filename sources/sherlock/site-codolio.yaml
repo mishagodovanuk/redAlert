@@ -1,0 +1,23 @@
+schema: 1
+name: "Codolio"
+kind: site
+description:
+  en: "Checks whether Codolio has a page with this username."
+  uk: "Перевіряє, чи є на Codolio сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://codolio.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9_-]{3,30}$"
+requests:
+  - id: main
+    url: "https://api.codolio.com/profile?userKey={{input.value}}"
+site:
+  page: "https://codolio.com/profile/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

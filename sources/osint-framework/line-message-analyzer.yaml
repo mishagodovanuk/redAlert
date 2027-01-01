@@ -1,0 +1,13 @@
+schema: 1
+name: "line-message-analyzer"
+kind: link
+description:
+  en: "Local analysis utility for LINE chat exports that computes message statistics and conversational activity patterns."
+categories: ["Messengers/WeChat and LINE"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: LINE conversation frequency and behavior analysis.\nTakes: LINE exported chat history files.\nWho notices: Runs locally on exported chat data and does not directly query target accounts."
+contact: passive
+input:
+  types: []
+link: "https://github.com/chonyy/line-message-analyzer"

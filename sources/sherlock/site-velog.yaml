@@ -1,0 +1,22 @@
+schema: 1
+name: "Velog"
+kind: site
+description:
+  en: "Checks whether Velog has a page with this username."
+  uk: "Перевіряє, чи є на Velog сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://velog.io/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://v2.velog.io/rss/@{{input.value}}"
+site:
+  page: "https://velog.io/@{{input.value}}/posts"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,22 @@
+schema: 1
+name: "Bandcamp"
+kind: site
+description:
+  en: "Checks whether Bandcamp has a page with this username."
+  uk: "Перевіряє, чи є на Bandcamp сторінка з цим нікнеймом."
+categories: ["Usernames/Music and sound"]
+website: "https://www.bandcamp.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.bandcamp.com/{{input.value}}"
+site:
+  page: "https://www.bandcamp.com/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

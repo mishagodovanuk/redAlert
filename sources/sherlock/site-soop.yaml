@@ -1,0 +1,22 @@
+schema: 1
+name: "SOOP"
+kind: site
+description:
+  en: "Checks whether SOOP has a page with this username."
+  uk: "Перевіряє, чи є на SOOP сторінка з цим нікнеймом."
+categories: ["Usernames/Videos and streams"]
+website: "https://www.sooplive.co.kr/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api-channel.sooplive.co.kr/v1.1/channel/{{input.value}}/station"
+site:
+  page: "https://www.sooplive.co.kr/station/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,22 @@
+schema: 1
+name: "Cryptomator Forum"
+kind: site
+description:
+  en: "Checks whether Cryptomator Forum has a page with this username."
+  uk: "Перевіряє, чи є на Cryptomator Forum сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://community.cryptomator.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://community.cryptomator.org/u/{{input.value}}"
+site:
+  page: "https://community.cryptomator.org/u/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

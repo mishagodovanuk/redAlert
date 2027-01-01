@@ -1,0 +1,13 @@
+schema: 1
+name: "Fake Name Generator"
+kind: link
+description:
+  en: "Generates realistic synthetic identities including names, addresses, SSNs, and biographical details for persona creation during OSINT operations."
+categories: ["Privacy/Test identities"]
+tags: ["free"]
+notes:
+  en: "Best for: Creating cover personas, sock puppet accounts, test data generation.\nTakes: Nationality, gender, age range preferences.\nWho notices: No account required; generated personas have no real-world ties unless combined with other accounts."
+contact: passive
+input:
+  types: []
+link: "https://www.fakenamegenerator.com/"

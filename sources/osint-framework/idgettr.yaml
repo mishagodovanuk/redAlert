@@ -1,0 +1,13 @@
+schema: 1
+name: "idGettr"
+kind: link
+description:
+  en: "Web utility for resolving Instagram usernames to numeric account IDs."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Converting Instagram handles into numeric IDs for follow-on tooling.\nTakes: Instagram username.\nWho notices: Lookup is performed through the service; avoid using sensitive operational accounts."
+contact: passive
+input:
+  types: [username]
+link: "https://www.webfx.com/tools/idgettr/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "scumware.org"
+kind: link
+description:
+  en: "Free malware and spyware tracking domain blacklist maintained by security community for 18+ years."
+categories: ["Domains/Blocklists"]
+tags: ["free"]
+notes:
+  en: "Best for: Malware and spyware domain research.\nTakes: Domain or URL.\nWho notices: Community-maintained research database; passive lookup only."
+contact: passive
+input:
+  types: [domain, url]
+link: "https://www.scumware.org/"

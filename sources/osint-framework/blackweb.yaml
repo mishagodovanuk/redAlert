@@ -1,0 +1,13 @@
+schema: 1
+name: "Blackweb"
+kind: link
+description:
+  en: "Open-source project consolidating public malware domain blacklists optimized for Squid-Cache compatibility."
+categories: ["Domains/Blocklists"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Squid proxy malware filtering.\nWho notices: Aggregates existing public blacklist sources; requires DNS verification."
+contact: passive
+input:
+  types: []
+link: "https://github.com/maravento/blackweb"

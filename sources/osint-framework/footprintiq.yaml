@@ -1,0 +1,13 @@
+schema: 1
+name: "FootprintIQ"
+kind: link
+description:
+  en: "Ethical digital footprint scanner that searches usernames, emails, and phone numbers across 500+ platforms. Includes breach detection, data broker scanning, and confidence scoring to reduce false positives."
+categories: ["Usernames/Search"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Username and email footprint scanning with breach and data broker exposure checks.\nTakes: Username, email address, or phone number.\nWho notices: Queries are routed through FootprintIQ infrastructure; target platforms may log lookup activity."
+contact: active
+input:
+  types: [email, username, phone]
+link: "https://footprintiq.app"

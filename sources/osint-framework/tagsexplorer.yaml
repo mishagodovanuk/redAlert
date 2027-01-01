@@ -1,0 +1,13 @@
+schema: 1
+name: "TAGSExplorer"
+kind: link
+description:
+  en: "Browser-based visualization layer for TAGS archives that maps mentions, replies, and retweet relationships from collected Twitter datasets."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free"]
+notes:
+  en: "Best for: Conversation network mapping from archived Twitter data.\nTakes: Google Sheets data produced by TAGS collection workflows.\nWho notices: Works on previously collected datasets; no direct contact with target accounts during analysis."
+contact: passive
+input:
+  types: []
+link: "https://tags.hawksey.info/tagsexplorer/"

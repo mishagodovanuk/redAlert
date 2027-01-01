@@ -1,0 +1,72 @@
+schema: 1
+name: US sanctions list (OFAC SDN)
+kind: list
+description:
+  en: Searches the list of people and companies that the United States has put under sanctions, also by other names and spellings.
+  uk: Шукає у списку людей і компаній, проти яких США запровадили санкції, зокрема за іншими іменами й написаннями.
+icon: id-card
+categories: [Companies/Sanctions]
+tags: [no key, official]
+website: https://sanctionssearch.ofac.treas.gov/
+docs: https://ofac.treasury.gov/sanctions-list-service
+notes:
+  en: >-
+    The list is downloaded once a day and searched on this computer, so nobody learns whom you look up. Every result is
+    only a possible match: many people share a name. "Why it matched" says how well the names fit and why. A birth date
+    or a country in your case moves a match up or down. Compare the official entry before you draw any conclusion.
+    This is not a compliance check.
+    About 30 MB. Ships and aircraft on the list are left out. The other lists of the same office are in a second
+    file: duplicate this source and write CONSOLIDATED.XML instead of SDN.XML in its address.
+  uk: >-
+    Список завантажується раз на день, а пошук відбувається на цьому комп'ютері, тож ніхто не дізнається, кого ви
+    шукаєте. Кожен результат — лише можливий збіг: багато людей мають однакові імена. Поле «Чому збіглося» показує,
+    наскільки схожі імена й чому. Дата народження чи країна у вашій справі піднімає або опускає збіг. Перш ніж робити
+    висновки, порівняйте з офіційним записом. Це не перевірка на відповідність санкційному законодавству.
+    Приблизно 30 МБ. Судна й літаки зі списку пропускаються. Інші списки цього відомства — в окремому файлі:
+    створіть копію цього джерела й напишіть у її адресі CONSOLIDATED.XML замість SDN.XML.
+contact: passive
+origin: US Treasury sanctions lists
+input:
+  types: [person, company]
+  change: [trim]
+requests:
+  - id: list
+    url: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML
+response:
+  format: xml
+list:
+  entries: [sdnList/sdnEntry]
+  dated: "$.sdnList[0].publshInformation[0].Publish_Date[0]['#text']"
+  about: "$.sdnType[0]['#text']"
+  types: { Individual: person, Entity: company }
+  names:
+    - { value: "$['firstName','lastName'][*]['#text']", join: " " }
+    - { each: "$.akaList[*].aka[?@.category[0]['#text']!='weak']", value: "$['firstName','lastName'][*]['#text']", join: " ", means: alias }
+    - { each: "$.akaList[*].aka[?@.category[0]['#text']=='weak']", value: "$['firstName','lastName'][*]['#text']", join: " ", means: weak_alias }
+  born: "$.dateOfBirthList[*].dateOfBirthItem[*].dateOfBirth[*]['#text']"
+  country: "$['nationalityList','citizenshipList','addressList'][*]['nationality','citizenship','address'][*].country[*]['#text']"
+  least: 80
+mapping:
+  - { id: person_hit, each: "$.entries[?@.type=='person']", value: $.name, type: person, official: { register: ofac, number: "$.entry.uid[0]['#text']" }, relation: possible_match, confidence: possible }
+  - { each: "$.entries[?@.type=='person']", value: "$.match.text", from: person_hit, property: name_match, confidence: possible }
+  - { each: "$.entries[?@.type=='person']", value: "$.names[?@.means!='name'].name", from: person_hit, property: other_name }
+  - { each: "$.entries[?@.type=='person']", value: "$.born[*]", from: person_hit, property: born }
+  - { each: "$.entries[?@.type=='person']", value: "$.countries[*]", from: person_hit, property: country }
+  - { each: "$.entries[?@.type=='person']", value: "$.entry.programList[*].program[*]['#text']", from: person_hit, property: sanctions_program }
+  - { each: "$.entries[?@.type=='person']", value: "$.entry.title[*]['#text']", from: person_hit, property: occupation }
+  - { each: "$.entries[?@.type=='person']", value: "$.entry.uid[0]['#text']", change: [{ replace: { find: "^", with: "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=" } }], from: person_hit, property: official_entry }
+  - { id: company_hit, each: "$.entries[?@.type=='company']", value: $.name, type: company, official: { register: ofac, number: "$.entry.uid[0]['#text']" }, relation: possible_match, confidence: possible }
+  - { each: "$.entries[?@.type=='company']", value: "$.match.text", from: company_hit, property: name_match, confidence: possible }
+  - { each: "$.entries[?@.type=='company']", value: "$.names[?@.means!='name'].name", from: company_hit, property: other_name }
+  - { each: "$.entries[?@.type=='company']", value: "$.countries[*]", from: company_hit, property: country }
+  - { each: "$.entries[?@.type=='company']", value: "$.entry.programList[*].program[*]['#text']", from: company_hit, property: sanctions_program }
+  - { each: "$.entries[?@.type=='company']", value: "$.entry.title[*]['#text']", from: company_hit, property: occupation }
+  - { each: "$.entries[?@.type=='company']", value: "$.entry.uid[0]['#text']", change: [{ replace: { find: "^", with: "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=" } }], from: company_hit, property: official_entry }
+limits:
+  per_minute: 2
+  per_day: 20
+  retries: 1
+  results: 10
+  timeout_seconds: 240
+  largest_reply_mb: 120
+  keep_hours: 24

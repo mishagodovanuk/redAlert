@@ -1,0 +1,4 @@
+{
+ "message": "API key supplied but not found in database!",
+ "status": 401
+}

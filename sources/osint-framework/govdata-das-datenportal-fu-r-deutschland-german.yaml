@@ -1,0 +1,13 @@
+schema: 1
+name: "GOVDATA - Das Datenportal für Deutschland (German)"
+kind: link
+description:
+  en: "Official German government open data portal with 120K+ datasets. Centralized access to federal, state, and local administrative data."
+categories: ["Public records"]
+tags: ["free"]
+notes:
+  en: "Best for: German administrative data.\nTakes: Dataset name, keyword, category.\nWho notices: Official German government portal."
+contact: passive
+input:
+  types: []
+link: "https://www.govdata.de/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Flickr Map"
+kind: link
+description:
+  en: "Flickr map interface for browsing geotagged photos by area and time."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Map-based discovery of geotagged Flickr images.\nTakes: Geographic area and map navigation.\nWho notices: Uses public Flickr geotag data; activity remains normal web browsing."
+contact: passive
+input:
+  types: []
+link: "https://www.flickr.com/map/"

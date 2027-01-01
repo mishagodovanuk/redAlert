@@ -1,0 +1,13 @@
+schema: 1
+name: "Fierce Domain Scanner"
+kind: link
+description:
+  en: "DNS reconnaissance tool focused on subdomain discovery and non-contiguous IP space mapping."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: DNS recon and subdomain-to-IP mapping.\nTakes: Domain, DNS server options, and optional wordlist/range parameters.\nWho notices: Performs direct DNS lookups and optional scans that can be logged by infrastructure."
+contact: active
+input:
+  types: []
+link: "https://github.com/davidpepper/fierce-domain-scanner"

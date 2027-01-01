@@ -1,0 +1,22 @@
+schema: 1
+name: "Choice Community"
+kind: site
+description:
+  en: "Checks whether Choice Community has a page with this username."
+  uk: "Перевіряє, чи є на Choice Community сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://choice.community/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://choice.community/u/{{input.value}}/summary"
+site:
+  page: "https://choice.community/u/{{input.value}}/summary"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

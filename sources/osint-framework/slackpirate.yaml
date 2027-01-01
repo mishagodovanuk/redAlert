@@ -1,0 +1,13 @@
+schema: 1
+name: "SlackPirate"
+kind: link
+description:
+  en: "Security testing tool for Slack workspaces that enumerates channels and extracts accessible messages/files from authenticated sessions."
+categories: ["Messengers/Slack"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Slack workspace enumeration and sensitive data exposure assessment.\nTakes: Authenticated Slack session/token and workspace target.\nWho notices: Interacts directly with Slack workspace APIs and can leave observable request activity."
+contact: active
+input:
+  types: []
+link: "https://github.com/emtunc/SlackPirate"

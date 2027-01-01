@@ -1,0 +1,23 @@
+schema: 1
+name: "Trashbox.ru"
+kind: site
+description:
+  en: "Checks whether Trashbox.ru has a page with this username."
+  uk: "Перевіряє, чи є на Trashbox.ru сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://trashbox.ru/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[A-Za-z0-9_-]{3,16}$"
+requests:
+  - id: main
+    url: "https://trashbox.ru/users/{{input.value}}"
+site:
+  page: "https://trashbox.ru/users/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

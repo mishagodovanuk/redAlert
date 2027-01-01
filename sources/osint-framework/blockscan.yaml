@@ -1,0 +1,13 @@
+schema: 1
+name: "Blockscan"
+kind: link
+description:
+  en: "Multichain EVM blockchain explorer aggregating 25+ EVM-compatible chains with portfolio tracking, real-time data, and in-depth analytics."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: EVM-chain portfolio aggregation and cross-chain transaction tracking.\nTakes: Wallet address across EVM chains or transaction hash.\nWho notices: Aggregates data from public blockchain APIs; no account required for basic lookups."
+contact: passive
+input:
+  types: []
+link: "https://blockscan.com/"

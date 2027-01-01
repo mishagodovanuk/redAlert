@@ -1,0 +1,13 @@
+schema: 1
+name: "Wallet Explorer"
+kind: link
+description:
+  en: "Bitcoin address clustering and wallet linking tool using multi-input heuristics to identify related addresses and track entity-level transaction patterns."
+categories: ["Cryptocurrency/Bitcoin", "Cryptocurrency/Tracing"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Bitcoin address clustering and entity wallet identification.\nTakes: Bitcoin address, transaction hash, or entity name search.\nWho notices: Analyzes public blockchain data; no registration required for basic lookups."
+contact: passive
+input:
+  types: []
+link: "https://www.walletexplorer.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Blockchair"
+kind: link
+description:
+  en: "Multi-chain blockchain explorer supporting 48+ blockchains (Bitcoin, Ethereum, Litecoin, Solana, etc.) with advanced search, SQL-like queries, and privacy-focused design (Tor accessible, no tracking)."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Cross-chain address and transaction search with privacy-friendly interface.\nTakes: Blockchain address, transaction hash, or advanced SQL-like query across chains.\nWho notices: Accessible via Tor; does not require registration; minimal tracking or logging. Privacy-oriented design."
+contact: passive
+input:
+  types: []
+link: "https://blockchair.com/"

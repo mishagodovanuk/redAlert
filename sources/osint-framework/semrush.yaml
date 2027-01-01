@@ -1,0 +1,13 @@
+schema: 1
+name: "SEMrush"
+kind: link
+description:
+  en: "SEO intelligence platform for domain analytics, keyword intelligence, backlinks, and competitor profiling."
+categories: ["Domains/Analytics"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Traffic and backlink competitive analysis.\nTakes: Domain.\nWho notices: Uses provider-side indexed datasets and does not require direct probing by the user."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.semrush.com/"

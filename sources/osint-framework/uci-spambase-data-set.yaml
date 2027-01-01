@@ -1,0 +1,13 @@
+schema: 1
+name: "UCI Spambase Data Set"
+kind: link
+description:
+  en: "Classic UCI machine-learning dataset for spam classification and email feature analysis."
+categories: ["Archives/Datasets"]
+tags: ["free"]
+notes:
+  en: "Best for: Email spam model benchmarking and feature-engineering practice.\nTakes: Dataset page access or download request.\nWho notices: Public dataset retrieval only with negligible operational exposure."
+contact: passive
+input:
+  types: []
+link: "https://archive.ics.uci.edu/dataset/94/spambase"

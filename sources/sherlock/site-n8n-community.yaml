@@ -1,0 +1,22 @@
+schema: 1
+name: "n8n Community"
+kind: site
+description:
+  en: "Checks whether n8n Community has a page with this username."
+  uk: "Перевіряє, чи є на n8n Community сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://community.n8n.io/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://community.n8n.io/u/{{input.value}}/summary"
+site:
+  page: "https://community.n8n.io/u/{{input.value}}/summary"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

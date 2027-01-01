@@ -1,0 +1,13 @@
+schema: 1
+name: "Aquatone"
+kind: link
+description:
+  en: "Go-based tool for domain reconnaissance that automates subdomain discovery, HTTP service scanning, screenshot capture, and visual HTML report generation for attack surface analysis."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Visual subdomain reconnaissance, HTTP service discovery, attack surface mapping.\nTakes: Domain name.\nWho notices: Makes HTTP requests to discovered hosts to capture screenshots and fingerprint services; supports integration with passive enumeration tools."
+contact: active
+input:
+  types: []
+link: "https://github.com/michenriksen/aquatone"

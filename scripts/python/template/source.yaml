@@ -1,0 +1,15 @@
+schema: 1
+name: My script
+kind: script
+description: What it finds, in one sentence.
+icon: globe
+categories: [Domains]
+tags: [no key]
+contact: passive
+input:
+  types: [domain]
+script:
+  program: python
+  arguments: [main.py]
+limits:
+  timeout_seconds: 60

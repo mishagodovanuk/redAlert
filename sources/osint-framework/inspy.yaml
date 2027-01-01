@@ -1,0 +1,13 @@
+schema: 1
+name: "InSpy"
+kind: link
+description:
+  en: "LinkedIn-focused reconnaissance tool that combines profile discovery with email pattern generation."
+categories: ["Social networks/LinkedIn"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Employee and email pattern discovery.\nTakes: Company name and domain context.\nWho notices: Enumeration and enrichment workflows can expose investigator infrastructure."
+contact: active
+input:
+  types: []
+link: "https://github.com/jobroche/InSpy"

@@ -1,0 +1,13 @@
+schema: 1
+name: "S3Scanner"
+kind: link
+description:
+  en: "Command-line scanner for enumerating and checking S3 bucket misconfigurations across AWS and compatible object storage services."
+categories: ["Cloud/Storage"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Validating bucket exposure and permissions across S3-compatible targets.\nTakes: Bucket names, generated candidates, or wordlist-driven targets.\nWho notices: Actively queries cloud storage endpoints and leaves provider-side request logs."
+contact: active
+input:
+  types: []
+link: "https://github.com/sa7mon/s3scanner"

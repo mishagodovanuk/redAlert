@@ -1,0 +1,13 @@
+schema: 1
+name: "Public Register's Annual Report Service"
+kind: link
+description:
+  en: "PRARS provides access to annual reports for thousands of publicly traded companies, organized alphabetically for browsing."
+categories: ["Companies/Annual reports"]
+tags: ["free"]
+notes:
+  en: "Best for: Browsing annual reports for US public companies alphabetically.\nTakes: Company name (alphabetical browse).\nWho notices: All requests pass through PRARS servers; no direct contact with target entity."
+contact: passive
+input:
+  types: [company]
+link: "https://www.prars.com/search/alpha/A"

@@ -1,0 +1,23 @@
+schema: 1
+name: "Plurk"
+kind: site
+description:
+  en: "Checks whether Plurk has a page with this username."
+  uk: "Перевіряє, чи є на Plurk сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://www.plurk.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.plurk.com/{{input.value}}"
+site:
+  page: "https://www.plurk.com/{{input.value}}"
+  missing_texts: ["User Not Found!"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

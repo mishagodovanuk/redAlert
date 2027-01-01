@@ -1,0 +1,13 @@
+schema: 1
+name: "RobotsDisallowed"
+kind: link
+description:
+  en: "Curated wordlist of top disallowed paths harvested from robots.txt files across high-traffic websites."
+categories: ["Domains/Vulnerabilities"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: robots.txt enumeration and directory discovery.\nTakes: Used as wordlist input for directory brute-forcing.\nWho notices: Passive wordlist only; no requests made to target during list use."
+contact: passive
+input:
+  types: []
+link: "https://github.com/danielmiessler/RobotsDisallowed"

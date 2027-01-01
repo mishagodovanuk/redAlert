@@ -1,0 +1,13 @@
+schema: 1
+name: "Searchable FCC ID Database"
+kind: link
+description:
+  en: "Official FCC database for electronic device certification. Searchable by FCC ID with product specs, manuals, and test reports."
+categories: ["Public records"]
+tags: ["free"]
+notes:
+  en: "Best for: Electronics device certification lookup.\nTakes: FCC ID, device model, manufacturer.\nWho notices: Official FCC database."
+contact: passive
+input:
+  types: []
+link: "https://www.fcc.gov/oet/ea/fccid"

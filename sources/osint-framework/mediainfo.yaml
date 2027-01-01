@@ -1,0 +1,13 @@
+schema: 1
+name: "MediaInfo"
+kind: link
+description:
+  en: "Cross-platform utility for extracting technical metadata from video and audio media files."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Media codec and container metadata profiling.\nTakes: Video and audio files.\nWho notices: Local analysis utility with no required outbound collection."
+contact: passive
+input:
+  types: []
+link: "https://mediaarea.net/en/MediaInfo"

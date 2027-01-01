@@ -1,0 +1,14 @@
+schema: 1
+name: "Onyphe"
+kind: link
+description:
+  en: "Cyber defense search engine with internet scanning, threat intelligence, and attack surface management."
+categories: ["IP addresses/Networks"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://www.onyphe.io/"
+notes:
+  en: "Best for: Internet asset discovery and threat intel.\nTakes: IP, domain, CVE.\nWho notices: Passive intelligence from public sources."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://search.onyphe.io/search?q={{input.value}}"

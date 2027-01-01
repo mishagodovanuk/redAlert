@@ -1,0 +1,13 @@
+schema: 1
+name: "DNS leak test"
+kind: link
+description:
+  en: "Tests whether DNS queries are leaking outside a VPN tunnel by checking which DNS servers resolve your lookups, potentially exposing your ISP."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Verifying DNS query routing through VPN, detecting ISP DNS exposure.\nWho notices: Test queries reveal which DNS servers handle your lookups; reveals real DNS servers to the testing service."
+contact: active
+input:
+  types: []
+link: "https://www.dnsleaktest.com/"

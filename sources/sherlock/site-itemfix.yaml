@@ -1,0 +1,23 @@
+schema: 1
+name: "Itemfix"
+kind: site
+description:
+  en: "Checks whether Itemfix has a page with this username."
+  uk: "Перевіряє, чи є на Itemfix сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.itemfix.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.itemfix.com/c/{{input.value}}"
+site:
+  page: "https://www.itemfix.com/c/{{input.value}}"
+  missing_texts: ["<title>ItemFix - Channel: </title>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

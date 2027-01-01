@@ -1,0 +1,13 @@
+schema: 1
+name: "Discord Bot List"
+kind: link
+description:
+  en: "Searchable directory of Discord bots with listings, categories, and discovery metadata."
+categories: ["Messengers/Discord"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Discord bot discovery and ecosystem mapping.\nTakes: Bot names, keywords, and categories.\nWho notices: Enumerates publicly listed bots and does not require direct Discord account interaction for browsing."
+contact: passive
+input:
+  types: []
+link: "https://discord.bots.gg/"

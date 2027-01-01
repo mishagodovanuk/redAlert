@@ -1,0 +1,22 @@
+schema: 1
+name: "Speedrun.com"
+kind: site
+description:
+  en: "Checks whether Speedrun.com has a page with this username."
+  uk: "Перевіряє, чи є на Speedrun.com сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://www.speedrun.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.speedrun.com/api/v1/users/{{input.value}}"
+site:
+  page: "https://www.speedrun.com/users/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

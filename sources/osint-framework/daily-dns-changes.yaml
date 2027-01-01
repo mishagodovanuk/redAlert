@@ -1,0 +1,13 @@
+schema: 1
+name: "Daily DNS Changes"
+kind: link
+description:
+  en: "DomainTools service monitoring DNS record changes across domains, detecting newly registered subdomains and tracking DNS infrastructure modifications."
+categories: ["Domains/Registration", "Domains/Discovery"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: DNS change detection, subdomain discovery, infrastructure monitoring.\nTakes: Domain name.\nWho notices: Monitors public DNS records for changes; no active scanning or direct contact."
+contact: passive
+input:
+  types: [domain]
+link: "https://dailychanges.domaintools.com/"

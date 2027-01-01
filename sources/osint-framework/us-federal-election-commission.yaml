@@ -1,0 +1,13 @@
+schema: 1
+name: "US Federal Election Commission"
+kind: link
+description:
+  en: "Official Federal Election Commission data portal. Searchable federal campaign finance disclosures and election data."
+categories: ["Public records/Politics"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Federal campaign finance records.\nTakes: Candidate, committee, donor name.\nWho notices: Official government source."
+contact: passive
+input:
+  types: [person]
+link: "https://fec.gov/data"

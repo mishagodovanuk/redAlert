@@ -1,0 +1,23 @@
+schema: 1
+name: "Status Cafe"
+kind: site
+description:
+  en: "Checks whether Status Cafe has a page with this username."
+  uk: "Перевіряє, чи є на Status Cafe сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://status.cafe/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://status.cafe/users/{{input.value}}"
+site:
+  page: "https://status.cafe/users/{{input.value}}"
+  missing_texts: ["Page Not Found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

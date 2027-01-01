@@ -1,0 +1,11 @@
+import { invoke } from "@tauri-apps/api/core";
+import type { Shell, Transport } from "./index";
+
+export const tauri: Transport = (request) => invoke("call", { request });
+export const shell: Shell = {
+  openPage: (source, input, page) => invoke("open_page", { source, input, page }),
+  openCredit: () => invoke("open_credit"),
+  keepOpen: (on) => invoke("keep_open", { on }),
+  close: () => invoke("close_window"),
+  onClose: (does) => addEventListener("close-asked", does)
+};

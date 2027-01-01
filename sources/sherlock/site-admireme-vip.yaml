@@ -1,0 +1,23 @@
+schema: 1
+name: "AdmireMe.Vip"
+kind: site
+description:
+  en: "Checks whether AdmireMe.Vip has a page with this username."
+  uk: "Перевіряє, чи є на AdmireMe.Vip сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://admireme.vip/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://admireme.vip/{{input.value}}"
+site:
+  page: "https://admireme.vip/{{input.value}}"
+  missing_texts: ["Page Not Found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

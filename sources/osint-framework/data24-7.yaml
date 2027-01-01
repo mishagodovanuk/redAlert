@@ -1,0 +1,13 @@
+schema: 1
+name: "Data24-7"
+kind: link
+description:
+  en: "Commercial data enrichment provider supporting phone-based identity and risk intelligence lookups."
+categories: ["Phone numbers"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Enterprise-scale person/contact enrichment from phone pivots.\nTakes: Phone number (single or batch).\nWho notices: B2B account activity is logged and tied to customer credentials and usage plans."
+contact: active
+input:
+  types: [phone]
+link: "https://www.data247.com/register/main"

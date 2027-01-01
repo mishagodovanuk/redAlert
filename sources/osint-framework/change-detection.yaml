@@ -1,0 +1,13 @@
+schema: 1
+name: "Change Detection"
+kind: link
+description:
+  en: "Open-source change-monitoring system for tracking updates on websites over time."
+categories: ["Domains/Watching for changes"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Self-hosted page change monitoring.\nTakes: URL and monitoring rules.\nWho notices: Generates recurring requests to monitored targets; tune intervals for OPSEC."
+contact: active
+input:
+  types: []
+link: "https://changedetection.io/"

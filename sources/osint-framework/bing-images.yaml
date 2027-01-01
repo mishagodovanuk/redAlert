@@ -1,0 +1,13 @@
+schema: 1
+name: "Bing Images"
+kind: link
+description:
+  en: "Microsoft visual search engine with reverse image lookup and crop-based matching for partial-object analysis."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Cropped reverse-image matching and visual component analysis.\nTakes: Image upload, image URL, or cropped image region.\nWho notices: Performs web search queries without direct interaction with target identities."
+contact: passive
+input:
+  types: [url]
+link: "https://www.bing.com/images"

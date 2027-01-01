@@ -1,0 +1,13 @@
+schema: 1
+name: "VisualPing"
+kind: link
+description:
+  en: "Website monitoring platform that alerts on page content or visual changes."
+categories: ["Domains/Watching for changes"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Automated webpage change monitoring.\nTakes: URL and watch settings.\nWho notices: Performs recurring fetches of target pages based on monitoring cadence."
+contact: active
+input:
+  types: [url]
+link: "https://visualping.io/"

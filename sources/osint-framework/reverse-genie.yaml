@@ -1,0 +1,13 @@
+schema: 1
+name: "Reverse Genie"
+kind: link
+description:
+  en: "Reverse phone lookup service that returns publicly aggregated ownership and location hints."
+categories: ["Phone numbers"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick reverse-number triage from public-data aggregations.\nTakes: Phone number.\nWho notices: Search is executed through an aggregator site and is generally non-interactive for targets."
+contact: passive
+input:
+  types: [phone]
+link: "https://www.reversegenie.com/phone.php"

@@ -1,0 +1,14 @@
+schema: 1
+name: "MIT PGP Key Server"
+kind: link
+description:
+  en: "MIT PGP Public Key Server for searching, submitting, and removing PGP public keys. Look up keys by name, email, or key ID to find associated cryptographic identities."
+categories: ["Usernames/Single sites"]
+tags: ["free", "can be automated"]
+website: "https://pgp.mit.edu/"
+notes:
+  en: "Best for: Looking up PGP public keys associated with a username or email address.\nTakes: Name, email address, or key ID.\nWho notices: Public key server query; no authentication required and target is not notified of lookups."
+contact: passive
+input:
+  types: [email]
+link: "https://pgp.mit.edu/pks/lookup?op=index&search={{input.value}}"

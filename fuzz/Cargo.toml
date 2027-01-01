@@ -1,0 +1,123 @@
+# Outside the workspace, requires nightly. Run with `pnpm fuzz`.
+[workspace]
+
+[package]
+name = "osint-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+osint-api = { path = "../crates/api" }
+osint-engine = { path = "../crates/engine" }
+osint-files = { path = "../crates/files" }
+osint-kinds = { path = "../crates/kinds" }
+osint-library = { path = "../crates/library" }
+osint-model = { path = "../crates/model" }
+osint-platform = { path = "../crates/platform" }
+osint-store = { path = "../crates/store" }
+tokio = { version = "1", features = ["rt"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[[bin]]
+name = "values"
+path = "fuzz_targets/values.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "reply"
+path = "fuzz_targets/reply.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "formats"
+path = "fuzz_targets/formats.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "command"
+path = "fuzz_targets/command.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "record"
+path = "fuzz_targets/record.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pieces"
+path = "fuzz_targets/pieces.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "steps"
+path = "fuzz_targets/steps.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "case"
+path = "fuzz_targets/case.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "table"
+path = "fuzz_targets/table.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "list"
+path = "fuzz_targets/list.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "graph"
+path = "fuzz_targets/graph.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "files"
+path = "fuzz_targets/files.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "script"
+path = "fuzz_targets/script.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "browser"
+path = "fuzz_targets/browser.rs"
+test = false
+doc = false
+bench = false

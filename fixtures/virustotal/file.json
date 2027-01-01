@@ -1,0 +1,40 @@
+{
+ "data": {
+  "id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "type": "file",
+  "attributes": {
+   "md5": "0123456789abcdef0123456789abcdef",
+   "sha1": "0123456789abcdef0123456789abcdef01234567",
+   "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+   "size": 62118,
+   "meaningful_name": "invoice.exe",
+   "type_description": "Win32 EXE",
+   "first_submission_date": 1782864000,
+   "last_analysis_date": 1788220800,
+   "last_analysis_stats": {
+    "harmless": 60,
+    "malicious": 41,
+    "suspicious": 1,
+    "timeout": 0,
+    "undetected": 25
+   },
+   "last_analysis_results": {
+    "Pier AV": {
+     "category": "malicious",
+     "engine_name": "Pier AV",
+     "result": "Trojan.Quayrat"
+    }
+   },
+   "popular_threat_classification": {
+    "suggested_threat_label": "trojan.quayrat",
+    "popular_threat_name": [
+     {
+      "count": 9,
+      "value": "quayrat"
+     }
+    ]
+   },
+   "reputation": -12
+  }
+ }
+}

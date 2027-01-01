@@ -1,0 +1,13 @@
+schema: 1
+name: "xeuledoc - Fetch metadata about any public Google document"
+kind: link
+description:
+  en: "Python tool that extracts metadata from public Google Docs, Sheets, and Slides links."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Google document attribution and metadata extraction.\nTakes: Public Google document URLs.\nWho notices: Reads only public docs without authentication bypass, but still queries Google infrastructure."
+contact: passive
+input:
+  types: []
+link: "https://github.com/Malfrats/xeuledoc"

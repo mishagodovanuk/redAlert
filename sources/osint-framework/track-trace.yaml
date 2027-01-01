@@ -1,0 +1,13 @@
+schema: 1
+name: "Track-Trace"
+kind: link
+description:
+  en: "Multi-carrier shipment tracking aggregator for parcel and freight status across global postal and logistics providers."
+categories: ["Transport"]
+tags: ["free"]
+notes:
+  en: "Best for: Package tracking and supply-chain movement checks.\nTakes: Tracking number and optional carrier selection.\nWho notices: Reads carrier-provided tracking records via public lookup interfaces."
+contact: passive
+input:
+  types: []
+link: "https://www.track-trace.com/"

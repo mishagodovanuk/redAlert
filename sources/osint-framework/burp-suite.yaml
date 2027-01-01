@@ -1,0 +1,13 @@
+schema: 1
+name: "Burp Suite"
+kind: link
+description:
+  en: "Industry-standard web application security testing platform for manual and automated vulnerability assessment."
+categories: ["Domains/Tools"]
+tags: ["to install", "partly paid", "can be automated"]
+notes:
+  en: "Best for: Web application penetration testing.\nTakes: Web applications and URLs.\nWho notices: Full active scanning; generates extensive server logs and may trigger WAF/IDS alerts."
+contact: active
+input:
+  types: []
+link: "https://portswigger.net/burp"

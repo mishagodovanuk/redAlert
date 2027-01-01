@@ -1,0 +1,13 @@
+schema: 1
+name: "Verification Junkie"
+kind: link
+description:
+  en: "Curated directory of verification resources, tools, and training materials for journalists."
+categories: ["Fact checking"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Discovering verification tools and practitioner-oriented references.\nTakes: Category browsing and keyword searches.\nWho notices: Site has certificate issues; treat access as unstable and verify links before relying on them."
+contact: passive
+input:
+  types: []
+link: "https://verificationjunkie.com/"

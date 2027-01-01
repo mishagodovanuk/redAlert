@@ -1,0 +1,13 @@
+schema: 1
+name: "Dune Analytics"
+kind: link
+description:
+  en: "Onchain data analytics platform enabling SQL queries against indexed blockchain data for 100+ blockchains with interactive dashboard and visualization tools."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Custom blockchain data analysis and dashboard creation via SQL queries.\nTakes: SQL queries against blockchain tables; custom dashboard specifications.\nWho notices: Public web platform; free tier supports publishing dashboards. Queries are indexed by Dune but individual data lookups are transparent."
+contact: passive
+input:
+  types: []
+link: "https://dune.com/"

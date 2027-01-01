@@ -1,0 +1,13 @@
+schema: 1
+name: "Perfect Privacy"
+kind: link
+description:
+  en: "IP and anonymization check tool from the Perfect Privacy VPN service that verifies visible IP, DNS servers, and WebRTC status."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Pre-operation anonymization verification, IP and DNS leak check.\nWho notices: Sends your current IP and browser data to a third-party VPN provider’s servers; use only for anonymization testing."
+contact: active
+input:
+  types: []
+link: "https://www.perfect-privacy.com/check-ip/"

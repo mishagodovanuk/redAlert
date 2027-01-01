@@ -1,0 +1,13 @@
+schema: 1
+name: "Social Searcher"
+kind: link
+description:
+  en: "Multi-platform social media search engine aggregating content from Twitter, Facebook, Instagram, Tumblr, and other networks. Supports real-time and historical search."
+categories: ["Social networks/Search"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Cross-platform social media content search.\nTakes: Keywords, hashtags, or usernames.\nWho notices: Searches through Social Searcher's aggregated index; does not make direct requests to target accounts."
+contact: passive
+input:
+  types: [username]
+link: "https://www.social-searcher.com/"

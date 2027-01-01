@@ -1,0 +1,14 @@
+[
+ {
+  "provider": "twitter",
+  "url": "https://twitter.com/Olena_P"
+ },
+ {
+  "provider": "mastodon",
+  "url": "https://guild.example/@Olena"
+ },
+ {
+  "provider": "generic",
+  "url": "https://harbourlane.example/about/"
+ }
+]

@@ -1,0 +1,13 @@
+schema: 1
+name: "IP / DNS Leak Detection"
+kind: link
+description:
+  en: "Comprehensive leak detection tool that tests for IP, DNS, WebRTC, and IPv6 leaks to verify VPN or Tor anonymization is working correctly."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Verifying VPN effectiveness, detecting IP and DNS leaks before OSINT operations.\nWho notices: Connecting to this service reveals your current IP and DNS to their servers; use only to test anonymization setup before operations."
+contact: active
+input:
+  types: []
+link: "https://ipleak.net/"

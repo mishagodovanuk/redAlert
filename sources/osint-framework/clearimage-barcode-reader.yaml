@@ -1,0 +1,13 @@
+schema: 1
+name: "ClearImage Barcode Reader"
+kind: link
+description:
+  en: "Web-based barcode and QR code recognition tool using Inlite Research ClearImage technology for common image and document formats."
+categories: ["Decoding"]
+tags: ["free"]
+notes:
+  en: "Best for: Barcode and QR code decoding from uploaded files.\nTakes: Image files and PDFs containing barcode or QR symbols.\nWho notices: Uploaded files are processed by a third-party web service and may be logged."
+contact: active
+input:
+  types: []
+link: "https://online-barcode-reader.inliteresearch.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Telegram-OSINT"
+kind: link
+description:
+  en: "Curated Telegram OSINT repository linking tools, techniques, and investigative references."
+categories: ["Messengers/Telegram"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Sourcing Telegram-specific tooling and investigative playbooks.\nTakes: Manual review of listed tools and references.\nWho notices: Reference repository only; OPSEC depends on the selected downstream tools."
+contact: passive
+input:
+  types: []
+link: "https://github.com/The-Osint-Toolbox/Telegram-OSINT"

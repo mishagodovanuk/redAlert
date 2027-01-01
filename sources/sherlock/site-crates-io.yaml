@@ -1,0 +1,22 @@
+schema: 1
+name: "crates.io"
+kind: site
+description:
+  en: "Checks whether crates.io has a page with this username."
+  uk: "Перевіряє, чи є на crates.io сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://crates.io/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://crates.io/api/v1/users/{{input.value}}"
+site:
+  page: "https://crates.io/users/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

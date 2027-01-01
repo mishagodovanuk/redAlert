@@ -1,0 +1,13 @@
+schema: 1
+name: "UK Data"
+kind: link
+description:
+  en: "UK company information and credit data service providing business intelligence on UK-registered companies."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: UK company credit checks and financial health assessment.\nTakes: Company name or registration number.\nWho notices: Queries processed through UK Data servers; aggregates from Companies House and financial sources."
+contact: passive
+input:
+  types: [company]
+link: "https://ukdata.com/"

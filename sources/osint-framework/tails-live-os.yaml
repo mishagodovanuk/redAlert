@@ -1,0 +1,13 @@
+schema: 1
+name: "Tails Live OS"
+kind: link
+description:
+  en: "Portable Debian-based operating system designed for anonymous communication and privacy protection, running entirely from USB with no traces left after shutdown."
+categories: ["Tools/Virtual machines"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: High-anonymity OSINT; Tor-based anonymous communication for journalists and activists.\nWho notices: All traffic routed through Tor; HTTPS Everywhere; encrypted messaging; no traces on shutdown."
+contact: active
+input:
+  types: []
+link: "https://tails.net/"

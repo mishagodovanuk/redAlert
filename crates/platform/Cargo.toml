@@ -1,0 +1,25 @@
+[package]
+name = "osint-platform"
+description = "Network, name lookups and the system keychain."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+hickory-resolver.workspace = true
+httpdate.workspace = true
+keyring.workspace = true
+osint-engine.workspace = true
+osint-model.workspace = true
+reqwest.workspace = true
+tokio = { workspace = true, features = ["net", "time"] }
+url.workspace = true
+
+[dev-dependencies]
+flate2.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "rt-multi-thread"] }
+
+[lints]
+workspace = true

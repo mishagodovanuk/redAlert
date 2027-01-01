@@ -1,0 +1,13 @@
+schema: 1
+name: "Lullar"
+kind: link
+description:
+  en: "Free people search and username lookup tool that searches across 148+ social media platforms including Instagram, TikTok, Facebook, and LinkedIn."
+categories: ["Usernames/Search", "People/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Social media profile discovery by username, email, or name.\nTakes: Email address, full name, or username.\nWho notices: Searches are routed through Lullar's servers; no direct queries from the user to target platforms."
+contact: passive
+input:
+  types: [email, username, person]
+link: "https://com.lullar.com"

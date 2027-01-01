@@ -1,0 +1,23 @@
+schema: 1
+name: "Pinkbike"
+kind: site
+description:
+  en: "Checks whether Pinkbike has a page with this username."
+  uk: "Перевіряє, чи є на Pinkbike сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://www.pinkbike.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[^.]*?$"
+requests:
+  - id: main
+    url: "https://www.pinkbike.com/u/{{input.value}}/"
+site:
+  page: "https://www.pinkbike.com/u/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

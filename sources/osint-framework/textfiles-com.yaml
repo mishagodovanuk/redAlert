@@ -1,0 +1,13 @@
+schema: 1
+name: "Textfiles.com"
+kind: link
+description:
+  en: "Historic repository preserving early internet text artifacts including BBS files, documents, and underground zines."
+categories: ["Archives/Web pages"]
+tags: ["free"]
+notes:
+  en: "Best for: Researching legacy digital culture and historical text archives.\nTakes: Keyword, directory path, or file browsing.\nWho notices: Read-only archive browsing; minimal operational exposure beyond normal web access logging."
+contact: passive
+input:
+  types: []
+link: "https://textfiles.com/"

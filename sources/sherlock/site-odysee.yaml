@@ -1,0 +1,26 @@
+schema: 1
+name: "Odysee"
+kind: site
+description:
+  en: "Checks whether Odysee has a page with this username."
+  uk: "Перевіряє, чи є на Odysee сторінка з цим нікнеймом."
+categories: ["Usernames/Videos and streams"]
+website: "https://odysee.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api.na-backend.odysee.com/api/v1/proxy"
+    method: post
+    body:
+      json: {"jsonrpc":"2.0","method":"resolve","params":{"urls":["@{{input.value}}"]}}
+site:
+  page: "https://odysee.com/@{{input.value}}"
+  missing_texts: ["NOT_FOUND", "is not a valid url", "\"code\": -32"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

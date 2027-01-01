@@ -1,0 +1,13 @@
+schema: 1
+name: "NameCheckup"
+kind: link
+description:
+  en: "Free web-based username and domain availability checker that searches across 20+ social media platforms and 40+ domain extensions with WHOIS lookup support."
+categories: ["Usernames/Search"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Username and domain availability checking with WHOIS info.\nTakes: Username or domain name.\nWho notices: Searches are proxied through NameCheckup's servers; no direct contact with target platforms by the user."
+contact: passive
+input:
+  types: [domain, username]
+link: "https://namecheckup.com/"

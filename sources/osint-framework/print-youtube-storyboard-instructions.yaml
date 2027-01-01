@@ -1,0 +1,8 @@
+schema: 1
+name: "Print YouTube StoryBoard Instructions"
+kind: link
+categories: ["Media and documents/Videos"]
+contact: passive
+input:
+  types: []
+link: "https://www.labnol.org/internet/print-youtube-video/28217"

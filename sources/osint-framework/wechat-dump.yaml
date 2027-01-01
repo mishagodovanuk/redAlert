@@ -1,0 +1,13 @@
+schema: 1
+name: "wechat-dump"
+kind: link
+description:
+  en: "Tool for exporting WeChat chat data from rooted Android devices for forensic examination and recovery."
+categories: ["Messengers/WeChat and LINE"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Authorized mobile WeChat chat history extraction and preservation.\nTakes: Rooted Android device data and WeChat app storage.\nWho notices: Operates on local device data and does not require contacting external targets."
+contact: passive
+input:
+  types: []
+link: "https://github.com/ppwwyyxx/wechat-dump"

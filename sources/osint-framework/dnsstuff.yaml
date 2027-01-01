@@ -1,0 +1,13 @@
+schema: 1
+name: "DNSstuff"
+kind: link
+description:
+  en: "Suite of free DNS and network tools providing lookups, DNS checks, and WHOIS information for domain reconnaissance."
+categories: ["Domains/Registration"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick DNS and WHOIS lookups, network diagnostics.\nTakes: Domain name, IP address.\nWho notices: Queries public DNS and WHOIS servers; does not probe target infrastructure."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://www.dnsstuff.com/freetools"

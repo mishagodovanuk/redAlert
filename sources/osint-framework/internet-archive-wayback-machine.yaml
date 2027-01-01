@@ -1,0 +1,14 @@
+schema: 1
+name: "Internet Archive: Wayback Machine"
+kind: link
+description:
+  en: "Web archive providing historical snapshots of websites captured over time."
+categories: ["Archives/Web pages"]
+tags: ["free", "can be automated"]
+website: "https://web.archive.org/"
+notes:
+  en: "Best for: Historical website analysis and deleted content recovery.\nTakes: URL or domain.\nWho notices: Queries archived data. Does not contact the target. Searches may be logged by the Internet Archive."
+contact: passive
+input:
+  types: [domain]
+link: "https://web.archive.org/web/*/{{input.value}}"

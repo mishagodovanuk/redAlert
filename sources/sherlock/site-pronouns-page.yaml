@@ -1,0 +1,22 @@
+schema: 1
+name: "Pronouns.page"
+kind: site
+description:
+  en: "Checks whether Pronouns.page has a page with this username."
+  uk: "Перевіряє, чи є на Pronouns.page сторінка з цим нікнеймом."
+categories: ["Usernames/Sensitive"]
+website: "https://pronouns.page/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://pronouns.page/@{{input.value}}"
+site:
+  page: "https://pronouns.page/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

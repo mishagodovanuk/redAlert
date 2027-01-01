@@ -1,0 +1,13 @@
+schema: 1
+name: "Keyword Density"
+kind: link
+description:
+  en: "Text and page analyzer that measures keyword frequency and relative density."
+categories: ["Domains/Analytics"]
+tags: ["free"]
+notes:
+  en: "Best for: On-page keyword frequency analysis.\nTakes: URL or text.\nWho notices: May fetch target content directly for analysis when URL input is used."
+contact: active
+input:
+  types: [url]
+link: "https://tools.seobook.com/general/keyword-density/"

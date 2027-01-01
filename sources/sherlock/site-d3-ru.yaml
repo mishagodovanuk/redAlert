@@ -1,0 +1,22 @@
+schema: 1
+name: "D3.ru"
+kind: site
+description:
+  en: "Checks whether D3.ru has a page with this username."
+  uk: "Перевіряє, чи є на D3.ru сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://d3.ru/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://d3.ru/user/{{input.value}}/posts"
+site:
+  page: "https://d3.ru/user/{{input.value}}/posts"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

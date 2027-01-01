@@ -1,0 +1,13 @@
+schema: 1
+name: "WhatIsMyBrowser.com"
+kind: link
+description:
+  en: "Detects and reports your current browser, operating system, and plugins as seen by websites; useful for verifying anonymization and user-agent spoofing effectiveness."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Verifying browser fingerprint and user-agent visibility during OSINT sessions.\nWho notices: Visiting this site sends your real browser data to their servers; use only to test anonymization setups."
+contact: active
+input:
+  types: []
+link: "https://www.whatismybrowser.com/"

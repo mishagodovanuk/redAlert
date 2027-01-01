@@ -1,0 +1,13 @@
+schema: 1
+name: "What Font Is"
+kind: link
+description:
+  en: "AI-powered font identification tool that analyzes images against a database of 1.2M+ typefaces to identify fonts."
+categories: ["Media and documents/Fonts"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Identifying fonts from screenshots and images.\nTakes: Image files containing text (uploaded via drag-and-drop or file picker).\nWho notices: Uploads images to remote servers; consider OPSEC implications for sensitive screenshots or documents."
+contact: passive
+input:
+  types: []
+link: "https://www.whatfontis.com/"

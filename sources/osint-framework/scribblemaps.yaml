@@ -1,0 +1,13 @@
+schema: 1
+name: "ScribbleMaps"
+kind: link
+description:
+  en: "Collaborative web map editor for annotations, overlays, and shared incident maps."
+categories: ["Maps/Map tools"]
+tags: ["free", "needs an account"]
+notes:
+  en: "Best for: Producing and sharing annotated investigative maps.\nTakes: Base map with custom markers/shapes/notes.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://www.scribblemaps.com/"

@@ -1,0 +1,22 @@
+schema: 1
+name: "Replit.com"
+kind: site
+description:
+  en: "Checks whether Replit.com has a page with this username."
+  uk: "Перевіряє, чи є на Replit.com сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://replit.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://replit.com/@{{input.value}}"
+site:
+  page: "https://replit.com/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

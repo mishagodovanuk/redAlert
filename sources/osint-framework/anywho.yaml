@@ -1,0 +1,13 @@
+schema: 1
+name: "AnyWho"
+kind: link
+description:
+  en: "Free white pages directory providing people search by name, reverse phone lookup, and address lookup for US-based contacts."
+categories: ["People/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: US white pages people and phone lookups.\nTakes: Name, phone number, or address.\nWho notices: Free service; may have bot protection on automated access."
+contact: passive
+input:
+  types: [phone, person, address]
+link: "https://www.anywho.com/whitepages"

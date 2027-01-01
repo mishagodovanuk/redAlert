@@ -1,0 +1,23 @@
+schema: 1
+name: "GitHub"
+kind: site
+description:
+  en: "Checks whether GitHub has a page with this username."
+  uk: "Перевіряє, чи є на GitHub сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://www.github.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9](-?[a-zA-Z0-9]){0,38}$"
+requests:
+  - id: main
+    url: "https://www.github.com/{{input.value}}"
+site:
+  page: "https://www.github.com/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

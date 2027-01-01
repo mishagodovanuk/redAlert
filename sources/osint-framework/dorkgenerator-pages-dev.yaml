@@ -1,0 +1,13 @@
+schema: 1
+name: "dorkgenerator.pages.dev"
+kind: link
+description:
+  en: "Online dork generator for creating custom Google search parameter queries to assist in OSINT and security research."
+categories: ["Search engines/Tools"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Quick generation of custom Google dork queries.\nTakes: Target, search parameters, dork type.\nWho notices: Generates query strings locally; executing the dork in Google is passive public search."
+contact: passive
+input:
+  types: []
+link: "https://dorkgenerator.pages.dev/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "ExoneraTor"
+kind: link
+description:
+  en: "Tool for checking if an IP address belonged to Tor at a specific date."
+categories: ["IP addresses/Reputation"]
+tags: ["free"]
+notes:
+  en: "Best for: Verify Tor relay membership by date.\nTakes: IP address and date.\nWho notices: Passive historical Tor relay lookup from public archives."
+contact: passive
+input:
+  types: [ip]
+link: "https://exonerator.torproject.org/"

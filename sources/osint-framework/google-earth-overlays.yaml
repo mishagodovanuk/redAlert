@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Earth Overlays"
+kind: link
+description:
+  en: "Overlay workflow for layering KML/KMZ data onto Google Earth views."
+categories: ["Maps"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Overlaying external KML/KMZ intelligence layers on earth imagery.\nTakes: KML/KMZ overlay files and map position.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://www.mgmaps.com/kml/"

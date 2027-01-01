@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenSea"
+kind: link
+description:
+  en: "Multi-chain NFT marketplace supporting 22+ blockchains (Ethereum, Solana, Arbitrum, Optimism, etc.) with transaction history, collection analytics, and trading data."
+categories: ["Cryptocurrency/NFT"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Multi-chain NFT trading history and collection-level analysis.\nTakes: NFT collection address, wallet address, or transaction search.\nWho notices: Public marketplace; wallet connections identify users for OpenSea platform (not blockchain-level deanonymization)."
+contact: passive
+input:
+  types: []
+link: "https://opensea.io/"

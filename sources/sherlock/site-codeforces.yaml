@@ -1,0 +1,26 @@
+schema: 1
+name: "Codeforces"
+kind: site
+description:
+  en: "Checks whether Codeforces has a page with this username."
+  uk: "Перевіряє, чи є на Codeforces сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://codeforces.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://codeforces.com/api/user.info?handles={{input.value}}"
+response:
+  nothing_found: [400]
+site:
+  page: "https://codeforces.com/profile/{{input.value}}"
+  blocked_texts: ["limit exceeded"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  per_minute: 30
+  retries: 1

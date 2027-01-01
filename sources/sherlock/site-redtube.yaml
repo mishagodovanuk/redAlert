@@ -1,0 +1,22 @@
+schema: 1
+name: "RedTube"
+kind: site
+description:
+  en: "Checks whether RedTube has a page with this username."
+  uk: "Перевіряє, чи є на RedTube сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://www.redtube.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.redtube.com/user/{{input.value}}"
+site:
+  page: "https://www.redtube.com/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

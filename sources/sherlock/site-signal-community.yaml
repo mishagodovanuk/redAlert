@@ -1,0 +1,23 @@
+schema: 1
+name: "Signal Community"
+kind: site
+description:
+  en: "Checks whether Signal Community has a page with this username."
+  uk: "Перевіряє, чи є на Signal Community сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://community.signalusers.org"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://community.signalusers.org/u/{{input.value}}"
+site:
+  page: "https://community.signalusers.org/u/{{input.value}}"
+  missing_texts: ["Oops! That page doesn’t exist or is private."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

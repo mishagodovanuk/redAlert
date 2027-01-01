@@ -1,0 +1,290 @@
+{
+ "head": {
+  "vars": [
+   "is",
+   "id",
+   "text",
+   "name",
+   "human",
+   "from",
+   "to",
+   "share"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "is": {
+     "type": "literal",
+     "value": "parent"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000010"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Harbour Group"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "owner"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000011"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Olena Sample"
+    },
+    "human": {
+     "type": "literal",
+     "value": "http://www.wikidata.org/entity/Q5"
+    },
+    "from": {
+     "type": "literal",
+     "value": "2015-01-01"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "owner"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000012"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Sample Fund"
+    },
+    "share": {
+     "type": "literal",
+     "value": "33.60"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "subsidiary"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000013"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Harbour Ships"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "ceo"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000014"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Ada Sample"
+    },
+    "human": {
+     "type": "literal",
+     "value": "http://www.wikidata.org/entity/Q5"
+    },
+    "from": {
+     "type": "literal",
+     "value": "2010-05-01"
+    },
+    "to": {
+     "type": "literal",
+     "value": "2013-12-31"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "ceo"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000014"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Ada Sample"
+    },
+    "human": {
+     "type": "literal",
+     "value": "http://www.wikidata.org/entity/Q5"
+    },
+    "from": {
+     "type": "literal",
+     "value": "2018-02-01"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "chair"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000015"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Ben Sample"
+    },
+    "human": {
+     "type": "literal",
+     "value": "http://www.wikidata.org/entity/Q5"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "board"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000016"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Cy Sample"
+    },
+    "human": {
+     "type": "literal",
+     "value": "http://www.wikidata.org/entity/Q5"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "founder"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000011"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Olena Sample"
+    },
+    "human": {
+     "type": "literal",
+     "value": "http://www.wikidata.org/entity/Q5"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "founder"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q900000012"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Sample Fund"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "country"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q55"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Kingdom of the Netherlands"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "seat"
+    },
+    "id": {
+     "type": "literal",
+     "value": "Q34370"
+    },
+    "name": {
+     "type": "literal",
+     "value": "Rotterdam"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "lei"
+    },
+    "text": {
+     "type": "literal",
+     "value": "529900HARBOURGOODS01"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "website"
+    },
+    "text": {
+     "type": "literal",
+     "value": "https://harbourgoods.example/"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "uk_number"
+    },
+    "text": {
+     "type": "literal",
+     "value": "01234567"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "sec_number"
+    },
+    "text": {
+     "type": "literal",
+     "value": "0000900001"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "founded"
+    },
+    "text": {
+     "type": "literal",
+     "value": "2010-05"
+    }
+   },
+   {
+    "is": {
+     "type": "literal",
+     "value": "dissolved"
+    },
+    "text": {
+     "type": "literal",
+     "value": "2020"
+    }
+   }
+  ]
+ }
+}

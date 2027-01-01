@@ -1,0 +1,13 @@
+schema: 1
+name: "ExifEditor"
+kind: link
+description:
+  en: "Browser-based EXIF metadata viewer and editor for quick image metadata inspection or sanitization."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Fast EXIF inspection and metadata cleanup in-browser.\nTakes: Image files (JPEG/PNG).\nWho notices: Primarily local browser processing; metadata edits are active data changes."
+contact: passive
+input:
+  types: []
+link: "https://exifeditor.io"

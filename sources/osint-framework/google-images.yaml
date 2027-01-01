@@ -1,0 +1,14 @@
+schema: 1
+name: "Google Images"
+kind: link
+description:
+  en: "Google's reverse image and visual search via Lens for finding matches, source pages, and related images across the web."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+website: "https://images.google.com/"
+notes:
+  en: "Best for: Broad reverse image search and source discovery.\nTakes: Image upload or image URL.\nWho notices: Standard search query against Google; no direct interaction with target accounts."
+contact: passive
+input:
+  types: [person, company, username]
+link: "https://www.google.com/search?udm=2&q={{input.value}}"

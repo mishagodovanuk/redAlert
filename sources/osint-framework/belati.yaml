@@ -1,0 +1,13 @@
+schema: 1
+name: "Belati"
+kind: link
+description:
+  en: "Open-source OSINT data collection and automation framework for gathering information from multiple sources."
+categories: ["Domains/Tools"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Multi-source OSINT collection automation.\nTakes: Domains and targets.\nWho notices: Primarily passive; behavior depends on configured modules."
+contact: passive
+input:
+  types: []
+link: "https://github.com/aancw/Belati"

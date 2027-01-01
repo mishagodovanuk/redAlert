@@ -1,0 +1,13 @@
+schema: 1
+name: "Hulbee"
+kind: link
+description:
+  en: "Corporate site and product page for Hulbee AG. NOT a search engine itself - Hulbee is the company behind Swisscows. URL/category mismatch issue."
+categories: ["Search engines/General"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Corporate information only, NOT for web search OSINT.\nTakes: Company information.\nWho notices: Category mismatch - this is a company website, not a search engine. Swisscows is the actual search product (already listed separately)."
+contact: active
+input:
+  types: [company]
+link: "https://hulbee.com/de"

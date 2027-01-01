@@ -1,0 +1,23 @@
+schema: 1
+name: "Tiendanube"
+kind: site
+description:
+  en: "Checks whether Tiendanube has a page with this username."
+  uk: "Перевіряє, чи є на Tiendanube сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.tiendanube.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9][a-zA-Z0-9-]*$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.mitiendanube.com/"
+site:
+  page: "https://{{input.value}}.mitiendanube.com/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

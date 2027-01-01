@@ -1,0 +1,13 @@
+schema: 1
+name: "Public Records?"
+kind: link
+description:
+  en: "Ambiguous entry - likely refers to BRB Publications' public records portal or aggregator. See BRB Public Records below for clarification."
+categories: ["Public records"]
+tags: ["free"]
+notes:
+  en: "Best for: Unclear - requires VP clarification.\nWho notices: FLAG: Ambiguous tool name; VP guidance needed."
+contact: passive
+input:
+  types: []
+link: "https://www.brbpublications.com/"

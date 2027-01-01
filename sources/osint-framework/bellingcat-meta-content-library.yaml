@@ -1,0 +1,13 @@
+schema: 1
+name: "Bellingcat Meta Content Library"
+kind: link
+description:
+  en: "Guide to Meta Content Library access for researching public Facebook, Instagram, and Threads content."
+categories: ["Social networks/Threads"]
+tags: ["free", "needs an account", "by invitation", "can be automated"]
+notes:
+  en: "Best for: Meta platform archive research for eligible organizations.\nTakes: Approved research queries and archive search filters.\nWho notices: Archive-centric workflow with eligibility gate; no direct account engagement."
+contact: passive
+input:
+  types: []
+link: "https://bellingcat.gitbook.io/toolkit/more/all-tools/meta-content-library"

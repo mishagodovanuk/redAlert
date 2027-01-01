@@ -1,0 +1,23 @@
+schema: 1
+name: "SoylentNews"
+kind: site
+description:
+  en: "Checks whether SoylentNews has a page with this username."
+  uk: "Перевіряє, чи є на SoylentNews сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://soylentnews.org"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://soylentnews.org/~{{input.value}}"
+site:
+  page: "https://soylentnews.org/~{{input.value}}"
+  missing_texts: ["The user you requested does not exist, no matter how much you wish this might be the case."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

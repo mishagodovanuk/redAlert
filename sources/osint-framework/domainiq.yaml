@@ -1,0 +1,13 @@
+schema: 1
+name: "domainIQ"
+kind: link
+description:
+  en: "Comprehensive domain intelligence platform offering reverse lookups, ownership history, and related domain discovery. Trusted by government agencies, domain investors, and legal firms."
+categories: ["Domains/Registration"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Domain ownership history, reverse analytics lookup, competitor domain research.\nTakes: Domain name.\nWho notices: Queries aggregated domain data; does not probe the target directly."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.domainiq.com/"

@@ -1,0 +1,14 @@
+schema: 1
+name: "Odnoklassniki"
+kind: link
+description:
+  en: "Russian social network with millions of users. Supports direct user search by username and profile lookup."
+categories: ["Social networks/Other"]
+tags: ["free"]
+website: "https://ok.ru/"
+notes:
+  en: "Best for: Finding Russian-speaking users and investigating Odnoklassniki profiles.\nTakes: Username or search criteria.\nWho notices: Queries Odnoklassniki's servers directly; public profile views may be logged. Uses Russian-language interface by default."
+contact: active
+input:
+  types: [username]
+link: "https://ok.ru/{{input.value}}"

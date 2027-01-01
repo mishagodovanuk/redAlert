@@ -1,0 +1,13 @@
+schema: 1
+name: "Internet Census Search"
+kind: link
+description:
+  en: "Search interface for the Shodan-like internet census data and open services."
+categories: ["IP addresses/Hosts and ports"]
+tags: ["free"]
+notes:
+  en: "Best for: Search open services and devices.\nTakes: Service type, IP range, port.\nWho notices: Passive data search of known internet census."
+contact: passive
+input:
+  types: [netblock]
+link: "https://www.exfiltrated.com/querystart.php"

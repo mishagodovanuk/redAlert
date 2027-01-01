@@ -1,0 +1,22 @@
+schema: 1
+name: "CryptoCraft"
+kind: site
+description:
+  en: "Checks whether CryptoCraft has a page with this username."
+  uk: "Перевіряє, чи є на CryptoCraft сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.cryptocraft.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.cryptocraft.com/{{input.value}}"
+site:
+  page: "https://www.cryptocraft.com/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

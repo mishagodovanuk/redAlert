@@ -1,0 +1,23 @@
+schema: 1
+name: "Weblate"
+kind: site
+description:
+  en: "Checks whether Weblate has a page with this username."
+  uk: "Перевіряє, чи є на Weblate сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://hosted.weblate.org/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9@._-]{1,150}$"
+requests:
+  - id: main
+    url: "https://hosted.weblate.org/user/{{input.value}}/"
+site:
+  page: "https://hosted.weblate.org/user/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

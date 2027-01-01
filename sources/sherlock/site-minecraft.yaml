@@ -1,0 +1,24 @@
+schema: 1
+name: "Minecraft"
+kind: site
+description:
+  en: "Checks whether Minecraft has a page with this username."
+  uk: "Перевіряє, чи є на Minecraft сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://minecraft.net/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^.{1,25}$"
+requests:
+  - id: main
+    url: "https://api.mojang.com/users/profiles/minecraft/{{input.value}}"
+site:
+  page: "https://api.mojang.com/users/profiles/minecraft/{{input.value}}"
+  missing_texts: ["Couldn't find any profile with name"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

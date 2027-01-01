@@ -1,0 +1,13 @@
+schema: 1
+name: "WasItAI"
+kind: link
+description:
+  en: "Lightweight AI content detection tool that analyzes text and images to determine if they were created by AI, with a simple interface for quick checks."
+categories: ["AI/Detecting AI content"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Quick AI content checks for text and images during media verification.\nTakes: Text or image file.\nWho notices: Content submitted to third-party servers for analysis; not suitable for sensitive material."
+contact: active
+input:
+  types: []
+link: "https://wasitai.com/"

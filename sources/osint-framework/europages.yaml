@@ -1,0 +1,13 @@
+schema: 1
+name: "Europages"
+kind: link
+description:
+  en: "European B2B marketplace and company directory covering 3+ million companies across 26 countries with product and service listings."
+categories: ["Companies/Registers and profiles"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding European suppliers, manufacturers, and B2B companies by industry.\nTakes: Company name, product, or industry sector.\nWho notices: All queries routed through Europages servers; no direct contact with listed companies."
+contact: passive
+input:
+  types: [company]
+link: "https://www.europages.co.uk/"

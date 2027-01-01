@@ -1,0 +1,14 @@
+schema: 1
+name: "FTP Google Dork"
+kind: link
+description:
+  en: "Google dork technique using inurl:ftp operators to discover publicly indexed FTP server directories and files through Google's web index."
+categories: ["Search engines/Files"]
+tags: ["search engine", "free"]
+website: "https://www.google.com/"
+notes:
+  en: "Best for: Discovering publicly indexed FTP server directories and files via Google dorking.\nTakes: Search term appended to the dork URL.\nWho notices: Searches are routed through Google; no direct contact with target FTP servers."
+contact: passive
+input:
+  types: [domain, company]
+link: "https://www.google.com/search?q=inurl%3Aftp+-inurl%3Ahttp+-inurl%3Ahttps+{{input.value}}"

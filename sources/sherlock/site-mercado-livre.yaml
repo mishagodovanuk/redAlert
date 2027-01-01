@@ -1,0 +1,23 @@
+schema: 1
+name: "Mercado Livre"
+kind: site
+description:
+  en: "Checks whether Mercado Livre has a page with this username."
+  uk: "Перевіряє, чи є на Mercado Livre сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.mercadolivre.com.br"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.mercadolivre.com.br/perfil/{{input.value}}"
+site:
+  page: "https://www.mercadolivre.com.br/perfil/{{input.value}}"
+  missing_texts: ["Parece que esta página não existe"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

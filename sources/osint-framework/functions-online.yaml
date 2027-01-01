@@ -1,0 +1,13 @@
+schema: 1
+name: "Functions Online"
+kind: link
+description:
+  en: "PHP-oriented online utility suite for common encoding, decoding, hashing, and string-manipulation function tests."
+categories: ["Decoding"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick PHP-specific encoding and decoding checks in browser.\nTakes: Function parameters and data strings for selected PHP routines.\nWho notices: Data is processed server-side, so avoid submitting sensitive payloads directly."
+contact: active
+input:
+  types: []
+link: "https://www.functions-online.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Orbit"
+kind: link
+description:
+  en: "Python CLI tool for Bitcoin wallet network analysis that visualizes transaction relationships through recursive crawling and graph rendering."
+categories: ["Cryptocurrency/Bitcoin"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Bitcoin transaction network visualization and wallet relationship mapping.\nTakes: Bitcoin address(es) via command line; supports single or multiple wallet analysis.\nWho notices: Makes direct queries to blockchain APIs (configurable). Graph output may leak investigation scope to observers."
+contact: active
+input:
+  types: []
+link: "https://github.com/s0md3v/Orbit"

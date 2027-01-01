@@ -1,0 +1,38 @@
+schema: 1
+name: Phone number
+kind: phone
+description:
+  en: Says which country a phone number belongs to and what kind of number it is, such as mobile or free to call. Nobody is asked.
+  uk: Показує, якій країні належить номер телефону і який це номер, наприклад мобільний чи безплатний. Запити нікому не надсилаються.
+icon: phone
+categories: [Phone numbers]
+tags: [no key]
+website: https://github.com/google/libphonenumber
+terms: https://github.com/google/libphonenumber/blob/master/LICENSE
+notes:
+  en: >-
+    This is about the number, not about who has it. A phone can be used in any country, and in many countries people take
+    their number along to another provider. Write numbers with + and the code of the country. For numbers without it, set
+    the country under "Request". What is found then is only possible.
+  uk: >-
+    Це відомості про номер, а не про того, хто ним користується. Телефоном можна користуватися в будь-якій країні, а в
+    багатьох країнах номер можна перенести до іншого оператора. Пишіть номери з + і кодом країни. Для номерів без коду
+    вкажіть країну на вкладці «Запит». Тоді результат лише можливий.
+contact: passive
+origin: Numbering plans
+input:
+  types: [phone]
+phone: {}
+mapping:
+  - { each: "$[?@.assumed == false && !@.also[0]]", value: $.country, property: country, confidence: confirmed }
+  # Toll-free numbers can belong to several countries.
+  - { each: "$[?@.assumed == false && @.also[0]]", value: $.country, property: country, confidence: likely }
+  - { each: "$[?@.assumed == true]", value: $.country, property: country, confidence: possible }
+  - { each: "$[?@.assumed == false]", value: $.type, property: number_type, confidence: likely }
+  - { each: "$[?@.assumed == true]", value: $.type, property: number_type, confidence: possible }
+  - { each: "$[?@.assumed == false]", value: $.other, type: phone, relation: same_number, confidence: confirmed }
+  - { each: "$[?@.assumed == true]", value: $.other, type: phone, relation: same_number, confidence: possible }
+limits:
+  retries: 0
+  # Computed locally, no need to cache.
+  keep_hours: 0

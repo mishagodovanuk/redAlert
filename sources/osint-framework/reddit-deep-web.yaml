@@ -1,0 +1,13 @@
+schema: 1
+name: "Reddit Deep Web"
+kind: link
+description:
+  en: "Subreddit focused on dark web discussions, beginner guidance, and community-sourced OSINT references."
+categories: ["Dark web"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Community discussion on dark web OSINT topics.\nTakes: Posts, comments, and search queries.\nWho notices: Browsing is passive but account activity is logged by Reddit."
+contact: passive
+input:
+  types: []
+link: "https://www.reddit.com/r/deepweb/"

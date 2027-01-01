@@ -1,0 +1,13 @@
+schema: 1
+name: "OSINT Researcher"
+kind: link
+description:
+  en: "iOS app for GitHub organization reconnaissance and open-source intelligence. Limited to App Store distribution."
+categories: ["Mobile/iOS"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: GitHub OSINT, organization structure analysis, open-source project discovery, team reconnaissance.\nTakes: Organization names, GitHub URLs, repository URLs.\nWho notices: App Store only; limited availability and distribution."
+contact: passive
+input:
+  types: []
+link: "https://apps.apple.com/us/app/osint-researcher/id6747302251"

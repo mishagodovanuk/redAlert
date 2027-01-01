@@ -1,0 +1,13 @@
+schema: 1
+name: "Flash Earth"
+kind: link
+description:
+  en: "Zoom Earth interface for rapidly reviewing weather and satellite imagery timelines."
+categories: ["Maps"]
+tags: ["free"]
+notes:
+  en: "Best for: Fast satellite and weather imagery review.\nTakes: Map position and time controls.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://zoom.earth/"

@@ -1,0 +1,22 @@
+schema: 1
+name: "Kaskus"
+kind: site
+description:
+  en: "Checks whether Kaskus has a page with this username."
+  uk: "Перевіряє, чи є на Kaskus сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.kaskus.co.id"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.kaskus.co.id/api/users?username={{input.value}}"
+site:
+  page: "https://www.kaskus.co.id/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

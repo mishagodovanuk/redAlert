@@ -1,0 +1,4 @@
+# output folder for `cargo test`
+[env]
+TS_RS_EXPORT_DIR = { value = "packages/client/src/generated", relative = true }
+TS_RS_LARGE_INT = "number" # ids and times stay far below 2^53

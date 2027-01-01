@@ -1,0 +1,13 @@
+schema: 1
+name: "Checkov"
+kind: link
+description:
+  en: "Infrastructure-as-code security scanner that checks Terraform, CloudFormation, Kubernetes, and other cloud configs against policy rules."
+categories: ["Cloud/Configuration"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Shift-left cloud misconfiguration detection in IaC repositories.\nTakes: IaC source files, templates, and configuration manifests.\nWho notices: Analyzes local code/config files without probing target cloud environments directly."
+contact: passive
+input:
+  types: []
+link: "https://github.com/bridgecrewio/checkov"

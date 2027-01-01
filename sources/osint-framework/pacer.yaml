@@ -1,0 +1,13 @@
+schema: 1
+name: "PACER"
+kind: link
+description:
+  en: "Public Access to Court Electronic Records. Official US federal court records system with fee-based access to documents."
+categories: ["Public records/Courts"]
+tags: ["paid", "needs an account"]
+notes:
+  en: "Best for: Official federal court documents.\nTakes: Case number, party name.\nWho notices: $0.10/page cost; registration required."
+contact: passive
+input:
+  types: []
+link: "https://pacer.uscourts.gov/"

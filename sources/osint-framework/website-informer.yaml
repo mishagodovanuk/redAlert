@@ -1,0 +1,14 @@
+schema: 1
+name: "Website Informer"
+kind: link
+description:
+  en: "Free domain and website information aggregator providing visitor statistics, safety status, Alexa rankings, ownership data, and technical details about websites."
+categories: ["Domains/Registration"]
+tags: ["free"]
+website: "https://website.informer.com/"
+notes:
+  en: "Best for: Website profiling, ownership verification, traffic estimation, technical stack discovery.\nTakes: Domain name or URL.\nWho notices: Aggregates public website data and statistics; does not contact the target infrastructure."
+contact: passive
+input:
+  types: [domain]
+link: "https://website.informer.com/{{input.value}}"

@@ -1,0 +1,14 @@
+schema: 1
+name: "Shodan"
+kind: link
+description:
+  en: "Search engine for internet-exposed devices, services, and security-relevant banners."
+categories: ["Domains/Discovery", "Domains/Certificates", "IP addresses/Hosts and ports"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://www.shodan.io/"
+notes:
+  en: "Best for: Finding exposed services and infrastructure risk indicators.\nTakes: IP, domain, ASN, organization, or filter-based search query.\nWho notices: Uses Shodan indexed scan data; target systems are not probed from your local host."
+contact: passive
+input:
+  types: [domain, ip, asn, company]
+link: "https://www.shodan.io/search?query={{input.value}}"

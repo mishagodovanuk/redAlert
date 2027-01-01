@@ -1,0 +1,13 @@
+schema: 1
+name: "dnspop"
+kind: link
+description:
+  en: "DNS reconnaissance utility for enumerating records and identifying domain-related infrastructure."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Command-line DNS recon and record analysis.\nTakes: Domain and optional scan parameters.\nWho notices: Performs direct DNS queries against resolvers and target-associated records."
+contact: active
+input:
+  types: []
+link: "https://github.com/bitquark/dnspop"

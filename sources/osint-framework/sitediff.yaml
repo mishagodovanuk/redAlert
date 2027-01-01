@@ -1,0 +1,13 @@
+schema: 1
+name: "Sitediff"
+kind: link
+description:
+  en: "Command-line utility for comparing website versions to detect content and structural changes."
+categories: ["Domains/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Tracking site changes between snapshots for monitoring and QA.\nTakes: Two URLs or snapshots to compare.\nWho notices: Primarily compares fetched content; does not perform intrusive probing by design."
+contact: passive
+input:
+  types: []
+link: "https://github.com/digininja/sitediff"

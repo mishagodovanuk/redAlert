@@ -1,0 +1,13 @@
+schema: 1
+name: "Global Terrorism Database"
+kind: link
+description:
+  en: "Academic database of terrorist attacks maintained by START at University of Maryland."
+categories: ["Threat intelligence/Extremism"]
+tags: ["free"]
+notes:
+  en: "Best for: Terrorism research and analysis.\nTakes: Search by attack, group, or date.\nWho notices: Passive academic research database."
+contact: passive
+input:
+  types: []
+link: "https://www.start.umd.edu/research-projects/global-terrorism-database-gtd"

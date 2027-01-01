@@ -1,0 +1,13 @@
+schema: 1
+name: "Inflact Instagram Viewer (Anonymous)"
+kind: link
+description:
+  en: "Anonymous Instagram viewer for browsing public profiles, stories, and posts without authenticating to Instagram directly."
+categories: ["Social networks/Instagram"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Anonymous reconnaissance of public Instagram profiles.\nTakes: Instagram username or profile URL.\nWho notices: Uses a third-party proxy viewer; avoid entering sensitive target identifiers outside approved workflow."
+contact: passive
+input:
+  types: [username]
+link: "https://inflact.com/instagram-viewer/profile/"

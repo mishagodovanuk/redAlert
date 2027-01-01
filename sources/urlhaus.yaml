@@ -1,0 +1,91 @@
+schema: 1
+name: URLhaus
+kind: http
+description:
+  en: Finds addresses that spread malware on a domain or IP address, and the files they served.
+  uk: Знаходить адреси, що поширюють шкідливе ПЗ, на домені чи IP-адресі, а також файли, які вони віддавали.
+icon: url
+categories: [Threat intelligence/Indicators, Domains/Reputation, IP addresses/Reputation]
+tags: [free key]
+website: https://urlhaus.abuse.ch/
+docs: https://urlhaus-api.abuse.ch/
+terms: https://abuse.ch/terms-of-use/
+notes:
+  en: >-
+    Needs a free key from auth.abuse.ch. The same key works for URLhaus, ThreatFox and MalwareBazaar. For
+    non-commercial use. Do not open the addresses it finds: many are still dangerous. A domain in the list is often a
+    hacked website or a file service, not the attacker's own. Not being listed does not mean that something is safe.
+  uk: >-
+    Потрібен безкоштовний ключ з auth.abuse.ch. Той самий ключ підходить для URLhaus, ThreatFox і MalwareBazaar. Для
+    некомерційного використання. Не відкривайте знайдених адрес: багато з них досі небезпечні. Домен у списку часто є
+    зламаним сайтом або файловим сервісом, а не власністю зловмисника. Відсутність у списку не означає безпеки.
+contact: passive
+non_commercial: true
+origin: URLhaus
+input:
+  types: [domain, ip, url, file_hash]
+requests:
+  - id: host
+    types: [domain, ip]
+    method: post
+    url: https://urlhaus-api.abuse.ch/v1/host/
+    body: { form: { host: "{{input.value}}" } }
+  - id: page
+    types: [url]
+    method: post
+    url: https://urlhaus-api.abuse.ch/v1/url/
+    body: { form: { url: "{{input.value}}" } }
+  - id: md5
+    types: [file_hash]
+    pattern: ^[0-9a-f]{32}$
+    method: post
+    url: https://urlhaus-api.abuse.ch/v1/payload/
+    body: { form: { md5_hash: "{{input.value}}" } }
+  - id: sha256
+    types: [file_hash]
+    pattern: ^[0-9a-f]{64}$
+    method: post
+    url: https://urlhaus-api.abuse.ch/v1/payload/
+    body: { form: { sha256_hash: "{{input.value}}" } }
+auth:
+  credential: abuse.ch
+  place: header
+  name: Auth-Key
+  sign_up: https://auth.abuse.ch/
+  sample: { type: domain, value: example.com }
+response:
+  # Errors have status 200. Unknown ones must not be taken for "nothing found".
+  says:
+    - { value: $.query_status, matches: ^ok$, means: answer }
+    - { value: $.query_status, matches: "^(no_results?|hash_not_found)$", means: nothing_found }
+    - { value: $.query_status, matches: "^(no_api_key|unknown_auth_key|user_blacklisted)$", means: bad_key }
+    - { value: $.query_status, matches: ., means: refused }
+mapping:
+  - { id: found, request: host, each: "$.urls[*]", value: $.url, type: url, relation: url_host, reverse: true, valid_from: $.date_added, confidence: confirmed }
+  - { request: host, each: "$.urls[*]", value: $.url_status, property: status, verdict: true, from: found }
+  - { request: host, each: "$.urls[*]", value: "$.tags[*]", property: marked_as, verdict: true, from: found }
+  - { request: host, each: "$.urls[*]", value: $.threat, property: marked_as, verdict: true, from: found }
+  - { request: page, each: $, value: $.url_status, property: status, verdict: true }
+  - { request: page, each: $, value: $.threat, property: marked_as, verdict: true }
+  - { request: page, each: $, value: "$.tags[*]", property: marked_as, verdict: true }
+  - { id: file, request: page, each: "$.payloads[*]", value: $.response_sha256, type: file_hash, relation: serves, valid_from: $.firstseen, confidence: confirmed }
+  - { request: page, each: "$.payloads[*]", value: $.filename, property: file_name, from: file }
+  - { request: page, each: "$.payloads[*]", value: $.file_type, property: file_type, from: file }
+  - { request: page, each: "$.payloads[*]", value: $.signature, type: malware, from: file, relation: identified_as }
+  - { request: md5, each: $, value: "$['md5_hash','sha256_hash']", type: file_hash, relation: same_file, confidence: confirmed }
+  - { request: md5, each: $, value: $.file_type, property: file_type }
+  - { request: md5, each: $, value: $.file_size, property: file_size, confidence: confirmed }
+  - { request: md5, each: $, value: $.firstseen, change: [date], property: first_seen, confidence: confirmed }
+  - { request: md5, each: $, value: $.signature, type: malware, relation: identified_as }
+  - { request: md5, each: "$.urls[*]", value: $.url, type: url, relation: serves, reverse: true, valid_from: $.firstseen, confidence: confirmed }
+  - { request: sha256, each: $, value: "$['md5_hash','sha256_hash']", type: file_hash, relation: same_file, confidence: confirmed }
+  - { request: sha256, each: $, value: $.file_type, property: file_type }
+  - { request: sha256, each: $, value: $.file_size, property: file_size, confidence: confirmed }
+  - { request: sha256, each: $, value: $.firstseen, change: [date], property: first_seen, confidence: confirmed }
+  - { request: sha256, each: $, value: $.signature, type: malware, relation: identified_as }
+  - { request: sha256, each: "$.urls[*]", value: $.url, type: url, relation: serves, reverse: true, valid_from: $.firstseen, confidence: confirmed }
+limits:
+  per_second: 1
+  per_minute: 30
+  retries: 1
+  keep_hours: 6

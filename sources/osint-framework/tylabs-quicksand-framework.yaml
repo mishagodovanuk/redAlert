@@ -1,0 +1,13 @@
+schema: 1
+name: "TYLabs QuickSand Framework"
+kind: link
+description:
+  en: "Python-based malware analysis framework for analyzing Office documents and PDFs to identify exploits in decoded streams using YARA signatures."
+categories: ["Malware/Online analysis"]
+tags: ["to install", "partly paid"]
+notes:
+  en: "Best for: Document and PDF malware analysis with exploit detection.\nTakes: Office documents (.doc, .xls, .ppt), PDFs, emails, Postscript.\nWho notices: Hosted analysis requires file upload; local installation available for offline use."
+contact: active
+input:
+  types: []
+link: "https://scan.tylabs.com/"

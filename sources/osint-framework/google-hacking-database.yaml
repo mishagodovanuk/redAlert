@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Hacking Database"
+kind: link
+description:
+  en: "Offensive Security's curated database of Google dork queries, organized by category, used for finding sensitive information exposed on the web."
+categories: ["Search engines/Guides"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Finding proven dork queries by category for security research.\nTakes: Category or keyword search within GHDB.\nWho notices: Reference database only; executing dorks against Google is passive public search with no direct target contact."
+contact: passive
+input:
+  types: []
+link: "https://www.exploit-db.com/google-hacking-database"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Greenshot"
+kind: link
+description:
+  en: "Free and open-source screenshot program for Windows and macOS with annotation, highlighting, and multi-format export capabilities."
+categories: ["Evidence/Screen"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Screenshot capture, annotation, web page documentation.\nTakes: Screen region or full page.\nWho notices: Open-source passive screenshot tool; captures local screen content only."
+contact: passive
+input:
+  types: []
+link: "https://getgreenshot.org/"

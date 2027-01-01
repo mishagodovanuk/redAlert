@@ -1,0 +1,18 @@
+{
+ "data": {
+  "ipAddress": "192.0.2.7",
+  "isPublic": true,
+  "ipVersion": 4,
+  "isWhitelisted": false,
+  "abuseConfidenceScore": 0,
+  "countryCode": "NL",
+  "usageType": "Content Delivery Network",
+  "isp": "Harbour Networks",
+  "domain": "harbourlane.example",
+  "hostnames": [],
+  "isTor": false,
+  "totalReports": 0,
+  "numDistinctUsers": 0,
+  "lastReportedAt": null
+ }
+}

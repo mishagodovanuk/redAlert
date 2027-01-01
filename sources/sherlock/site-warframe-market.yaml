@@ -1,0 +1,22 @@
+schema: 1
+name: "Warframe Market"
+kind: site
+description:
+  en: "Checks whether Warframe Market has a page with this username."
+  uk: "Перевіряє, чи є на Warframe Market сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://warframe.market/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api.warframe.market/v2/user/{{input.value}}"
+site:
+  page: "https://warframe.market/profile/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "Hunting-New-Registered-Domains"
+kind: link
+description:
+  en: "Open-source tool for identifying newly registered domains matching patterns, useful for phishing and brand threat detection."
+categories: ["Domains/Tools"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Phishing domain detection and brand threat monitoring.\nTakes: Domain patterns or keywords.\nWho notices: WHOIS queries may create observable patterns; otherwise passive."
+contact: passive
+input:
+  types: []
+link: "https://github.com/gfek/Hunting-New-Registered-Domains"

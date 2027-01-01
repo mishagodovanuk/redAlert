@@ -1,0 +1,13 @@
+schema: 1
+name: "Picarta"
+kind: link
+description:
+  en: "AI geolocation tool that estimates likely photo capture locations from visual scene analysis."
+categories: ["Media and documents/Images"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Estimating geographic origin of photos without metadata.\nTakes: Image upload.\nWho notices: Image content is uploaded to a third-party AI geolocation service."
+contact: active
+input:
+  types: []
+link: "https://picarta.ai/"

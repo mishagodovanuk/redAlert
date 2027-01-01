@@ -1,0 +1,13 @@
+schema: 1
+name: "International Domain Name Conversion Tool"
+kind: link
+description:
+  en: "Verisign's IDN/Punycode bidirectional converter for translating international domain names to and from ASCII-compatible encoding."
+categories: ["Domains/Tools"]
+tags: ["free"]
+notes:
+  en: "Best for: IDN and Punycode domain analysis.\nTakes: International or Punycode domain names.\nWho notices: No identification risk; local conversion tool."
+contact: passive
+input:
+  types: [domain]
+link: "https://mct.verisign-grs.com/"

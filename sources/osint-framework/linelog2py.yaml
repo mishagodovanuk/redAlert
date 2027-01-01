@@ -1,0 +1,13 @@
+schema: 1
+name: "linelog2py"
+kind: link
+description:
+  en: "Python parser for processing exported LINE chat logs into structured records for analysis."
+categories: ["Messengers/WeChat and LINE"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Converting LINE chat exports for downstream analysis workflows.\nTakes: Exported LINE chat history files.\nWho notices: Processes local chat export files without contacting target services."
+contact: passive
+input:
+  types: []
+link: "https://github.com/jyu0414/linelog2py"

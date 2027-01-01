@@ -1,0 +1,13 @@
+schema: 1
+name: "Siteliner"
+kind: link
+description:
+  en: "Website crawler that highlights duplicate content, broken links, and SEO quality issues."
+categories: ["Domains/Analytics"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Duplicate-content and link-health audits.\nTakes: Domain.\nWho notices: Performs active crawl requests against the target site."
+contact: active
+input:
+  types: [domain]
+link: "https://www.siteliner.com/"

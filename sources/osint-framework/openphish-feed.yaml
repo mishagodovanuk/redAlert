@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenPhish feed"
+kind: link
+description:
+  en: "Real-time phishing URL feed providing confirmed malicious phishing sites updated continuously."
+categories: ["Threat intelligence/Phishing"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Phishing URL detection.\nTakes: Feed subscription or URL lookup.\nWho notices: Passive feed consumption of public phishing data."
+contact: passive
+input:
+  types: []
+link: "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt"

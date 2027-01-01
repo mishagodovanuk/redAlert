@@ -1,0 +1,51 @@
+schema: 1
+name: Cert Spotter
+kind: http
+description:
+  en: Finds current certificates for a domain, and the host names in them.
+  uk: Знаходить чинні сертифікати для домену та імена вузлів у них.
+icon: certificate
+categories: [Domains]
+tags: [no key]
+website: https://sslmate.com/certspotter/
+docs: https://sslmate.com/help/reference/ct_search_api_v1
+terms: https://sslmate.com/policies/tos
+notes:
+  en: >-
+    Without an account it is for personal use and evaluation only, with about ten searches of a whole domain in
+    an hour. A reply can hold only the first part of a long list.
+  uk: >-
+    Без облікового запису сервіс призначений лише для особистого використання та ознайомлення, приблизно десять
+    пошуків по цілому домену на годину. Відповідь може містити лише першу частину довгого списку.
+contact: passive
+non_commercial: true
+origin: Certificate logs
+input:
+  types: [domain]
+requests:
+  - id: certificates
+    url: https://api.certspotter.com/v1/issuances
+    query: { domain: "{{input.value}}", include_subdomains: "true", expand: dns_names, after: "{{page}}" }
+    pages: { by: cursor, next: "$[-1].id", most: 3 }
+mapping:
+  - id: certificate
+    each: $[*]
+    value: $.cert_sha256
+    type: certificate
+    relation: secured_by
+    valid_from: $.not_before
+    valid_to: $.not_after
+    confidence: confirmed
+  - each: $[*]
+    value: $.dns_names[*]
+    change: [lowercase, strip_wildcard]
+    keep_matching: (^|\.){{input.value}}$
+    type: domain
+    from: certificate
+    relation: covers
+    valid_from: $.not_before
+    valid_to: $.not_after
+    confidence: confirmed
+limits:
+  per_second: 1
+  per_hour: 10

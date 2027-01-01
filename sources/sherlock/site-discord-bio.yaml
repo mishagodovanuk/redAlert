@@ -1,0 +1,22 @@
+schema: 1
+name: "Discord.bio"
+kind: site
+description:
+  en: "Checks whether Discord.bio has a page with this username."
+  uk: "Перевіряє, чи є на Discord.bio сторінка з цим нікнеймом."
+categories: ["Usernames/Personal pages"]
+website: "https://discord.bio/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://discords.com/api-v2/bio/details/{{input.value}}"
+site:
+  page: "https://discords.com/api-v2/bio/details/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

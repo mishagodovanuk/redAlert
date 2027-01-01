@@ -1,0 +1,13 @@
+schema: 1
+name: "Mitre TTPs"
+kind: link
+description:
+  en: "MITRE ATT&CK framework: globally-accessible knowledge base of adversary tactics and techniques."
+categories: ["Threat intelligence/Attack methods"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Threat modeling and TTP analysis.\nTakes: Search for tactics, techniques, or threat groups.\nWho notices: Passive research of public threat intelligence."
+contact: passive
+input:
+  types: []
+link: "https://attack.mitre.org/"

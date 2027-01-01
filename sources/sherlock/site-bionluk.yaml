@@ -1,0 +1,23 @@
+schema: 1
+name: "Bionluk"
+kind: site
+description:
+  en: "Checks whether Bionluk has a page with this username."
+  uk: "Перевіряє, чи є на Bionluk сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://bionluk.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://bionluk.com/{{input.value}}"
+site:
+  page: "https://bionluk.com/{{input.value}}"
+  missing_texts: ["Yetenekli Freelancer Platformu | Bionluk"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "Free Translation"
+kind: link
+description:
+  en: "Multi-provider web translator for quick text translation across many language pairs."
+categories: ["Translation/Text"]
+tags: ["free"]
+notes:
+  en: "Best for: Fast multi-language text translation in a browser.\nTakes: Text.\nWho notices: Text is sent to backend translation providers for processing."
+contact: active
+input:
+  types: []
+link: "https://translation2.paralink.com/"

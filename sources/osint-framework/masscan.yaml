@@ -1,0 +1,13 @@
+schema: 1
+name: "Masscan"
+kind: link
+description:
+  en: "Ultra-fast TCP port scanner designed for scanning large IP ranges and entire networks."
+categories: ["IP addresses/Hosts and ports"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Large-scale network port scanning.\nTakes: IP range.\nWho notices: Active scanner; generates significant network traffic."
+contact: active
+input:
+  types: []
+link: "https://github.com/robertdavidgraham/masscan"

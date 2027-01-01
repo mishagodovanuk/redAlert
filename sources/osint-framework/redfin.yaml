@@ -1,0 +1,13 @@
+schema: 1
+name: "Redfin"
+kind: link
+description:
+  en: "Real estate marketplace with comprehensive property history, MLS data, and market analytics. Includes tax history and public records."
+categories: ["Public records/Property"]
+tags: ["free"]
+notes:
+  en: "Best for: Property history and market data.\nTakes: Address or property ID.\nWho notices: Public real estate platform."
+contact: passive
+input:
+  types: [address]
+link: "https://redfin.com"

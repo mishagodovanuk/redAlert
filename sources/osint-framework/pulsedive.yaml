@@ -1,0 +1,13 @@
+schema: 1
+name: "Pulsedive"
+kind: link
+description:
+  en: "Free threat intelligence platform for enriching IPs, URLs, domains, and IOCs from OSINT feeds."
+categories: ["Threat intelligence/Feeds"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: IOC enrichment and risk scoring.\nTakes: IP, URL, domain, or IOC.\nWho notices: Passive querying of enrichment database."
+contact: passive
+input:
+  types: [domain, ip, url]
+link: "https://pulsedive.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "New OCR"
+kind: link
+description:
+  en: "Web OCR utility powered by Tesseract for text extraction from multiple file formats and scanned images."
+categories: ["Media and documents/Images", "Translation/Text in pictures"]
+tags: ["free"]
+notes:
+  en: "Best for: General-purpose OCR from scanned pages and images.\nTakes: Images and PDF files.\nWho notices: Uploaded files are processed on remote servers."
+contact: active
+input:
+  types: []
+link: "https://www.newocr.com/"

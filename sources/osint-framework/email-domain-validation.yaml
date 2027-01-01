@@ -1,0 +1,13 @@
+schema: 1
+name: "Email Domain Validation"
+kind: link
+description:
+  en: "Free email domain validation tool checking DNS records, MX records, and mail server connectivity."
+categories: ["Domains/Blocklists"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Email domain and mailbox verification.\nTakes: Email domain or address.\nWho notices: Active mail server connectivity checks required for validation."
+contact: active
+input:
+  types: [domain]
+link: "https://www.mailboxvalidator.com/domain"

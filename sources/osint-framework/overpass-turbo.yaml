@@ -1,0 +1,13 @@
+schema: 1
+name: "Overpass Turbo"
+kind: link
+description:
+  en: "Query interface for extracting targeted OpenStreetMap features via Overpass API."
+categories: ["Maps"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Custom extraction of OSM entities by tags and geography.\nTakes: Overpass query and map bounds.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://overpass-turbo.eu/"

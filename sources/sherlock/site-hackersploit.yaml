@@ -1,0 +1,22 @@
+schema: 1
+name: "HackerSploit"
+kind: site
+description:
+  en: "Checks whether HackerSploit has a page with this username."
+  uk: "Перевіряє, чи є на HackerSploit сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://forum.hackersploit.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://forum.hackersploit.org/u/{{input.value}}"
+site:
+  page: "https://forum.hackersploit.org/u/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,23 @@
+schema: 1
+name: "All Things Worn"
+kind: site
+description:
+  en: "Checks whether All Things Worn has a page with this username."
+  uk: "Перевіряє, чи є на All Things Worn сторінка з цим нікнеймом."
+categories: ["Usernames/Adults only"]
+website: "https://www.allthingsworn.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.allthingsworn.com/profile/{{input.value}}"
+site:
+  page: "https://www.allthingsworn.com/profile/{{input.value}}"
+  missing_texts: ["Sell Used Panties"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

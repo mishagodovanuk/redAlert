@@ -1,0 +1,13 @@
+schema: 1
+name: "Etherscan"
+kind: link
+description:
+  en: "Leading blockchain explorer, analytics, and API platform for Ethereum and 60+ EVM-compatible chains with comprehensive smart contract interaction tracking and developer tools."
+categories: ["Cryptocurrency/Tracing", "Cryptocurrency/Ethereum"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Ethereum and EVM transaction analysis, smart contract inspection, token tracking.\nTakes: Ethereum address, transaction hash, smart contract address, token contract.\nWho notices: Query via web interface or free API (rate-limited); no registration required for basic lookup. API keys enable higher rate limits."
+contact: passive
+input:
+  types: []
+link: "https://etherscan.io/"

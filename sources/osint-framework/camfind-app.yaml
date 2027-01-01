@@ -1,0 +1,13 @@
+schema: 1
+name: "CamFind App"
+kind: link
+description:
+  en: "Mobile visual search app that identifies objects, landmarks, and products from photos."
+categories: ["Media and documents/Images"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: On-device object identification and quick visual lookups.\nTakes: Mobile camera image.\nWho notices: Uploads captured images to remote processing service for recognition."
+contact: active
+input:
+  types: []
+link: "https://camfindapp.com/"

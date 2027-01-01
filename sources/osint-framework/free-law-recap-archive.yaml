@@ -1,0 +1,13 @@
+schema: 1
+name: "Free Law RECAP Archive"
+kind: link
+description:
+  en: "Free archive of PACER documents crowdsourced by Free Law Project. Contains millions of federal court documents without per-page fees."
+categories: ["Public records/Courts"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Free federal court documents.\nTakes: Docket number or case name.\nWho notices: Crowdsourced PACER data via CourtListener."
+contact: passive
+input:
+  types: []
+link: "https://www.courtlistener.com/recap/"

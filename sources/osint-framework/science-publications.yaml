@@ -1,0 +1,8 @@
+schema: 1
+name: "Science Publications"
+kind: link
+categories: ["Search engines/Research papers"]
+contact: passive
+input:
+  types: []
+link: "https://www.thescipub.com/"

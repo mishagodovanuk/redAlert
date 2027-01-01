@@ -1,0 +1,13 @@
+schema: 1
+name: "DNS Sinkhole"
+kind: link
+description:
+  en: "Malware domain sinkhole from malc0de.com providing DNS-based threat blocking zones."
+categories: ["Domains/Blocklists"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: DNS-based malware blocking.\nTakes: DNS zone file.\nWho notices: Public malware database; Cloudflare CAPTCHA protection added."
+contact: passive
+input:
+  types: []
+link: "https://malc0de.com/bl/"

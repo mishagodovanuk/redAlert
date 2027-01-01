@@ -1,0 +1,13 @@
+schema: 1
+name: "Search Tempest"
+kind: link
+description:
+  en: "Nationwide Craigslist search tool that searches all Craigslist cities simultaneously with advanced filtering by distance, price range, and category."
+categories: ["Classifieds"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Multi-city Craigslist investigations, nationwide item or person search across classifieds.\nTakes: Keywords, ZIP code or city, radius, category, price range.\nWho notices: Passive aggregated search; premium features require account but browsing results is free."
+contact: passive
+input:
+  types: []
+link: "https://www.searchtempest.com/"

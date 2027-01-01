@@ -1,0 +1,13 @@
+schema: 1
+name: "eBay"
+kind: link
+description:
+  en: "Global e-commerce and online auction marketplace; valuable for OSINT research on seller profiles, item histories, and cross-referencing usernames."
+categories: ["Classifieds"]
+tags: ["search engine", "free", "can be automated"]
+notes:
+  en: "Best for: Seller profile research, username cross-referencing, item provenance tracking, fraud investigation.\nTakes: Username, item keywords, seller ID.\nWho notices: Browsing seller profiles and listings is passive; account creation needed for full history access in some regions."
+contact: passive
+input:
+  types: [username]
+link: "https://www.ebay.com/"

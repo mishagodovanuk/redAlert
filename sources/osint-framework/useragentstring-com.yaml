@@ -1,0 +1,13 @@
+schema: 1
+name: "UserAgentString.com"
+kind: link
+description:
+  en: "Database of known user agent strings for browsers, bots, and devices; helps identify what browser/OS a user agent string represents or find strings to spoof."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Identifying user agent strings, finding UA strings to use for spoofing.\nTakes: User agent string for parsing.\nWho notices: Reference lookup only; useful for selecting believable user agents for browser spoofing during OSINT operations."
+contact: passive
+input:
+  types: []
+link: "https://www.useragentstring.com/pages/useragentstring.php"

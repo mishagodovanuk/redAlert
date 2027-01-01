@@ -1,0 +1,13 @@
+schema: 1
+name: "Deteque"
+kind: link
+description:
+  en: "Real-time IP, domain, and threat intelligence from Spamhaus and abuse.ch alliance. Provides comprehensive malware, botnet, and abuse data with diverse IOC coverage (IPs, domains, URLs, files, cryptos)."
+categories: ["Domains/Past DNS"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Domain/IP threat intelligence, malware tracking, botnet detection, abuse data.\nTakes: Domain, IP, URL, file hash, or AS number.\nWho notices: Queries threat intelligence database; does not contact or probe the target."
+contact: passive
+input:
+  types: [domain, ip, asn, url, file_hash]
+link: "https://www.deteque.com/"

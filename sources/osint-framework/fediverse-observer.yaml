@@ -1,0 +1,13 @@
+schema: 1
+name: "Fediverse Observer"
+kind: link
+description:
+  en: "Real-time dashboard tracking Fediverse instances across Mastodon, Pleroma, Misskey, PeerTube, and other ActivityPub platforms with server statistics and geographic mapping."
+categories: ["Social networks/Fediverse"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Discovering and mapping Fediverse instances by software, country, or size.\nTakes: Search filters (software type, country, language, instance name).\nWho notices: Queries the Fediverse Observer database, not individual instances; no contact with target servers."
+contact: passive
+input:
+  types: []
+link: "https://fediverse.observer/"

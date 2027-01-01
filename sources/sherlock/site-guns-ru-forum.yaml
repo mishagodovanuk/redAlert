@@ -1,0 +1,23 @@
+schema: 1
+name: "Guns.ru forum"
+kind: site
+description:
+  en: "Checks whether Guns.ru forum has a page with this username."
+  uk: "Перевіряє, чи є на Guns.ru forum сторінка з цим нікнеймом."
+categories: ["Usernames/Sensitive"]
+website: "https://forum.guns.ru/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://forum.guns.ru/forummisc/blog/{{input.value}}"
+site:
+  page: "https://forum.guns.ru/forummisc/blog/{{input.value}}"
+  missing_texts: ["action=https://forum.guns.ru/forummisc/blog/search"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

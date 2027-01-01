@@ -1,0 +1,14 @@
+schema: 1
+name: "ProtonMail Domains"
+kind: link
+description:
+  en: "Queries ProtonMail's HKP key server with a full email address to check for a PGP public key. Useful for identifying ProtonMail users on custom domains."
+categories: ["Usernames/Single sites"]
+tags: ["free", "can be automated"]
+website: "https://api.protonmail.ch/"
+notes:
+  en: "Best for: Checking if an email address on a custom domain is hosted on ProtonMail.\nTakes: Full email address (any domain that may be hosted on ProtonMail).\nWho notices: Unauthenticated public HKP endpoint. Target is not notified. Can reveal whether a custom domain uses ProtonMail."
+contact: passive
+input:
+  types: [email]
+link: "https://api.protonmail.ch/pks/lookup?op=index&search={{input.value}}"

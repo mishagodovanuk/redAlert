@@ -1,0 +1,13 @@
+schema: 1
+name: "Amass"
+kind: link
+description:
+  en: "Advanced attack surface mapping framework for DNS and subdomain enumeration with graph correlation and extensive data-source support."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Comprehensive external attack-surface and subdomain mapping.\nTakes: Domain names, ASN data, CIDRs, and optional API credentials.\nWho notices: Supports both passive and active techniques, including DNS probing and brute-force modes."
+contact: active
+input:
+  types: []
+link: "https://github.com/owasp-amass/amass"

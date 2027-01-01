@@ -1,0 +1,23 @@
+schema: 1
+name: "Audiojungle"
+kind: site
+description:
+  en: "Checks whether Audiojungle has a page with this username."
+  uk: "Перевіряє, чи є на Audiojungle сторінка з цим нікнеймом."
+categories: ["Usernames/Music and sound"]
+website: "https://audiojungle.net/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9_]+$"
+requests:
+  - id: main
+    url: "https://audiojungle.net/user/{{input.value}}"
+site:
+  page: "https://audiojungle.net/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

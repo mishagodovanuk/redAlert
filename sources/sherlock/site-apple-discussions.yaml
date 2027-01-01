@@ -1,0 +1,23 @@
+schema: 1
+name: "Apple Discussions"
+kind: site
+description:
+  en: "Checks whether Apple Discussions has a page with this username."
+  uk: "Перевіряє, чи є на Apple Discussions сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://discussions.apple.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://discussions.apple.com/profile/{{input.value}}"
+site:
+  page: "https://discussions.apple.com/profile/{{input.value}}"
+  missing_texts: ["Looking for something in Apple Support Communities?"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

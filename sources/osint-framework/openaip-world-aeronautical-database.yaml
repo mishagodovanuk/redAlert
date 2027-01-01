@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenAIP World Aeronautical Database"
+kind: link
+description:
+  en: "Open, community-maintained aeronautical dataset for airfields, airspace, navaids, and runway metadata."
+categories: ["Transport/Aircraft"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Airspace and airfield intelligence with reusable open data.\nTakes: Airfield name, coordinates, or airspace criteria.\nWho notices: Static open aviation data retrieval with no live target interaction."
+contact: passive
+input:
+  types: [location]
+link: "https://www.openaip.net/"

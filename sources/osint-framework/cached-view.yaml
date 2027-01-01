@@ -1,0 +1,13 @@
+schema: 1
+name: "Cached View"
+kind: link
+description:
+  en: "Simple cache-checking service that retrieves copies of pages from search engine and archive caches."
+categories: ["Archives/Web pages"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick verification of whether a removed page still exists in cache.\nTakes: URL.\nWho notices: Lookup activity is handled by the cache service and does not interact with the target host directly."
+contact: passive
+input:
+  types: [url]
+link: "https://cachedview.com/"

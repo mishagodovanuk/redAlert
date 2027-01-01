@@ -1,0 +1,24 @@
+schema: 1
+name: "Archive.org"
+kind: site
+description:
+  en: "Checks whether Archive.org has a page with this username."
+  uk: "Перевіряє, чи є на Archive.org сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://archive.org"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://archive.org/services/search/beta/page_production/?page_type=account_details&page_target=@{{input.value}}&hits_per_page=1"
+response:
+  nothing_found: [400]
+site:
+  page: "https://archive.org/details/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

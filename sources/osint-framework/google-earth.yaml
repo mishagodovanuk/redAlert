@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Earth"
+kind: link
+description:
+  en: "3D globe and historical imagery platform for terrain and time-based visual analysis."
+categories: ["Maps"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Historical satellite and terrain review in 3D.\nTakes: Location, polygons, and time slider controls.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://earth.google.com/web/"

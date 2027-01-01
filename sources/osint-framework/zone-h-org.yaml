@@ -1,0 +1,13 @@
+schema: 1
+name: "Zone-H.org"
+kind: link
+description:
+  en: "Archive of reported website defacements and related incident metadata maintained by the Zone-H community."
+categories: ["Domains/Vulnerabilities"]
+tags: ["free"]
+notes:
+  en: "Best for: Historical tracking of website defacement incidents.\nTakes: Search terms, domains, or browsing archive filters.\nWho notices: Uses a third-party archive and does not require direct interaction with target infrastructure."
+contact: passive
+input:
+  types: [domain]
+link: "https://zone-h.org/archive"

@@ -1,0 +1,13 @@
+schema: 1
+name: "XORSearch & XORStrings"
+kind: link
+description:
+  en: "Didier Stevens command-line utilities for locating XOR, ROL, ROT, and SHIFT-encoded strings in suspicious binaries."
+categories: ["Decoding/XOR"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: String extraction and key hunting in encoded malware payloads.\nTakes: Binary files and encoded byte streams.\nWho notices: Runs locally on analyst systems and does not require online submission."
+contact: passive
+input:
+  types: []
+link: "https://blog.didierstevens.com/programs/xorsearch/"

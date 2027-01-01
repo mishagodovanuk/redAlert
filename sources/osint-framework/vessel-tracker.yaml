@@ -1,0 +1,13 @@
+schema: 1
+name: "Vessel Tracker"
+kind: link
+description:
+  en: "Commercial maritime tracking platform combining AIS and satellite feeds for global vessel movement intelligence."
+categories: ["Transport/Ships"]
+tags: ["paid", "can be automated"]
+notes:
+  en: "Best for: Maritime routing, vessel monitoring, and compliance investigations.\nTakes: Vessel name, IMO, MMSI, or route context.\nWho notices: Passive consumption of maritime broadcasts and aggregation feeds."
+contact: passive
+input:
+  types: []
+link: "https://www.vesseltracker.com/"

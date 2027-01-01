@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Finance"
+kind: link
+description:
+  en: "Google's financial data platform providing stock quotes, financial statements, news, and company overviews for publicly traded companies."
+categories: ["Companies/Registers and profiles"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick financial overview, stock data, and news for public companies.\nTakes: Company name or stock ticker.\nWho notices: All queries routed through Google; no direct interaction with target company."
+contact: passive
+input:
+  types: [company]
+link: "https://www.google.com/finance/"

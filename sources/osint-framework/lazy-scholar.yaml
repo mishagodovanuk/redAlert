@@ -1,0 +1,13 @@
+schema: 1
+name: "Lazy Scholar"
+kind: link
+description:
+  en: "Browser extension that automatically finds free legal full-text versions of academic papers when viewing paywalled content; checks open-access repositories and PubMed Central."
+categories: ["Search engines/Research papers"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Finding free full-text access to paywalled academic papers without institutional subscription.\nTakes: Paywalled journal article URL or DOI (via browser extension).\nWho notices: Extension queries open-access databases in the background; no personal data sent to external servers."
+contact: passive
+input:
+  types: []
+link: "https://lazyscholar.org/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "carVertical VIN Decoder"
+kind: link
+description:
+  en: "International VIN and registration decoder with vehicle history reporting across accident, theft, and ownership datasets."
+categories: ["Transport/Vehicles"]
+tags: ["paid", "needs an account"]
+notes:
+  en: "Best for: Cross-border vehicle history and ownership verification.\nTakes: VIN or vehicle registration number.\nWho notices: Web-based lookup with paid reporting layers; no direct target interaction."
+contact: passive
+input:
+  types: []
+link: "https://www.carvertical.com/vin-decoder"

@@ -1,0 +1,13 @@
+schema: 1
+name: "TTAnon"
+kind: link
+description:
+  en: "Web viewer for public TikTok profiles, videos, photo posts, hashtags, and sounds that works without a TikTok account."
+categories: ["Social networks/TikTok"]
+tags: ["free"]
+notes:
+  en: "Best for: Viewing public TikTok content without an account or login.\nTakes: TikTok username, TikTok link, hashtag, or keyword.\nWho notices: Pages are server-rendered, so TikTok scripts do not load, but video playback streams from TikTok's CDN and exposes your IP; the site uses Google Analytics and Cloudflare Web Analytics."
+contact: active
+input:
+  types: [username]
+link: "https://ttanon.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "GCPBucketBrute"
+kind: link
+description:
+  en: "Google Cloud Storage bucket enumeration utility for identifying publicly accessible or weakly protected buckets."
+categories: ["Cloud/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Enumerating likely GCS bucket names at scale.\nTakes: Target company names, domains, and custom wordlists.\nWho notices: Performs direct requests against GCS endpoints and can be detected in provider logs."
+contact: active
+input:
+  types: []
+link: "https://github.com/RhinoSecurityLabs/GCPBucketBrute"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Hive AI Generated Content Detection"
+kind: link
+description:
+  en: "Enterprise-grade AI content detection API from Hive Moderation that detects AI-generated text, images, and video at scale."
+categories: ["AI/Detecting AI content"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: High-volume AI content detection, bulk media verification in large investigation datasets.\nTakes: Text, image, or video content via API or web demo.\nWho notices: Content is processed by Hive Moderation servers; API key required for high-volume use."
+contact: active
+input:
+  types: []
+link: "https://hivemoderation.com/ai-generated-content-detection"

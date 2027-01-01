@@ -1,0 +1,13 @@
+schema: 1
+name: "Packet Total"
+kind: link
+description:
+  en: "Online platform for uploading and analyzing network packet captures (PCAP files)."
+categories: ["IP addresses/Traffic analysis"]
+tags: ["free", "needs an account"]
+notes:
+  en: "Best for: Cloud-based network forensics analysis.\nTakes: PCAP files.\nWho notices: Passive analysis of PCAP; consider privacy of uploaded data."
+contact: passive
+input:
+  types: []
+link: "https://www.packettotal.com/"

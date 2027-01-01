@@ -1,0 +1,13 @@
+schema: 1
+name: "Email Permutator"
+kind: link
+description:
+  en: "OSINT tool that generates all possible email address combinations from a person's name and domain(s) for reconnaissance and email guessing."
+categories: ["Email/Address formats"]
+tags: ["free"]
+notes:
+  en: "Best for: Email pattern generation, targeted email guessing.\nTakes: Person name, nickname, domain(s).\nWho notices: Generates permutations without any network contact."
+contact: passive
+input:
+  types: [domain, person]
+link: "https://metricsparrow.com/toolkit/email-permutator/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Quikr - India Classifieds"
+kind: link
+description:
+  en: "Major Indian online classifieds platform for buying and selling goods, services, vehicles, and real estate across hundreds of Indian cities."
+categories: ["Classifieds"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Indian classifieds investigations, tracking subjects through local listings, fraud research.\nTakes: Search keywords, category, city.\nWho notices: Passive browsing; contacting sellers requires account creation and may reveal personal details."
+contact: passive
+input:
+  types: []
+link: "https://www.quikr.com/"

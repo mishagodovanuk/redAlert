@@ -1,0 +1,13 @@
+schema: 1
+name: "Team Cymru IP to ASN"
+kind: link
+description:
+  en: "IP to ASN mapping tool providing autonomous system ownership and prefix information."
+categories: ["IP addresses/Networks"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: IP to ASN mapping.\nTakes: IP address.\nWho notices: Passive lookup of BGP and WHOIS data."
+contact: passive
+input:
+  types: [ip]
+link: "https://asn.cymru.com/"

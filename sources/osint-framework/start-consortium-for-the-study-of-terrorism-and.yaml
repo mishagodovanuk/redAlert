@@ -1,0 +1,13 @@
+schema: 1
+name: "START Consortium for the Study of Terrorism and Responses to Terrorism"
+kind: link
+description:
+  en: "National Consortium conducting research on terrorism causes, consequences, and responses."
+categories: ["Threat intelligence/Extremism"]
+tags: ["free"]
+notes:
+  en: "Best for: Terrorism research and education.\nTakes: Research topics and publications.\nWho notices: Passive academic research access."
+contact: passive
+input:
+  types: []
+link: "https://www.start.umd.edu/"

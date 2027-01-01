@@ -1,0 +1,22 @@
+schema: 1
+name: "Discuss.Elastic.co"
+kind: site
+description:
+  en: "Checks whether Discuss.Elastic.co has a page with this username."
+  uk: "Перевіряє, чи є на Discuss.Elastic.co сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://discuss.elastic.co/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://discuss.elastic.co/u/{{input.value}}"
+site:
+  page: "https://discuss.elastic.co/u/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

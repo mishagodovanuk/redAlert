@@ -1,0 +1,24 @@
+schema: 1
+name: "1337x"
+kind: site
+description:
+  en: "Checks whether 1337x has a page with this username."
+  uk: "Перевіряє, чи є на 1337x сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://www.1337x.to/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[A-Za-z0-9]{4,12}$"
+requests:
+  - id: main
+    url: "https://www.1337x.to/user/{{input.value}}/"
+site:
+  page: "https://www.1337x.to/user/{{input.value}}/"
+  missing_texts: ["<title>Error something went wrong.</title>", "<head><title>404 Not Found</title></head>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

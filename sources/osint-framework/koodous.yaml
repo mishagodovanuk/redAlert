@@ -1,0 +1,13 @@
+schema: 1
+name: "Koodous"
+kind: link
+description:
+  en: "Collaborative platform for Android malware research and analysis with community-driven database of 70+ million Android applications with crowd-sourced malware detection."
+categories: ["Malware/Online analysis"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Android malware analysis with community collaboration and threat intelligence.\nTakes: Android APK files, package names, hashes.\nWho notices: Registration available; community platform with shared threat intelligence."
+contact: active
+input:
+  types: [file_hash]
+link: "https://koodous.com"

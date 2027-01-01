@@ -1,0 +1,13 @@
+schema: 1
+name: "Firefox-debloat"
+kind: link
+description:
+  en: "Collection of Firefox configuration tweaks and policies to disable telemetry, enhance privacy, and reduce browser fingerprinting surface."
+categories: ["Privacy/Browsing"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Hardening Firefox for OSINT operations, reducing browser telemetry and tracking.\nTakes: Firefox configuration file (user.js or policies.json).\nWho notices: Local configuration changes only; no data transmitted. Reduces but does not eliminate browser fingerprinting."
+contact: passive
+input:
+  types: []
+link: "https://github.com/amq/firefox-debloat"

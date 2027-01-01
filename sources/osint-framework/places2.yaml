@@ -1,0 +1,13 @@
+schema: 1
+name: "Places2"
+kind: link
+description:
+  en: "MIT CSAIL scene-recognition dataset containing millions of place-labeled images for visual analysis."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Scene classification reference and location-context model training.\nTakes: Scene categories and dataset download requests.\nWho notices: Public academic dataset access; no direct target interaction."
+contact: passive
+input:
+  types: []
+link: "http://places2.csail.mit.edu/"

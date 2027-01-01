@@ -1,0 +1,13 @@
+schema: 1
+name: "SiteSleuth"
+kind: link
+description:
+  en: "OSINT domain analytics tool tracking Google Analytics, AdSense, and Stripe keys across 32+ million websites."
+categories: ["Domains/Analytics"]
+tags: ["free"]
+notes:
+  en: "Best for: Tracking code intelligence and related domain discovery.\nTakes: Domain, Google Analytics ID, AdSense ID, or Stripe key.\nWho notices: Passive intelligence from indexed tracking identifiers; no direct queries to targets."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.sitesleuth.io/"

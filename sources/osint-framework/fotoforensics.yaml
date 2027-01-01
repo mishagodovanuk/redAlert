@@ -1,0 +1,13 @@
+schema: 1
+name: "FotoForensics"
+kind: link
+description:
+  en: "Image forensics platform with error level analysis and metadata-oriented integrity checks."
+categories: ["Fact checking"]
+tags: ["free"]
+notes:
+  en: "Best for: Detecting likely image manipulation and compression artifacts.\nTakes: Image upload or image URL.\nWho notices: Uploaded files are processed by a third-party online service."
+contact: active
+input:
+  types: [url]
+link: "https://fotoforensics.com/"

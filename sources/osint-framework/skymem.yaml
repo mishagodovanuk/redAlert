@@ -1,0 +1,14 @@
+schema: 1
+name: "Skymem"
+kind: link
+description:
+  en: "Email finder that discovers company and personal email addresses by domain or name, with bulk search, email list creation, and advanced filtering capabilities."
+categories: ["Email/Search"]
+tags: ["partly paid"]
+website: "https://www.skymem.info/"
+notes:
+  en: "Best for: Email discovery by domain, bulk email list creation.\nTakes: Domain name or person name + domain.\nWho notices: Scrapes and aggregates public email data from websites and profiles."
+contact: passive
+input:
+  types: [domain, email]
+link: "https://www.skymem.info/srch?q={{input.value}}"

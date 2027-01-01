@@ -1,0 +1,13 @@
+schema: 1
+name: "JURN"
+kind: link
+description:
+  en: "Multidisciplinary search engine indexing freely accessible academic articles; covers arts, humanities, ecology, and social sciences with a focus on open-access content."
+categories: ["Search engines/Research papers"]
+tags: ["free"]
+notes:
+  en: "Best for: Open-access academic article discovery in arts, humanities, and social sciences.\nTakes: Keyword, author, or subject.\nWho notices: Searches via JURN's Google Custom Search integration; queries are processed by Google."
+contact: passive
+input:
+  types: []
+link: "https://www.jurn.org/"

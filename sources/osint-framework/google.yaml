@@ -1,0 +1,14 @@
+schema: 1
+name: "Google"
+kind: link
+description:
+  en: "World's most popular search engine with advanced indexing capabilities and support for extensive search operators (Google dorks). Used for passive OSINT research with broad web coverage."
+categories: ["Search engines/General"]
+tags: ["search engine", "free", "can be automated"]
+website: "https://www.google.com/"
+notes:
+  en: "Best for: General web OSINT, historical information via cache, broad searches with operators.\nTakes: Keywords, search operators (site:, intitle:, inurl:, filetype:, cache:, etc.).\nWho notices: Passive reconnaissance technique; widely monitored by targets; Google tracks all searches if logged in; extensively documented for OSINT use."
+contact: passive
+input:
+  types: [domain, ip, url, email, username, person, company, address, phone, file_hash, malware, vulnerability]
+link: "https://www.google.com/search?q={{input.value}}"

@@ -1,0 +1,10 @@
+name: IP address overview
+description:
+  en: The network, open ports, names and rough location of an IP address, and then who holds the network. Needs no key.
+  uk: Мережа, відкриті порти, імена та приблизне розташування IP-адреси, а потім кому належить мережа. Ключ не потрібен.
+input: [ip]
+steps:
+  - sources: [ripestat, internetdb, rdap, dns, geolite]
+  - sources: [rdap]
+    types: [asn]
+    most: 5

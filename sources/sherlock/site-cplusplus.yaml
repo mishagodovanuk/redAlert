@@ -1,0 +1,23 @@
+schema: 1
+name: "Cplusplus"
+kind: site
+description:
+  en: "Checks whether Cplusplus has a page with this username."
+  uk: "Перевіряє, чи є на Cplusplus сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://cplusplus.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://cplusplus.com/user/{{input.value}}"
+site:
+  page: "https://cplusplus.com/user/{{input.value}}"
+  missing_texts: ["<title>404 Page Not Found</title>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

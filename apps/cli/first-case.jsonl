@@ -1,0 +1,12 @@
+{"op":"case.create","args":{"name":"First case"}}
+{"op":"text.detect","args":{"text":"info@example.com"}}
+{"op":"entity.add","args":{"type":"email","value":"info@example.com"}}
+{"op":"entity.add","args":{"type":"domain","value":"приклад.укр"}}
+{"op":"note.add","args":{"entity":3,"text":"Перевірити власника"}}
+{"op":"entity.search","args":{"text":"ВЛАСНИКА"}}
+{"op":"link.list","args":{}}
+{"op":"entity.delete","args":{"entities":[3]}}
+{"op":"link.list","args":{}}
+{"op":"history.undo"}
+{"op":"link.list","args":{}}
+{"op":"case.info"}

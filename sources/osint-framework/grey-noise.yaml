@@ -1,0 +1,14 @@
+schema: 1
+name: "Grey Noise"
+kind: link
+description:
+  en: "Platform for analyzing internet background noise and identifying benign scanning activity."
+categories: ["IP addresses/Reputation"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://viz.greynoise.io/"
+notes:
+  en: "Best for: Distinguish malicious from benign internet activity.\nTakes: IP address.\nWho notices: Passive threat intelligence; free tier available."
+contact: passive
+input:
+  types: [ip]
+link: "https://viz.greynoise.io/ips/{{input.value}}"

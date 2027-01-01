@@ -1,0 +1,14 @@
+schema: 1
+name: "PublicWWW"
+kind: link
+description:
+  en: "Source code search engine for HTML, JavaScript, CSS, and plaintext across 509+ million web pages. Find websites using specific analytics IDs, ad accounts, or code snippets."
+categories: ["Search engines/Code"]
+tags: ["partly paid", "can be automated"]
+website: "https://publicwww.com/"
+notes:
+  en: "Best for: Finding websites with specific code/analytics IDs, competitive intelligence, security research.\nTakes: Code snippets, regular expressions, analytics IDs (Google Analytics, AdSense, etc.), JavaScript libraries.\nWho notices: Passive reconnaissance of publicly indexed source code; valuable for security research and competitive intelligence analysis."
+contact: passive
+input:
+  types: [domain]
+link: "https://publicwww.com/websites/{{input.value}}/"

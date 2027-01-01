@@ -1,0 +1,13 @@
+schema: 1
+name: "CC Search"
+kind: link
+description:
+  en: "Creative Commons search portal for discovering openly licensed and public-domain images."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Finding license-safe imagery and attribution-ready sources.\nTakes: Keyword search with license/source filters.\nWho notices: Aggregated search over open repositories with no target interaction."
+contact: passive
+input:
+  types: []
+link: "https://search.creativecommons.org/"

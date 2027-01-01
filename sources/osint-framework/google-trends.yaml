@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Trends"
+kind: link
+description:
+  en: "Google's search trend analysis tool for tracking keyword popularity and comparing search interest over time."
+categories: ["Domains/Analytics", "Search engines/Tools"]
+tags: ["free"]
+notes:
+  en: "Best for: Search trend analysis and keyword research.\nTakes: Keywords or domains.\nWho notices: Google-tracked; your queries may be associated with your account or IP."
+contact: passive
+input:
+  types: []
+link: "https://trends.google.com/trends/"

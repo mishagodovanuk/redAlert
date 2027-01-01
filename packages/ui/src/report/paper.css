@@ -1,0 +1,73 @@
+/* Standalone style sheet of the exported report. Has to work in print and in black and white. */
+.paper {
+  --ink: #1b2930; --soft: #51626b; --line: #cfdadf; --ground: #eff4f5; --red: #a32232;
+  max-width: 980px; margin: 0 auto; padding: 48px 44px 64px; background: #fff; color: var(--ink);
+  font: 15.5px/1.55 "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif; overflow-wrap: anywhere; color-scheme: light;
+}
+.paper * { box-sizing: border-box; }
+.paper h1, .paper h2, .paper h3 { font-family: Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; line-height: 1.2; font-weight: 600; margin: 0; text-wrap: balance; }
+.paper h1 { font-size: 34px; max-width: 24em; }
+.paper h2 { font-size: 21px; margin: 44px 0 12px; padding-top: 12px; border-top: 2px solid var(--ink); }
+.paper h3 { font-size: 16.5px; }
+.paper p { margin: 0 0 10px; max-width: 72ch; }
+.paper .text { white-space: pre-wrap; }
+.paper .by { color: var(--soft); margin: 10px 0 0; }
+.paper .answer { font-size: 18.5px; line-height: 1.5; margin: 30px 0 0; white-space: pre-wrap; max-width: 62ch; }
+.paper .gone { border-left: 4px solid var(--ink); padding: 2px 0 2px 14px; margin: 22px 0 0; }
+.paper .small { font-size: 13.5px; color: var(--soft); }
+.paper .mono { font: 12px/1.45 Consolas, "Cascadia Code", ui-monospace, monospace; color: var(--soft); }
+.paper a { color: inherit; }
+
+/* Conclusion with its rating. */
+.paper .says { display: grid; grid-template-columns: 1fr 250px; gap: 6px 32px; padding: 16px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.paper .says .text { font-size: 16.5px; margin: 0; }
+.paper .beside { font-size: 13.5px; line-height: 1.45; }
+.paper .beside p { margin: 0 0 5px; }
+.paper .ladder { display: block; width: 100%; height: 12px; margin: 3px 0 7px; }
+.paper .lacks { color: var(--red); font-weight: 600; }
+
+.paper figure { margin: 0; break-inside: avoid; }
+.paper figure svg { display: block; width: 100%; max-height: 900px; border: 1px solid var(--line); font-family: inherit; }
+.paper .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; font-size: 13.5px; color: var(--soft); max-width: none; }
+.paper .key svg { display: inline; width: 30px; height: 8px; border: 0; margin-right: 7px; vertical-align: 2px; fill: none; }
+.paper .pins { columns: 2; column-gap: 32px; padding: 0; margin: 12px 0 0; list-style: none; font-size: 14px; }
+.paper .pins li { break-inside: avoid; padding-left: 28px; text-indent: -28px; margin-bottom: 4px; }
+.paper .pins b { display: inline-block; width: 28px; text-indent: 0; }
+
+.paper .exhibit { padding: 18px 0 6px; }
+.paper .exhibit h3 { display: flex; gap: 12px; align-items: baseline; break-after: avoid; }
+.paper .exhibit h3 .no { flex: none; min-width: 26px; }
+.paper .exhibit > :not(h3) { margin-left: 38px; }
+.paper .exhibit .kind { font-weight: 400; color: var(--soft); font-family: "Segoe UI", system-ui, sans-serif; font-size: 13.5px; }
+.paper .exhibit img { display: block; max-width: 100%; max-height: 900px; border: 1px solid var(--line); margin-top: 10px; }
+.paper .exhibit:target h3, .paper .exhibit.found h3 { background: #fbf0da; }
+
+.paper table { border-collapse: collapse; width: 100%; font-size: 13.5px; line-height: 1.4; margin: 8px 0 10px; }
+.paper .exhibit > table { width: calc(100% - 38px); }
+.paper th { text-align: left; font-weight: 600; color: var(--soft); border-bottom: 1px solid var(--ink); padding: 4px 12px 4px 0; vertical-align: bottom; }
+.paper td { border-bottom: 1px solid var(--line); padding: 5px 12px 5px 0; vertical-align: top; }
+.paper tr { break-inside: avoid; }
+.paper thead { display: table-header-group; }
+.paper .time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.paper .bad { color: var(--red); font-weight: 600; }
+.paper dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 18px; margin: 8px 0 12px; font-size: 14px; }
+.paper dt { font-weight: 600; }
+.paper dd { margin: 0; }
+
+@media (max-width: 720px) {
+  .paper { padding: 24px 18px 40px; }
+  .paper h1 { font-size: 27px; }
+  .paper .says { grid-template-columns: 1fr; }
+  .paper .pins { columns: 1; }
+  .paper .exhibit > :not(h3) { margin-left: 0; }
+  .paper .exhibit > table { width: 100%; }
+}
+@page { size: A4; margin: 17mm 16mm 18mm; }
+@media print {
+  .paper { padding: 0; max-width: none; font-size: 10.5pt; }
+  .paper h1 { font-size: 23pt; }
+  .paper h2 { font-size: 14.5pt; margin-top: 26pt; break-after: avoid; }
+  .paper .answer { font-size: 12.5pt; }
+  .paper .says { grid-template-columns: 1fr 58mm; }
+  .paper figure svg, .paper .exhibit img { max-height: 225mm; }
+}

@@ -1,0 +1,13 @@
+schema: 1
+name: "Urban Dictionary"
+kind: link
+description:
+  en: "Crowdsourced slang reference that tracks contemporary colloquialisms and culture-specific definitions."
+categories: ["Translation/Text"]
+tags: ["free"]
+notes:
+  en: "Best for: Interpreting emerging slang and culture-driven terms.\nTakes: Slang terms or phrases.\nWho notices: Public dictionary browsing; no direct contact with target entities."
+contact: passive
+input:
+  types: []
+link: "https://www.urbandictionary.com/"

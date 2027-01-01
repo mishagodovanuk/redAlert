@@ -1,0 +1,22 @@
+schema: 1
+name: "znanylekarz.pl"
+kind: site
+description:
+  en: "Checks whether znanylekarz.pl has a page with this username."
+  uk: "Перевіряє, чи є на znanylekarz.pl сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://znanylekarz.pl"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.znanylekarz.pl/{{input.value}}"
+site:
+  page: "https://www.znanylekarz.pl/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

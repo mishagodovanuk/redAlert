@@ -1,0 +1,8 @@
+schema: 1
+name: "Metadata2Go"
+kind: link
+categories: ["Media and documents/Images"]
+contact: passive
+input:
+  types: []
+link: "https://www.metadata2go.com/"

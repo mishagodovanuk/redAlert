@@ -1,0 +1,13 @@
+schema: 1
+name: "OfferUp"
+kind: link
+description:
+  en: "US-focused mobile-first marketplace for local buying and selling of goods, with user profiles that may include ratings, reviews, and item listing history."
+categories: ["Classifieds"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Local US marketplace investigations, seller profile research, connecting listings to individuals.\nTakes: Item keywords, location, seller profile link.\nWho notices: Browsing is passive; messaging sellers requires an account and reveals your identity."
+contact: passive
+input:
+  types: []
+link: "https://offerup.com/"

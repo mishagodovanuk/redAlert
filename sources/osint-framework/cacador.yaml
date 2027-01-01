@@ -1,0 +1,13 @@
+schema: 1
+name: "Cacador"
+kind: link
+description:
+  en: "Python tool for indicator extraction and deduplication from threat intelligence documents."
+categories: ["Threat intelligence/Indicators"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Indicator extraction and deduplication.\nTakes: Documents and threat feeds.\nWho notices: Local processing tool for passive analysis."
+contact: passive
+input:
+  types: []
+link: "https://github.com/sroberts/cacador"

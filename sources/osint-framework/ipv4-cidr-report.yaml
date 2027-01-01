@@ -1,0 +1,13 @@
+schema: 1
+name: "IPv4 CIDR Report"
+kind: link
+description:
+  en: "Tool for analyzing IPv4 CIDR blocks and finding contained IP addresses and subnets."
+categories: ["IP addresses/Networks"]
+tags: ["free"]
+notes:
+  en: "Best for: CIDR block analysis and subnet enumeration.\nTakes: CIDR block.\nWho notices: Passive analysis of IP allocation data."
+contact: passive
+input:
+  types: [netblock]
+link: "https://www.cidr-report.org/as2.0/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "ParrotSec OS"
+kind: link
+description:
+  en: "Efficient, lightweight security-focused Linux distribution with strong privacy and anonymity features for penetration testing and privacy-conscious computing."
+categories: ["Tools/Virtual machines"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Penetration testing; red team; privacy-conscious computing; cybersecurity research.\nWho notices: Strong privacy/anonymity features built-in; rolling security updates."
+contact: active
+input:
+  types: []
+link: "https://www.parrotsec.org/"

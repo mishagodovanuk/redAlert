@@ -1,0 +1,13 @@
+schema: 1
+name: "Sogou WeChat Search"
+kind: link
+description:
+  en: "Chinese search portal indexing publicly accessible WeChat articles and official account content."
+categories: ["Messengers/WeChat and LINE"]
+tags: ["free"]
+notes:
+  en: "Best for: Discovering public WeChat posts and organization presence.\nTakes: Chinese keywords, account names, or article titles.\nWho notices: Queries Sogou index results and does not require direct access to target accounts."
+contact: passive
+input:
+  types: []
+link: "https://weixin.sogou.com/"

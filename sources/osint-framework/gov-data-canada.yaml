@@ -1,0 +1,13 @@
+schema: 1
+name: "Gov Data Canada"
+kind: link
+description:
+  en: "Government of Canada Open Data Portal. Federal open data including demographics, business info, and statistics."
+categories: ["Public records/Government"]
+tags: ["free"]
+notes:
+  en: "Best for: Canadian federal public data.\nTakes: Dataset name, keyword.\nWho notices: Official federal open data portal."
+contact: passive
+input:
+  types: []
+link: "https://open.canada.ca/data/en/dataset"

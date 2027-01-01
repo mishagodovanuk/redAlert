@@ -1,0 +1,13 @@
+schema: 1
+name: "Baidu Images"
+kind: link
+description:
+  en: "Chinese reverse image search platform useful for discovering image reuse on China-centric websites."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: China-specific image source discovery.\nTakes: Image upload or image URL.\nWho notices: Queries Baidu index only; no direct contact with target entities."
+contact: passive
+input:
+  types: [url]
+link: "https://image.baidu.com/"

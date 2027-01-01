@@ -1,0 +1,13 @@
+schema: 1
+name: "WikiLeaks"
+kind: link
+description:
+  en: "Global document leak publication platform containing diplomatic, military, and corporate disclosures."
+categories: ["Archives"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Searching high-impact leaked document collections for historical context.\nTakes: Keyword, topic, date range, or document identifier.\nWho notices: Platform reliability is partial and interactions may carry legal, policy, and attribution exposure."
+contact: active
+input:
+  types: []
+link: "https://wikileaks.org/"

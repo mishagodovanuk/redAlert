@@ -1,0 +1,13 @@
+schema: 1
+name: "Netlas.io hosts"
+kind: link
+description:
+  en: "Comprehensive internet-wide scanning and OSINT platform providing DNS, WHOIS, SSL, and network reconnaissance with attack surface discovery capabilities."
+categories: ["Domains/Discovery"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Internet reconnaissance, DNS and WHOIS lookups, attack surface discovery, vulnerability research.\nTakes: Domain name, IP address, ASN, DNS records.\nWho notices: Queries cached internet scanning data; free tier available with 50 daily requests."
+contact: passive
+input:
+  types: [domain, ip, asn]
+link: "https://app.netlas.io/"

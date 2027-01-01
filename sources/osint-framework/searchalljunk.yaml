@@ -1,0 +1,13 @@
+schema: 1
+name: "SearchAllJunk"
+kind: link
+description:
+  en: "Classifieds metasearch engine that searches across multiple classified platforms simultaneously including Craigslist and similar sites."
+categories: ["Classifieds"]
+tags: ["free"]
+notes:
+  en: "Best for: Cross-platform classifieds search, aggregating listings from multiple sources simultaneously.\nTakes: Keywords, location, category.\nWho notices: Passive search aggregator; does not require account or expose user data."
+contact: passive
+input:
+  types: []
+link: "https://www.searchalljunk.com/"

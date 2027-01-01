@@ -1,0 +1,13 @@
+schema: 1
+name: "Onioff"
+kind: link
+description:
+  en: "Onion URL inspection utility for checking reachability and extracting metadata from hidden service links."
+categories: ["Dark web/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Quick inspection of onion links and service metadata.\nTakes: .onion URLs.\nWho notices: Inspection requests contact target onion services through Tor and can be observed by targets."
+contact: active
+input:
+  types: []
+link: "https://github.com/k4m4/onioff"

@@ -1,0 +1,24 @@
+{
+ "query_status": "ok",
+ "id": "1",
+ "url": "http://harbourlane.example/invoice.exe",
+ "url_status": "online",
+ "host": "harbourlane.example",
+ "date_added": "2026-11-02 07:09:01 UTC",
+ "threat": "malware_download",
+ "tags": [
+  "quayrat"
+ ],
+ "payloads": [
+  {
+   "firstseen": "2026-11-02",
+   "filename": "invoice.exe",
+   "file_type": "exe",
+   "response_size": "62118",
+   "response_md5": "0123456789abcdef0123456789abcdef",
+   "response_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+   "signature": "QuayRAT",
+   "virustotal": null
+  }
+ ]
+}

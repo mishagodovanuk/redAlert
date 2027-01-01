@@ -1,0 +1,13 @@
+schema: 1
+name: "Github-Dorks"
+kind: link
+description:
+  en: "Collection of GitHub advanced search operators and a CLI tool that automates searching GitHub for exposed credentials, API keys, configuration files, and other sensitive information."
+categories: ["Search engines/Code"]
+tags: ["to install", "search engine", "free"]
+notes:
+  en: "Best for: Finding exposed credentials and sensitive files on GitHub via advanced search dorks.\nTakes: Target username, organization, or domain.\nWho notices: Queries the GitHub search API; activity is logged by GitHub and may trigger alerts for repository owners."
+contact: active
+input:
+  types: []
+link: "https://github.com/techgaun/github-dorks"

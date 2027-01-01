@@ -1,0 +1,13 @@
+schema: 1
+name: "Reacher Demo"
+kind: link
+description:
+  en: "Hosted demo of the Reacher email verification API allowing free testing of email validation and deliverability checks online."
+categories: ["Email/Verification"]
+tags: ["free"]
+notes:
+  en: "Best for: Email verification testing, demonstration.\nTakes: Email address.\nWho notices: Passive MTA-based verification without sending emails."
+contact: passive
+input:
+  types: [email]
+link: "https://reacher.email"

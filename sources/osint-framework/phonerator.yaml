@@ -1,0 +1,13 @@
+schema: 1
+name: "Phonerator"
+kind: link
+description:
+  en: "Phone number generation and testing utility for telephony research workflows."
+categories: ["Phone numbers"]
+tags: ["free"]
+notes:
+  en: "Best for: Generating test-number patterns for scripting and analysis.\nTakes: Country/prefix pattern parameters.\nWho notices: Local generation/reference behavior; does not query target subscribers directly."
+contact: passive
+input:
+  types: []
+link: "https://phonerator.com/"

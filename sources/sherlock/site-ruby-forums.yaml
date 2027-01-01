@@ -1,0 +1,23 @@
+schema: 1
+name: "Ruby Forums"
+kind: site
+description:
+  en: "Checks whether Ruby Forums has a page with this username."
+  uk: "Перевіряє, чи є на Ruby Forums сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://ruby-forums.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://ruby-forum.com/u/{{input.value}}/summary"
+site:
+  page: "https://ruby-forum.com/u/{{input.value}}/summary"
+  missing_texts: ["Oops! That page doesn’t exist or is private."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

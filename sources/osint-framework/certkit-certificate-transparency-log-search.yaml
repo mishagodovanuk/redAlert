@@ -1,0 +1,13 @@
+schema: 1
+name: "CertKit - Certificate Transparency Log Search"
+kind: link
+description:
+  en: "Fast Certificate Transparency log search tool using Clickhouse for sub-second queries. Discover all certificates issued to a domain, including Subject Alternative Names, to reveal hidden infrastructure."
+categories: ["Domains/Certificates"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: CT certificate search, subdomain enumeration, certificate misuse detection.\nTakes: Domain name.\nWho notices: Queries public Certificate Transparency logs; does not contact the target."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.certkit.io/tools/ct-logs/"

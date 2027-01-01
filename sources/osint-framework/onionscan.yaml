@@ -1,0 +1,13 @@
+schema: 1
+name: "OnionScan"
+kind: link
+description:
+  en: "Open-source scanner for .onion services that identifies metadata leaks and potential OPSEC weaknesses."
+categories: ["Dark web/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Assessing exposed metadata and weak configurations on hidden services.\nTakes: .onion targets.\nWho notices: Direct probing of hidden services can be logged and may alert target operators."
+contact: active
+input:
+  types: []
+link: "https://github.com/s-rah/onionscan"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Political MoneyLine"
+kind: link
+description:
+  en: "Campaign finance and political money database aggregating federal election contributions and lobbying data."
+categories: ["Public records/Politics"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Campaign finance and lobbying tracking.\nTakes: Candidate name, donor, committee.\nWho notices: OpenSecrets nonprofit database."
+contact: passive
+input:
+  types: [person]
+link: "https://www.opensecrets.org/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "SauceNAO"
+kind: link
+description:
+  en: "Reverse image source finder widely used to trace artwork, anime frames, and reposted media to origin sites."
+categories: ["Media and documents/Images"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Tracing image origins and duplicate postings.\nTakes: Image upload or image URL.\nWho notices: Search workflow only; does not interact with target accounts directly."
+contact: passive
+input:
+  types: [url]
+link: "https://saucenao.com/"

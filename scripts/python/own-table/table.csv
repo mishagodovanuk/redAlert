@@ -1,0 +1,5 @@
+domain,company,register,number,country,owner,share,since
+harbour.example,Harbour Example Ltd,example,00012345,GB,Ada Example,25-50,2019-04-01
+harbour.example,Harbour Example Ltd,example,00012345,GB,Ада Приклад,50-75,2021-09-15
+orchard.example,Orchard Example GmbH,example,00067890,DE,,,
+meadow.example,Meadow Example,,,UA,Іван Приклад,100,

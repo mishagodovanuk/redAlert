@@ -1,0 +1,13 @@
+schema: 1
+name: "User Agent String Decoder"
+kind: link
+description:
+  en: "Parses and decodes user agent strings into human-readable browser, OS, and device information components."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Parsing raw UA strings from logs, understanding browser fingerprint components.\nTakes: Raw user agent string.\nWho notices: Submits the UA string to the tool’s server for parsing; does not expose your real browsing context if used with a test string."
+contact: passive
+input:
+  types: []
+link: "https://tools.tracemyip.org/user-agent-string-decoder/"

@@ -1,0 +1,22 @@
+schema: 1
+name: "jbzd.com.pl"
+kind: site
+description:
+  en: "Checks whether jbzd.com.pl has a page with this username."
+  uk: "Перевіряє, чи є на jbzd.com.pl сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://jbzd.com.pl/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://jbzd.com.pl/uzytkownik/{{input.value}}"
+site:
+  page: "https://jbzd.com.pl/uzytkownik/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "UK Companies"
+kind: link
+description:
+  en: "Official UK government service providing free access to information about companies registered in England, Wales, Scotland, and Northern Ireland."
+categories: ["Companies/Registers and profiles"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Looking up UK-registered company details, officers, and filing history.\nTakes: Company name or registration number.\nWho notices: Official government service; queries do not interact with the target company."
+contact: passive
+input:
+  types: [company]
+link: "https://www.gov.uk/get-information-about-a-company"

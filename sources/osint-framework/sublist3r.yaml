@@ -1,0 +1,13 @@
+schema: 1
+name: "Sublist3r"
+kind: link
+description:
+  en: "Python tool for subdomain enumeration using search engines, passive sources, and optional brute-force."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Combining passive and active subdomain discovery in one tool.\nTakes: Domain and optional brute-force/thread settings.\nWho notices: Uses multiple external sources and optional brute-force that can generate detectable traffic."
+contact: active
+input:
+  types: []
+link: "https://github.com/aboul3la/Sublist3r"

@@ -1,0 +1,22 @@
+schema: 1
+name: "Designspiration"
+kind: site
+description:
+  en: "Checks whether Designspiration has a page with this username."
+  uk: "Перевіряє, чи є на Designspiration сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://www.designspiration.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.designspiration.com/{{input.value}}/"
+site:
+  page: "https://www.designspiration.com/{{input.value}}/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

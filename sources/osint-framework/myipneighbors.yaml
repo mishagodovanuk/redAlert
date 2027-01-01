@@ -1,0 +1,13 @@
+schema: 1
+name: "MyIPNeighbors"
+kind: link
+description:
+  en: "Reverse IP lookup tool for discovering all domains and subdomains on an IP address."
+categories: ["IP addresses/Neighbours"]
+tags: ["free"]
+notes:
+  en: "Best for: Find all domains on same shared IP.\nTakes: IP address.\nWho notices: Passive DNS reverse lookup."
+contact: passive
+input:
+  types: [ip]
+link: "https://www.my-ip-neighbors.com/"

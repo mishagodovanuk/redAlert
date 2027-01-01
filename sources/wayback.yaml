@@ -1,0 +1,56 @@
+schema: 1
+name: Wayback Machine
+kind: http
+description:
+  en: Finds old pages and subdomains of a domain that the Internet Archive has saved.
+  uk: Знаходить старі сторінки та піддомени домену, які зберіг Internet Archive.
+icon: url
+categories: [Archives/Web pages, Domains/Subdomains]
+tags: [no key]
+website: https://web.archive.org/
+docs: https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md
+terms: https://archive.org/about/terms.php
+notes:
+  en: >-
+    Often slow or not reachable. It publishes no limits, so the ones here are careful. A date is the first time the
+    archive saved the page, not the day it was made. Large sites have more pages than are read here.
+  uk: >-
+    Часто повільний або недоступний. Обмежень не опубліковано, тому тут вони обережні. Дата означає, коли архів уперше
+    зберіг сторінку, а не коли її створено. Великі сайти мають більше сторінок, ніж тут зчитується.
+contact: passive
+origin: Internet Archive
+input:
+  types: [domain]
+requests:
+  - id: pages
+    url: https://web.archive.org/cdx/search/cdx
+    query:
+      url: "*.{{input.value}}"
+      output: json
+      fl: original,timestamp
+      filter: statuscode:200
+      collapse: urlkey
+      limit: "600"
+mapping:
+  # first row is the header
+  - id: host
+    each: $[1:]
+    value: $[0]
+    change: [{ extract: "^https?://([^/:?#]+)" }, lowercase, trim_dot]
+    keep_matching: (^|\.){{input.value}}$
+    type: domain
+    relation: part_of
+    reverse: true
+    confidence: confirmed
+  - each: $[1:]
+    value: $[0]
+    type: url
+    from: host
+    relation: url_host
+    reverse: true
+    valid_from: $[1]
+    confidence: confirmed
+limits:
+  per_minute: 6
+  retries: 1
+  timeout_seconds: 90

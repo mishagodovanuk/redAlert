@@ -1,0 +1,22 @@
+schema: 1
+name: "Instructables"
+kind: site
+description:
+  en: "Checks whether Instructables has a page with this username."
+  uk: "Перевіряє, чи є на Instructables сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://www.instructables.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.instructables.com/json-api/showAuthorExists?screenName={{input.value}}"
+site:
+  page: "https://www.instructables.com/member/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

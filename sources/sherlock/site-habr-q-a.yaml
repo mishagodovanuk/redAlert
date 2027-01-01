@@ -1,0 +1,22 @@
+schema: 1
+name: "Habr Q&A"
+kind: site
+description:
+  en: "Checks whether Habr Q&A has a page with this username."
+  uk: "Перевіряє, чи є на Habr Q&A сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://qna.habr.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://qna.habr.com/user/{{input.value}}/answers"
+site:
+  page: "https://qna.habr.com/user/{{input.value}}/answers"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

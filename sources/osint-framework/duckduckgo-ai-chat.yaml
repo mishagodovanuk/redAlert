@@ -1,0 +1,13 @@
+schema: 1
+name: "DuckDuckGo AI Chat"
+kind: link
+description:
+  en: "Privacy-focused AI chat interface by DuckDuckGo that proxies conversations through multiple LLMs without tying them to user identity or storing them."
+categories: ["AI/Chat"]
+tags: ["free"]
+notes:
+  en: "Best for: Privacy-preserving AI assistance for OSINT tasks, anonymous LLM queries.\nTakes: Text prompts and questions.\nWho notices: DuckDuckGo proxies requests and does not link them to user accounts; offers better privacy than direct LLM providers."
+contact: passive
+input:
+  types: []
+link: "https://duck.ai/chat"

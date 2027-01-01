@@ -1,0 +1,13 @@
+schema: 1
+name: "Tinfoleak Web"
+kind: link
+description:
+  en: "Web-based platform for Twitter/X intelligence analysis, user profiling, and geolocation-oriented review of public activity."
+categories: ["Social networks/X (Twitter)"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Twitter profile and timeline intelligence.\nTakes: Twitter/X username or profile URL.\nWho notices: Queries are sent to third-party service infrastructure and may be logged."
+contact: active
+input:
+  types: [username]
+link: "https://tinfoleak.com/"

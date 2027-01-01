@@ -1,0 +1,14 @@
+schema: 1
+name: "Snapchat"
+kind: link
+description:
+  en: "Ephemeral messaging app with 400M+ users. Limited historical data due to auto-deletion, but real-time activity visible."
+categories: ["Mobile/Apps"]
+tags: ["free", "needs an account"]
+website: "https://www.snapchat.com/"
+notes:
+  en: "Best for: User verification, story analysis, location tracking via snap maps, relationship mapping.\nTakes: Usernames, Snapcodes, phone numbers.\nWho notices: Snapchat actively detects and blocks third-party clients; API access is restricted."
+contact: active
+input:
+  types: [username]
+link: "https://www.snapchat.com/add/{{input.value}}"

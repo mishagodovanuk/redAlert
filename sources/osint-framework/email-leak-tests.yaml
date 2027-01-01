@@ -1,0 +1,13 @@
+schema: 1
+name: "Email Leak Tests"
+kind: link
+description:
+  en: "Tests whether your email client or webmail service leaks your real IP address in email headers when sending messages."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Verifying email IP privacy, testing anonymous email service configurations.\nTakes: Send a test email to a provided address.\nWho notices: Requires sending a test email that includes your real email headers; use a dedicated test account."
+contact: active
+input:
+  types: []
+link: "https://emailipleak.com/"

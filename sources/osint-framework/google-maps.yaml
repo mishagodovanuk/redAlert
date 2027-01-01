@@ -1,0 +1,14 @@
+schema: 1
+name: "Google Maps"
+kind: link
+description:
+  en: "Google web mapping suite with satellite, terrain, route, and place intelligence layers."
+categories: ["Maps"]
+tags: ["free", "can be automated"]
+website: "https://www.google.com/"
+notes:
+  en: "Best for: General geolocation, routing, and POI correlation.\nTakes: Address, coordinates, or place query.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [address, location]
+link: "https://www.google.com/maps/search/?api=1&query={{input.value}}"

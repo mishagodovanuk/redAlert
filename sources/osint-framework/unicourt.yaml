@@ -1,0 +1,13 @@
+schema: 1
+name: "UniCourt"
+kind: link
+description:
+  en: "Free nationwide litigation database and docket analyzer. Aggregates state and federal court records with smart search and case tracking."
+categories: ["Public records/Courts"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Multi-state litigation search.\nTakes: Case name, parties, docket number.\nWho notices: Free PACER alternative with additional data."
+contact: passive
+input:
+  types: []
+link: "https://unicourt.com/"

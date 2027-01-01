@@ -1,0 +1,26 @@
+schema: 1
+name: "Holopin"
+kind: site
+description:
+  en: "Checks whether Holopin has a page with this username."
+  uk: "Перевіряє, чи є на Holopin сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://holopin.io"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.holopin.io/api/auth/username"
+    method: post
+    body:
+      json: {"username":"{{input.value}}"}
+site:
+  page: "https://holopin.io/@{{input.value}}"
+  missing_texts: ["true"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

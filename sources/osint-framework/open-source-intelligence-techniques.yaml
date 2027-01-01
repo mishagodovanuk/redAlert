@@ -1,0 +1,13 @@
+schema: 1
+name: "Open Source Intelligence Techniques"
+kind: link
+description:
+  en: "Professional OSINT training and certification by IntelTechniques with extensive video modules, documentation, and practical investigative exercises."
+categories: ["Training"]
+tags: ["paid", "needs an account"]
+notes:
+  en: "Best for: Professional OSINT certification, structured curriculum, advanced investigative techniques.\nTakes: Student participation in course modules, notes, and guided practical exercises.\nWho notices: Instructor-led educational platform focused on passive investigative methodology."
+contact: passive
+input:
+  types: []
+link: "https://inteltechniques.com/"

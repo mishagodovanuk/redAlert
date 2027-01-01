@@ -1,0 +1,13 @@
+schema: 1
+name: "Kijiji - Canada Classifieds"
+kind: link
+description:
+  en: "Canada's largest free online classifieds marketplace covering vehicles, real estate, jobs, and general merchandise listings across Canadian cities."
+categories: ["Classifieds"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Canadian classified investigations, vehicle/property fraud research, locating subjects via listings.\nTakes: Search keywords, category, location.\nWho notices: Browsing is passive; contacting sellers or creating an account exposes your identity."
+contact: passive
+input:
+  types: []
+link: "https://www.kijiji.ca/"

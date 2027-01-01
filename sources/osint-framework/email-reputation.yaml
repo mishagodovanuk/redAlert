@@ -1,0 +1,14 @@
+schema: 1
+name: "Email Reputation"
+kind: link
+description:
+  en: "Tool that checks email reputation, risk scoring, and breach history to identify phishing emails, compromised accounts, and risky addresses."
+categories: ["Email/Verification"]
+tags: ["free", "can be automated"]
+website: "https://emailrep.io/"
+notes:
+  en: "Best for: Email reputation checking, risk assessment.\nTakes: Email address.\nWho notices: Passive database lookup without target contact."
+contact: passive
+input:
+  types: [email]
+link: "https://emailrep.io/{{input.value}}"

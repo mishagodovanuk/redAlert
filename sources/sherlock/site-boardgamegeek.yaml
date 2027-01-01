@@ -1,0 +1,24 @@
+schema: 1
+name: "BoardGameGeek"
+kind: site
+description:
+  en: "Checks whether BoardGameGeek has a page with this username."
+  uk: "Перевіряє, чи є на BoardGameGeek сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://boardgamegeek.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[A-Za-z][A-Za-z0-9_]{3,19}$"
+requests:
+  - id: main
+    url: "https://api.geekdo.com/api/accounts/validate/username?username={{input.value}}"
+site:
+  page: "https://boardgamegeek.com/user/{{input.value}}"
+  missing_texts: ["\"isValid\":true"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

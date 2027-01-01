@@ -1,0 +1,13 @@
+schema: 1
+name: "MailScrap"
+kind: link
+description:
+  en: "Email verification tool that connects to mail servers to verify mailbox existence and removes disposable email addresses from lists."
+categories: ["Email/Verification"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Email validation, list cleaning, disposable email detection.\nTakes: Email addresses or email lists.\nWho notices: Connects to mail servers for verification without sending messages."
+contact: passive
+input:
+  types: [email]
+link: "https://mailscrap.com/"

@@ -1,0 +1,22 @@
+schema: 1
+name: "Tapas"
+kind: site
+description:
+  en: "Checks whether Tapas has a page with this username."
+  uk: "Перевіряє, чи є на Tapas сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://tapas.io/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://tapas.io/{{input.value}}"
+site:
+  page: "https://tapas.io/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,14 @@
+schema: 1
+name: "Email Format"
+kind: link
+description:
+  en: "Tool for analyzing and discovering corporate email address patterns and formats to predict valid employee email addresses within an organization."
+categories: ["Email/Address formats"]
+tags: ["free"]
+website: "https://www.email-format.com/"
+notes:
+  en: "Best for: Corporate email pattern analysis, email format discovery.\nTakes: Sample email addresses or company info.\nWho notices: Statistical analysis of publicly known email patterns."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.email-format.com/d/{{input.value}}/"

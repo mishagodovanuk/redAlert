@@ -1,0 +1,65 @@
+schema: 1
+name: AbuseIPDB
+kind: http
+description:
+  en: Shows how often others reported an IP address, or addresses of a small block, for attacks and spam.
+  uk: Показує, як часто інші скаржилися на IP-адресу або адреси невеликого блоку через атаки та спам.
+icon: ip
+categories: [IP addresses/Reputation, Threat intelligence/Indicators]
+tags: [free key]
+website: https://www.abuseipdb.com/
+docs: https://docs.abuseipdb.com/
+terms: https://www.abuseipdb.com/legal
+notes:
+  en: >-
+    Needs a key from a free account, which is for non-commercial projects only: 1,000 addresses and 100 blocks a day, blocks of
+    at most 256 addresses (/24). A score of 0 only means that there is no reason for suspicion yet, not that an address is
+    safe. Reports come from users and can be wrong, and an address may have changed hands since.
+  uk: >-
+    Потрібен ключ безкоштовного облікового запису, лише для некомерційних проєктів: 1000 адрес і 100 блоків на день, блоки
+    щонайбільше з 256 адрес (/24). Оцінка 0 означає лише, що підстав для підозри поки немає, а не що адреса безпечна.
+    Скарги надсилають користувачі, тож вони можуть бути помилковими, а адреса могла відтоді перейти до іншого власника.
+contact: passive
+non_commercial: true
+origin: AbuseIPDB
+input:
+  types: [ip, netblock]
+  params: { days: "30" }
+requests:
+  - id: address
+    types: [ip]
+    url: https://api.abuseipdb.com/api/v2/check
+    query: { ipAddress: "{{input.value}}", maxAgeInDays: "{{param.days}}" }
+    headers: { Accept: application/json }
+  - id: block
+    types: [netblock]
+    pattern: ^[0-9.]+/(2[4-9]|3[01])$
+    url: https://api.abuseipdb.com/api/v2/check-block
+    query: { network: "{{input.value}}", maxAgeInDays: "{{param.days}}" }
+    headers: { Accept: application/json }
+auth:
+  credential: AbuseIPDB
+  place: header
+  name: Key
+  sign_up: https://www.abuseipdb.com/register
+  # public DNS resolver
+  sample: { type: ip, value: 8.8.8.8 }
+mapping:
+  - { request: address, each: $.data, value: $.abuseConfidenceScore, property: abuse_score, verdict: true, confidence: confirmed }
+  - { request: address, each: $.data, value: $.totalReports, property: abuse_reports, verdict: true, confidence: confirmed }
+  - { request: address, each: $.data, value: $.lastReportedAt, change: [date], property: last_reported, verdict: true, confidence: confirmed }
+  - { request: address, each: $.data, value: $.isp, property: provider }
+  - { request: address, each: $.data, value: $.usageType, property: usage_type }
+  - { request: address, each: $.data, value: $.usageType, change: [{ extract: "(?i)content delivery|cdn" }, { replace: { find: ^.*$, with: CDN } }], property: used_by_many }
+  - { request: address, each: $.data, value: $.countryCode, property: country }
+  - { request: address, each: $.data, value: $.isTor, change: [{ extract: ^true$ }, { replace: { find: ^true$, with: Tor } }], property: marked_as }
+  - { request: address, each: $.data, value: "$.hostnames[*]", change: [lowercase, trim_dot], type: domain, relation: host_name }
+  - { id: reported, request: block, each: "$.data.reportedAddress[*]", value: $.ipAddress, type: ip, relation: part_of, reverse: true, confidence: confirmed }
+  - { request: block, each: "$.data.reportedAddress[*]", value: $.abuseConfidenceScore, property: abuse_score, verdict: true, from: reported, confidence: confirmed }
+  - { request: block, each: "$.data.reportedAddress[*]", value: $.numReports, property: abuse_reports, verdict: true, from: reported, confidence: confirmed }
+  - { request: block, each: "$.data.reportedAddress[*]", value: $.mostRecentReport, change: [date], property: last_reported, verdict: true, from: reported, confidence: confirmed }
+limits:
+  per_second: 1
+  per_day: 1000
+  retries: 1
+  keep_hours: 12

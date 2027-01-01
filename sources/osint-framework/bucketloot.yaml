@@ -1,0 +1,13 @@
+schema: 1
+name: "BucketLoot"
+kind: link
+description:
+  en: "Open-source cloud bucket discovery utility with limited current documentation and unclear maintenance signals."
+categories: ["Cloud/Storage"]
+tags: ["to install", "free", "unreliable"]
+notes:
+  en: "Best for: Supplemental bucket discovery when validating legacy workflows.\nTakes: Bucket name patterns and target-related keywords.\nWho notices: Insufficient current documentation to classify behavior confidently."
+contact: passive
+input:
+  types: []
+link: "https://github.com/redhuntlabs/BucketLoot"

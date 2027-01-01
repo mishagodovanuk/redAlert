@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-text="title"></title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <h1 data-text="title"></h1>
+  <p id="page"></p>
+  <form hidden>
+    <label><input type="checkbox" name="picture" checked><span data-text="picture"></span></label>
+    <label><input type="checkbox" name="text" checked><span data-text="text"></span></label>
+    <label id="selection" hidden><input type="checkbox" name="selection" checked><span data-text="selection"></span></label>
+    <button type="submit" data-text="send"></button>
+  </form>
+  <p id="state" role="status"></p>
+  <button type="button" id="again" data-text="again" hidden></button>
+</body>
+</html>

@@ -1,0 +1,23 @@
+schema: 1
+name: "Star Citizen"
+kind: site
+description:
+  en: "Checks whether Star Citizen has a page with this username."
+  uk: "Перевіряє, чи є на Star Citizen сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://robertsspaceindustries.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://robertsspaceindustries.com/citizens/{{input.value}}"
+site:
+  page: "https://robertsspaceindustries.com/citizens/{{input.value}}"
+  missing_texts: ["404"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

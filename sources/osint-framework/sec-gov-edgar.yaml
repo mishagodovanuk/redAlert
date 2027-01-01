@@ -1,0 +1,14 @@
+schema: 1
+name: "SEC.gov - EDGAR"
+kind: link
+description:
+  en: "The SEC's Electronic Data Gathering, Analysis, and Retrieval system provides free public access to corporate filings including 10-K, 10-Q, 8-K, and proxy statements."
+categories: ["Companies/Registers and profiles"]
+tags: ["search engine", "free", "can be automated"]
+website: "https://www.sec.gov/"
+notes:
+  en: "Best for: Researching US public company financials, ownership, and regulatory filings.\nTakes: Company name, ticker symbol, or CIK number.\nWho notices: Government public database; searches do not interact with the target company."
+contact: passive
+input:
+  types: [company, person]
+link: "https://www.sec.gov/edgar/search/#/q={{input.value}}"

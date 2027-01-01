@@ -1,0 +1,13 @@
+schema: 1
+name: "Search by Exif"
+kind: link
+description:
+  en: "Web EXIF inspection tool focused on extracting metadata and GPS clues from supplied images."
+categories: ["Media and documents/Images"]
+tags: ["free"]
+notes:
+  en: "Best for: Rapid EXIF and geolocation extraction.\nTakes: Image files.\nWho notices: Web-hosted processing can expose uploads to third-party infrastructure."
+contact: passive
+input:
+  types: []
+link: "https://exif.osint-tool.com"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Hyperlapse"
+kind: link
+description:
+  en: "Open-source JavaScript library for creating Street View hyperlapse animations."
+categories: ["Maps/Map tools"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Generating time-lapse style Street View sequences.\nTakes: Route coordinates and animation settings.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://github.com/TeehanLax/Hyperlapse.js"

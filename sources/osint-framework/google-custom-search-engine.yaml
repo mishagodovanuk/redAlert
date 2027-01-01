@@ -1,0 +1,8 @@
+schema: 1
+name: "Google Custom Search Engine"
+kind: link
+categories: ["Search engines/Tools"]
+contact: passive
+input:
+  types: []
+link: "https://cse.google.com/cse/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "What browser am I using.co"
+kind: link
+description:
+  en: "Simple browser detection page that identifies your current browser name, version, and operating system."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick browser identification check during anonymization setup.\nWho notices: Basic browser detection; reveals current browser info to the site."
+contact: active
+input:
+  types: []
+link: "https://www.whatbrowseramiusing.co/"

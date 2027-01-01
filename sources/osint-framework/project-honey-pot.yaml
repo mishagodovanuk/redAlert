@@ -1,0 +1,13 @@
+schema: 1
+name: "Project Honey Pot"
+kind: link
+description:
+  en: "Distributed honeypot project tracking email harvesters, spam servers, and malicious IPs."
+categories: ["Threat intelligence/Feeds"]
+tags: ["free", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Spam and harvester tracking.\nTakes: IP address or email domain.\nWho notices: Passive honeypot intelligence."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://www.projecthoneypot.org/"

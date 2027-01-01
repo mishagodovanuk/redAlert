@@ -1,0 +1,22 @@
+schema: 1
+name: "SoundCloud"
+kind: site
+description:
+  en: "Checks whether SoundCloud has a page with this username."
+  uk: "Перевіряє, чи є на SoundCloud сторінка з цим нікнеймом."
+categories: ["Usernames/Music and sound"]
+website: "https://soundcloud.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://soundcloud.com/{{input.value}}"
+site:
+  page: "https://soundcloud.com/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

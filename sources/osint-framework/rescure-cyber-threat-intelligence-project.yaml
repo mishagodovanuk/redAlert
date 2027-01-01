@@ -1,0 +1,13 @@
+schema: 1
+name: "REScure Cyber Threat Intelligence Project"
+kind: link
+description:
+  en: "Community-driven cyber threat intelligence project providing IOC feeds and research."
+categories: ["Threat intelligence/Feeds"]
+tags: ["free"]
+notes:
+  en: "Best for: Threat intelligence feeds.\nTakes: IOC feed subscription.\nWho notices: Passive threat feed access."
+contact: passive
+input:
+  types: []
+link: "https://rescure.me/"

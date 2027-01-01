@@ -1,0 +1,13 @@
+schema: 1
+name: "Vault"
+kind: link
+description:
+  en: "Career research platform providing company profiles, employee reviews, salary data, and industry guides for job seekers and researchers."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Company culture research, salary benchmarking, and employee sentiment analysis.\nTakes: Company name or industry.\nWho notices: Queries processed through Vault servers; content sourced from employee submissions."
+contact: passive
+input:
+  types: [company]
+link: "https://vault.com/"

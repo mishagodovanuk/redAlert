@@ -1,0 +1,13 @@
+schema: 1
+name: "Snitch.name"
+kind: link
+description:
+  en: "People profile search engine checking approximately 40 social networks including Facebook, Twitter, LinkedIn, Xing, and government databases."
+categories: ["People/Search"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Cross-platform social media profile discovery.\nTakes: First and last name.\nWho notices: SSL certificate expired; browsers will show security warnings."
+contact: passive
+input:
+  types: [person]
+link: "https://snitch.name/"

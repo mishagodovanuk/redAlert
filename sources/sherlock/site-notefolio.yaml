@@ -1,0 +1,24 @@
+schema: 1
+name: "Notefolio"
+kind: site
+description:
+  en: "Checks whether Notefolio has a page with this username."
+  uk: "Перевіряє, чи є на Notefolio сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://notefolio.net/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9_.-]{1,20}$"
+requests:
+  - id: main
+    url: "https://notefolio.net/{{input.value}}"
+site:
+  page: "https://notefolio.net/{{input.value}}"
+  missing_texts: ["<title>노트폴리오</title>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

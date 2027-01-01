@@ -1,0 +1,13 @@
+schema: 1
+name: "netsplit.de"
+kind: link
+description:
+  en: "IRC directory and search portal for channel listings, network stats, and discovery workflows."
+categories: ["Communities/IRC"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Passive IRC channel discovery and network trend checks.\nTakes: Channel names, keywords, and network filters.\nWho notices: Uses aggregated indexed IRC data and does not require direct IRC server interaction for searches."
+contact: passive
+input:
+  types: []
+link: "https://netsplit.de/channels/search.php"

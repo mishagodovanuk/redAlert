@@ -1,0 +1,22 @@
+schema: 1
+name: "TRAKTRAIN"
+kind: site
+description:
+  en: "Checks whether TRAKTRAIN has a page with this username."
+  uk: "Перевіряє, чи є на TRAKTRAIN сторінка з цим нікнеймом."
+categories: ["Usernames/Music and sound"]
+website: "https://traktrain.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://traktrain.com/{{input.value}}"
+site:
+  page: "https://traktrain.com/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

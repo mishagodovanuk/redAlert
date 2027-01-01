@@ -1,0 +1,13 @@
+schema: 1
+name: "ImmuniWeb"
+kind: link
+description:
+  en: "AI-powered application security platform for web penetration testing and vulnerability scanning."
+categories: ["Threat intelligence"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Web security testing and scanning.\nTakes: Web application or target URL.\nWho notices: Performs actual penetration testing and scanning - generates server logs."
+contact: active
+input:
+  types: [url]
+link: "https://www.immuniweb.com/"

@@ -1,0 +1,23 @@
+schema: 1
+name: "Academia.edu"
+kind: site
+description:
+  en: "Checks whether Academia.edu has a page with this username."
+  uk: "Перевіряє, чи є на Academia.edu сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://www.academia.edu/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[^.]*$"
+requests:
+  - id: main
+    url: "https://independent.academia.edu/{{input.value}}"
+site:
+  page: "https://independent.academia.edu/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

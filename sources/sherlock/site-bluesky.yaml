@@ -1,0 +1,25 @@
+schema: 1
+name: "Bluesky"
+kind: site
+description:
+  en: "Checks whether Bluesky has a page with this username."
+  uk: "Перевіряє, чи є на Bluesky сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://bsky.app/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={{input.value}}.bsky.social"
+response:
+  nothing_found: [400]
+site:
+  page: "https://bsky.app/profile/{{input.value}}.bsky.social"
+  blocked_texts: ["AccountTakedown", "AccountDeactivated"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "IPv6 Leak Tests"
+kind: link
+description:
+  en: "Tests whether IPv6 connectivity is leaking your real IP address outside a VPN tunnel that only routes IPv4 traffic."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Detecting IPv6 leaks through IPv4-only VPNs, dual-stack network verification.\nWho notices: May expose your real IPv6 address to the testing service; use before OSINT operations on dual-stack networks."
+contact: active
+input:
+  types: []
+link: "https://ipv6leak.com/"

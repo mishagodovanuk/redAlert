@@ -1,0 +1,14 @@
+schema: 1
+name: "Whoisology"
+kind: link
+description:
+  en: "Searchable archive of billions of current and historical domain WHOIS records with cross-referencing capabilities. Designed for InfoSec, legal, and research professionals."
+categories: ["Domains/Registration"]
+tags: ["partly paid"]
+website: "https://whoisology.com/"
+notes:
+  en: "Best for: Historical domain ownership, reverse WHOIS lookups, domain connection tracking.\nTakes: Domain name, email, registrant name.\nWho notices: Accesses archived WHOIS data; no direct probing of target domains."
+contact: passive
+input:
+  types: [domain]
+link: "https://whoisology.com/{{input.value}}"

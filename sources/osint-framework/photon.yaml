@@ -1,0 +1,13 @@
+schema: 1
+name: "Photon"
+kind: link
+description:
+  en: "Fast Python web crawler designed for OSINT that extracts URLs, emails, social media accounts, files, API keys, JavaScript endpoints, and DNS records from websites."
+categories: ["Tools/Automation"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Web reconnaissance and endpoint discovery.\nTakes: Target URL(s) with optional wayback machine integration.\nWho notices: Active web crawling generates significant traffic; highly detectable."
+contact: active
+input:
+  types: []
+link: "https://github.com/s0md3v/Photon"

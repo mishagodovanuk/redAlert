@@ -1,0 +1,14 @@
+schema: 1
+name: "GitHub activity"
+kind: link
+description:
+  en: "Queries the GitHub public Events API to retrieve a user's recent public activity, including pushes, pull requests, issues, and other repository events."
+categories: ["Usernames/Single sites"]
+tags: ["free", "can be automated"]
+website: "https://api.github.com/"
+notes:
+  en: "Best for: Enumerating a GitHub user's recent public activity and repository interactions.\nTakes: GitHub username (inserted into URL path).\nWho notices: Unauthenticated API call; GitHub rate-limits by IP (60 req/hr) but does not notify the target user."
+contact: passive
+input:
+  types: [username]
+link: "https://api.github.com/users/{{input.value}}/events/public"

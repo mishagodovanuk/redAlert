@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenInfrastructureMap"
+kind: link
+description:
+  en: "OSM-derived map overlays for power, telecom, water, and industrial infrastructure."
+categories: ["Maps"]
+tags: ["free"]
+notes:
+  en: "Best for: Infrastructure mapping across energy and utility networks.\nTakes: Location and layer toggles.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://openinframap.org/"

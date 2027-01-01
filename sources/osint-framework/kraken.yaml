@@ -1,0 +1,13 @@
+schema: 1
+name: "Kraken"
+kind: link
+description:
+  en: "Open-source reconnaissance utility for domain and network intelligence gathering workflows."
+categories: ["Domains/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: CLI-driven reconnaissance against domain and host assets.\nTakes: Domain, host, or target parameters supported by selected module.\nWho notices: Runs active collection modules that can generate requests visible to target infrastructure."
+contact: active
+input:
+  types: []
+link: "https://github.com/Sw4mpf0x/Kraken"

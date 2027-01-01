@@ -1,0 +1,13 @@
+schema: 1
+name: "TGStat"
+kind: link
+description:
+  en: "Telegram analytics platform indexing public channels and chats with growth, engagement, and content metrics."
+categories: ["Messengers/Telegram"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Telegram channel trend analysis and engagement benchmarking.\nTakes: Channel names, keywords, and Telegram entity identifiers.\nWho notices: Reads TGStat indexed analytics data; no direct contact with targets for normal lookups."
+contact: passive
+input:
+  types: []
+link: "https://tgstat.com/"

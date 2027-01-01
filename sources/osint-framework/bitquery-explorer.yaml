@@ -1,0 +1,13 @@
+schema: 1
+name: "Bitquery Explorer"
+kind: link
+description:
+  en: "Multi-chain blockchain explorer with GraphQL API supporting 40+ blockchains, real-time streaming, and advanced querying for token trades, transfers, and smart contract events."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Advanced cross-chain data querying and real-time blockchain event tracking.\nTakes: Blockchain query via GraphQL (address, transaction, token, smart contract), or web interface search.\nWho notices: API-first platform; queries are processed by Bitquery servers. Free tier available with rate limits."
+contact: passive
+input:
+  types: []
+link: "https://explorer.bitquery.io/"

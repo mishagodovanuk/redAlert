@@ -1,0 +1,13 @@
+schema: 1
+name: "URLCrazy"
+kind: link
+description:
+  en: "Ruby-based typosquatting domain generator supporting 15 variation types and 8000+ common misspellings."
+categories: ["Domains/Look-alike names"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Typosquatting domain discovery.\nTakes: Domain name.\nWho notices: Generates 2000+ variants requiring DNS queries for availability checking."
+contact: active
+input:
+  types: []
+link: "https://www.morningstarsecurity.com/research/urlcrazy"

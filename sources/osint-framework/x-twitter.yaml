@@ -1,0 +1,14 @@
+schema: 1
+name: "X (Twitter)"
+kind: link
+description:
+  en: "Microblogging platform with 500M+ users. Extensive public data, real-time information, and relationship networks."
+categories: ["Mobile/Apps"]
+tags: ["search engine", "free", "needs an account", "can be automated"]
+website: "https://www.twitter.com/"
+notes:
+  en: "Best for: Real-time monitoring, account verification, relationship mapping, sentiment analysis.\nTakes: Usernames, hashtags, keywords, user IDs.\nWho notices: Mostly passive; API-based tools are rate-limited but account scraping can be detected."
+contact: passive
+input:
+  types: [username]
+link: "https://x.com/{{input.value}}"

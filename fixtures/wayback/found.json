@@ -1,0 +1,22 @@
+[
+ [
+  "original",
+  "timestamp"
+ ],
+ [
+  "http://harbourlane.example:80/",
+  "19970126045828"
+ ],
+ [
+  "http://www.harbourlane.example/prices?a=1",
+  "20020120142510"
+ ],
+ [
+  "https://shop.harbourlane.example/",
+  "20190301000000"
+ ],
+ [
+  "http://notharbourlane.example/",
+  "20190301000000"
+ ]
+]

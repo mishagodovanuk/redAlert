@@ -1,0 +1,13 @@
+schema: 1
+name: "judyrecords"
+kind: link
+description:
+  en: "Free nationwide court case search engine with 760M+ US court cases. Covers federal and state courts with 10x more cases than PACER."
+categories: ["Public records/Courts"]
+tags: ["free"]
+notes:
+  en: "Best for: Nationwide court case search.\nTakes: Case name, parties, docket number.\nWho notices: Public domain court records."
+contact: passive
+input:
+  types: []
+link: "https://www.judyrecords.com/"

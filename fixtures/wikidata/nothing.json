@@ -1,0 +1,16 @@
+{
+ "head": {
+  "vars": [
+   "is",
+   "id",
+   "text",
+   "name",
+   "human",
+   "from",
+   "to"
+  ]
+ },
+ "results": {
+  "bindings": []
+ }
+}

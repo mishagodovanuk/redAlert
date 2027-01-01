@@ -1,0 +1,14 @@
+schema: 1
+name: "Brave"
+kind: link
+description:
+  en: "Privacy-focused search engine with independent index. Offers Goggles for custom search result ranking. First search API with zero data retention option."
+categories: ["Search engines/General"]
+tags: ["partly paid", "can be automated"]
+website: "https://search.brave.com/"
+notes:
+  en: "Best for: Privacy-preserving searches, custom filtering via Goggles, enterprises needing zero data retention.\nTakes: Keywords, Goggle rules for custom filtering.\nWho notices: Passive OSINT with zero data retention option for API; 90-day query log retention for billing purposes only."
+contact: passive
+input:
+  types: [domain, ip, email, username, person, company, phone]
+link: "https://search.brave.com/search?q={{input.value}}"

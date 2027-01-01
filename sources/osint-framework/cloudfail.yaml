@@ -1,0 +1,13 @@
+schema: 1
+name: "CloudFail"
+kind: link
+description:
+  en: "Tool for finding origin IPs of Cloudflare-protected websites through enumeration techniques."
+categories: ["IP addresses/Neighbours"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Bypass Cloudflare to find origin IP.\nTakes: Domain protected by Cloudflare.\nWho notices: Uses active enumeration and DNS history techniques."
+contact: active
+input:
+  types: []
+link: "https://github.com/m0rtem/CloudFail"

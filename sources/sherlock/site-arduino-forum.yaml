@@ -1,0 +1,22 @@
+schema: 1
+name: "Arduino Forum"
+kind: site
+description:
+  en: "Checks whether Arduino Forum has a page with this username."
+  uk: "Перевіряє, чи є на Arduino Forum сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://forum.arduino.cc/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://forum.arduino.cc/u/{{input.value}}/summary"
+site:
+  page: "https://forum.arduino.cc/u/{{input.value}}/summary"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

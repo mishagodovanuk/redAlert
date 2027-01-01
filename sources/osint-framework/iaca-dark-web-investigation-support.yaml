@@ -1,0 +1,13 @@
+schema: 1
+name: "IACA Dark Web Investigation Support"
+kind: link
+description:
+  en: "International Anti Crime Academy dark web investigation support portal for federated search workflows."
+categories: ["Dark web"]
+tags: ["free"]
+notes:
+  en: "Best for: Federated dark web investigation support and discovery.\nTakes: Keywords and investigative query terms.\nWho notices: Primarily query-mediated discovery; avoid entering sensitive operational indicators into shared portals."
+contact: passive
+input:
+  types: []
+link: "https://iaca-darkweb-tools.com/"

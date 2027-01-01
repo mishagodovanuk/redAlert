@@ -1,0 +1,13 @@
+schema: 1
+name: "raven"
+kind: link
+description:
+  en: "LinkedIn information gathering utility for automated employee enumeration and role filtering."
+categories: ["Social networks/LinkedIn"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: Automated LinkedIn org mapping.\nTakes: Company, role, and location filters.\nWho notices: Automated platform queries can be rate-limited or flagged."
+contact: active
+input:
+  types: []
+link: "https://github.com/0x09AL/raven"

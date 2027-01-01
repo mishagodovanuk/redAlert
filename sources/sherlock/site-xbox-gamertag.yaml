@@ -1,0 +1,22 @@
+schema: 1
+name: "Xbox Gamertag"
+kind: site
+description:
+  en: "Checks whether Xbox Gamertag has a page with this username."
+  uk: "Перевіряє, чи є на Xbox Gamertag сторінка з цим нікнеймом."
+categories: ["Usernames/Games"]
+website: "https://xboxgamertag.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://xboxgamertag.com/search/{{input.value}}"
+site:
+  page: "https://xboxgamertag.com/search/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

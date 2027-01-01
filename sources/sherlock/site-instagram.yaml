@@ -1,0 +1,23 @@
+schema: 1
+name: "Instagram"
+kind: site
+description:
+  en: "Checks whether Instagram has a page with this username."
+  uk: "Перевіряє, чи є на Instagram сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://www.instagram.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.instagram.com/{{input.value}}/"
+site:
+  page: "https://www.instagram.com/{{input.value}}/"
+  missing_texts: ["<title>Instagram</title>\n"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,11 @@
+name:
+  en: One registrant for several domains
+  uk: Один реєстрант у кількох доменів
+description:
+  en: The same contact registered them. Check that it is not a privacy service or a company that registers names for others.
+  uk: Їх зареєстрував той самий контакт. Перевірте, чи це не служба приватності й не компанія, що реєструє імена для інших.
+types: [domain]
+common:
+  types: [email, person, company, phone]
+  relations: [registrant]
+at_least: 2

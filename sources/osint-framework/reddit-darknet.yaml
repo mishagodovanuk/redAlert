@@ -1,0 +1,13 @@
+schema: 1
+name: "Reddit Darknet"
+kind: link
+description:
+  en: "Community forum discussing darknet marketplaces, ecosystem events, and related threat activity."
+categories: ["Dark web"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Market ecosystem pulse and discussion-driven lead generation.\nTakes: Posts, comments, and subreddit search terms.\nWho notices: Passive reading is low-risk, but participation creates account-linked activity trails."
+contact: passive
+input:
+  types: []
+link: "https://www.reddit.com/r/darknet/"

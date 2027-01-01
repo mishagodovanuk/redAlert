@@ -1,0 +1,22 @@
+schema: 1
+name: "OK.ru"
+kind: site
+description:
+  en: "Checks whether OK.ru has a page with this username."
+  uk: "Перевіряє, чи є на OK.ru сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://ok.ru/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://ok.ru/{{input.value}}"
+site:
+  page: "https://ok.ru/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

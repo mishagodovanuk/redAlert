@@ -1,0 +1,13 @@
+schema: 1
+name: "Science Direct"
+kind: link
+description:
+  en: "Elsevier's platform for peer-reviewed scientific literature with access to over 2,900 journals and 30,000 e-books; freely searchable with full-text access requiring subscription or institutional access."
+categories: ["Search engines/Research papers"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Scientific and technical literature search across Elsevier's extensive journal catalog.\nTakes: Author, title, keyword, DOI, or journal name.\nWho notices: Searches are logged by Elsevier; institutional access requires login which creates an activity record."
+contact: passive
+input:
+  types: []
+link: "https://www.sciencedirect.com/"

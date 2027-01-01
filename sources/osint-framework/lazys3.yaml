@@ -1,0 +1,13 @@
+schema: 1
+name: "lazys3"
+kind: link
+description:
+  en: "S3 bucket brute-forcing utility that generates candidate names from permutations and checks bucket accessibility."
+categories: ["Cloud/Storage"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Quick permutation-based S3 bucket name discovery.\nTakes: Base target keywords and optional custom wordlists.\nWho notices: Performs direct requests against AWS S3 bucket endpoints."
+contact: active
+input:
+  types: []
+link: "https://github.com/nahamsec/lazys3"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Freenet Project"
+kind: link
+description:
+  en: "Hyphanet (formerly Freenet) is a decentralized, privacy-oriented network for anonymous publishing and file sharing."
+categories: ["Dark web/Programs"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Anonymous peer-to-peer content distribution.\nTakes: Locally hosted or requested content within the network.\nWho notices: Traffic is routed through a decentralized overlay, reducing direct source attribution."
+contact: passive
+input:
+  types: []
+link: "https://www.hyphanet.org/"

@@ -1,0 +1,22 @@
+schema: 1
+name: "freeCodeCamp"
+kind: site
+description:
+  en: "Checks whether freeCodeCamp has a page with this username."
+  uk: "Перевіряє, чи є на freeCodeCamp сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://www.freecodecamp.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api.freecodecamp.org/api/users/get-public-profile?username={{input.value}}"
+site:
+  page: "https://www.freecodecamp.org/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

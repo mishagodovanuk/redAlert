@@ -1,0 +1,13 @@
+schema: 1
+name: "RiteTag"
+kind: link
+description:
+  en: "Hashtag intelligence platform that scores and recommends social tags based on trend velocity and engagement potential."
+categories: ["Social networks/X (Twitter)"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Hashtag trend analysis and campaign tag selection.\nTakes: Keywords, draft text, or media captions.\nWho notices: Processes submitted content on third-party infrastructure for analytics."
+contact: passive
+input:
+  types: []
+link: "https://ritetag.com/"

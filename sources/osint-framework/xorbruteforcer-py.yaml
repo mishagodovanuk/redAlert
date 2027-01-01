@@ -1,0 +1,13 @@
+schema: 1
+name: "XORBruteForcer.py"
+kind: link
+description:
+  en: "Single-byte XOR brute-force Python script that iterates candidate key values and surfaces matching decoded output."
+categories: ["Decoding/XOR"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Single-byte XOR key brute-forcing and quick validation.\nTakes: Encoded file or byte sequence.\nWho notices: Local script analysis avoids artifact upload and minimizes external exposure."
+contact: passive
+input:
+  types: []
+link: "https://github.com/jesparza/scripts/blob/master/xorBruteForcer.py"

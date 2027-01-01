@@ -1,0 +1,9 @@
+schema: 1
+name: "NVD - NIST"
+kind: link
+categories: ["Threat intelligence/Vulnerabilities"]
+website: "https://nvd.nist.gov/"
+contact: passive
+input:
+  types: [vulnerability]
+link: "https://nvd.nist.gov/vuln/detail/{{input.value}}"

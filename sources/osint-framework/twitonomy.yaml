@@ -1,0 +1,13 @@
+schema: 1
+name: "Twitonomy"
+kind: link
+description:
+  en: "Twitter analytics platform for profile activity, hashtag usage, and follower/following behavior over time."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free", "needs an account"]
+notes:
+  en: "Best for: Profile-level Twitter analytics and behavior baselining.\nTakes: Twitter/X username.\nWho notices: Requires third-party platform access and may prompt X/Twitter sign-in for full features."
+contact: passive
+input:
+  types: [username]
+link: "https://www.twitonomy.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "MiGente (Latino)"
+kind: link
+description:
+  en: "Legacy social network for Latino communities with archived profiles. May require login or have limited accessibility."
+categories: ["Social networks/Other"]
+tags: ["free", "needs an account", "unreliable"]
+notes:
+  en: "Best for: Searching archived MiGente profiles.\nTakes: Username or email search.\nWho notices: Limited public access; some content requires authentication to view."
+contact: passive
+input:
+  types: [username]
+link: "https://migente.com/wp-login.php?redirect_to=https%3A%2F%2Fmigente.com%2Fuser_search%2Findex.html&bp-auth=1&action=bpnoaccess"

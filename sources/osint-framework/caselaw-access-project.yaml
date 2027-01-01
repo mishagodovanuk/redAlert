@@ -1,0 +1,13 @@
+schema: 1
+name: "Caselaw Access Project"
+kind: link
+description:
+  en: "Harvard-hosted comprehensive free legal database with 6M+ court opinions. Digitized legal decisions from centuries of US case law."
+categories: ["Public records/Courts"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Historical legal opinion research.\nTakes: Case name, court, year range.\nWho notices: Academic/nonprofit source."
+contact: passive
+input:
+  types: []
+link: "https://case.law/"

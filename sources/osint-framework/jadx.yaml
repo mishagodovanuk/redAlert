@@ -1,0 +1,13 @@
+schema: 1
+name: "JADX"
+kind: link
+description:
+  en: "Open-source decompiler (47k+ GitHub stars) that converts DEX bytecode to Java source code. GUI and CLI available."
+categories: ["Mobile/App analysis"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Java source code recovery, app logic analysis, vulnerability assessment, code review.\nTakes: APK files, DEX files, class files.\nWho notices: Local analysis tool; no network communication."
+contact: passive
+input:
+  types: []
+link: "https://github.com/skylot/jadx"

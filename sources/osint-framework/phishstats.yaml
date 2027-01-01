@@ -1,0 +1,13 @@
+schema: 1
+name: "PhishStats"
+kind: link
+description:
+  en: "Phishing detection and analysis platform providing statistics on campaigns and domain intelligence."
+categories: ["Threat intelligence/Phishing"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Phishing campaign analysis.\nTakes: Domain, IP, or keyword.\nWho notices: Passive querying of phishing statistics database."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://phishstats.info/"

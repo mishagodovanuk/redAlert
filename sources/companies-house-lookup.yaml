@@ -1,0 +1,114 @@
+schema: 1
+name: UK Companies House
+kind: http
+description:
+  en: Finds British companies and the people behind them by name, and shows directors, secretaries, controlling owners and a person's other companies, with dates.
+  uk: Шукає британські компанії та пов’язаних із ними людей за іменем і показує директорів, секретарів, контрольних власників та інші компанії людини, з датами.
+icon: company
+categories: [Companies/Registers and profiles, People/Public records]
+tags: [free key, official]
+website: https://find-and-update.company-information.service.gov.uk/
+docs: https://developer-specs.company-information.service.gov.uk/
+terms: https://developer.company-information.service.gov.uk/developer-guidelines
+notes:
+  en: >-
+    Needs a free key: sign in, create an application and add an API key to it. Enter only the key, without a
+    name or password. The register keeps what companies report and does not check all of it. One person can stand there
+    under several entries, and the same name can be different people: compare the month of birth. Only owners with more
+    than 25% or other control are listed. An owner has no number of its own here, so it is not joined with a director of
+    the same name. Up to 200 officers, 200 owners and 200 companies of a person are read.
+  uk: >-
+    Потрібен безплатний ключ: увійдіть, створіть застосунок і додайте до нього ключ API. Вводьте лише ключ, без імені та
+    пароля. Реєстр зберігає те, що повідомляють компанії, і перевіряє не все. Одна людина може мати кілька записів, а
+    однакове ім’я можуть мати різні люди: порівняйте місяць народження. Показано лише власників, що мають понад 25% або
+    інший контроль. Власник не має тут власного номера, тож його не об’єднано з директором з таким самим іменем.
+    Читається до 200 посадових осіб, 200 власників і 200 компаній однієї людини.
+contact: passive
+origin: UK company register
+input:
+  types: [company, person]
+  change: [trim]
+requests:
+  - id: search_company
+    types: [company]
+    choose: true
+    url: https://api.company-information.service.gov.uk/search/companies
+    query: { q: "{{input.value}}", items_per_page: "50" }
+  - id: search_officer
+    types: [person]
+    choose: true
+    url: https://api.company-information.service.gov.uk/search/officers
+    query: { q: "{{input.value}}", items_per_page: "50" }
+  - id: company
+    register: gb_coh
+    url: https://api.company-information.service.gov.uk/company/{{input.number}}
+  - id: officers
+    register: gb_coh
+    url: https://api.company-information.service.gov.uk/company/{{input.number}}/officers
+    query: { items_per_page: "25", start_index: "{{page}}" }
+    pages: { by: number, start: 0, step: 25, most: 8 }
+  - id: owners
+    register: gb_coh
+    url: https://api.company-information.service.gov.uk/company/{{input.number}}/persons-with-significant-control
+    query: { items_per_page: "25", start_index: "{{page}}" }
+    pages: { by: number, start: 0, step: 25, most: 8 }
+  - id: appointments
+    # officer ids are case-sensitive
+    register: gb_officer_exact
+    url: https://api.company-information.service.gov.uk/officers/{{input.number}}/appointments
+    query: { items_per_page: "25", start_index: "{{page}}" }
+    pages: { by: number, start: 0, step: 25, most: 8 }
+auth:
+  credential: UK Companies House
+  # key as user name, empty password
+  place: basic
+  sign_up: https://developer.company-information.service.gov.uk/manage-applications
+  # example from the API docs
+  sample: { type: company, value: "gb_coh:00000006" }
+response:
+  nothing_found: [404]
+mapping:
+  # Company numbers have eight characters, leading zeros are often omitted.
+  - { id: company, request: search_company, each: "$.items[*]", value: $.title, type: company, official: { register: gb_coh, number: $.company_number, change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }] } }
+  - { request: search_company, each: "$.items[*]", value: $.company_status, from: company, property: status }
+  - { request: search_company, each: "$.items[*]", value: $.date_of_creation, change: [date], from: company, property: founded }
+  - { request: search_company, each: "$.items[*]", value: $.address.locality, from: company, property: city }
+  - { id: person, request: search_officer, each: "$.items[*]", value: $.title, type: person, official: { register: gb_officer_exact, number: $.links.self, change: [{ extract: '^/officers/([^/]+)/' }] } }
+  - { request: search_officer, each: "$.items[*]", value: "$.date_of_birth['year','month']", join: "-", change: [{ replace: { find: '-(\d)$', with: "-0$1" } }], from: person, property: born }
+  - { request: search_officer, each: "$.items[*]", value: $.description, from: person, property: description }
+  - { request: company, each: $, value: $.company_name, property: name }
+  - { request: company, each: $, value: "$.previous_company_names[*].name", property: other_name }
+  - { request: company, each: $, value: $.company_status, property: status }
+  - { request: company, each: $, value: $.date_of_creation, change: [date], property: founded }
+  - { request: company, each: $, value: $.date_of_cessation, change: [date], property: dissolved }
+  - { request: company, each: $, value: "$.sic_codes[*]", property: industry_code }
+  - id: place
+    request: company
+    each: $.registered_office_address
+    value: "$['address_line_1','address_line_2','locality','postal_code','country']"
+    join: ", "
+    type: address
+    relation: located_in
+  - { id: director, request: officers, each: "$.items[?search(@.officer_role, 'director') && !@.identification]", value: $.name, type: person, official: { register: gb_officer_exact, number: $.links.officer.appointments, change: [{ extract: '^/officers/([^/]+)/' }] }, relation: director_of, reverse: true, valid_from: $.appointed_on, valid_to: $.resigned_on }
+  - { request: officers, each: "$.items[?search(@.officer_role, 'director') && !@.identification]", value: "$.date_of_birth['year','month']", join: "-", change: [{ replace: { find: '-(\d)$', with: "-0$1" } }], from: director, property: born }
+  - { request: officers, each: "$.items[?search(@.officer_role, 'director') && !@.identification]", value: $.occupation, from: director, property: occupation }
+  - { request: officers, each: "$.items[?search(@.officer_role, 'director') && @.identification]", value: $.name, type: company, official: { register: gb_coh, number: "$[?search(@.place_registered, '[Cc]ompanies [Hh]ouse|COMPANIES HOUSE')].registration_number", change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }] }, relation: director_of, reverse: true, valid_from: $.appointed_on, valid_to: $.resigned_on }
+  - { id: secretary, request: officers, each: "$.items[?search(@.officer_role, 'secretary') && !@.identification]", value: $.name, type: person, official: { register: gb_officer_exact, number: $.links.officer.appointments, change: [{ extract: '^/officers/([^/]+)/' }] }, relation: secretary_of, reverse: true, valid_from: $.appointed_on, valid_to: $.resigned_on }
+  - { request: officers, each: "$.items[?search(@.officer_role, 'secretary') && !@.identification]", value: "$.date_of_birth['year','month']", join: "-", change: [{ replace: { find: '-(\d)$', with: "-0$1" } }], from: secretary, property: born }
+  - { request: officers, each: "$.items[?search(@.officer_role, 'secretary') && !@.identification]", value: $.occupation, from: secretary, property: occupation }
+  - { request: officers, each: "$.items[?search(@.officer_role, 'secretary') && @.identification]", value: $.name, type: company, official: { register: gb_coh, number: "$[?search(@.place_registered, '[Cc]ompanies [Hh]ouse|COMPANIES HOUSE')].registration_number", change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }] }, relation: secretary_of, reverse: true, valid_from: $.appointed_on, valid_to: $.resigned_on }
+  - { id: officer, request: officers, each: "$.items[?!search(@.officer_role, 'director|secretary') && !@.identification]", value: $.name, type: person, official: { register: gb_officer_exact, number: $.links.officer.appointments, change: [{ extract: '^/officers/([^/]+)/' }] }, relation: officer_of, reverse: true, valid_from: $.appointed_on, valid_to: $.resigned_on }
+  - { request: officers, each: "$.items[?!search(@.officer_role, 'director|secretary') && !@.identification]", value: "$.date_of_birth['year','month']", join: "-", change: [{ replace: { find: '-(\d)$', with: "-0$1" } }], from: officer, property: born }
+  - { request: officers, each: "$.items[?!search(@.officer_role, 'director|secretary') && !@.identification]", value: $.occupation, from: officer, property: occupation }
+  - { request: officers, each: "$.items[?!search(@.officer_role, 'director|secretary') && @.identification]", value: $.name, type: company, official: { register: gb_coh, number: "$[?search(@.place_registered, '[Cc]ompanies [Hh]ouse|COMPANIES HOUSE')].registration_number", change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }] }, relation: officer_of, reverse: true, valid_from: $.appointed_on, valid_to: $.resigned_on }
+  - { id: owner, request: owners, each: "$.items[?!@.identification]", value: $.name, type: person, relation: controlled_by, percent: { value: "$.natures_of_control[*]", change: [{ extract: '^ownership-of-shares-(.+?)-percent' }, { replace: { find: '^more-than-', with: '>' } }, { replace: { find: '-to-', with: '-' } }] }, valid_from: $.notified_on, valid_to: $.ceased_on }
+  - { request: owners, each: "$.items[?!@.identification]", value: "$.date_of_birth['year','month']", join: "-", change: [{ replace: { find: '-(\d)$', with: "-0$1" } }], from: owner, property: born }
+  - { request: owners, each: "$.items[?@.identification]", value: $.name, type: company, official: { register: gb_coh, number: "$[?search(@.place_registered, '[Cc]ompanies [Hh]ouse|COMPANIES HOUSE')].registration_number", change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }] }, relation: controlled_by, percent: { value: "$.natures_of_control[*]", change: [{ extract: '^ownership-of-shares-(.+?)-percent' }, { replace: { find: '^more-than-', with: '>' } }, { replace: { find: '-to-', with: '-' } }] }, valid_from: $.notified_on, valid_to: $.ceased_on }
+  # Nature of control, as named by the register.
+  - { request: owners, each: "$.items[*]", value: "$['name','natures_of_control']", join: ", ", property: control }
+  - { request: appointments, each: "$.items[?search(@.officer_role, 'director')]", value: $.appointed_to.company_name, type: company, official: { register: gb_coh, number: $.appointed_to.company_number, change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }] }, relation: director_of, valid_from: $.appointed_on, valid_to: $.resigned_on }
+  - { request: appointments, each: "$.items[?search(@.officer_role, 'secretary')]", value: $.appointed_to.company_name, type: company, official: { register: gb_coh, number: $.appointed_to.company_number, change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }] }, relation: secretary_of, valid_from: $.appointed_on, valid_to: $.resigned_on }
+  - { request: appointments, each: "$.items[?!search(@.officer_role, 'director|secretary')]", value: $.appointed_to.company_name, type: company, official: { register: gb_coh, number: $.appointed_to.company_number, change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }] }, relation: officer_of, valid_from: $.appointed_on, valid_to: $.resigned_on }
+limits:
+  per_second: 2
+  per_minute: 100

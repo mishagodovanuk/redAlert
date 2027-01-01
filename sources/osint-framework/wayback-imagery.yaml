@@ -1,0 +1,13 @@
+schema: 1
+name: "Wayback Imagery"
+kind: link
+description:
+  en: "Esri Wayback archive for reviewing previous versions of world imagery basemaps."
+categories: ["Maps"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Recent-era imagery change detection across archived basemap releases.\nTakes: Location and imagery version selection.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://livingatlas.arcgis.com/wayback/"

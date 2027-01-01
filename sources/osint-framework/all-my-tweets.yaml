@@ -1,0 +1,13 @@
+schema: 1
+name: "All My Tweets"
+kind: link
+description:
+  en: "Twitter/X account history viewer for reviewing public tweet timelines in a single interface."
+categories: ["Social networks/X (Twitter)"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick review of tweet history.\nTakes: Twitter/X username.\nWho notices: Uses third-party web service access that can be logged by provider systems."
+contact: active
+input:
+  types: [username]
+link: "https://www.allmytweets.net/"

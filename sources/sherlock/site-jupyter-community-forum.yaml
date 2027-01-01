@@ -1,0 +1,23 @@
+schema: 1
+name: "Jupyter Community Forum"
+kind: site
+description:
+  en: "Checks whether Jupyter Community Forum has a page with this username."
+  uk: "Перевіряє, чи є на Jupyter Community Forum сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://discourse.jupyter.org"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://discourse.jupyter.org/u/{{input.value}}/summary"
+site:
+  page: "https://discourse.jupyter.org/u/{{input.value}}/summary"
+  missing_texts: ["Oops! That page doesn’t exist or is private."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

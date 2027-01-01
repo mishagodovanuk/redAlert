@@ -1,0 +1,13 @@
+schema: 1
+name: "Paterva / Maltego"
+kind: link
+description:
+  en: "Enterprise-grade OSINT and cyber investigations platform that visualizes relationships between data entities across multiple sources for threat intelligence and incident response."
+categories: ["Tools"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Complex OSINT investigations, threat intelligence analysis, relationship mapping.\nTakes: Multiple data types: profiles, domains, URLs, IPs, emails, phone numbers; 120+ data providers.\nWho notices: Primarily passive API queries; real-time monitoring component is more active."
+contact: active
+input:
+  types: []
+link: "https://www.maltego.com/"

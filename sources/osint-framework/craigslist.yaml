@@ -1,0 +1,13 @@
+schema: 1
+name: "Craigslist"
+kind: link
+description:
+  en: "One of the largest free online classifieds platforms in the US, covering jobs, housing, for sale, services, and community posts organized by metropolitan area."
+categories: ["Classifieds"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Searching local US classifieds by city, vehicle/property fraud investigations, locating individuals via posts.\nTakes: Search keywords, category, location.\nWho notices: Browsing listings is passive; contacting sellers is active and may reveal your identity."
+contact: passive
+input:
+  types: []
+link: "https://charlotte.craigslist.org/"

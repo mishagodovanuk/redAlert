@@ -1,0 +1,14 @@
+schema: 1
+name: "Have I been pwned?"
+kind: link
+description:
+  en: "Database of breached credentials and email addresses from known data breaches."
+categories: ["Email/Known breaches"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://haveibeenpwned.com/"
+notes:
+  en: "Best for: Breach detection, credential exposure checks.\nTakes: Email address, phone number, password hash.\nWho notices: Queries breach database via API. Target is not notified of lookups."
+contact: passive
+input:
+  types: [email]
+link: "https://haveibeenpwned.com/account/{{input.value}}"

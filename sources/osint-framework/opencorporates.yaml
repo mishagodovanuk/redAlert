@@ -1,0 +1,14 @@
+schema: 1
+name: "OpenCorporates"
+kind: link
+description:
+  en: "The world's largest open database of companies, covering 200+ jurisdictions with over 200 million company records sourced directly from official registries."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid", "can be automated"]
+website: "https://opencorporates.com/"
+notes:
+  en: "Best for: Cross-jurisdictional company research and corporate network mapping.\nTakes: Company name, registration number, or officer name.\nWho notices: All queries go through OpenCorporates servers; aggregates from public registries."
+contact: passive
+input:
+  types: [company]
+link: "https://opencorporates.com/companies?q={{input.value}}"

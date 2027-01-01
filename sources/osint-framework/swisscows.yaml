@@ -1,0 +1,13 @@
+schema: 1
+name: "Swisscows"
+kind: link
+description:
+  en: "Swiss privacy-focused search engine using semantic AI. Stores all data in Swiss Alps facility. No cookies, no tracking, no user profiles. Includes family-safe filtering."
+categories: ["Search engines/General"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Privacy-conscious searches, family-safe content filtering, Swiss data residency requirement.\nTakes: Keywords, natural language queries with semantic understanding.\nWho notices: Passive OSINT with maximum privacy; data stored in Switzerland outside EU/USA; permanent family-safe filtering cannot be disabled."
+contact: passive
+input:
+  types: []
+link: "https://swisscows.com/en"

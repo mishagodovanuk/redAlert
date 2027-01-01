@@ -1,0 +1,13 @@
+schema: 1
+name: "APKLeaks"
+kind: link
+description:
+  en: "Open-source tool that scans APK files for hardcoded secrets, API endpoints, and sensitive information."
+categories: ["Mobile/App analysis"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: API endpoint discovery, hardcoded credential detection, sensitive data extraction from APKs.\nTakes: APK files.\nWho notices: Local analysis only; no network communication required."
+contact: passive
+input:
+  types: []
+link: "https://github.com/dwisiswant0/apkleaks"

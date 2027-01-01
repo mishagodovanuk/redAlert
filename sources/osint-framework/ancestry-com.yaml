@@ -1,0 +1,13 @@
+schema: 1
+name: "Ancestry.com"
+kind: link
+description:
+  en: "World's largest genealogy platform with over 40 billion historical records including census, immigration, military, and vital records across 80+ countries."
+categories: ["People/Search"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Comprehensive genealogy and family history research.\nTakes: Name, date of birth, location, or family details.\nWho notices: Free basic search; subscription required for full record access and DNA features."
+contact: active
+input:
+  types: [person, location]
+link: "https://www.ancestry.com/search/"

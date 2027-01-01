@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Search Operators Guide"
+kind: link
+description:
+  en: "Official Google documentation covering all supported search operators, syntax, and advanced search techniques."
+categories: ["Search engines/Guides"]
+tags: ["free"]
+notes:
+  en: "Best for: Reference for Google search operator syntax and capabilities.\nWho notices: Static reference documentation; no data is submitted or queries executed."
+contact: passive
+input:
+  types: []
+link: "https://www.googleguide.com/advanced_operators_reference.html"

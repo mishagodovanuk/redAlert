@@ -1,0 +1,13 @@
+schema: 1
+name: "Black Book Online - Criminal Search"
+kind: link
+description:
+  en: "Free public records search portal covering 37,000+ types of records including criminal records, court records, property records, and background checks."
+categories: ["Public records/Courts"]
+tags: ["free"]
+notes:
+  en: "Best for: Broad public records aggregation.\nTakes: Name, location, record type.\nWho notices: Not FCRA compliant; accuracy not guaranteed."
+contact: passive
+input:
+  types: [person]
+link: "https://www.blackbookonline.info/"

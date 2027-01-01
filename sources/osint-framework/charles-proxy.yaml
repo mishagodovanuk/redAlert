@@ -1,0 +1,13 @@
+schema: 1
+name: "Charles Proxy"
+kind: link
+description:
+  en: "Commercial HTTP/HTTPS proxy for traffic analysis. Captures and analyzes network traffic between apps and servers."
+categories: ["Mobile/iOS"]
+tags: ["to install", "paid", "needs an account"]
+notes:
+  en: "Best for: Network traffic interception, API endpoint mapping, parameter analysis, encryption analysis.\nTakes: Network traffic, SSL/TLS sessions.\nWho notices: HTTPS interception requires certificate pinning bypass; easily detected by security-aware apps."
+contact: active
+input:
+  types: []
+link: "https://www.charlesproxy.com/"

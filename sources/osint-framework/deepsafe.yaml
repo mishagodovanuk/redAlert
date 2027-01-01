@@ -1,0 +1,13 @@
+schema: 1
+name: "DeepSafe"
+kind: link
+description:
+  en: "Containerized deepfake detection suite combining multiple models with both web and extension interfaces."
+categories: ["Fact checking/Fake media"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Ensemble deepfake detection for image and video investigations.\nTakes: Image and video files.\nWho notices: Hosted mode uploads media externally; local Docker deployment reduces exposure."
+contact: active
+input:
+  types: []
+link: "https://github.com/siddharthksah/DeepSafe"

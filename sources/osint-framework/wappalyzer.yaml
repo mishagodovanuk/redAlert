@@ -1,0 +1,14 @@
+schema: 1
+name: "Wappalyzer"
+kind: link
+description:
+  en: "Technology detection platform and browser tooling for identifying frameworks, CMS, and SaaS usage."
+categories: ["Domains/Discovery", "Domains/Analytics"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://www.wappalyzer.com/"
+notes:
+  en: "Best for: Detecting web technologies and software dependencies at scale.\nTakes: Domain, URL, or browsed webpage.\nWho notices: Uses extension/service analysis of page resources; minimal direct probing behavior."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.wappalyzer.com/lookup/{{input.value}}/"

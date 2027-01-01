@@ -1,0 +1,13 @@
+schema: 1
+name: "Hiking & Biking Map"
+kind: link
+description:
+  en: "OSM-based map optimized for trails, cycling routes, and terrain context."
+categories: ["Maps"]
+tags: ["free"]
+notes:
+  en: "Best for: Outdoor trail and route reconnaissance.\nTakes: Location or route area.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://hikebikemap.org/"

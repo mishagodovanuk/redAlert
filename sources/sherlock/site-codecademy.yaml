@@ -1,0 +1,23 @@
+schema: 1
+name: "Codecademy"
+kind: site
+description:
+  en: "Checks whether Codecademy has a page with this username."
+  uk: "Перевіряє, чи є на Codecademy сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://www.codecademy.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.codecademy.com/profiles/{{input.value}}"
+site:
+  page: "https://www.codecademy.com/profiles/{{input.value}}"
+  missing_texts: ["This profile could not be found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

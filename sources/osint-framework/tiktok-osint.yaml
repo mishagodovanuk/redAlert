@@ -1,0 +1,13 @@
+schema: 1
+name: "TikTok-OSINT"
+kind: link
+description:
+  en: "Python tool for extracting TikTok profile metadata and video-linked OSINT artifacts."
+categories: ["Social networks/TikTok"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Automated TikTok metadata collection.\nTakes: TikTok usernames or profile URLs.\nWho notices: Automated requests can trigger anti-abuse controls and rate limits."
+contact: active
+input:
+  types: []
+link: "https://github.com/Omicron166/TikTok-OSINT"

@@ -1,0 +1,13 @@
+schema: 1
+name: "DeepfakeDetector"
+kind: link
+description:
+  en: "Open-source deepfake detector with EfficientNet-based models and a web-facing analysis workflow."
+categories: ["Fact checking/Fake media"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Rapid deepfake checks with optional self-hosted deployment.\nTakes: Image/video files or media URLs.\nWho notices: Public web deployments may log submitted content; local hosting is safer for sensitive media."
+contact: active
+input:
+  types: []
+link: "https://github.com/TRahulsingh/DeepfakeDetector"

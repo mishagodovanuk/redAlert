@@ -1,0 +1,22 @@
+schema: 1
+name: "Pepperdeals Sweden"
+kind: site
+description:
+  en: "Checks whether Pepperdeals Sweden has a page with this username."
+  uk: "Перевіряє, чи є на Pepperdeals Sweden сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.pepperdeals.se/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.pepperdeals.se/profile/{{input.value}}"
+site:
+  page: "https://www.pepperdeals.se/profile/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

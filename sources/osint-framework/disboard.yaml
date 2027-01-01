@@ -1,0 +1,13 @@
+schema: 1
+name: "Disboard"
+kind: link
+description:
+  en: "Public Discord server discovery platform used to find communities by topic, language, and popularity."
+categories: ["Messengers/Discord"]
+tags: ["free"]
+notes:
+  en: "Best for: Discovering public Discord communities and server metadata.\nTakes: Keyword, category, or tag searches.\nWho notices: Searches are performed against Disboard listings; browsing does not interact with target users directly."
+contact: passive
+input:
+  types: []
+link: "https://disboard.org/"

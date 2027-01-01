@@ -1,0 +1,13 @@
+schema: 1
+name: "DNS Leak Tests"
+kind: link
+description:
+  en: "Alternative DNS leak testing service that identifies whether DNS requests bypass your VPN tunnel and expose your real ISP’s DNS servers."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Secondary DNS leak verification, cross-checking VPN DNS configuration.\nWho notices: Sends DNS probe queries that can be logged; use as part of pre-operation anonymization verification."
+contact: active
+input:
+  types: []
+link: "https://dnsleak.com/"

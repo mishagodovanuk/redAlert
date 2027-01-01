@@ -1,0 +1,13 @@
+schema: 1
+name: "i2OCR"
+kind: link
+description:
+  en: "Free browser OCR service with broad multilingual support for extracting text from image and document files."
+categories: ["Media and documents/Images", "Translation/Text in pictures"]
+tags: ["free"]
+notes:
+  en: "Best for: Multilingual OCR extraction without account creation.\nTakes: Images and PDFs.\nWho notices: Files are uploaded to a third-party OCR service for processing."
+contact: active
+input:
+  types: []
+link: "https://www.i2ocr.com/"

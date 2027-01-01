@@ -1,0 +1,13 @@
+schema: 1
+name: "DiscordOSINT"
+kind: link
+description:
+  en: "GitHub repository of Discord investigation techniques, queries, and tooling references for OSINT workflows."
+categories: ["Messengers/Discord"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Learning Discord investigation methods and toolchains.\nTakes: Manual review of documentation and linked resources.\nWho notices: Reference material only; OPSEC depends on which downstream tools are executed."
+contact: passive
+input:
+  types: []
+link: "https://github.com/husseinmuhaisen/DiscordOSINT"

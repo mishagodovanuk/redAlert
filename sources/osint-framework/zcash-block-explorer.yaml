@@ -1,0 +1,13 @@
+schema: 1
+name: "Zcash Block Explorer"
+kind: link
+description:
+  en: "Zcash blockchain explorer (hosted on Blockchair) supporting transparent and shielded transaction analysis for privacy-coin OSINT with transaction filtering and address lookup."
+categories: ["Cryptocurrency/Monero"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Zcash transparent transaction tracking (limited privacy-coin OSINT).\nTakes: Zcash address (transparent), transaction hash, or block height.\nWho notices: Only transparent Zcash transactions are traceable; shielded transactions provide privacy beyond analysis capability."
+contact: passive
+input:
+  types: []
+link: "https://blockchair.com/zcash"

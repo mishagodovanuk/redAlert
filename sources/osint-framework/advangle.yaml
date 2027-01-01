@@ -1,0 +1,13 @@
+schema: 1
+name: "Advangle"
+kind: link
+description:
+  en: "Advanced search query builder for Google and Bing. Allows construction of complex multi-parameter search queries without memorizing operator syntax."
+categories: ["Search engines/General"]
+tags: ["search engine", "free", "unreliable"]
+notes:
+  en: "Best for: Building complex search queries with multiple filters (domain, language, date published).\nTakes: Visual form-based query builder parameters (domain, language, date, region).\nWho notices: Passive OSINT tool; site lacks SSL certificate (HTTP only), domain expires March 5, 2026; functionality may be compromised."
+contact: passive
+input:
+  types: []
+link: "https://advangle.com/"

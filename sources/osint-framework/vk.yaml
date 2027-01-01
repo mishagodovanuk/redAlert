@@ -1,0 +1,14 @@
+schema: 1
+name: "VK"
+kind: link
+description:
+  en: "Largest Russian-language social network with features similar to Facebook. Supports user search and direct profile access."
+categories: ["Social networks/Other"]
+tags: ["free", "can be automated"]
+website: "https://vk.com/"
+notes:
+  en: "Best for: Finding Russian and Eastern European users and profile investigation.\nTakes: Username, profile URL, or search criteria.\nWho notices: Queries VK servers directly; profile views and interactions are logged. Primarily Russian-language interface."
+contact: active
+input:
+  types: [username]
+link: "https://vk.com/{{input.value}}"

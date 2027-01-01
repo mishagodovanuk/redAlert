@@ -1,0 +1,14 @@
+schema: 1
+name: "SpyOnWeb"
+kind: link
+description:
+  en: "Correlation tool that links domains by shared tracking and advertising identifiers."
+categories: ["Domains/Analytics"]
+tags: ["partly paid", "needs an account", "can be automated"]
+website: "https://www.spyonweb.com/"
+notes:
+  en: "Best for: Finding related infrastructure via shared IDs.\nTakes: Domain or analytics/ad IDs.\nWho notices: Uses indexed identifier data and does not require active probing."
+contact: passive
+input:
+  types: [domain]
+link: "https://spyonweb.com/{{input.value}}"

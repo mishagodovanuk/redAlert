@@ -1,0 +1,13 @@
+schema: 1
+name: "FortiGuard Reputation Service"
+kind: link
+description:
+  en: "Fortinet's IP reputation service aggregating malicious source IP data from global threat sensors and collaborators. Blocks botnets, DDoS sources, and IPs associated with phishing, scanning, and malware."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+notes:
+  en: "Best for: IP reputation lookup, botnet/malware source identification, threat intelligence.\nTakes: IP address or IP range.\nWho notices: Queries Fortinet's IP reputation database without contacting the target IP."
+contact: passive
+input:
+  types: [ip, netblock]
+link: "https://fortiguard.com/iprep"

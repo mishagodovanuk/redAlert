@@ -1,0 +1,26 @@
+schema: 1
+name: "BitChute"
+kind: site
+description:
+  en: "Checks whether BitChute has a page with this username."
+  uk: "Перевіряє, чи є на BitChute сторінка з цим нікнеймом."
+categories: ["Usernames/Videos and streams"]
+website: "https://www.bitchute.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api.bitchute.com/api/beta/channel"
+    method: post
+    body:
+      json: {"channel_id":"{{input.value}}"}
+site:
+  page: "https://www.bitchute.com/channel/{{input.value}}/"
+  missing_texts: ["Not Found - Unable to locate"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,13 @@
+schema: 1
+name: "WhatsApp-OSINT"
+kind: link
+description:
+  en: "WhatsApp reconnaissance toolchain using API-backed lookups for account and device-related intelligence collection."
+categories: ["Messengers/WhatsApp"]
+tags: ["to install", "partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Rapid WhatsApp account reconnaissance and metadata checks.\nTakes: Phone numbers or WhatsApp account identifiers.\nWho notices: Direct API-driven lookups against messaging infrastructure may be logged by providers."
+contact: active
+input:
+  types: []
+link: "https://github.com/kinghacker0/WhatsApp-OSINT"

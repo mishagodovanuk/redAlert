@@ -1,0 +1,23 @@
+schema: 1
+name: "Duolingo"
+kind: site
+description:
+  en: "Checks whether Duolingo has a page with this username."
+  uk: "Перевіряє, чи є на Duolingo сторінка з цим нікнеймом."
+categories: ["Usernames/Work and learning"]
+website: "https://duolingo.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.duolingo.com/2017-06-30/users?username={{input.value}}"
+site:
+  page: "https://www.duolingo.com/profile/{{input.value}}"
+  missing_texts: ["{\"users\":[]}"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

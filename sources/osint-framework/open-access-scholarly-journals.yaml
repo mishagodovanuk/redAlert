@@ -1,0 +1,13 @@
+schema: 1
+name: "Open Access Scholarly Journals"
+kind: link
+description:
+  en: "PAGEPress open-access publisher hosting peer-reviewed journals across biomedical, natural, and social sciences; provides free access to published research articles."
+categories: ["Search engines/Research papers"]
+tags: ["free"]
+notes:
+  en: "Best for: Accessing open-access peer-reviewed research in biomedical and natural sciences.\nTakes: Article title, author, or journal name.\nWho notices: Publicly accessible journal platform; no account required to read articles."
+contact: passive
+input:
+  types: []
+link: "https://www.pagepress.org/"

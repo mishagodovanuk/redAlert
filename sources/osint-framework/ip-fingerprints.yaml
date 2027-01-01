@@ -1,0 +1,13 @@
+schema: 1
+name: "IP Fingerprints"
+kind: link
+description:
+  en: "Reverse IP lookup service identifying all domains hosted on a given IP address."
+categories: ["IP addresses/Location"]
+tags: ["free"]
+notes:
+  en: "Best for: Find domains on shared hosting.\nTakes: IP address.\nWho notices: Uses public DNS reverse lookup data."
+contact: passive
+input:
+  types: [ip]
+link: "https://ipfingerprints.com/"

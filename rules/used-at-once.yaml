@@ -1,0 +1,16 @@
+name:
+  en: In use right after registration
+  uk: Використовують одразу після реєстрації
+description:
+  en: The domain got a certificate or an address within two days of its registration. That is usual for pages that are made for a short time, but also for anybody who starts a new site.
+  uk: Домен отримав сертифікат або адресу протягом двох днів після реєстрації. Так буває зі сторінками, зробленими ненадовго, але й у кожного, хто запускає новий сайт.
+types: [certificate, ip]
+common:
+  types: [domain]
+  relations: [secured_by, resolves_to]
+  used_by_many: true
+at_least: 1
+dates:
+  first: link
+  second: { common: registered }
+  days: 2

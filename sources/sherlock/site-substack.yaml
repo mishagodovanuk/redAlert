@@ -1,0 +1,23 @@
+schema: 1
+name: "Substack"
+kind: site
+description:
+  en: "Checks whether Substack has a page with this username."
+  uk: "Перевіряє, чи є на Substack сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://substack.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9][a-zA-Z0-9_-]{1,60}$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.substack.com/"
+site:
+  page: "https://{{input.value}}.substack.com/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

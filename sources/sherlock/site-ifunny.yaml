@@ -1,0 +1,22 @@
+schema: 1
+name: "Ifunny"
+kind: site
+description:
+  en: "Checks whether Ifunny has a page with this username."
+  uk: "Перевіряє, чи є на Ifunny сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://ifunny.co/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://ifunny.co/user/{{input.value}}"
+site:
+  page: "https://ifunny.co/user/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,62 @@
+{
+  "name": {
+    "message": "OSINT Graph: save a page"
+  },
+  "description": {
+    "message": "Hands the page you are looking at to the OSINT Graph app on this computer. Only when you click."
+  },
+  "title": {
+    "message": "Save this page in OSINT Graph"
+  },
+  "picture": {
+    "message": "Picture of what you see"
+  },
+  "text": {
+    "message": "Text of the page"
+  },
+  "selection": {
+    "message": "Only the selected text"
+  },
+  "send": {
+    "message": "Send to the app"
+  },
+  "sending": {
+    "message": "Sending…"
+  },
+  "again": {
+    "message": "Try again"
+  },
+  "sent": {
+    "message": "The app has the page. Choose there what it is about."
+  },
+  "text_left_out": {
+    "message": "The text was too long and was left out."
+  },
+  "closed": {
+    "message": "OSINT Graph is not open. Open it and try again."
+  },
+  "not_connected": {
+    "message": "This browser is not connected with the app yet. Open OSINT Graph, go to Settings, and connect it there."
+  },
+  "other_version": {
+    "message": "The app and this add-on do not fit together. Load the add-on again from the folder of the app."
+  },
+  "no_page": {
+    "message": "This page cannot be saved. Browsers do not let add-ons read their own pages, and files on this computer are no web pages."
+  },
+  "moved": {
+    "message": "The page changed while it was being saved, so nothing was sent. Try again."
+  },
+  "refused": {
+    "message": "The app did not take the page. There was nothing in it that can be kept."
+  },
+  "too_large": {
+    "message": "The page is too large. Try it without the picture or the text."
+  },
+  "full": {
+    "message": "Too many pages are waiting in the app. Deal with them there first."
+  },
+  "failed": {
+    "message": "The browser did not let the page be read. Nothing was sent."
+  }
+}

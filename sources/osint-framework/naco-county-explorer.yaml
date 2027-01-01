@@ -1,0 +1,13 @@
+schema: 1
+name: "NACo County Explorer"
+kind: link
+description:
+  en: "Interactive mapping tool with 1000+ demographic and economic indicators for all 3,069 US counties. National Association of Counties data portal."
+categories: ["Public records/Government"]
+tags: ["free"]
+notes:
+  en: "Best for: County-level demographic analysis.\nTakes: County name, data indicator.\nWho notices: Public aggregated county data."
+contact: passive
+input:
+  types: []
+link: "https://explorer.naco.org/"

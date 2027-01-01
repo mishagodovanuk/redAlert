@@ -1,0 +1,13 @@
+schema: 1
+name: "Shadowserver Foundation"
+kind: link
+description:
+  en: "Nonprofit providing comprehensive IP reputation intelligence and automated abuse reporting through daily network scanning."
+categories: ["Domains/Blocklists"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: IP/domain reputation and abuse intelligence.\nTakes: IP address or domain.\nWho notices: Passive intelligence from honeypots and network sensors; no active scanning."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://www.shadowserver.org/"

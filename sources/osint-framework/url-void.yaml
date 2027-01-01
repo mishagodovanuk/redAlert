@@ -1,0 +1,14 @@
+schema: 1
+name: "URL Void"
+kind: link
+description:
+  en: "Free website reputation checker that scans URLs against 30+ blocklist engines and reputation services. Detects fraudulent and malicious websites with browser extension available."
+categories: ["Domains/Reputation"]
+tags: ["free", "can be automated"]
+website: "https://www.urlvoid.com/"
+notes:
+  en: "Best for: Website reputation checking, malware/phishing detection, threat analysis.\nTakes: Website URL.\nWho notices: Queries blocklist and reputation services; does not directly visit or probe the target."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.urlvoid.com/scan/{{input.value}}/"

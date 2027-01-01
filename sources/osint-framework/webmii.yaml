@@ -1,0 +1,14 @@
+schema: 1
+name: "Webmii"
+kind: link
+description:
+  en: "Free people search engine that calculates a web visibility score based on online presence across social networks, news, and web pages."
+categories: ["People/Search"]
+tags: ["free"]
+website: "https://webmii.com/"
+notes:
+  en: "Best for: Assessing online visibility and web footprint.\nTakes: First and last name.\nWho notices: No registration required; searches public web data only."
+contact: passive
+input:
+  types: [person]
+link: "https://webmii.com/people?n={{input.value}}"

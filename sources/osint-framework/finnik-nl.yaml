@@ -1,0 +1,13 @@
+schema: 1
+name: "Finnik (NL)"
+kind: link
+description:
+  en: "Dutch license plate intelligence service using official RDW-linked records for vehicle profile and APK history."
+categories: ["Transport/Vehicles"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Netherlands plate investigations and inspection history checks.\nTakes: Dutch license plate number.\nWho notices: Uses public/government-linked datasets with user-initiated lookups."
+contact: passive
+input:
+  types: []
+link: "https://finnik.nl/en"

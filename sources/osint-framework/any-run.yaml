@@ -1,0 +1,13 @@
+schema: 1
+name: "Any Run"
+kind: link
+description:
+  en: "Interactive malware analysis sandbox allowing real-time manual interaction with Windows, macOS, Linux, and Android environments. Fast report generation with MITRE ATT&CK mapping."
+categories: ["Malware/Online analysis"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Interactive malware analysis with real-time system interaction.\nTakes: Files, URLs, APKs, documents (platform-specific).\nWho notices: Interactive analysis leaves traces; free tier limited to 3 public analyses/day; private mode in paid plans."
+contact: active
+input:
+  types: [url]
+link: "https://app.any.run/"

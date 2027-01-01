@@ -1,0 +1,13 @@
+schema: 1
+name: "WiGLE: Wireless Network Mapping"
+kind: link
+description:
+  en: "Global database of wireless networks (WiFi, Bluetooth, cellular) with mapping and signal strength data."
+categories: ["IP addresses/Wireless networks"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Map wireless networks and find signal coverage.\nTakes: Location, SSID, or BSSID.\nWho notices: Crowdsourced wireless network data; passive lookup."
+contact: passive
+input:
+  types: [location]
+link: "https://wigle.net/"

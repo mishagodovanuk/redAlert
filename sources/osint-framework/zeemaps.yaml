@@ -1,0 +1,13 @@
+schema: 1
+name: "ZeeMaps"
+kind: link
+description:
+  en: "Interactive map creation and sharing tool with unlimited markers, 3-level access control, and support for crowdsourced data input."
+categories: ["Maps/Map tools"]
+tags: ["paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Location mapping, investigation visualization, crowdsourced data collection.\nTakes: Locations via search, spreadsheet, CSV, KML, or GeoRSS.\nWho notices: Cloud mapping service; creates shareable maps that may be public unless access is restricted."
+contact: passive
+input:
+  types: []
+link: "https://www.zeemaps.com/"

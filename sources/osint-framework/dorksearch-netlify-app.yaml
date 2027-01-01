@@ -1,0 +1,13 @@
+schema: 1
+name: "dorksearch.netlify.app"
+kind: link
+description:
+  en: "Lightweight web interface for building and executing Google dork searches with minimal dependencies."
+categories: ["Search engines/Tools"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Fast, simple Google dork query generation.\nTakes: Keywords and dork operators.\nWho notices: Generates and redirects to Google search queries; passive public search only."
+contact: passive
+input:
+  types: []
+link: "https://dorksearch.netlify.app/"

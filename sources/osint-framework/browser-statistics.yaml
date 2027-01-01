@@ -1,0 +1,13 @@
+schema: 1
+name: "Browser Statistics"
+kind: link
+description:
+  en: "W3Schools browser market share statistics showing usage distribution across browser types and versions to help craft believable user agent strings."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Selecting realistic browser user agents, understanding browser fingerprint believability.\nWho notices: Reference page only; visiting W3Schools does not expose sensitive operational data."
+contact: passive
+input:
+  types: []
+link: "https://www.w3schools.com/browsers/default.asp"

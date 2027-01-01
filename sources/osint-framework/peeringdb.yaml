@@ -1,0 +1,14 @@
+schema: 1
+name: "PeeringDB"
+kind: link
+description:
+  en: "Database of internet exchange points, member networks, and AS relationships for network mapping."
+categories: ["IP addresses/Networks"]
+tags: ["free", "can be automated"]
+website: "https://www.peeringdb.com/"
+notes:
+  en: "Best for: Internet peering and AS relationship mapping.\nTakes: ASN, organization, or IX.\nWho notices: Passive lookup of public peering data."
+contact: passive
+input:
+  types: [asn, company]
+link: "https://www.peeringdb.com/search?q={{input.value}}"

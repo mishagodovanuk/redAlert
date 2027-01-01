@@ -1,0 +1,23 @@
+schema: 1
+name: "Trovo"
+kind: site
+description:
+  en: "Checks whether Trovo has a page with this username."
+  uk: "Перевіряє, чи є на Trovo сторінка з цим нікнеймом."
+categories: ["Usernames/Videos and streams"]
+website: "https://trovo.live"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://trovo.live/s/{{input.value}}/"
+site:
+  page: "https://trovo.live/s/{{input.value}}/"
+  missing_texts: ["Uh Ohhh..."]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

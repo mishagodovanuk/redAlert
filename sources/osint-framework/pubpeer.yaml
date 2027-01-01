@@ -1,0 +1,13 @@
+schema: 1
+name: "PubPeer"
+kind: link
+description:
+  en: "Post-publication peer review platform where researchers comment on and flag issues with published scientific papers; useful for identifying retracted or problematic research."
+categories: ["Search engines/Research papers"]
+tags: ["free"]
+notes:
+  en: "Best for: Verifying scientific publication credibility and finding post-publication corrections or retractions.\nTakes: DOI, paper title, or author name.\nWho notices: Queries PubPeer's public database; searches are not disclosed to paper authors."
+contact: passive
+input:
+  types: [person]
+link: "https://pubpeer.com/"

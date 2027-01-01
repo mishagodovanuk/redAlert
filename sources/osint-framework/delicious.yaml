@@ -1,0 +1,13 @@
+schema: 1
+name: "Delicious"
+kind: link
+description:
+  en: "Social bookmarking platform where users share and discover web links with tags. Supports user profile and bookmark search."
+categories: ["Social networks/Other"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Finding user bookmarking profiles and discovering curated link collections.\nTakes: Username or URL/tag search.\nWho notices: Searches public bookmarks and user profiles; searches do not interact with or notify individual users."
+contact: passive
+input:
+  types: [username]
+link: "https://del.icio.us/"

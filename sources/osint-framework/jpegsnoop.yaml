@@ -1,0 +1,13 @@
+schema: 1
+name: "JPEGsnoop"
+kind: link
+description:
+  en: "Windows forensic utility for deep JPEG structure analysis, recompression detection, and authenticity clues."
+categories: ["Media and documents/Images"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: JPEG forensic analysis and tamper signal detection.\nTakes: JPEG and supported media/document files.\nWho notices: Local forensic analysis with no inherent outbound activity."
+contact: passive
+input:
+  types: []
+link: "https://www.impulseadventure.com/photo/jpeg-snoop.html"

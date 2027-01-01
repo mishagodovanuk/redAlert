@@ -1,0 +1,24 @@
+schema: 1
+name: "LinkedIn"
+kind: site
+description:
+  en: "Checks whether LinkedIn has a page with this username."
+  uk: "Перевіряє, чи є на LinkedIn сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://linkedin.com"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9]{3,100}$"
+requests:
+  - id: main
+    url: "https://linkedin.com/in/{{input.value}}"
+    headers: { "Accept-Language": "en-US,en;q=0.9" }
+site:
+  page: "https://linkedin.com/in/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

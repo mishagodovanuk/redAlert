@@ -1,0 +1,22 @@
+schema: 1
+name: "SEOForum"
+kind: site
+description:
+  en: "Checks whether SEOForum has a page with this username."
+  uk: "Перевіряє, чи є на SEOForum сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.seoforum.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://seoforum.com/@{{input.value}}"
+site:
+  page: "https://seoforum.com/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,8 @@
+schema: 1
+name: "Google Alerts"
+kind: link
+categories: ["Search engines/Tools"]
+contact: passive
+input:
+  types: []
+link: "https://www.google.com/alerts"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Numbering Plans"
+kind: link
+description:
+  en: "International numbering reference for E.164 plans, carrier codes, and dialing metadata."
+categories: ["Phone numbers"]
+tags: ["free"]
+notes:
+  en: "Best for: Telephony standards and numbering-plan validation.\nTakes: Country code, number range, or prefix.\nWho notices: Reference lookup against published numbering data; no interaction with the target number."
+contact: passive
+input:
+  types: [phone]
+link: "https://www.numberingplans.com/?page=analysis&sub=phonenr"

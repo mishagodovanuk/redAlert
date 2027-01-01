@@ -1,0 +1,13 @@
+schema: 1
+name: "Institute for Strategic Dialogue"
+kind: link
+description:
+  en: "International research organization studying conflict, extremism, and social change."
+categories: ["Threat intelligence/Extremism"]
+tags: ["free"]
+notes:
+  en: "Best for: Extremism and conflict research.\nTakes: Research topics and publications.\nWho notices: Passive access to public research."
+contact: passive
+input:
+  types: []
+link: "https://www.isdglobal.org/"

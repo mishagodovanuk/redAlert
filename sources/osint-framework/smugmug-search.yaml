@@ -1,0 +1,13 @@
+schema: 1
+name: "SmugMug Search"
+kind: link
+description:
+  en: "Photo hosting and portfolio platform with searchable public galleries and photographer profiles."
+categories: ["Media and documents/Images"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Finding public photographer portfolios and gallery artifacts.\nTakes: Keyword, gallery, or photographer search.\nWho notices: Research is limited to publicly exposed gallery content."
+contact: passive
+input:
+  types: []
+link: "https://www.smugmug.com/"

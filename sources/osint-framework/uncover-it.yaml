@@ -1,0 +1,13 @@
+schema: 1
+name: "Uncover It"
+kind: link
+description:
+  en: "Static malware configuration extractor that quickly analyzes files without execution to extract malware configurations, C2 infrastructure, and IOCs in under 5 seconds."
+categories: ["Malware/Online analysis"]
+tags: ["free"]
+notes:
+  en: "Best for: Fast static malware configuration extraction.\nTakes: Malware samples, executable files.\nWho notices: Static analysis only; no code execution; quick analysis without external dependencies."
+contact: passive
+input:
+  types: []
+link: "https://www.uncoverit.org/"

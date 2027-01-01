@@ -1,0 +1,24 @@
+schema: 1
+name: "HackerNews"
+kind: site
+description:
+  en: "Checks whether HackerNews has a page with this username."
+  uk: "Перевіряє, чи є на HackerNews сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://news.ycombinator.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9_-]+$"
+requests:
+  - id: main
+    url: "https://hacker-news.firebaseio.com/v0/user/{{input.value}}/created.json"
+site:
+  page: "https://news.ycombinator.com/user?id={{input.value}}"
+  missing_texts: ["null"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

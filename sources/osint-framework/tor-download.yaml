@@ -1,0 +1,13 @@
+schema: 1
+name: "Tor Download"
+kind: link
+description:
+  en: "Official Tor Project distribution page for Tor Browser and related anonymity tooling."
+categories: ["Dark web/Programs", "Privacy/Browsing"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Obtaining trusted Tor Browser binaries.\nTakes: Platform selection and download request.\nWho notices: Download activity is visible to network observers unless additional transport protections are used."
+contact: passive
+input:
+  types: []
+link: "https://www.torproject.org/download/"

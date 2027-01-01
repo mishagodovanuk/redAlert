@@ -1,0 +1,14 @@
+schema: 1
+name: "Mojeek"
+kind: link
+description:
+  en: "Independent UK-based search engine with its own crawler and index. Privacy-focused with no user tracking since 2006. Supports advanced search operators."
+categories: ["Search engines/General"]
+tags: ["search engine", "partly paid", "can be automated"]
+website: "https://mojeek.com/"
+notes:
+  en: "Best for: Privacy-preserving searches, independent index not reliant on Google/Bing.\nTakes: Keywords, advanced operators (site:, intitle:, inurl:, etc.).\nWho notices: Passive OSINT with strong privacy guarantees - no IP tracking, no search history, no personalization; truly independent index."
+contact: passive
+input:
+  types: [domain, email, username, person, company]
+link: "https://www.mojeek.com/search?q={{input.value}}"

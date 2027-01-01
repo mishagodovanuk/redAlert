@@ -1,0 +1,69 @@
+schema: 1
+name: GitHub profile
+kind: http
+description:
+  en: "Shows what an account on GitHub says about itself: name, text, place, public email address, and the pages and other accounts it lists."
+  uk: "Показує, що обліковий запис на GitHub повідомляє про себе: ім’я, опис, місце, відкриту адресу пошти, а також сторінки й інші облікові записи, які там вказано."
+icon: account
+categories: [Usernames/Profiles]
+tags: [no key]
+website: https://github.com/
+docs: https://docs.github.com/en/rest/users/users
+terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+notes:
+  en: >-
+    Everything here was written by the owner of the account and is not checked by GitHub. The same username elsewhere can
+    belong to another person. Without a key GitHub answers 60 requests an hour, and a lookup takes two. A token without
+    any permissions is enough for a key. You can then raise the limits here, up to 5,000 an hour.
+  uk: >-
+    Усе це написав власник облікового запису, і GitHub цього не перевіряє. Такий самий нікнейм деінде може належати іншій
+    людині. Без ключа GitHub відповідає на 60 запитів на годину, а один пошук потребує двох. Для ключа вистачить токена
+    без жодних дозволів. Тоді тут можна підняти обмеження, щонайбільше до 5000 на годину.
+contact: passive
+origin: GitHub
+input:
+  types: [username, account]
+  change:
+    - replace: { find: "^https?://(?:www\\.)?github\\.com/([^/?#]+)/?$", with: "${1}" }
+  pattern: "^[a-zA-Z0-9](?:-?[a-zA-Z0-9]){0,38}$"
+requests:
+  - id: profile
+    url: https://api.github.com/users/{{input.value}}
+    headers: { Accept: application/vnd.github+json, X-GitHub-Api-Version: "2022-11-28" }
+    take: { login: $.login }
+  - id: links
+    url: https://api.github.com/users/{{profile.login}}/social_accounts
+    headers: { Accept: application/vnd.github+json, X-GitHub-Api-Version: "2022-11-28" }
+auth:
+  credential: GitHub
+  place: bearer
+  optional: true
+  sign_up: https://github.com/settings/personal-access-tokens
+  sample: { type: username, value: octocat }
+response:
+  nothing_found: [404]
+  bad_key: [401]
+  # GitHub returns 403 when rate limited.
+  rate_limited: [403, 429]
+mapping:
+  - { id: account, request: profile, each: $, value: $.html_url, change: [lowercase], type: account, relation: has_account, confidence: possible }
+  - { request: profile, each: $, value: $.login, type: username, from: account, relation: has_account, reverse: true, confidence: possible }
+  - { request: profile, each: $, value: $.name, property: name, from: account, confidence: confirmed }
+  - { request: profile, each: $, value: $.bio, property: bio, from: account, confidence: confirmed }
+  - { request: profile, each: $, value: $.location, property: location, from: account, confidence: confirmed }
+  - { request: profile, each: $, value: $.company, change: [trim], property: works_at, from: account, confidence: confirmed }
+  - { request: profile, each: $, value: $.type, skip_matching: "^User$", property: account_type, from: account, confidence: confirmed }
+  - { request: profile, each: $, value: $.created_at, change: [date], property: registered, from: account, confidence: confirmed }
+  - { request: profile, each: $, value: $.email, type: email, from: account, relation: lists, confidence: confirmed }
+  # Profiles on known sites become accounts, other links URLs. Names are lowercased and twitter.com is mapped
+  # to x.com, so the same account always gets the same address.
+  - { request: profile, each: "$", value: "$.blog", change: [trim, { replace: { find: "^([^:@\\s]+\\.[^:@\\s]+)$", with: "https://${1}" } }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: lists, confidence: confirmed }
+  - { request: profile, each: "$", value: "$.blog", change: [trim, { replace: { find: "^([^:@\\s]+\\.[^:@\\s]+)$", with: "https://${1}" } }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: url, from: account, relation: lists, confidence: confirmed }
+  - { request: profile, each: "$", value: "$.bio", change: [split_lines, { split: " " }, { extract: "(https?://[^\\s<>\"]*[^\\s<>\".,;:!?)\\]])" }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: lists, confidence: confirmed }
+  - { request: profile, each: "$", value: "$.bio", change: [split_lines, { split: " " }, { extract: "(https?://[^\\s<>\"]*[^\\s<>\".,;:!?)\\]])" }, { replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: url, from: account, relation: lists, confidence: confirmed }
+  - { request: links, each: "$[*]", value: "$.url", change: [{ replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }, lowercase], keep_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: account, from: account, relation: lists, confidence: confirmed }
+  - { request: links, each: "$[*]", value: "$.url", change: [{ replace: { find: "^http://", with: "https://" } }, { replace: { find: "^https://(?:www\\.)?twitter\\.com/", with: "https://x.com/" } }], keep_matching: "^https?://", skip_matching: "(?i)^https?://(?:www\\.)?(?:(?:github\\.com|gitlab\\.com|codeberg\\.org|x\\.com|instagram\\.com|facebook\\.com|twitch\\.tv|keybase\\.io|t\\.me|linkedin\\.com/in|reddit\\.com/user|bsky\\.app/profile)/|[^/?#]+/@)[^/?#]+/?$", type: url, from: account, relation: lists, confidence: confirmed }
+limits:
+  per_second: 1
+  per_hour: 60
+  retries: 1

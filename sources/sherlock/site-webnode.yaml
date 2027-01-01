@@ -1,0 +1,23 @@
+schema: 1
+name: "WebNode"
+kind: site
+description:
+  en: "Checks whether WebNode has a page with this username."
+  uk: "Перевіряє, чи є на WebNode сторінка з цим нікнеймом."
+categories: ["Usernames/Personal pages"]
+website: "https://www.webnode.cz/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[\\w@-]+?$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.webnode.cz/"
+site:
+  page: "https://{{input.value}}.webnode.cz/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,94 @@
+{
+ "kind": "officer-list",
+ "total_results": 6,
+ "start_index": 0,
+ "items": [
+  {
+   "name": "SAMPLE, Ada",
+   "officer_role": "director",
+   "occupation": "Merchant",
+   "date_of_birth": {
+    "month": 3,
+    "year": 1970
+   },
+   "links": {
+    "self": "/company/01234567/appointments/x",
+    "officer": {
+     "appointments": "/officers/aB3-xY_z9Qw/appointments"
+    }
+   },
+   "appointed_on": "2018-02-01"
+  },
+  {
+   "name": "SAMPLE, Ada",
+   "officer_role": "director",
+   "occupation": "Merchant",
+   "date_of_birth": {
+    "month": 3,
+    "year": 1970
+   },
+   "links": {
+    "self": "/company/01234567/appointments/x",
+    "officer": {
+     "appointments": "/officers/aB3-xY_z9Qw/appointments"
+    }
+   },
+   "appointed_on": "2010-05-01",
+   "resigned_on": "2013-12-31"
+  },
+  {
+   "name": "SAMPLE, Ben",
+   "officer_role": "secretary",
+   "appointed_on": "2010-05-01",
+   "links": {
+    "self": "/company/01234567/appointments/x",
+    "officer": {
+     "appointments": "/officers/cD4/appointments"
+    }
+   }
+  },
+  {
+   "name": "SAMPLE, Cy",
+   "officer_role": "judicial-factor",
+   "appointed_on": "2020-01-01",
+   "links": {
+    "self": "/company/01234567/appointments/x",
+    "officer": {
+     "appointments": "/officers/eF5/appointments"
+    }
+   }
+  },
+  {
+   "name": "LANE NOMINEES LIMITED",
+   "officer_role": "corporate-director",
+   "appointed_on": "2011-01-01",
+   "identification": {
+    "identification_type": "uk-limited-company",
+    "place_registered": "Companies House",
+    "registration_number": "765432"
+   },
+   "links": {
+    "self": "/company/01234567/appointments/x",
+    "officer": {
+     "appointments": "/officers/gH6/appointments"
+    }
+   }
+  },
+  {
+   "name": "LANE SECRETARIES B.V.",
+   "officer_role": "corporate-secretary",
+   "appointed_on": "2011-01-01",
+   "identification": {
+    "identification_type": "non-eea",
+    "place_registered": "Kamer Van Koophandel",
+    "registration_number": "24000001"
+   },
+   "links": {
+    "self": "/company/01234567/appointments/x",
+    "officer": {
+     "appointments": "/officers/iJ7/appointments"
+    }
+   }
+  }
+ ]
+}

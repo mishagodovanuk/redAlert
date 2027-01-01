@@ -1,0 +1,13 @@
+schema: 1
+name: "FindByPlate"
+kind: link
+description:
+  en: "US license plate lookup service for basic vehicle identification and ownership-related investigation leads."
+categories: ["Transport/Vehicles"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: US license plate-based vehicle investigations.\nTakes: US license plate number and state.\nWho notices: Standard web lookup workflow without active interaction against the vehicle owner."
+contact: passive
+input:
+  types: []
+link: "https://findbyplate.com/"

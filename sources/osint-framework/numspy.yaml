@@ -1,0 +1,13 @@
+schema: 1
+name: "Numspy"
+kind: link
+description:
+  en: "OSINT-focused phone lookup utility with CLI-friendly workflows and metadata extraction features."
+categories: ["Phone numbers"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Technical lookup workflows and scripted number reconnaissance.\nTakes: Phone number.\nWho notices: Tool-driven queries can be attributable to operator infrastructure and API endpoints."
+contact: active
+input:
+  types: []
+link: "https://bhattsameer.github.io/numspy/"

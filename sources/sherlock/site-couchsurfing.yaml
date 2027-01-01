@@ -1,0 +1,22 @@
+schema: 1
+name: "Couchsurfing"
+kind: site
+description:
+  en: "Checks whether Couchsurfing has a page with this username."
+  uk: "Перевіряє, чи є на Couchsurfing сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://www.couchsurfing.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.couchsurfing.com/people/{{input.value}}"
+site:
+  page: "https://www.couchsurfing.com/people/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

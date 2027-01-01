@@ -1,0 +1,13 @@
+schema: 1
+name: "TotalCraigSearch"
+kind: link
+description:
+  en: "Search tool that enables cross-city and nationwide searches across Craigslist, bypassing the site's single-city search limitation."
+categories: ["Classifieds"]
+tags: ["free"]
+notes:
+  en: "Best for: Nationwide Craigslist searches, tracking listings across multiple cities for a single subject or item.\nTakes: Keywords, state, category.\nWho notices: Passive search tool that fetches public Craigslist listings; no account required."
+contact: passive
+input:
+  types: []
+link: "https://www.totalcraigsearch.com/"

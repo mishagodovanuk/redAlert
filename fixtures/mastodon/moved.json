@@ -1,0 +1,17 @@
+{
+ "id": "2",
+ "username": "harbour_bot",
+ "acct": "harbour_bot",
+ "display_name": "",
+ "bot": true,
+ "group": false,
+ "suspended": true,
+ "created_at": "2020-01-01T00:00:00.000Z",
+ "note": "",
+ "url": "https://guild.example/@harbour_bot",
+ "fields": [],
+ "moved": {
+  "username": "harbour_bot",
+  "url": "https://other.example/@Harbour_Bot"
+ }
+}

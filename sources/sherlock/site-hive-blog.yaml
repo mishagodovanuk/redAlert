@@ -1,0 +1,26 @@
+schema: 1
+name: "Hive Blog"
+kind: site
+description:
+  en: "Checks whether Hive Blog has a page with this username."
+  uk: "Перевіряє, чи є на Hive Blog сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://hive.blog/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://api.hive.blog"
+    method: post
+    body:
+      json: {"jsonrpc":"2.0","method":"bridge.get_profile","params":{"account":"{{input.value}}"},"id":1}
+site:
+  page: "https://hive.blog/@{{input.value}}"
+  missing_texts: ["\"error\":", "\"result\":null"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

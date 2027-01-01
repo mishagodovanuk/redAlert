@@ -1,0 +1,14 @@
+schema: 1
+name: "Robtex"
+kind: link
+description:
+  en: "Comprehensive free DNS lookup and network intelligence tool with decade-spanning database containing billions of documents of internet data. Useful for forensics and threat actor tracking."
+categories: ["Domains/Registration"]
+tags: ["free", "needs an account"]
+website: "https://robtex.com/"
+notes:
+  en: "Best for: DNS reconnaissance, IP and domain relationship mapping, historical internet data lookup.\nTakes: Domain name, IP address, hostname, autonomous system.\nWho notices: Searches historical and cached DNS data; does not perform active probing."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.robtex.com/dns-lookup/{{input.value}}"

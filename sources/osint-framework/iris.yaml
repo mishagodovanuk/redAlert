@@ -1,0 +1,13 @@
+schema: 1
+name: "Iris"
+kind: link
+description:
+  en: "Blockchain investigation tool for Solana, EVM chains, Bitcoin and Tron: shows who funded a wallet and where its money went, with labels from 640,000+ known addresses (each with its source) and tracing through mixers, bridges and instant swaps."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Identifying who is behind a wallet and following funds across mixers and bridges.\nTakes: Wallet address, token address, or transaction hash.\nWho notices: Reads public blockchain data only. No registration for the first 10 checks, then a free account. Offers an API and an MCP server."
+contact: passive
+input:
+  types: []
+link: "https://iriscan.app/"

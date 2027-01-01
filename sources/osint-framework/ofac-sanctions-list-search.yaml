@@ -1,0 +1,13 @@
+schema: 1
+name: "OFAC Sanctions List Search"
+kind: link
+description:
+  en: "Official U.S. Treasury tool for searching OFAC Specially Designated Nationals and related sanctions lists with approximate string matching."
+categories: ["Companies/Sanctions", "Cryptocurrency/Tracing", "Threat intelligence/Extremism"]
+tags: ["free"]
+notes:
+  en: "Best for: Checking individuals or entities against U.S. sanctions programs.\nTakes: Name, address, entity type, ID number, or sanctions program.\nWho notices: Public U.S. government search tool; queries are submitted to a federal server and may be logged."
+contact: passive
+input:
+  types: [person, company]
+link: "https://sanctionssearch.ofac.treas.gov/"

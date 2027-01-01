@@ -1,0 +1,13 @@
+schema: 1
+name: "Privacy Guides"
+kind: link
+description:
+  en: "Community-maintained guide recommending privacy-respecting software, services, and best practices; covers VPNs, browsers, operating systems, email, and more."
+categories: ["Privacy/Removing your data"]
+tags: ["free"]
+notes:
+  en: "Best for: Selecting privacy tools, building an OSINT operational security toolkit.\nWho notices: Reference resource only; no data submission required."
+contact: passive
+input:
+  types: []
+link: "https://www.privacyguides.org/en/"

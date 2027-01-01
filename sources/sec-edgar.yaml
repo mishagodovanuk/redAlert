@@ -1,0 +1,74 @@
+schema: 1
+name: SEC EDGAR
+kind: http
+description:
+  en: Finds companies listed in the United States by name and shows their number, address, earlier names and the date of their last filing.
+  uk: Шукає за назвою компанії, що торгуються на біржах США, та показує їхній номер, адресу, колишні назви й дату останнього звіту.
+icon: company
+categories: [Companies/Registers and profiles]
+tags: [no key, official, own contact needed]
+website: https://www.sec.gov/edgar/search/
+docs: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+terms: https://www.sec.gov/os/accessing-edgar-data
+notes:
+  en: >-
+    There is no key, but this authority wants to know who asks and refuses everybody else. Enter a name and an email
+    address of your own as the key, such as "Sample Company admin@sample.example". They are kept like a key and sent
+    only to sec.gov, with every request. The search knows only companies that are on a stock exchange now. Directors and
+    owners are not in this data. They stand in the filings themselves: open the list of filings in the browser.
+  uk: >-
+    Ключа немає, але ця установа хоче знати, хто запитує, і решті відмовляє. Уведіть як ключ власні ім’я та електронну
+    адресу, наприклад «Sample Company admin@sample.example» латиницею. Вони зберігаються як ключ і надсилаються лише на
+    sec.gov, з кожним запитом. Пошук знає тільки компанії, які зараз торгуються на біржі. Директорів і власників у цих
+    даних немає. Вони є в самих звітах: відкрийте список звітів у браузері.
+contact: passive
+origin: SEC filings
+input:
+  types: [company]
+  change: [trim]
+requests:
+  # Full company list, searched locally.
+  - id: search
+    choose: true
+    url: https://www.sec.gov/files/company_tickers.json
+  - id: record
+    register: sec_cik
+    url: https://data.sec.gov/submissions/CIK{{input.number}}.json
+auth:
+  credential: SEC contact
+  place: header
+  name: User-Agent
+  sign_up: https://www.sec.gov/os/accessing-edgar-data
+  # any listed company
+  sample: { type: company, value: "sec_cik:0000320193" }
+response:
+  nothing_found: [404]
+mapping:
+  - id: hit
+    request: search
+    each: "$.*"
+    value: $.title
+    keep_matching: "(?i){{input.value}}"
+    type: company
+    # zero-padded to ten digits
+    official: { register: sec_cik, number: $.cik_str, change: [{ replace: { find: '^(\d{1,9})$', with: "000000000$1" } }, { extract: '^0*(\d{10})$' }] }
+  - { request: search, each: "$.*", value: $.ticker, from: hit, property: ticker }
+  - { request: record, each: $, value: $.name, property: name }
+  - { request: record, each: $, value: "$.formerNames[*].name", property: other_name }
+  - { request: record, each: $, value: "$.tickers[*]", property: ticker }
+  - { request: record, each: $, value: $.sicDescription, property: industry }
+  - { request: record, each: $, value: $.stateOfIncorporationDescription, property: founded_in }
+  - { request: record, each: $, value: $.lei, property: lei }
+  - { request: record, each: $, value: $.phone, property: phone_number }
+  - { request: record, each: $, value: "$.filings.recent.filingDate[0]", change: [date], property: last_filing }
+  - { request: record, each: $, value: $.cik, change: [{ replace: { find: '^0*(\d+)$', with: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=$1" } }], property: list_of_filings }
+  - id: place
+    request: record
+    each: $.addresses.business
+    value: "$['street1','street2','city','stateOrCountry','zipCode']"
+    join: ", "
+    type: address
+    relation: located_in
+limits:
+  per_second: 2
+  per_minute: 60

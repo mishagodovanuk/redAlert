@@ -1,0 +1,13 @@
+schema: 1
+name: "Domain Dossier"
+kind: link
+description:
+  en: "Free web-based tool that aggregates WHOIS, DNS, and network information for domains and IP addresses into a single consolidated report."
+categories: ["Domains/Registration"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick domain and IP reconnaissance with DNS and WHOIS data.\nTakes: Domain name or IP address.\nWho notices: Queries public WHOIS and DNS records; does not contact the target domain directly."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://centralops.net/co/DomainDossier.aspx"

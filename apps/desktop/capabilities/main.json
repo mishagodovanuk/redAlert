@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The main window may run operations of our own API, open the page of a source or of the map service, close itself, and nothing else.",
+  "windows": ["main"],
+  "permissions": ["allow-call", "allow-open-page", "allow-open-credit", "allow-keep-open", "allow-close-window"]
+}

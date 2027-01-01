@@ -1,0 +1,13 @@
+schema: 1
+name: "Numberway"
+kind: link
+description:
+  en: "Reverse phone lookup resource used to resolve ownership and location context from a phone number."
+categories: ["Phone numbers"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Reverse phone owner and location enrichment.\nTakes: Phone number.\nWho notices: Query is brokered through third-party lookup infrastructure rather than direct target contact."
+contact: passive
+input:
+  types: [phone]
+link: "https://www.thisnumber.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "US Nav Guide Zip Code Data"
+kind: link
+description:
+  en: "Zip-code lookup resource for correlating US postal areas with map context."
+categories: ["Maps"]
+tags: ["free"]
+notes:
+  en: "Best for: Linking US zip codes to geographic lookup context.\nTakes: US zip code or city/state query.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://www.usnaviguide.com/"

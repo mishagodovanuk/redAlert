@@ -1,0 +1,13 @@
+schema: 1
+name: "WhatsMyBrowser.org"
+kind: link
+description:
+  en: "Identifies your current browser version and settings, providing a shareable link that displays your full browser fingerprint to others."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Verifying browser fingerprint, checking what browser version appears to websites.\nWho notices: Collects and stores browser fingerprint data; use only to verify anonymization effectiveness, not during live operations."
+contact: active
+input:
+  types: []
+link: "https://www.whatsmybrowser.org/"

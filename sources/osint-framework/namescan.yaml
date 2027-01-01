@@ -1,0 +1,13 @@
+schema: 1
+name: "NameScan"
+kind: link
+description:
+  en: "Compliance screening platform providing sanctions checks, PEP screenings, and adverse media searches against global government databases with a free tier."
+categories: ["Companies/Sanctions"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Quick free sanctions and PEP screening with adverse media checks.\nTakes: Individual or business name.\nWho notices: Free scans available without registration; full access requires account creation."
+contact: passive
+input:
+  types: [person, company]
+link: "https://namescan.io"

@@ -1,0 +1,13 @@
+schema: 1
+name: "IOC Parser"
+kind: link
+description:
+  en: "Python library for extracting and parsing IOCs from raw text and security reports."
+categories: ["Threat intelligence/Indicators"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: IOC extraction from reports.\nTakes: Raw text or security reports.\nWho notices: Local text analysis without network interaction."
+contact: passive
+input:
+  types: []
+link: "https://github.com/armbues/ioc_parser"

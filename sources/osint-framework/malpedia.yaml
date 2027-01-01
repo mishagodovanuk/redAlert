@@ -1,0 +1,13 @@
+schema: 1
+name: "Malpedia"
+kind: link
+description:
+  en: "Free collaborative malware database from Fraunhofer FKIE with 600+ malware families."
+categories: ["Threat intelligence/Feeds"]
+tags: ["partly paid", "needs an account", "by invitation", "can be automated"]
+notes:
+  en: "Best for: Malware family identification.\nTakes: Malware sample or family name.\nWho notices: Passive malware research database."
+contact: passive
+input:
+  types: [malware]
+link: "https://malpedia.caad.fkie.fraunhofer.de/"

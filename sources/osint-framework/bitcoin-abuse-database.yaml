@@ -1,0 +1,13 @@
+schema: 1
+name: "Bitcoin Abuse Database"
+kind: link
+description:
+  en: "Community-curated Bitcoin address abuse database tracking addresses associated with ransomware, fraud, scams, and illicit activities."
+categories: ["Cryptocurrency/Tracing"]
+tags: ["free"]
+notes:
+  en: "Best for: Identifying Bitcoin addresses linked to scams and ransomware.\nTakes: Bitcoin address to search against abuse reports.\nWho notices: Public abuse reports from community; service noted to have received 75% spam in past operations. Use with caution for investigative confidence."
+contact: passive
+input:
+  types: []
+link: "https://bitcoinabuse.com/"

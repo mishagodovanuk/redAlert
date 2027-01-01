@@ -1,0 +1,24 @@
+schema: 1
+name: "Shelf"
+kind: site
+description:
+  en: "Checks whether Shelf has a page with this username."
+  uk: "Перевіряє, чи є на Shelf сторінка з цим нікнеймом."
+categories: ["Usernames/Personal pages"]
+website: "https://www.shelf.im/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9]+$"
+requests:
+  - id: main
+    url: "https://www.shelf.im/{{input.value}}"
+site:
+  page: "https://www.shelf.im/{{input.value}}"
+  missing_texts: ["User Not Found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

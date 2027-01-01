@@ -1,0 +1,13 @@
+schema: 1
+name: "Trend Micro Site Safety Center"
+kind: link
+description:
+  en: "Free service that checks website safety ratings from Trend Micro's research and reputation sources. Identifies websites with malware, phishing activity, or suspicious behavior."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+notes:
+  en: "Best for: Website safety verification, malware/phishing detection, threat assessment.\nTakes: Website URL.\nWho notices: Queries Trend Micro's pre-scanned website reputation database without contacting the target."
+contact: passive
+input:
+  types: [url]
+link: "https://global.sitesafety.trendmicro.com/"

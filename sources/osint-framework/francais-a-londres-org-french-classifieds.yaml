@@ -1,0 +1,13 @@
+schema: 1
+name: "francais-a-londres.org - French Classifieds"
+kind: link
+description:
+  en: "French-language classifieds site for the French community in London covering housing, jobs, services, and items for sale."
+categories: ["Classifieds"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: Investigating French-speaking subjects in the UK, Franco-British community connections.\nTakes: Search keywords, category.\nWho notices: Browsing is passive; contacting sellers reveals identity. Niche audience reduces counter-OSINT risk."
+contact: passive
+input:
+  types: []
+link: "https://francaisalondres.com/"

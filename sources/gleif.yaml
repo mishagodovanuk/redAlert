@@ -1,0 +1,92 @@
+schema: 1
+name: GLEIF
+kind: http
+description:
+  en: Finds companies by name in the worldwide register of LEI numbers, and shows their address, parent companies and subsidiaries.
+  uk: Шукає компанії за назвою у світовому реєстрі номерів LEI та показує їхню адресу, материнські й дочірні компанії.
+icon: company
+categories: [Companies/Registers and profiles]
+tags: [no key, official]
+website: https://www.gleif.org/
+docs: https://www.gleif.org/en/lei-data/gleif-api
+terms: https://www.gleif.org/en/meta/lei-data-terms-of-use
+notes:
+  en: >-
+    Mostly companies that trade on financial markets have an LEI number. Many others have none, so finding nothing
+    says little. A parent company is one that includes this company in its accounts, as the company itself reports.
+    That is not the same as who owns the shares, so there are no percentages, and people who own a company are not listed. If a company reports no
+    parent, "No parent company because" says which reason it gave. Only the first 50 names are searched, and
+    subsidiaries are listed up to 200.
+  uk: >-
+    Номер LEI мають переважно компанії, які працюють на фінансових ринках. Багато інших його не мають, тож порожній
+    результат мало про що говорить. Материнська компанія — та, що включає цю компанію до своєї звітності, як
+    повідомляє сама компанія. Це не те саме, що власник акцій, тому відсотків немає, а людей, які володіють компанією, тут немає. Якщо
+    компанія не вказала материнської, поле «Чому немає материнської компанії» показує названу причину. Шукає серед
+    перших 50 назв, дочірніх компаній показує до 200.
+contact: passive
+origin: LEI register
+input:
+  types: [company]
+  change: [trim]
+requests:
+  - id: search
+    choose: true
+    url: https://api.gleif.org/api/v1/lei-records
+    query: { "filter[entity.names]": "{{input.value}}", "page[size]": "50" }
+  - id: record
+    register: lei
+    url: https://api.gleif.org/api/v1/lei-records/{{input.number}}
+  - id: parent
+    register: lei
+    url: https://api.gleif.org/api/v1/lei-records/{{input.number}}/direct-parent
+  # Start date, from a separate response.
+  - id: parent_since
+    register: lei
+    url: https://api.gleif.org/api/v1/lei-records/{{input.number}}/direct-parent-relationship
+  - id: no_parent
+    register: lei
+    url: https://api.gleif.org/api/v1/lei-records/{{input.number}}/direct-parent-reporting-exception
+  - id: top
+    register: lei
+    url: https://api.gleif.org/api/v1/lei-records/{{input.number}}/ultimate-parent
+  - id: top_since
+    register: lei
+    url: https://api.gleif.org/api/v1/lei-records/{{input.number}}/ultimate-parent-relationship
+  - id: children
+    register: lei
+    url: https://api.gleif.org/api/v1/lei-records/{{input.number}}/direct-children
+    query: { "page[size]": "50", "page[number]": "{{page}}" }
+    pages: { by: number, most: 4 }
+response:
+  nothing_found: [404]
+mapping:
+  - { id: hit, request: search, each: "$.data[*].attributes", value: $.entity.legalName.name, type: company, official: { register: lei, number: $.lei } }
+  - { request: search, each: "$.data[*].attributes", value: $.entity.legalAddress.country, from: hit, property: country }
+  - { request: search, each: "$.data[*].attributes", value: $.entity.legalAddress.city, from: hit, property: city }
+  - { request: search, each: "$.data[*].attributes", value: "$.entity.otherNames[*].name", from: hit, property: other_name }
+  - { request: search, each: "$.data[*].attributes", value: $.entity.registeredAs, from: hit, property: company_number }
+  - { request: search, each: "$.data[*].attributes", value: $.entity.status, change: [lowercase], from: hit, property: status }
+  - { request: record, each: $.data.attributes, value: $.entity.legalName.name, property: name }
+  - { request: record, each: $.data.attributes, value: "$.entity.otherNames[*].name", property: other_name }
+  - { request: record, each: $.data.attributes, value: $.entity.legalAddress.country, property: country }
+  - { request: record, each: $.data.attributes, value: $.entity.legalAddress.city, property: city }
+  - { request: record, each: $.data.attributes, value: $.entity.registeredAs, property: company_number }
+  - { request: record, each: $.data.attributes, value: $.entity.status, change: [lowercase], property: status }
+  - { request: record, each: $.data.attributes, value: $.entity.creationDate, change: [date], property: founded }
+  - id: place
+    request: record
+    each: $.data.attributes.entity.legalAddress
+    value: "$['addressLines','postalCode','city','country']"
+    join: ", "
+    type: address
+    relation: located_in
+  - { request: record, each: $.data.attributes.entity.legalAddress, value: $.country, from: place, property: country }
+  - { request: parent, each: $.data.attributes, value: $.entity.legalName.name, type: company, official: { register: lei, number: $.lei }, relation: subsidiary_of }
+  - { request: parent_since, each: "$.data.attributes[?@.endNode.type=='LEI' && @.status=='ACTIVE']", value: $.endNode.id, type: company, official: { register: lei, number: $.endNode.id }, relation: subsidiary_of, valid_from: "$.periods[?@.type=='RELATIONSHIP_PERIOD'].startDate", valid_to: "$.periods[?@.type=='RELATIONSHIP_PERIOD'].endDate" }
+  - { request: no_parent, each: $.data.attributes, value: $.reason, change: [lowercase], property: no_parent_because }
+  - { request: top, each: $.data.attributes, value: $.entity.legalName.name, type: company, official: { register: lei, number: $.lei }, relation: ultimate_parent }
+  - { request: top_since, each: "$.data.attributes[?@.endNode.type=='LEI' && @.status=='ACTIVE']", value: $.endNode.id, type: company, official: { register: lei, number: $.endNode.id }, relation: ultimate_parent, valid_from: "$.periods[?@.type=='RELATIONSHIP_PERIOD'].startDate", valid_to: "$.periods[?@.type=='RELATIONSHIP_PERIOD'].endDate" }
+  - { request: children, each: "$.data[*].attributes", value: $.entity.legalName.name, type: company, official: { register: lei, number: $.lei }, relation: subsidiary_of, reverse: true }
+limits:
+  per_second: 1
+  per_minute: 30

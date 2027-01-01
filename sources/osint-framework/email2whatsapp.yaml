@@ -1,0 +1,13 @@
+schema: 1
+name: "Email2WhatsApp"
+kind: link
+description:
+  en: "OSINT utility for correlating email addresses to potential WhatsApp identifiers and account traces."
+categories: ["Messengers/WhatsApp"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Email-to-WhatsApp account correlation during profiling.\nTakes: Email address targets.\nWho notices: Primarily performs correlation lookups without messaging target accounts directly."
+contact: passive
+input:
+  types: []
+link: "https://github.com/dsonbaker/email2whatsapp"

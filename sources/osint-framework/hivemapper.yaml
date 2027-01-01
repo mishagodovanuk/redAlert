@@ -1,0 +1,13 @@
+schema: 1
+name: "Hivemapper"
+kind: link
+description:
+  en: "Decentralized, crowdsourced street imagery map network with expanding coverage."
+categories: ["Maps"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Street-level imagery in areas with limited mainstream coverage.\nTakes: Location query.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://hivemapper.com/"

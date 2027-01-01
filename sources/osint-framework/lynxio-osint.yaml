@@ -1,0 +1,13 @@
+schema: 1
+name: "Lynxio OSINT"
+kind: link
+description:
+  en: "Mobile OSINT search tool for multi-identifier reconnaissance. Searches across phone numbers, email addresses, usernames, and social platforms."
+categories: ["Mobile/iOS"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Multi-identifier search, quick reconnaissance, phone number lookup, email verification.\nTakes: Phone numbers, email addresses, usernames, URLs.\nWho notices: Aggregates public data from multiple sources; passive only."
+contact: passive
+input:
+  types: []
+link: "https://lynxio.io/"

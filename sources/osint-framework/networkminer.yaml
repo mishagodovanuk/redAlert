@@ -1,0 +1,13 @@
+schema: 1
+name: "NetworkMiner"
+kind: link
+description:
+  en: "Passive network forensics tool for extracting files and data from network traffic captures."
+categories: ["IP addresses/Traffic analysis"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Network forensics and file extraction from traffic.\nTakes: PCAP network traffic files.\nWho notices: Passive analysis of already-captured traffic."
+contact: passive
+input:
+  types: []
+link: "https://www.netresec.com/?page=Networkminer"

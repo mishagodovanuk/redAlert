@@ -1,0 +1,13 @@
+schema: 1
+name: "CheckShortURL"
+kind: link
+description:
+  en: "Preview service for shortened URLs with destination and threat-check context."
+categories: ["Domains/Short links"]
+tags: ["free"]
+notes:
+  en: "Best for: Safe short-link destination checks.\nTakes: Shortened URL.\nWho notices: Passively expands links before user navigation."
+contact: passive
+input:
+  types: [url]
+link: "https://checkshorturl.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Autopsy"
+kind: link
+description:
+  en: "Open-source digital forensics platform. Extracts and analyzes data from mobile devices and disk images."
+categories: ["Mobile/Device analysis"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Mobile forensic artifact extraction, database analysis, file system recovery, evidence analysis.\nTakes: Device backups, disk images, app databases, file systems.\nWho notices: Works on forensic images and backups; no interaction with live devices."
+contact: passive
+input:
+  types: []
+link: "https://www.autopsy.com/"

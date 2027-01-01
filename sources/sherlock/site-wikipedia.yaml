@@ -1,0 +1,23 @@
+schema: 1
+name: "Wikipedia"
+kind: site
+description:
+  en: "Checks whether Wikipedia has a page with this username."
+  uk: "Перевіряє, чи є на Wikipedia сторінка з цим нікнеймом."
+categories: ["Usernames/Writing and books"]
+website: "https://www.wikipedia.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://en.wikipedia.org/w/api.php?action=query&meta=globaluserinfo&format=json&guiuser={{input.value}}"
+site:
+  page: "https://en.wikipedia.org/wiki/Special:CentralAuth/{{input.value}}"
+  missing_texts: ["\"globaluserinfo\":{\"missing\"", "{\"error\":{\"code\":"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

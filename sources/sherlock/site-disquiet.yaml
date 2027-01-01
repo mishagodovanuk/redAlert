@@ -1,0 +1,22 @@
+schema: 1
+name: "Disquiet"
+kind: site
+description:
+  en: "Checks whether Disquiet has a page with this username."
+  uk: "Перевіряє, чи є на Disquiet сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://disquiet.io/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://disquiet.io/@{{input.value}}"
+site:
+  page: "https://disquiet.io/@{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

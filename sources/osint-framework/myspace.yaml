@@ -1,0 +1,14 @@
+schema: 1
+name: "Myspace"
+kind: link
+description:
+  en: "Legacy social network originally used for profile sharing. Still operational with archived data, music discovery, and profile search capabilities."
+categories: ["Social networks/Other"]
+tags: ["free"]
+website: "https://myspace.com/"
+notes:
+  en: "Best for: Searching for archived Myspace profiles and historical social media data.\nTakes: Username or artist name.\nWho notices: Queries Myspace's public search; profile views are not tracked or visible to users."
+contact: passive
+input:
+  types: [username]
+link: "https://myspace.com/{{input.value}}"

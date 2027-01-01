@@ -1,0 +1,16 @@
+{
+ "messages": [],
+ "see_also": [],
+ "data_call_name": "network-info",
+ "cached": false,
+ "status": "ok",
+ "status_code": 200,
+ "time": "2026-12-29T23:14:01.548554",
+ "data": {
+  "asns": [
+   "64500",
+   "64501"
+  ],
+  "prefix": "192.0.2.0/24"
+ }
+}

@@ -1,0 +1,13 @@
+schema: 1
+name: "Follow That Page"
+kind: link
+description:
+  en: "Website monitoring service that checks pages for changes and sends alerts when tracked content updates. Supports keyword-based notifications for focused monitoring."
+categories: ["Domains/Watching for changes"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Tracking updates on specific web pages by keyword.\nTakes: Target page URL and optional keyword filters.\nWho notices: Monitoring requests are performed by Follow That Page infrastructure rather than directly from the investigator's workstation."
+contact: passive
+input:
+  types: [url]
+link: "https://www.followthatpage.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Omgili"
+kind: link
+description:
+  en: "Forum and discussion search capability operated through Webz.io infrastructure and data products."
+categories: ["Communities/Forums"]
+tags: ["search engine", "partly paid", "can be automated"]
+notes:
+  en: "Best for: Forum discussion discovery with optional API-driven workflows.\nTakes: Keywords and Boolean-style forum queries.\nWho notices: Uses indexed discussion datasets from a third-party provider; user-side browsing is passive."
+contact: passive
+input:
+  types: []
+link: "https://webz.io/"

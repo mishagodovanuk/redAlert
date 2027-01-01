@@ -1,0 +1,13 @@
+schema: 1
+name: "Intel Techniques - Hiding from the Internet"
+kind: link
+description:
+  en: "Michael Bazzell’s OSINT workbook covering comprehensive personal data removal, digital footprint reduction, and operational security techniques."
+categories: ["Privacy/Removing your data"]
+tags: ["free"]
+notes:
+  en: "Best for: Personal OPSEC hardening, digital footprint removal, data broker opt-outs.\nWho notices: Reference document only; no data submitted to download. Highly recommended as an OPSEC foundation guide."
+contact: passive
+input:
+  types: []
+link: "https://inteltechniques.com/data/workbook.pdf"

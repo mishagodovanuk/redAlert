@@ -1,0 +1,50 @@
+{
+ "query_status": "ok",
+ "data": [
+  {
+   "id": "1",
+   "ioc": "192.0.2.7:443",
+   "threat_type": "botnet_cc",
+   "ioc_type": "ip:port",
+   "malware": "win.quayrat",
+   "malware_printable": "QuayRAT",
+   "malware_alias": null,
+   "confidence_level": 75,
+   "first_seen": "2026-11-02 09:10:23 UTC",
+   "last_seen": null,
+   "reference": null,
+   "reporter": "someone",
+   "tags": null
+  },
+  {
+   "id": "1",
+   "ioc": "192.0.2.70:443",
+   "threat_type": "botnet_cc",
+   "ioc_type": "ip:port",
+   "malware": "win.quayrat",
+   "malware_printable": "OtherRAT",
+   "malware_alias": null,
+   "confidence_level": 75,
+   "first_seen": "2026-11-02 09:10:23 UTC",
+   "last_seen": null,
+   "reference": null,
+   "reporter": "someone",
+   "tags": null
+  },
+  {
+   "id": "1",
+   "ioc": "http://192.0.2.7:8080/a",
+   "threat_type": "botnet_cc",
+   "ioc_type": "url",
+   "malware": "win.quayrat",
+   "malware_printable": "Unknown malware",
+   "malware_alias": null,
+   "confidence_level": 75,
+   "first_seen": "2026-11-02 09:10:23 UTC",
+   "last_seen": null,
+   "reference": null,
+   "reporter": "someone",
+   "tags": null
+  }
+ ]
+}

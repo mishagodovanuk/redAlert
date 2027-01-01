@@ -1,0 +1,13 @@
+schema: 1
+name: "Google Groups Search"
+kind: link
+description:
+  en: "Search interface for Google Groups and archived discussion content, including historical threads."
+categories: ["Communities/Forums"]
+tags: ["search engine", "free", "can be automated"]
+notes:
+  en: "Best for: Researching archived mailing-list and discussion-group content.\nTakes: Keywords, group names, authors, and date ranges.\nWho notices: Searches archived public discussions through Google-hosted infrastructure where activity is logged."
+contact: passive
+input:
+  types: []
+link: "https://groups.google.com/forum/#!overview"

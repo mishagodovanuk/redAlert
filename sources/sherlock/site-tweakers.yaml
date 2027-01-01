@@ -1,0 +1,22 @@
+schema: 1
+name: "Tweakers"
+kind: site
+description:
+  en: "Checks whether Tweakers has a page with this username."
+  uk: "Перевіряє, чи є на Tweakers сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://tweakers.net"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://tweakers.net/gallery/{{input.value}}"
+site:
+  page: "https://tweakers.net/gallery/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

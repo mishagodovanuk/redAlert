@@ -1,0 +1,23 @@
+schema: 1
+name: "GeeksforGeeks"
+kind: site
+description:
+  en: "Checks whether GeeksforGeeks has a page with this username."
+  uk: "Перевіряє, чи є на GeeksforGeeks сторінка з цим нікнеймом."
+categories: ["Usernames/Programming"]
+website: "https://www.geeksforgeeks.org/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://auth.geeksforgeeks.org/user/{{input.value}}"
+site:
+  page: "https://auth.geeksforgeeks.org/user/{{input.value}}"
+  missing_texts: ["<title>undefined   | GeeksforGeeks Profile</title>"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

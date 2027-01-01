@@ -1,0 +1,13 @@
+schema: 1
+name: "DeepSeek"
+kind: link
+description:
+  en: "Chinese open-source large language model and chat assistant offering competitive reasoning capabilities with free access for research and analysis tasks."
+categories: ["AI/Chat"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Document summarization, OSINT data analysis, translation, and pattern identification in collected data.\nTakes: Text prompts, documents, queries.\nWho notices: Data is processed by servers operated by a Chinese company; do not submit classified, sensitive, or personally identifiable investigation data."
+contact: active
+input:
+  types: []
+link: "https://www.deepseek.com/"

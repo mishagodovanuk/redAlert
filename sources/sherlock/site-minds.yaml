@@ -1,0 +1,23 @@
+schema: 1
+name: "Minds"
+kind: site
+description:
+  en: "Checks whether Minds has a page with this username."
+  uk: "Перевіряє, чи є на Minds сторінка з цим нікнеймом."
+categories: ["Usernames/Social networks"]
+website: "https://www.minds.com"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.minds.com/api/v3/register/validate?username={{input.value}}"
+site:
+  page: "https://www.minds.com/{{input.value}}/"
+  missing_texts: ["\"valid\":true"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

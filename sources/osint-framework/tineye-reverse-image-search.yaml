@@ -1,0 +1,13 @@
+schema: 1
+name: "TinEye Reverse Image Search"
+kind: link
+description:
+  en: "Reverse image search engine that finds where an image appears online and identifies modified versions."
+categories: ["Media and documents/Images"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Tracing original publication and reuse of visual media.\nTakes: Uploaded image or direct image URL.\nWho notices: Image queries are processed on TinEye infrastructure and may be logged."
+contact: active
+input:
+  types: [url]
+link: "https://tineye.com/"

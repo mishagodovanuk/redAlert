@@ -1,0 +1,13 @@
+schema: 1
+name: "MarkMonitor Whois Search"
+kind: link
+description:
+  en: "ICANN-accredited registrar and brand protection company offering WHOIS lookup and domain management services. Exclusively serves corporate clients including major global brands."
+categories: ["Domains/Registration"]
+tags: ["paid", "needs an account"]
+notes:
+  en: "Best for: Corporate domain portfolio management, brand protection, trademark monitoring.\nTakes: Domain name.\nWho notices: Accesses standard WHOIS records through registered domain lookups; no direct target probing."
+contact: passive
+input:
+  types: [domain]
+link: "https://domains.markmonitor.com/whois/"

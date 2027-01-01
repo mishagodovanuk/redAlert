@@ -1,0 +1,13 @@
+schema: 1
+name: "WatchGuard ReputationAuthority"
+kind: link
+description:
+  en: "In-the-cloud reputation monitoring service analyzing URL and IP threat risk. Assigns reputation scores between 1-100 using data from global sources and deployed systems."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+notes:
+  en: "Best for: URL/IP reputation scoring, threat risk assessment, malicious source identification.\nTakes: URL or IP address.\nWho notices: Queries WatchGuard's reputation servers without contacting the target directly."
+contact: passive
+input:
+  types: [ip, url]
+link: "https://www.reputationauthority.org/"

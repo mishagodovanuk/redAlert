@@ -1,0 +1,13 @@
+schema: 1
+name: "Snopes"
+kind: link
+description:
+  en: "Long-running debunking site covering rumors, hoaxes, and viral misinformation claims."
+categories: ["Fact checking"]
+tags: ["free"]
+notes:
+  en: "Best for: Rapid validation of widely shared rumors and internet folklore.\nTakes: Rumors, claims, memes, and circulating stories.\nWho notices: Public resource; user activity is limited to normal web browsing telemetry."
+contact: passive
+input:
+  types: []
+link: "https://www.snopes.com/"

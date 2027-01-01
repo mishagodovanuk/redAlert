@@ -1,0 +1,13 @@
+schema: 1
+name: "Recon-ng"
+kind: link
+description:
+  en: "Full-featured web reconnaissance framework with independent modules for data gathering."
+categories: ["Domains/Subdomains"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Modular web recon, API-driven data collection.\nTakes: Domain, company name, email, IP.\nWho notices: Queries third-party APIs and data sources. Does not probe the target unless specific modules are configured to do so."
+contact: passive
+input:
+  types: []
+link: "https://github.com/lanmaster53/recon-ng"

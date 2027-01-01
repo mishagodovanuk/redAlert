@@ -1,0 +1,13 @@
+schema: 1
+name: "Ship AIS"
+kind: link
+description:
+  en: "UK-centered AIS ship tracker with live map views, movement details, and vessel identification data."
+categories: ["Transport/Ships"]
+tags: ["free"]
+notes:
+  en: "Best for: UK maritime activity monitoring and vessel identification.\nTakes: Vessel name, MMSI, or local waterway context.\nWho notices: Reads public AIS transmissions via community infrastructure."
+contact: passive
+input:
+  types: []
+link: "https://shipais.uk/"

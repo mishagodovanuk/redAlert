@@ -1,0 +1,13 @@
+schema: 1
+name: "CyberChef"
+kind: link
+description:
+  en: "GCHQ-maintained browser workbench for chained encoding, decoding, hashing, crypto, and data transformation operations."
+categories: ["Decoding"]
+tags: ["to install", "free", "can be automated"]
+notes:
+  en: "Best for: Building and replaying multi-step decode and transform recipes.\nTakes: Text, binary, hex, Base64, and structured payloads.\nWho notices: Public web app use is convenient, but locally hosted builds are preferred for sensitive data."
+contact: passive
+input:
+  types: []
+link: "https://gchq.github.io/CyberChef/"

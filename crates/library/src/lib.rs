@@ -1,0 +1,1038 @@
+//! Source library in SQLite: records, revisions, trash and credentials.
+//!
+//! Keys are stored in the OS keychain, not here.
+
+mod pack;
+mod shelf;
+mod yaml;
+
+pub use pack::Origin;
+
+/// Parser entry points for the targets in `fuzz/`.
+#[cfg(fuzzing)]
+#[doc(hidden)]
+pub mod fuzzing {
+    use osint_model::SourceRecord;
+
+    #[must_use]
+    pub fn read(text: &str) -> Option<SourceRecord> {
+        crate::yaml::read(text).ok()
+    }
+    #[must_use]
+    pub fn write(record: &SourceRecord) -> Option<String> {
+        crate::yaml::write(record).ok()
+    }
+}
+
+use osint_engine::{
+    Clock, Credential, HandedOut, Library, LibraryError, OnlineMap, Pack, PastRequests, RecipeRow,
+    RevisionRow, Route, RuleRow, SourceEntry, SourceRow, SystemClock, Taken,
+};
+use osint_model::{Recipe, Rule, SourceKind, SourceRecord, fold};
+use osint_sqlite as _;
+use rusqlite::{Connection, ErrorCode, OptionalExtension, Transaction, TransactionBehavior, params};
+use serde::{Serialize, de::DeserializeOwned};
+use std::{
+    fs,
+    hash::{BuildHasher, RandomState},
+    path::Path,
+    sync::{Arc, Mutex, MutexGuard, PoisonError},
+    time::Duration,
+};
+
+const SCHEMA: &str = include_str!("schema.sql");
+const VERSION: i64 = 8;
+const DAY: i64 = 24 * 3600 * 1000;
+
+/// Migration to version 2.
+const SETTINGS: &str = "CREATE TABLE settings(name TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;";
+/// Migration to version 3.
+const REQUESTS: &str = "
+    CREATE TABLE requests(
+        id INTEGER PRIMARY KEY,
+        source TEXT NOT NULL REFERENCES sources ON DELETE CASCADE,
+        at INTEGER NOT NULL
+    ) STRICT;
+    CREATE INDEX requests_source ON requests(source, id);
+    CREATE TABLE pauses(source TEXT PRIMARY KEY REFERENCES sources ON DELETE CASCADE, until INTEGER NOT NULL) STRICT;";
+
+/// Migration to version 4. Shipped records are restored from the history, except for purged sources.
+const GIVEN: &str = "
+    ALTER TABLE handed_out ADD COLUMN record TEXT;
+    UPDATE handed_out SET record = (SELECT record FROM revisions r WHERE r.revision = handed_out.revision);";
+
+/// Migration to version 5.
+const RECIPES: &str = "
+    CREATE TABLE recipes(
+        id TEXT PRIMARY KEY,
+        revision INTEGER NOT NULL,
+        deleted INTEGER NOT NULL DEFAULT 0,
+        record TEXT NOT NULL
+    ) STRICT;";
+
+/// Migration to version 6.
+const FAVOURITES: &str = "ALTER TABLE sources ADD COLUMN favourite INTEGER NOT NULL DEFAULT 0;";
+
+/// Migration to version 7.
+const RULES: &str = "
+    CREATE TABLE rules(
+        id TEXT PRIMARY KEY,
+        revision INTEGER NOT NULL,
+        deleted INTEGER NOT NULL DEFAULT 0,
+        record TEXT NOT NULL
+    ) STRICT;";
+
+/// Migration to version 8.
+const SCRIPTS: &str = "
+    CREATE TABLE allowed_scripts(
+        source TEXT PRIMARY KEY REFERENCES sources ON DELETE CASCADE,
+        mark TEXT NOT NULL,
+        at INTEGER NOT NULL
+    ) STRICT;";
+
+/// (id, YAML)
+const DEFAULT_RULES: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/rules.rs"));
+/// (id, YAML)
+const DEFAULT_RECIPES: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/recipes.rs"));
+/// (id, YAML)
+const DEFAULTS: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/defaults.rs"));
+
+type Result<T> = std::result::Result<T, LibraryError>;
+
+fn db(e: rusqlite::Error) -> LibraryError {
+    match e.sqlite_error_code() {
+        Some(ErrorCode::NotADatabase | ErrorCode::DatabaseCorrupt) => LibraryError::Damaged,
+        _ if e == rusqlite::Error::QueryReturnedNoRows => LibraryError::NotFound,
+        _ => LibraryError::Storage(Box::new(e)),
+    }
+}
+
+/// Library database. Can be shared by several processes.
+pub struct LibraryFile {
+    db: Mutex<Connection>,
+    clock: Arc<dyn Clock>,
+    origin: Origin,
+}
+
+impl std::fmt::Debug for LibraryFile {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("LibraryFile").finish_non_exhaustive()
+    }
+}
+
+fn random() -> String {
+    // Only needs to be unique, not secret.
+    format!("{:016x}", RandomState::new().hash_one(0))
+}
+
+/// Readable id, e.g. `my-registry-1f0c9a2b`.
+fn new_id(name: &str) -> String {
+    let mut slug = String::new();
+    for c in name.to_lowercase().chars() {
+        if c.is_ascii_alphanumeric() {
+            slug.push(c);
+        } else if !slug.is_empty() && !slug.ends_with('-') {
+            slug.push('-');
+        }
+        if slug.len() >= 30 {
+            break;
+        }
+    }
+    let end = random();
+    format!("{}-{}", slug.trim_matches('-'), &end[..10])
+        .trim_matches('-')
+        .to_owned()
+}
+
+fn row(r: &rusqlite::Row<'_>) -> rusqlite::Result<(SourceRow, Option<SourceRecord>)> {
+    let text: String = r.get("record")?;
+    let record: Option<SourceRecord> = serde_json::from_str(&text).ok();
+    let mut out = SourceRow {
+        id: r.get("id")?,
+        name: String::new(),
+        description: osint_model::LocalText::default(),
+        icon: None,
+        kind: osint_model::SourceKind::default(),
+        inputs: Vec::new(),
+        fills_in: false,
+        categories: Vec::new(),
+        tags: Vec::new(),
+        contact: osint_model::Contact::default(),
+        shares: Vec::new(),
+        non_commercial: false,
+        credential: None,
+        key_optional: false,
+        enabled: r.get("enabled")?,
+        favourite: r.get("favourite")?,
+        deleted: r.get("deleted")?,
+        test_passed: r.get("passed")?,
+        revision: r.get("revision")?,
+    };
+    if let Some(s) = &record {
+        out.name.clone_from(&s.name);
+        out.description.clone_from(&s.description);
+        out.icon.clone_from(&s.icon);
+        out.kind = s.kind;
+        out.inputs.clone_from(&s.input.types);
+        out.fills_in = s.link.as_deref().is_some_and(|l| l.contains("{{"));
+        out.categories.clone_from(&s.categories);
+        out.tags.clone_from(&s.tags);
+        out.contact = s.contact;
+        out.shares.clone_from(&s.shares);
+        out.non_commercial = s.non_commercial;
+        out.credential = s.auth.as_ref().map(|a| a.credential.clone());
+        out.key_optional = s.auth.as_ref().is_some_and(|a| a.optional);
+    }
+    Ok((out, record))
+}
+
+const SELECT: &str = "SELECT s.id, s.enabled, s.favourite, s.deleted, s.revision, r.record,
+    iif(s.tested = s.revision, s.passed, NULL) AS passed
+    FROM sources s JOIN revisions r ON r.revision = s.revision";
+
+/// Saves a new revision of an existing source.
+fn save(tx: &Transaction<'_>, id: &str, record: &SourceRecord, now: i64) -> Result<i64> {
+    let text = serde_json::to_string(record).map_err(|e| LibraryError::Storage(Box::new(e)))?;
+    tx.execute(
+        "INSERT INTO revisions(source, saved, record) VALUES(?1, ?2, ?3)",
+        params![id, now, text],
+    )
+    .map_err(db)?;
+    let revision = tx.last_insert_rowid();
+    tx.execute(
+        "UPDATE sources SET revision = ?2 WHERE id = ?1",
+        params![id, revision],
+    )
+    .map_err(db)?;
+    Ok(revision)
+}
+
+fn insert(tx: &Transaction<'_>, id: &str, record: &SourceRecord, enabled: bool, now: i64) -> Result<i64> {
+    tx.execute(
+        "INSERT INTO sources(id, revision, enabled) VALUES(?1, 0, ?2)",
+        params![id, enabled],
+    )
+    .map_err(db)?;
+    save(tx, id, record, now)
+}
+
+/// Remembers the shipped version of a default source.
+fn give(tx: &Transaction<'_>, id: &str, revision: i64, record: &SourceRecord) -> Result<()> {
+    let text = serde_json::to_string(record).map_err(|e| LibraryError::Storage(Box::new(e)))?;
+    let sql = "REPLACE INTO handed_out VALUES(?1, ?2, ?3)";
+    changed(tx.execute(sql, params![id, revision, text]))
+}
+
+fn recipe_row((id, revision, recipe): shelf::Kept<Recipe>) -> RecipeRow {
+    RecipeRow { id, revision, recipe }
+}
+
+fn rule_row((id, revision, rule): shelf::Kept<Rule>) -> RuleRow {
+    RuleRow { id, revision, rule }
+}
+
+/// Maps "no rows affected" to `NotFound`.
+fn changed(n: rusqlite::Result<usize>) -> Result<()> {
+    match n.map_err(db)? {
+        0 => Err(LibraryError::NotFound),
+        _ => Ok(()),
+    }
+}
+
+fn list_of(c: &Connection, sql: &str, id: &str) -> Result<Vec<String>> {
+    let mut q = c.prepare_cached(sql).map_err(db)?;
+    let rows = q.query_map([id], |r| r.get(0)).map_err(db)?;
+    rows.collect::<rusqlite::Result<_>>().map_err(db)
+}
+
+impl LibraryFile {
+    /// Opens or creates a library. New ones get the default sources.
+    pub fn open(path: &Path) -> Result<Self> {
+        Self::with(path, Arc::new(SystemClock), Origin::of_this_app()?)
+    }
+
+    /// Like [`LibraryFile::open`], with a custom clock and defaults.
+    pub fn with(path: &Path, clock: Arc<dyn Clock>, origin: Origin) -> Result<Self> {
+        if let Some(folder) = path.parent() {
+            fs::create_dir_all(folder).map_err(|e| LibraryError::Storage(Box::new(e)))?;
+        }
+        let c = Connection::open(path).map_err(db)?;
+        c.busy_timeout(Duration::from_secs(5)).map_err(db)?;
+        c.execute_batch("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF;")
+            .map_err(db)?;
+        let library = Self {
+            db: Mutex::new(c),
+            clock,
+            origin,
+        };
+        library.back_up(path)?;
+        library.change(|tx, _| {
+            let version: i64 = tx
+                .query_row("PRAGMA user_version", [], |r| r.get(0))
+                .map_err(db)?;
+            match version {
+                0 => {
+                    let empty = "SELECT count(*) = 0 FROM sqlite_schema";
+                    if !tx.query_row(empty, [], |r| r.get(0)).map_err(db)? {
+                        return Err(LibraryError::Damaged); // not one of our databases
+                    }
+                    tx.execute_batch(SCHEMA).map_err(db)?;
+                    shelf::give::<Recipe>(tx)?;
+                    shelf::give::<Rule>(tx)?;
+                    tx.pragma_update(None, "user_version", VERSION).map_err(db)
+                }
+                1..VERSION => {
+                    for (made, step) in [
+                        (1, SETTINGS),
+                        (2, REQUESTS),
+                        (3, GIVEN),
+                        (4, RECIPES),
+                        (5, FAVOURITES),
+                        (6, RULES),
+                        (7, SCRIPTS),
+                    ] {
+                        if version <= made {
+                            tx.execute_batch(step).map_err(db)?;
+                        }
+                    }
+                    // Only when the table is created, so that deleted defaults stay deleted.
+                    if version <= 4 {
+                        shelf::give::<Recipe>(tx)?;
+                    }
+                    if version <= 6 {
+                        shelf::give::<Rule>(tx)?;
+                    }
+                    tx.pragma_update(None, "user_version", VERSION).map_err(db)
+                }
+                VERSION => Ok(()),
+                _ => Err(LibraryError::NewerVersion),
+            }
+        })?;
+        // Only for new libraries. Existing ones get them as updates.
+        let had = "SELECT EXISTS(SELECT 1 FROM handed_out)";
+        let had: bool = library.lock().query_row(had, [], |r| r.get(0)).map_err(db)?;
+        if !had {
+            library.hand_out()?;
+        }
+        Ok(library)
+    }
+
+    /// Backup before a migration.
+    fn back_up(&self, path: &Path) -> Result<()> {
+        let c = self.lock();
+        let version: i64 = c.query_row("PRAGMA user_version", [], |r| r.get(0)).map_err(db)?;
+        let copy = path.with_extension(format!("version-{version}.sqlite"));
+        if (1..VERSION).contains(&version) && !copy.exists() {
+            c.execute("VACUUM INTO ?1", [copy.to_string_lossy()])
+                .map_err(db)?;
+        }
+        Ok(())
+    }
+
+    fn lock(&self) -> MutexGuard<'_, Connection> {
+        self.db.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Runs `f` in a transaction.
+    fn change<T>(&self, f: impl FnOnce(&Transaction<'_>, i64) -> Result<T>) -> Result<T> {
+        let mut c = self.lock();
+        let tx = c
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(db)?;
+        let done = f(&tx, self.clock.now())?;
+        tx.commit().map_err(db)?;
+        Ok(done)
+    }
+
+    /// Adds missing defaults, including deleted ones.
+    fn hand_out(&self) -> Result<u32> {
+        let pack = self.pack()?;
+        self.change(|tx, now| {
+            let mut count = 0;
+            for (id, text) in &pack.sources {
+                let on = !pack.off.contains(id);
+                let deleted = "SELECT deleted FROM sources WHERE id = ?1";
+                let deleted: Option<bool> =
+                    tx.query_row(deleted, [id], |r| r.get(0)).optional().map_err(db)?;
+                match deleted {
+                    Some(false) => continue,
+                    // Restored from the trash unchanged.
+                    Some(true) => {
+                        let sql = "UPDATE sources SET deleted = 0, enabled = ?2 WHERE id = ?1";
+                        changed(tx.execute(sql, params![id, on]))?;
+                    }
+                    None => {
+                        let record = match yaml::read(text) {
+                            // Packs never contain scripts.
+                            Ok(r) if r.kind == SourceKind::Script => continue,
+                            Ok(r) => r,
+                            // A newer pack may contain sources for a newer app.
+                            Err(LibraryError::NewerVersion | LibraryError::Flawed(_)) => continue,
+                            Err(e) => return Err(e),
+                        };
+                        let revision = insert(tx, id, &record, on, now)?;
+                        give(tx, id, revision, &record)?;
+                    }
+                }
+                count += 1;
+            }
+            Ok(count)
+        })
+    }
+
+    fn set_list(&self, table: &str, id: &str, addresses: &[String]) -> Result<()> {
+        // Constants only, never user input.
+        let (owner, owners) = match table {
+            "key_addresses" => ("credential", "credentials"),
+            _ => ("source", "sources"),
+        };
+        self.change(|tx, _| {
+            let exists = format!("SELECT 1 FROM {owners} WHERE id = ?1");
+            tx.query_row(&exists, [id], |_| Ok(())).map_err(db)?;
+            tx.execute(&format!("DELETE FROM {table} WHERE {owner} = ?1"), [id])
+                .map_err(db)?;
+            for a in addresses {
+                tx.execute(&format!("INSERT OR IGNORE INTO {table} VALUES(?1, ?2)"), [id, a])
+                    .map_err(db)?;
+            }
+            Ok(())
+        })
+    }
+}
+
+fn unique(e: rusqlite::Error) -> LibraryError {
+    match e.sqlite_error_code() {
+        Some(ErrorCode::ConstraintViolation) => LibraryError::Exists,
+        _ => db(e),
+    }
+}
+
+impl LibraryFile {
+    fn setting<T: DeserializeOwned + Default>(&self, name: &str) -> Result<T> {
+        let sql = "SELECT value FROM settings WHERE name = ?1";
+        let text: Option<String> = self
+            .lock()
+            .query_row(sql, [name], |r| r.get(0))
+            .optional()
+            .map_err(db)?;
+        text.map_or_else(
+            || Ok(T::default()),
+            |t| serde_json::from_str(&t).map_err(|_| LibraryError::Damaged),
+        )
+    }
+
+    fn set_setting(&self, name: &str, value: &impl Serialize) -> Result<()> {
+        let text = serde_json::to_string(value).map_err(|e| LibraryError::Storage(Box::new(e)))?;
+        self.change(|tx, _| changed(tx.execute("REPLACE INTO settings VALUES(?1, ?2)", params![name, text])))
+    }
+}
+
+impl Library for LibraryFile {
+    fn list(&self, deleted: bool) -> Result<Vec<SourceRow>> {
+        let c = self.lock();
+        let mut q = c
+            .prepare_cached(&format!("{SELECT} WHERE s.deleted = ?1"))
+            .map_err(db)?;
+        let rows = q.query_map([deleted], |r| Ok(row(r)?.0)).map_err(db)?;
+        let mut rows: Vec<SourceRow> = rows.collect::<rusqlite::Result<_>>().map_err(db)?;
+        rows.sort_by_cached_key(|r| (fold(&r.name), r.id.clone()));
+        Ok(rows)
+    }
+
+    fn get(&self, id: &str) -> Result<SourceEntry> {
+        let c = self.lock();
+        let mut q = c
+            .prepare_cached(&format!("{SELECT} WHERE s.id = ?1"))
+            .map_err(db)?;
+        let (row, record) = q.query_row([id], row).map_err(db)?;
+        let local = "SELECT address FROM local_addresses WHERE source = ?1 ORDER BY address";
+        Ok(SourceEntry {
+            row,
+            record: record.ok_or(LibraryError::Damaged)?,
+            local_addresses: list_of(&c, local, id)?,
+        })
+    }
+
+    fn revision(&self, id: &str, revision: i64) -> Result<SourceRecord> {
+        let sql = "SELECT record FROM revisions WHERE source = ?1 AND revision = ?2";
+        let text: String = self
+            .lock()
+            .query_row(sql, params![id, revision], |r| r.get(0))
+            .map_err(db)?;
+        serde_json::from_str(&text).map_err(|_| LibraryError::Damaged)
+    }
+
+    fn history(&self, id: &str) -> Result<Vec<RevisionRow>> {
+        let c = self.lock();
+        let mut q = c
+            .prepare_cached(
+                "SELECT revision, saved, coalesce(record ->> 'name', '') FROM revisions
+                 WHERE source = ?1 ORDER BY revision DESC",
+            )
+            .map_err(db)?;
+        let one = |r: &rusqlite::Row<'_>| {
+            Ok(RevisionRow {
+                revision: r.get(0)?,
+                saved_at: r.get(1)?,
+                name: r.get(2)?,
+            })
+        };
+        let rows: Vec<RevisionRow> = q
+            .query_map([id], one)
+            .map_err(db)?
+            .collect::<rusqlite::Result<_>>()
+            .map_err(db)?;
+        if rows.is_empty() {
+            Err(LibraryError::NotFound)
+        } else {
+            Ok(rows)
+        }
+    }
+
+    fn add(&self, record: &SourceRecord, enabled: bool) -> Result<String> {
+        let id = new_id(&record.name);
+        self.change(|tx, now| insert(tx, &id, record, enabled, now))?;
+        Ok(id)
+    }
+
+    fn update(&self, id: &str, base: i64, record: &SourceRecord) -> Result<()> {
+        self.change(|tx, now| {
+            let sql = "SELECT s.revision, s.deleted, r.record FROM sources s
+                       JOIN revisions r ON r.revision = s.revision WHERE s.id = ?1";
+            let (current, deleted, text): (i64, bool, String) = tx
+                .query_row(sql, [id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+                .map_err(db)?;
+            if deleted {
+                return Err(LibraryError::NotAllowed);
+            }
+            if current != base {
+                return Err(LibraryError::Changed);
+            }
+            // Skip identical revisions. They would only invalidate the cache and clutter the history.
+            if serde_json::from_str::<SourceRecord>(&text).is_ok_and(|old| old == *record) {
+                return Ok(());
+            }
+            save(tx, id, record, now).map(drop)
+        })
+    }
+
+    fn enable(&self, id: &str, on: bool) -> Result<()> {
+        let sql = "UPDATE sources SET enabled = ?2 WHERE id = ?1 AND deleted = 0";
+        changed(self.lock().execute(sql, params![id, on]))
+    }
+
+    fn set_favourite(&self, id: &str, on: bool) -> Result<()> {
+        let sql = "UPDATE sources SET favourite = ?2 WHERE id = ?1 AND deleted = 0";
+        changed(self.lock().execute(sql, params![id, on]))
+    }
+
+    fn trash(&self, id: &str, deleted: bool) -> Result<()> {
+        let sql = "UPDATE sources SET deleted = ?2, enabled = 0 WHERE id = ?1 AND deleted <> ?2";
+        self.change(|tx, _| {
+            // Requires a new approval.
+            tx.execute("DELETE FROM allowed_scripts WHERE source = ?1", [id])
+                .map_err(db)?;
+            changed(tx.execute(sql, params![id, deleted]))
+        })
+    }
+
+    fn purge(&self, id: &str) -> Result<()> {
+        self.change(|tx, _| {
+            let sql = "SELECT deleted FROM sources WHERE id = ?1";
+            if !tx.query_row(sql, [id], |r| r.get::<_, bool>(0)).map_err(db)? {
+                return Err(LibraryError::NotAllowed);
+            }
+            changed(tx.execute("DELETE FROM sources WHERE id = ?1", [id]))
+        })
+    }
+
+    fn tested(&self, id: &str, revision: i64, passed: bool) -> Result<()> {
+        let sql = "UPDATE sources SET tested = ?2, passed = ?3 WHERE id = ?1";
+        changed(self.lock().execute(sql, params![id, revision, passed]))
+    }
+
+    fn load_defaults(&self) -> Result<u32> {
+        self.hand_out()
+    }
+
+    fn pack(&self) -> Result<Pack> {
+        let own = self.origin.own();
+        let sql = "SELECT value FROM settings WHERE name = 'pack'";
+        let kept: Option<String> = self
+            .lock()
+            .query_row(sql, [], |r| r.get(0))
+            .optional()
+            .map_err(db)?;
+        // Verify again: the file may have been edited, or the key revoked.
+        let kept = kept.and_then(|text| self.origin.read(&text).ok());
+        Ok(kept.filter(|k| k.number > own.number).unwrap_or(own))
+    }
+
+    fn keep_pack(&self, text: &str) -> Result<()> {
+        let new = self.origin.read(text)?;
+        if new.number < self.pack()?.number {
+            return Err(LibraryError::OldPack);
+        }
+        let sql = "REPLACE INTO settings VALUES('pack', ?1)";
+        changed(self.lock().execute(sql, [text]))
+    }
+
+    fn pack_address(&self) -> Option<&str> {
+        self.origin.address()
+    }
+
+    fn handed_out(&self) -> Result<Vec<HandedOut>> {
+        let c = self.lock();
+        let sql = "SELECT h.source, h.record, s.revision, r.record FROM handed_out h
+                   LEFT JOIN sources s ON s.id = h.source AND s.deleted = 0
+                   LEFT JOIN revisions r ON r.revision = s.revision";
+        let mut q = c.prepare_cached(sql).map_err(db)?;
+        let one = |r: &rusqlite::Row<'_>| {
+            let given: Option<String> = r.get(1)?;
+            let now = r.get::<_, Option<i64>>(2)?.zip(r.get::<_, Option<String>>(3)?);
+            Ok((r.get(0)?, given, now))
+        };
+        let read = |text: String| serde_json::from_str(&text).map_err(|_| LibraryError::Damaged);
+        q.query_map([], one)
+            .map_err(db)?
+            .map(|r| {
+                let (id, given, now) = r.map_err(db)?;
+                Ok(HandedOut {
+                    id,
+                    given: given.map(read).transpose()?,
+                    now: now.map(|(n, text)| read(text).map(|r| (n, r))).transpose()?,
+                })
+            })
+            .collect()
+    }
+
+    fn take(&self, all: &[Taken]) -> Result<()> {
+        self.change(|tx, now| {
+            for t in all {
+                let revision = match t.base {
+                    None => insert(tx, &t.id, &t.record, t.enabled, now)?,
+                    Some(base) => {
+                        let sql = "SELECT revision FROM sources WHERE id = ?1 AND deleted = 0";
+                        let current: i64 = tx.query_row(sql, [&t.id], |r| r.get(0)).map_err(db)?;
+                        if current != base {
+                            return Err(LibraryError::Changed);
+                        }
+                        save(tx, &t.id, &t.record, now)?
+                    }
+                };
+                give(tx, &t.id, revision, &t.given)?;
+            }
+            Ok(())
+        })
+    }
+
+    fn allow_local(&self, id: &str, addresses: &[String]) -> Result<()> {
+        self.set_list("local_addresses", id, addresses)
+    }
+
+    fn script_mark(&self, id: &str) -> Result<Option<String>> {
+        let sql = "SELECT mark FROM allowed_scripts WHERE source = ?1";
+        self.lock()
+            .query_row(sql, [id], |r| r.get(0))
+            .optional()
+            .map_err(db)
+    }
+
+    fn allow_script(&self, id: &str, mark: Option<&str>) -> Result<()> {
+        self.change(|tx, now| {
+            tx.query_row(
+                "SELECT 1 FROM sources WHERE id = ?1 AND deleted = 0",
+                [id],
+                |_| Ok(()),
+            )
+            .map_err(db)?;
+            tx.execute("DELETE FROM allowed_scripts WHERE source = ?1", [id])
+                .map_err(db)?;
+            if let Some(mark) = mark {
+                let sql = "INSERT INTO allowed_scripts VALUES(?1, ?2, ?3)";
+                tx.execute(sql, params![id, mark, now]).map_err(db)?;
+            }
+            Ok(())
+        })
+    }
+
+    fn past_requests(&self, id: &str, now: i64) -> Result<PastRequests> {
+        self.change(|tx, _| {
+            let day = now.saturating_sub(DAY);
+            tx.execute(
+                "DELETE FROM requests WHERE source = ?1 AND at <= ?2",
+                params![id, day],
+            )
+            .map_err(db)?;
+            tx.execute(
+                "UPDATE requests SET at = ?2 WHERE source = ?1 AND at > ?2",
+                params![id, now],
+            )
+            .map_err(db)?;
+            let most = now.saturating_add(DAY);
+            tx.execute(
+                "UPDATE pauses SET until = ?2 WHERE source = ?1 AND until > ?2",
+                params![id, most],
+            )
+            .map_err(db)?;
+            let mut q = tx
+                .prepare_cached("SELECT at FROM requests WHERE source = ?1 ORDER BY id")
+                .map_err(db)?;
+            let times = q.query_map([id], |r| r.get(0)).map_err(db)?;
+            let pause = "SELECT until FROM pauses WHERE source = ?1 AND until > ?2";
+            Ok(PastRequests {
+                times: times.collect::<rusqlite::Result<_>>().map_err(db)?,
+                paused_until: tx
+                    .query_row(pause, params![id, now], |r| r.get(0))
+                    .optional()
+                    .map_err(db)?,
+            })
+        })
+    }
+
+    fn save_request(&self, id: &str, now: i64, keep: usize) -> Result<()> {
+        let keep = i64::try_from(keep).unwrap_or(i64::MAX);
+        self.change(|tx, _| {
+            tx.prepare_cached("INSERT INTO requests(source, at) VALUES(?1, ?2)")
+                .and_then(|mut q| q.execute(params![id, now]))
+                .map_err(db)?;
+            let old = "DELETE FROM requests WHERE source = ?1 AND id <=
+                (SELECT id FROM requests WHERE source = ?1 ORDER BY id DESC LIMIT 1 OFFSET ?2)";
+            tx.prepare_cached(old)
+                .and_then(|mut q| q.execute(params![id, keep]))
+                .map_err(db)?;
+            Ok(())
+        })
+    }
+
+    fn save_pause(&self, id: &str, until: i64) -> Result<()> {
+        let sql = "INSERT INTO pauses VALUES(?1, ?2)
+            ON CONFLICT(source) DO UPDATE SET until = max(until, excluded.until)";
+        changed(self.lock().execute(sql, params![id, until]))
+    }
+
+    fn route(&self) -> Result<Route> {
+        // Fail instead of falling back to "no proxy".
+        self.setting("route")
+    }
+
+    fn set_route(&self, route: &Route) -> Result<()> {
+        self.set_setting("route", route)
+    }
+
+    fn online_map(&self) -> Result<OnlineMap> {
+        self.setting("map")
+    }
+
+    fn set_online_map(&self, map: &OnlineMap) -> Result<()> {
+        self.set_setting("map", map)
+    }
+
+    fn recipes(&self) -> Result<Vec<RecipeRow>> {
+        Ok(shelf::all(&self.lock())?.into_iter().map(recipe_row).collect())
+    }
+
+    fn recipe(&self, id: &str) -> Result<RecipeRow> {
+        shelf::one(&self.lock(), id).map(recipe_row)
+    }
+
+    fn add_recipe(&self, recipe: &Recipe) -> Result<RecipeRow> {
+        shelf::add(&self.lock(), recipe).map(recipe_row)
+    }
+
+    fn update_recipe(&self, id: &str, base: i64, recipe: &Recipe) -> Result<RecipeRow> {
+        self.change(|tx, _| shelf::update(tx, id, base, recipe))
+            .map(recipe_row)
+    }
+
+    fn load_default_recipes(&self) -> Result<u32> {
+        self.change(|tx, _| shelf::give::<Recipe>(tx))
+    }
+
+    fn delete_recipe(&self, id: &str, deleted: bool) -> Result<()> {
+        shelf::delete::<Recipe>(&self.lock(), id, deleted)
+    }
+
+    fn rules(&self) -> Result<Vec<RuleRow>> {
+        Ok(shelf::all(&self.lock())?.into_iter().map(rule_row).collect())
+    }
+
+    fn add_rule(&self, rule: &Rule) -> Result<RuleRow> {
+        shelf::add(&self.lock(), rule).map(rule_row)
+    }
+
+    fn update_rule(&self, id: &str, base: i64, rule: &Rule) -> Result<RuleRow> {
+        self.change(|tx, _| shelf::update(tx, id, base, rule))
+            .map(rule_row)
+    }
+
+    fn load_default_rules(&self) -> Result<u32> {
+        self.change(|tx, _| shelf::give::<Rule>(tx))
+    }
+
+    fn delete_rule(&self, id: &str, deleted: bool) -> Result<()> {
+        shelf::delete::<Rule>(&self.lock(), id, deleted)
+    }
+
+    fn write_yaml(&self, record: &SourceRecord) -> Result<String> {
+        yaml::write(record)
+    }
+
+    fn read_yaml(&self, text: &str) -> Result<SourceRecord> {
+        yaml::read(text)
+    }
+
+    fn credentials(&self) -> Result<Vec<Credential>> {
+        let c = self.lock();
+        let mut q = c.prepare_cached("SELECT id, name FROM credentials").map_err(db)?;
+        let rows = q.query_map([], |r| Ok((r.get(0)?, r.get(1)?))).map_err(db)?;
+        let mut rows: Vec<(String, String)> = rows.collect::<rusqlite::Result<_>>().map_err(db)?;
+        rows.sort_by_cached_key(|(_, name)| fold(name));
+        let hosts = "SELECT address FROM key_addresses WHERE credential = ?1 ORDER BY address";
+        rows.into_iter()
+            .map(|(id, name)| {
+                Ok(Credential {
+                    hosts: list_of(&c, hosts, &id)?,
+                    id,
+                    name,
+                })
+            })
+            .collect()
+    }
+
+    fn add_credential(&self, name: &str, hosts: &[String]) -> Result<String> {
+        let id = random();
+        self.change(|tx, _| {
+            tx.execute("INSERT INTO credentials VALUES(?1, ?2)", [&id, name])
+                .map_err(unique)?;
+            for h in hosts {
+                tx.execute("INSERT OR IGNORE INTO key_addresses VALUES(?1, ?2)", [&id, h])
+                    .map_err(db)?;
+            }
+            Ok(())
+        })?;
+        Ok(id)
+    }
+
+    fn update_credential(&self, id: &str, name: Option<&str>, hosts: Option<&[String]>) -> Result<()> {
+        if let Some(name) = name {
+            self.change(|tx, now| {
+                let old = "SELECT name FROM credentials WHERE id = ?1";
+                let old: String = tx.query_row(old, [id], |r| r.get(0)).map_err(db)?;
+                if old == name {
+                    return Ok(());
+                }
+                tx.execute("UPDATE credentials SET name = ?2 WHERE id = ?1", [id, name])
+                    .map_err(unique)?;
+                // Update the references in the sources.
+                let using: Vec<(String, String)> = {
+                    let sql =
+                        "SELECT s.id, r.record FROM sources s JOIN revisions r ON r.revision = s.revision
+                               WHERE r.record ->> '$.auth.credential' = ?1";
+                    let mut q = tx.prepare(sql).map_err(db)?;
+                    let rows = q.query_map([&old], |r| Ok((r.get(0)?, r.get(1)?))).map_err(db)?;
+                    rows.collect::<rusqlite::Result<_>>().map_err(db)?
+                };
+                for (source, text) in using {
+                    let mut record: SourceRecord =
+                        serde_json::from_str(&text).map_err(|_| LibraryError::Damaged)?;
+                    if let Some(auth) = &mut record.auth {
+                        name.clone_into(&mut auth.credential);
+                    }
+                    save(tx, &source, &record, now)?;
+                }
+                Ok(())
+            })?;
+        }
+        match hosts {
+            Some(h) => self.set_list("key_addresses", id, h),
+            None => changed(
+                self.lock()
+                    .execute("UPDATE credentials SET id = id WHERE id = ?1", [id]),
+            ),
+        }
+    }
+
+    fn delete_credential(&self, id: &str) -> Result<()> {
+        changed(self.lock().execute("DELETE FROM credentials WHERE id = ?1", [id]))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_library_of_version_1_keeps_its_sources_and_gets_a_copy() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("library.sqlite");
+        let library = LibraryFile::open(&path).unwrap();
+        let sources = library.list(false).unwrap().len();
+        let old = "ALTER TABLE handed_out DROP COLUMN record; DROP TABLE settings; DROP TABLE requests; DROP TABLE pauses; DROP TABLE recipes; DROP TABLE rules; DROP TABLE allowed_scripts; ALTER TABLE sources DROP COLUMN favourite; PRAGMA user_version = 1;";
+        library.lock().execute_batch(old).unwrap();
+        drop(library);
+
+        let library = LibraryFile::open(&path).unwrap();
+        assert_eq!(library.list(false).unwrap().len(), sources);
+        let had = library.handed_out().unwrap();
+        assert!(
+            had.iter()
+                .all(|h| h.given.as_ref() == h.now.as_ref().map(|n| &n.1))
+        );
+        assert_eq!(library.route().unwrap(), Route::default());
+        assert!(library.list(false).unwrap().iter().all(|s| !s.favourite));
+        assert_eq!(library.recipes().unwrap().len(), DEFAULT_RECIPES.len());
+        assert_eq!(library.rules().unwrap().len(), DEFAULT_RULES.len());
+        let route = Route {
+            proxy: Some("http://127.0.0.1:9".to_owned()),
+            dns_over_https: None,
+        };
+        library.set_route(&route).unwrap();
+        assert!(!library.online_map().unwrap().on, "nobody is asked for pictures");
+        drop(library);
+        let copy = Connection::open(folder.path().join("library.version-1.sqlite")).unwrap();
+        let version: i64 = copy.query_row("PRAGMA user_version", [], |r| r.get(0)).unwrap();
+        assert_eq!(version, 1);
+
+        let library = LibraryFile::open(&path).unwrap();
+        assert_eq!(library.route().unwrap(), route, "it counts after a restart");
+        let damage = "UPDATE settings SET value = '{\"proxi\":1}'";
+        library.lock().execute_batch(damage).unwrap();
+        assert!(library.route().is_err(), "it never turns into no proxy");
+    }
+
+    #[test]
+    fn recipes_are_changed_deleted_and_brought_back() {
+        let folder = tempfile::tempdir().unwrap();
+        let library = LibraryFile::open(&folder.path().join("library.sqlite")).unwrap();
+        let first = library.recipes().unwrap().remove(0);
+        assert!(first.recipe.check().is_empty());
+        let named = |name: &str| Recipe {
+            name: name.to_owned(),
+            ..first.recipe.clone()
+        };
+        let own = library.add_recipe(&named("Мій рецепт")).unwrap();
+        let next = library
+            .update_recipe(&own.id, own.revision, &named("Mine"))
+            .unwrap();
+        assert_eq!(next.recipe.name, "Mine");
+        let late = library.update_recipe(&own.id, own.revision, &named("Late"));
+        assert!(matches!(late, Err(LibraryError::Changed)));
+
+        library
+            .update_recipe(&first.id, first.revision, &named("Edited"))
+            .unwrap();
+        for id in [&own.id, &first.id] {
+            library.delete_recipe(id, true).unwrap();
+            assert!(matches!(library.recipe(id), Err(LibraryError::NotFound)));
+            assert!(library.delete_recipe(id, true).is_err());
+        }
+        library.delete_recipe(&own.id, false).unwrap();
+        assert_eq!(library.recipe(&own.id).unwrap(), next);
+        assert_eq!(library.load_default_recipes().unwrap(), 1);
+        assert_eq!(library.recipe(&first.id).unwrap().recipe.name, "Edited");
+        assert_eq!(library.load_default_recipes().unwrap(), 0);
+    }
+
+    #[test]
+    fn rules_are_changed_deleted_and_brought_back() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("library.sqlite");
+        let library = LibraryFile::open(&path).unwrap();
+        let all = library.rules().unwrap();
+        assert_eq!(all.len(), DEFAULT_RULES.len());
+        for r in &all {
+            assert_eq!(r.rule.check(), [], "{}", r.id);
+        }
+        let own = library
+            .add_rule(&Rule {
+                name: osint_model::LocalText::One("Моє правило".to_owned()),
+                ..all[0].rule.clone()
+            })
+            .unwrap();
+        let next = library.update_rule(&own.id, own.revision, &all[1].rule).unwrap();
+        assert_eq!(next.rule, all[1].rule);
+        let late = library.update_rule(&own.id, own.revision, &all[0].rule);
+        assert!(matches!(late, Err(LibraryError::Changed)));
+        library.delete_rule(&own.id, true).unwrap();
+        library.delete_rule(&own.id, false).unwrap();
+        library.delete_rule(&all[0].id, true).unwrap();
+        assert_eq!(library.rules().unwrap().len(), all.len());
+
+        // Deleted recipes stay deleted after a migration.
+        let recipe = library.recipes().unwrap().remove(0).id;
+        library.delete_recipe(&recipe, true).unwrap();
+        let old = "DROP TABLE rules; DROP TABLE allowed_scripts; PRAGMA user_version = 6;";
+        library.lock().execute_batch(old).unwrap();
+        drop(library);
+        let library = LibraryFile::open(&path).unwrap();
+        assert_eq!(library.rules().unwrap(), all);
+        assert!(matches!(library.recipe(&recipe), Err(LibraryError::NotFound)));
+        assert_eq!(library.load_default_rules().unwrap(), 0);
+        library.delete_rule(&all[0].id, true).unwrap();
+        assert_eq!(library.load_default_rules().unwrap(), 1);
+    }
+
+    #[test]
+    fn default_recipes_fit_the_default_sources() {
+        let folder = tempfile::tempdir().unwrap();
+        let library = LibraryFile::open(&folder.path().join("library.sqlite")).unwrap();
+        for r in library.recipes().unwrap() {
+            assert!(r.recipe.check().is_empty(), "{}", r.id);
+            for (i, step) in r.recipe.steps.iter().enumerate() {
+                let types = if i == 0 { &r.recipe.input } else { &step.types };
+                for id in &step.sources {
+                    let source = library.get(id).unwrap().row;
+                    let place = format!("{} step {} source {id}", r.id, i + 1);
+                    assert!(types.iter().any(|t| source.inputs.contains(t)), "{place}");
+                    assert!(source.shares.is_empty(), "{place}: no default tells others");
+                    assert_eq!(source.contact, osint_model::Contact::Passive, "{place}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn past_requests_are_kept_as_long_as_they_count() {
+        const NOW: i64 = 1_800_000_000_000;
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("library.sqlite");
+        let library = LibraryFile::open(&path).unwrap();
+        let sources = library.list(false).unwrap();
+        let (a, b) = (&*sources[0].id, &*sources[1].id);
+        for at in [NOW - DAY, NOW - 2, NOW - 1, NOW + 5 * DAY] {
+            library.save_request(a, at, 10).unwrap();
+        }
+        library.save_pause(a, NOW + 9 * DAY).unwrap();
+        library.save_pause(a, NOW + 1).unwrap();
+        drop(library);
+
+        let library = LibraryFile::open(&path).unwrap();
+        let past = library.past_requests(a, NOW).unwrap();
+        assert_eq!(past.times, [NOW - 2, NOW - 1, NOW], "a wrong clock is corrected");
+        assert_eq!(past.paused_until, Some(NOW + DAY));
+        assert_eq!(library.past_requests(b, NOW).unwrap(), PastRequests::default());
+        // Corrected permanently, so it expires after a day.
+        let past = library.past_requests(a, NOW + DAY).unwrap();
+        assert_eq!(past, PastRequests::default());
+
+        for at in NOW..NOW + 5 {
+            library.save_request(a, at, 2).unwrap();
+        }
+        assert_eq!(
+            library.past_requests(a, NOW + 5).unwrap().times,
+            [NOW + 3, NOW + 4]
+        );
+        assert!(library.save_request("none", NOW, 2).is_err());
+        library.trash(a, true).unwrap();
+        library.purge(a).unwrap();
+        let left = "SELECT (SELECT count(*) FROM requests) + (SELECT count(*) FROM pauses)";
+        assert_eq!(
+            library
+                .lock()
+                .query_row(left, [], |r| r.get::<_, i64>(0))
+                .unwrap(),
+            0
+        );
+    }
+}

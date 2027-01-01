@@ -1,0 +1,13 @@
+schema: 1
+name: "AADInternals"
+kind: link
+description:
+  en: "PowerShell toolkit for Azure AD and Entra ID assessment, including tenant reconnaissance and hybrid identity attack-path analysis."
+categories: ["Cloud/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Deep Azure AD reconnaissance and security assessment.\nTakes: Tenant identifiers, domain names, and account context.\nWho notices: Queries Microsoft identity services directly and may generate tenant-visible activity."
+contact: active
+input:
+  types: []
+link: "https://github.com/Gerenios/AADInternals"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Scanless"
+kind: link
+description:
+  en: "Command-line tool for port scanning without leaving traces on target using third-party services."
+categories: ["IP addresses/Hosts and ports"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Stealthy port scanning via proxies.\nTakes: IP and port.\nWho notices: Routes scans through third-party services for stealth."
+contact: passive
+input:
+  types: []
+link: "https://github.com/vesche/scanless"

@@ -1,0 +1,14 @@
+schema: 1
+name: "Reveddit"
+kind: link
+description:
+  en: "Interface for viewing Reddit content removals using archived and moderation-related visibility signals."
+categories: ["Social networks/Reddit"]
+tags: ["free"]
+website: "https://www.reveddit.com/"
+notes:
+  en: "Best for: Investigating deleted or removed Reddit discussions.\nTakes: Reddit URLs, usernames, or subreddit paths.\nWho notices: Queries archive-backed sources and public content pathways without direct contact to target users."
+contact: passive
+input:
+  types: [username]
+link: "https://www.reveddit.com/y/{{input.value}}/"

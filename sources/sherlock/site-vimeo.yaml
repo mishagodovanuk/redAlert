@@ -1,0 +1,22 @@
+schema: 1
+name: "Vimeo"
+kind: site
+description:
+  en: "Checks whether Vimeo has a page with this username."
+  uk: "Перевіряє, чи є на Vimeo сторінка з цим нікнеймом."
+categories: ["Usernames/Videos and streams"]
+website: "https://vimeo.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://vimeo.com/{{input.value}}"
+site:
+  page: "https://vimeo.com/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

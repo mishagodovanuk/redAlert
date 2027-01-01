@@ -1,0 +1,13 @@
+schema: 1
+name: "yt-dlp"
+kind: link
+description:
+  en: "Actively maintained command-line downloader for collecting video content and metadata from many platforms."
+categories: ["Social networks/TikTok"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Video evidence preservation and metadata export.\nTakes: Video, playlist, or channel URLs.\nWho notices: Direct content fetch requests expose investigator network identifiers."
+contact: active
+input:
+  types: []
+link: "https://github.com/yt-dlp/yt-dlp"

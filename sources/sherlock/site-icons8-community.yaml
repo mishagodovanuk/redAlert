@@ -1,0 +1,22 @@
+schema: 1
+name: "Icons8 Community"
+kind: site
+description:
+  en: "Checks whether Icons8 Community has a page with this username."
+  uk: "Перевіряє, чи є на Icons8 Community сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://community.icons8.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://community.icons8.com/u/{{input.value}}/summary"
+site:
+  page: "https://community.icons8.com/u/{{input.value}}/summary"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

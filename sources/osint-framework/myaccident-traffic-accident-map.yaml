@@ -1,0 +1,13 @@
+schema: 1
+name: "MyAccident - traffic accident map"
+kind: link
+description:
+  en: "Free database of redacted US traffic accident reports with searchable crash records and location details."
+categories: ["Transport/Vehicles"]
+tags: ["free"]
+notes:
+  en: "Best for: US accident history verification and claims investigations.\nTakes: Accident location, address, or basic vehicle details.\nWho notices: Read-only public database access; no direct contact with investigation targets."
+contact: passive
+input:
+  types: []
+link: "https://myaccident.org/"

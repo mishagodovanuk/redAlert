@@ -1,0 +1,9 @@
+schema: 1
+name: "VerifyEmail"
+kind: link
+categories: ["Email/Verification"]
+tags: ["needs an account"]
+contact: passive
+input:
+  types: [email]
+link: "https://emailable.com/"

@@ -1,0 +1,14 @@
+schema: 1
+name: "Cisco Talos"
+kind: link
+description:
+  en: "Cisco's comprehensive IP and domain reputation intelligence system with real-time threat detection spanning millions of sensors."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+website: "https://talosintelligence.com/"
+notes:
+  en: "Best for: IP/domain reputation intelligence.\nTakes: IP address or domain.\nWho notices: Passive intelligence from Cisco's extensive network of sensors and endpoints."
+contact: passive
+input:
+  types: [domain, ip]
+link: "https://talosintelligence.com/reputation_center/lookup?search={{input.value}}"

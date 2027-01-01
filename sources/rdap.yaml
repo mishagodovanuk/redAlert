@@ -1,0 +1,98 @@
+schema: 1
+name: RDAP
+kind: http
+description:
+  en: Asks the responsible registry who registered a domain, an IP address or a network number, and when.
+  uk: Запитує у відповідального реєстру, хто й коли зареєстрував домен, IP-адресу або номер мережі.
+icon: id-card
+categories: [Domains, Companies]
+tags: [no key, official]
+website: https://www.iana.org/domains/rdap
+docs: https://www.rfc-editor.org/rfc/rfc9083
+terms: https://www.iana.org/help/licensing-terms
+notes:
+  en: >-
+    Every registry has its own terms. Those we read forbid collecting data in bulk, and ARIN forbids use in a
+    commercial product. Contacts are often hidden, and then no person is added.
+  uk: >-
+    Кожен реєстр має власні умови. Ті, що ми прочитали, забороняють масовий збір даних, а ARIN забороняє використання в
+    комерційному продукті. Контакти часто приховані, і тоді особа не додається.
+contact: passive
+non_commercial: true
+input:
+  types: [domain, ip, asn]
+  # AS number without the prefix.
+  change: [{ extract: "^(?:AS)?(.+)$" }]
+requests:
+  - id: domain
+    types: [domain]
+    server_lookup:
+      url: https://data.iana.org/rdap/dns.json
+      rows: $.services[*]
+      keys: $[0][*]
+      server: $[1][?search(@, '^https:')]
+      by: domain_suffix
+    url: "{{server}}domain/{{input.value}}"
+    headers: { Accept: application/rdap+json }
+  - id: ipv4
+    types: [ip]
+    server_lookup:
+      url: https://data.iana.org/rdap/ipv4.json
+      rows: $.services[*]
+      keys: $[0][*]
+      server: $[1][?search(@, '^https:')]
+      by: ip_range
+    url: "{{server}}ip/{{input.value}}"
+    headers: { Accept: application/rdap+json }
+  - id: ipv6
+    types: [ip]
+    server_lookup:
+      url: https://data.iana.org/rdap/ipv6.json
+      rows: $.services[*]
+      keys: $[0][*]
+      server: $[1][?search(@, '^https:')]
+      by: ip_range
+    url: "{{server}}ip/{{input.value}}"
+    headers: { Accept: application/rdap+json }
+  - id: network
+    types: [asn]
+    server_lookup:
+      url: https://data.iana.org/rdap/asn.json
+      rows: $.services[*]
+      keys: $[0][*]
+      server: $[1][?search(@, '^https:')]
+      by: number_range
+    url: "{{server}}autnum/{{input.value}}"
+    headers: { Accept: application/rdap+json }
+response:
+  # Some registries return 400 instead of 404 for subdomains.
+  nothing_found: [400, 404]
+mapping:
+  # Some registries use 1970-01-01 for unknown dates.
+  - { each: $, value: "$.events[?@.eventAction=='registration'].eventDate", change: [date], skip_matching: ^1970-01-01$, property: registered, confidence: confirmed }
+  - { each: $, value: "$.events[?@.eventAction=='expiration'].eventDate", change: [date], property: expires, confidence: confirmed }
+  - { each: $, value: "$.status[*]", property: status, confidence: confirmed }
+  - { each: $, value: $.name, property: network_name, confidence: confirmed }
+  - { each: $, value: $.startAddress, property: first_address, confidence: confirmed }
+  - { each: $, value: $.endAddress, property: last_address, confidence: confirmed }
+  - { each: $, value: $.country, property: country, confidence: confirmed }
+  - { each: "$.nameservers[*]", value: $.ldhName, change: [trim_dot], type: domain, relation: name_server, confidence: confirmed }
+  # Contacts are jCards in entities, which can be nested.
+  - { each: "$..entities[?@.roles[?@=='registrar']]", value: "$.vcardArray[1][?@[0]=='fn'][3]", property: registrar, confidence: confirmed }
+  - { each: "$..entities[?@.roles[?@=='abuse']]", value: "$.vcardArray[1][?@[0]=='email'][3]", change: [lowercase], type: email, relation: abuse_contact, confidence: confirmed }
+  - each: "$..entities[?@.roles[?@=='registrant'] && @.vcardArray[1][?@[0]=='kind' && @[3]=='org']]"
+    value: "$.vcardArray[1][?@[0]=='fn'][3]"
+    skip_matching: (?i)redacted|privacy|private|proxy|not disclosed|withheld|protected
+    type: company
+    relation: registrant
+  # Domains only. For IPs, registries list technical accounts as persons.
+  - request: domain
+    each: "$..entities[?@.roles[?@=='registrant'] && !@.vcardArray[1][?@[0]=='kind' && @[3]=='org']]"
+    value: "$.vcardArray[1][?@[0]=='fn'][3]"
+    skip_matching: (?i)redacted|privacy|private|proxy|not disclosed|withheld|protected
+    type: person
+    relation: registrant
+    confidence: possible
+limits:
+  per_second: 2
+  per_minute: 30

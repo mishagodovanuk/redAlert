@@ -1,0 +1,22 @@
+schema: 1
+name: "Flickr"
+kind: site
+description:
+  en: "Checks whether Flickr has a page with this username."
+  uk: "Перевіряє, чи є на Flickr сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://www.flickr.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.flickr.com/people/{{input.value}}"
+site:
+  page: "https://www.flickr.com/people/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

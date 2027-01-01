@@ -1,0 +1,13 @@
+schema: 1
+name: "Office Mal Scanner"
+kind: link
+description:
+  en: "Malicious Office document analysis tool for analyzing and reconstructing Office documents to identify exploits and malicious content."
+categories: ["Malware/Analysis tools"]
+tags: ["free"]
+notes:
+  en: "Best for: Malicious Office document analysis and reconstruction.\nTakes: Microsoft Office documents (.doc, .xls, .ppt).\nWho notices: Document upload required; analysis service online."
+contact: active
+input:
+  types: []
+link: "https://www.reconstructer.org/"

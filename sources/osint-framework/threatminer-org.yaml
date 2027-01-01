@@ -1,0 +1,14 @@
+schema: 1
+name: "ThreatMiner.org"
+kind: link
+description:
+  en: "Non-profit threat intelligence portal providing IOC research including domains, IPs, malware samples, SSL certificates, WHOIS data, and malicious URLs under Creative Commons license."
+categories: ["Domains/Reputation"]
+tags: ["free", "can be automated"]
+website: "https://www.threatminer.org/"
+notes:
+  en: "Best for: Threat intelligence research, IOC investigation, malware/phishing link analysis.\nTakes: Domain, IP, file hash (MD5/SHA1/SHA256), SSL certificate, or URL.\nWho notices: Queries aggregated threat intelligence data from multiple sources; does not probe targets."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.threatminer.org/domain.php?q={{input.value}}"

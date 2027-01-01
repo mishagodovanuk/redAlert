@@ -1,0 +1,13 @@
+schema: 1
+name: "Awesome Opt-Out Guide 2026"
+kind: link
+description:
+  en: "Community GitHub repository compiling data broker opt-out procedures, privacy request templates, and removal links for 2026."
+categories: ["Privacy/Removing your data"]
+tags: ["free"]
+notes:
+  en: "Best for: Data broker removal, comprehensive opt-out across multiple platforms and services.\nWho notices: Reference guide only; actual opt-out requires direct interaction with each service."
+contact: passive
+input:
+  types: []
+link: "https://github.com/thumpersecure/opt-out-manual-2026"

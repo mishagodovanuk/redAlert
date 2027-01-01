@@ -1,0 +1,13 @@
+schema: 1
+name: "Bielefeld Academic Search Engine"
+kind: link
+description:
+  en: "Academic search engine indexing over 400 million documents from 12,000+ content providers including institutional repositories, open-access journals, and research databases worldwide."
+categories: ["Search engines/Research papers"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Broad academic literature search across open-access and institutional repositories.\nTakes: Author, title, keyword, DOI, or subject.\nWho notices: Searches BASE's aggregated index; no direct contact with source institutions."
+contact: passive
+input:
+  types: []
+link: "https://www.base-search.net/Search/Advanced"

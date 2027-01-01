@@ -1,0 +1,13 @@
+schema: 1
+name: "Companies In The UK"
+kind: link
+description:
+  en: "UK company search engine aggregating information from Companies House, providing easy lookup of registered UK businesses."
+categories: ["Companies/Registers and profiles"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick UK company lookup with simplified Companies House data.\nTakes: Company name or registration number.\nWho notices: Queries processed through the service's servers using Companies House data."
+contact: passive
+input:
+  types: [company]
+link: "https://www.companiesintheuk.co.uk/"

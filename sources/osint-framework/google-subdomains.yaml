@@ -1,0 +1,14 @@
+schema: 1
+name: "Google Subdomains"
+kind: link
+description:
+  en: "Google Dork technique using the 'site:' operator to enumerate subdomains of a target domain via Google's search index."
+categories: ["Domains/Subdomains"]
+tags: ["search engine", "free"]
+website: "https://www.google.com/"
+notes:
+  en: "Best for: Indexed subdomain discovery, publicly visible subdomain enumeration.\nTakes: Domain name (as Google Dork syntax: site:domain.com).\nWho notices: Uses Google's search index; no direct contact with the target domain."
+contact: passive
+input:
+  types: [domain]
+link: "https://www.google.com/search?q=site%3A{{input.value}}"

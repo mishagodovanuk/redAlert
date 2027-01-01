@@ -1,0 +1,13 @@
+schema: 1
+name: "BlueCoat WebPulse"
+kind: link
+description:
+  en: "Web reputation filtering service rating URLs with 50+ language support. Processes 180+ million rating requests daily with Dynamic Link Analysis for attack injection detection."
+categories: ["Domains/Reputation"]
+tags: ["free"]
+notes:
+  en: "Best for: URL categorization, website reputation filtering, malicious link detection.\nTakes: Website URL.\nWho notices: Queries Blue Coat's cloud-based URL reputation database without directly probing targets."
+contact: passive
+input:
+  types: [url]
+link: "https://sitereview.bluecoat.com/#/"

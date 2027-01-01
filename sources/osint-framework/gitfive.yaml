@@ -1,0 +1,13 @@
+schema: 1
+name: "GitFive"
+kind: link
+description:
+  en: "OSINT CLI tool for investigating GitHub profiles. Tracks username/name history, maps emails to accounts, extracts SSH public keys, and exports findings as JSON."
+categories: ["Usernames/Search"]
+tags: ["to install", "free", "needs an account"]
+notes:
+  en: "Best for: Deep investigation of GitHub user profiles and email-to-account mapping.\nTakes: GitHub username or email address.\nWho notices: Queries GitHub API directly; developer recommends using a secondary GitHub account."
+contact: active
+input:
+  types: []
+link: "https://github.com/mxrch/GitFive"

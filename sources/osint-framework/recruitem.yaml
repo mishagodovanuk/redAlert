@@ -1,0 +1,13 @@
+schema: 1
+name: "RecruitEm"
+kind: link
+description:
+  en: "Free X-Ray search tool for finding profiles on LinkedIn, GitHub, Twitter, and other platforms using Google's site: operator with customizable search parameters."
+categories: ["Companies/Employees"]
+tags: ["search engine", "free"]
+notes:
+  en: "Best for: X-Ray searching LinkedIn and other platforms for employee and candidate profiles.\nTakes: Job title, skills, location, and target platform.\nWho notices: Generates Google dork queries; actual searches routed through Google."
+contact: passive
+input:
+  types: []
+link: "https://recruitin.net/"

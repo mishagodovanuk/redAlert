@@ -1,0 +1,13 @@
+schema: 1
+name: "Prowler"
+kind: link
+description:
+  en: "Cloud security posture and compliance assessment framework covering AWS, Azure, GCP, Kubernetes, and SaaS surfaces."
+categories: ["Cloud/Configuration"]
+tags: ["to install", "partly paid", "can be automated"]
+notes:
+  en: "Best for: Broad cloud security and compliance baseline assessments.\nTakes: Cloud account credentials, profiles, and optional compliance benchmarks.\nWho notices: Performs authenticated API checks against cloud environments and logs activity."
+contact: active
+input:
+  types: []
+link: "https://github.com/prowler-cloud/prowler"

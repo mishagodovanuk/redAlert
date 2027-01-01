@@ -1,0 +1,23 @@
+schema: 1
+name: "Rarible"
+kind: site
+description:
+  en: "Checks whether Rarible has a page with this username."
+  uk: "Перевіряє, чи є на Rarible сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://rarible.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://rarible.com/marketplace/api/v4/urls/{{input.value}}"
+site:
+  page: "https://rarible.com/marketplace/api/v4/urls/{{input.value}}"
+  moved_is_missing: true
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

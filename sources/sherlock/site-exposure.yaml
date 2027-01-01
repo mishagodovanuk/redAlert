@@ -1,0 +1,23 @@
+schema: 1
+name: "Exposure"
+kind: site
+description:
+  en: "Checks whether Exposure has a page with this username."
+  uk: "Перевіряє, чи є на Exposure сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://exposure.co/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[a-zA-Z0-9-]{1,63}$"
+requests:
+  - id: main
+    url: "https://{{input.value}}.exposure.co/"
+site:
+  page: "https://{{input.value}}.exposure.co/"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

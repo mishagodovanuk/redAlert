@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenStreetCam"
+kind: link
+description:
+  en: "KartaView crowdsourced street-level imagery platform for geospatial verification."
+categories: ["Maps"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Street-level image review outside mainstream Street View coverage.\nTakes: Location and route filters.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://kartaview.org/"

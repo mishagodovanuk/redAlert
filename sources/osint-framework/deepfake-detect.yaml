@@ -1,0 +1,13 @@
+schema: 1
+name: "DeepFake-Detect"
+kind: link
+description:
+  en: "Open-source deepfake detection project built with PyTorch and ResNet18 for classifying manipulated media."
+categories: ["Fact checking/Fake media"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Research-grade deepfake detection model experimentation.\nTakes: Image or video files.\nWho notices: Local/open-source workflow can run fully offline when self-hosted."
+contact: passive
+input:
+  types: []
+link: "https://github.com/dessa-oss/DeepFake-Detection"

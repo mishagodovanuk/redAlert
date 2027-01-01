@@ -1,0 +1,13 @@
+schema: 1
+name: "Fedica"
+kind: link
+description:
+  en: "Social analytics platform with audience and engagement insights across multiple social networks."
+categories: ["Social networks/X (Twitter)"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Cross-platform social analytics and tracking.\nTakes: Connected social accounts or profile targets.\nWho notices: Platform usage and connected account actions are visible to service provider logs."
+contact: active
+input:
+  types: []
+link: "https://fedica.com/"

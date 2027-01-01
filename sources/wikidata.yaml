@@ -1,0 +1,144 @@
+schema: 1
+name: Wikidata
+kind: http
+description:
+  en: Finds companies and people by name in the open database behind Wikipedia, and shows owners, parent companies, subsidiaries and who leads or led them.
+  uk: Шукає компанії й людей за іменем у відкритій базі даних Вікіпедії та показує власників, материнські й дочірні компанії і тих, хто ними керує чи керував.
+icon: company
+categories: [Companies/Registers and profiles, People/Public records]
+tags: [no key]
+website: https://www.wikidata.org/
+docs: https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service
+terms: https://www.wikidata.org/wiki/Wikidata:Licensing
+notes:
+  en: >-
+    Anybody can edit Wikidata, so take it as a hint and check it in an official register. It knows mostly well-known
+    companies and people, and what is missing says nothing. The search finds everything with such a name, also buildings
+    and books: read the description before you pick. Many dates are known only to the year. A period then runs from the
+    first to the last day of it.
+  uk: >-
+    Вікідані може редагувати будь-хто, тож сприймайте їх як підказку й перевіряйте в офіційному реєстрі. Там є
+    переважно відомі компанії та люди, а відсутність даних ні про що не свідчить. Пошук знаходить усе з такою назвою,
+    навіть будівлі й книжки: прочитайте опис, перш ніж вибрати. Багато дат відомі лише з точністю до року. Тоді період
+    триває від першого до останнього дня року.
+contact: passive
+origin: Wikidata
+input:
+  types: [company, person]
+  change: [trim]
+requests:
+  - id: find_company
+    types: [company]
+    choose: true
+    url: https://www.wikidata.org/w/api.php
+    query: { action: wbsearchentities, search: "{{input.value}}", language: en, uselang: en, type: item, format: json, limit: "50" }
+  - id: find_person
+    types: [person]
+    choose: true
+    url: https://www.wikidata.org/w/api.php
+    query: { action: wbsearchentities, search: "{{input.value}}", language: en, uselang: en, type: item, format: json, limit: "50" }
+  - id: about_company
+    types: [company]
+    register: wikidata
+    url: https://query-next.wikidata.org/sparql
+    headers: { Accept: application/sparql-results+json }
+    query:
+      query: |-
+        SELECT ?is ?id ?text ?name ?human ?from ?to ?share WHERE {
+          {
+            VALUES (?p ?v ?is) { (p:P749 ps:P749 "parent") (p:P127 ps:P127 "owner") (p:P355 ps:P355 "subsidiary") (p:P169 ps:P169 "ceo") (p:P488 ps:P488 "chair") (p:P3320 ps:P3320 "board") (p:P112 ps:P112 "founder") (p:P17 ps:P17 "country") (p:P159 ps:P159 "seat") }
+            wd:{{input.number}} ?p ?s . ?s ?v ?what .
+            MINUS { ?s wikibase:rank wikibase:DeprecatedRank }
+            OPTIONAL { ?s pqv:P580 [ wikibase:timeValue ?a ] }
+            OPTIONAL { ?s pqv:P582 [ wikibase:timeValue ?b ; wikibase:timePrecision ?bp ] }
+            OPTIONAL { ?s pq:P1107 ?part }
+            BIND(STR(100 * ?part) AS ?share)
+            BIND(SUBSTR(STR(?a), 1, 10) AS ?from)
+            BIND(IF(?bp >= 11, SUBSTR(STR(?b), 1, 10), IF(?bp = 10, CONCAT(SUBSTR(STR(?b), 1, 8), IF(MONTH(?b) = 2, "28", IF(MONTH(?b) IN (4, 6, 9, 11), "30", "31"))), CONCAT(SUBSTR(STR(?b), 1, 4), "-12-31"))) AS ?to)
+            FILTER(STRSTARTS(STR(?what), "http://www.wikidata.org/entity/Q"))
+            OPTIONAL { ?what wdt:P31 ?human . FILTER(?human = wd:Q5) }
+          } UNION {
+            VALUES (?q ?is) { (wdt:P1278 "lei") (wdt:P856 "website") (wdt:P2622 "uk_number") (wdt:P5531 "sec_number") }
+            wd:{{input.number}} ?q ?t . BIND(STR(?t) AS ?text)
+          } UNION {
+            VALUES (?dp ?dv ?is) { (p:P571 psv:P571 "founded") (p:P576 psv:P576 "dissolved") }
+            wd:{{input.number}} ?dp [ ?dv [ wikibase:timeValue ?d ; wikibase:timePrecision ?dn ] ] .
+            BIND(SUBSTR(STR(?d), 1, IF(?dn >= 11, 10, IF(?dn = 10, 7, 4))) AS ?text)
+          }
+          BIND(STRAFTER(STR(?what), "/entity/") AS ?id)
+          SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,uk" . ?what rdfs:label ?name }
+        } LIMIT 1000
+  - id: about_person
+    types: [person]
+    register: wikidata
+    url: https://query-next.wikidata.org/sparql
+    headers: { Accept: application/sparql-results+json }
+    query:
+      query: |-
+        SELECT ?is ?id ?text ?name ?from ?to ?share WHERE {
+          {
+            VALUES (?p ?v ?is) { (p:P169 ps:P169 "ceo") (p:P488 ps:P488 "chair") (p:P3320 ps:P3320 "board") (p:P112 ps:P112 "founder") (p:P127 ps:P127 "owner") }
+            ?what ?p ?s . ?s ?v wd:{{input.number}} .
+            MINUS { ?s wikibase:rank wikibase:DeprecatedRank }
+            OPTIONAL { ?s pqv:P580 [ wikibase:timeValue ?a ] }
+            OPTIONAL { ?s pqv:P582 [ wikibase:timeValue ?b ; wikibase:timePrecision ?bp ] }
+            OPTIONAL { ?s pq:P1107 ?part }
+            BIND(STR(100 * ?part) AS ?share)
+            BIND(SUBSTR(STR(?a), 1, 10) AS ?from)
+            BIND(IF(?bp >= 11, SUBSTR(STR(?b), 1, 10), IF(?bp = 10, CONCAT(SUBSTR(STR(?b), 1, 8), IF(MONTH(?b) = 2, "28", IF(MONTH(?b) IN (4, 6, 9, 11), "30", "31"))), CONCAT(SUBSTR(STR(?b), 1, 4), "-12-31"))) AS ?to)
+            FILTER(STRSTARTS(STR(?what), "http://www.wikidata.org/entity/Q"))
+            OPTIONAL { ?what wdt:P31 ?human . FILTER(?human = wd:Q5) }
+          } UNION {
+            VALUES (?q ?is) { (wdt:P27 "country") (wdt:P106 "occupation") }
+            wd:{{input.number}} ?q ?what .
+          } UNION {
+            VALUES (?dp ?dv ?is) { (p:P569 psv:P569 "born") (p:P570 psv:P570 "died") }
+            wd:{{input.number}} ?dp [ ?dv [ wikibase:timeValue ?d ; wikibase:timePrecision ?dn ] ] .
+            BIND(SUBSTR(STR(?d), 1, IF(?dn >= 11, 10, IF(?dn = 10, 7, 4))) AS ?text)
+          }
+          BIND(STRAFTER(STR(?what), "/entity/") AS ?id)
+          SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,uk" . ?what rdfs:label ?name }
+        } LIMIT 1000
+response:
+  # Overload is reported with status 200.
+  says:
+    - { value: $.error.code, matches: "busy|maxlag|readonly|internal", means: unavailable }
+    - { value: $.error.code, matches: ratelimit, means: rate_limited }
+    - { value: $.error.code, matches: ., means: refused }
+    - { value: $.success, matches: ^1$, means: answer }
+    - { value: "$.head.vars[0]", matches: ^is$, means: answer }
+mapping:
+  - { id: company, request: find_company, each: "$.search[*]", value: "$['label','id']", join: "\n", change: [{ extract: "^[^\n]+" }], type: company, official: { register: wikidata, number: $.id } }
+  - { request: find_company, each: "$.search[*]", value: $.description, from: company, property: description }
+  - { id: person, request: find_person, each: "$.search[*]", value: "$['label','id']", join: "\n", change: [{ extract: "^[^\n]+" }], type: person, official: { register: wikidata, number: $.id } }
+  - { request: find_person, each: "$.search[*]", value: $.description, from: person, property: description }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='parent']", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: subsidiary_of, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='owner' && !@.human]", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: owned_by, percent: { value: $.share.value }, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='owner' && @.human]", value: $.name.value, type: person, official: { register: wikidata, number: $.id.value }, relation: owned_by, percent: { value: $.share.value }, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='subsidiary']", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: subsidiary_of, reverse: true, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='ceo']", value: $.name.value, type: person, official: { register: wikidata, number: $.id.value }, relation: chief_executive_of, reverse: true, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='chair']", value: $.name.value, type: person, official: { register: wikidata, number: $.id.value }, relation: chair_of, reverse: true, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='board']", value: $.name.value, type: person, official: { register: wikidata, number: $.id.value }, relation: board_member_of, reverse: true, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='founder' && !@.human]", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: founder_of, reverse: true, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='founder' && @.human]", value: $.name.value, type: person, official: { register: wikidata, number: $.id.value }, relation: founder_of, reverse: true, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='country']", value: $.name.value, property: country }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='seat']", value: $.name.value, property: city }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='founded']", value: $.text.value, property: founded }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='dissolved']", value: $.text.value, property: dissolved }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='website']", value: $.text.value, property: website }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='lei']", value: $.text.value, property: lei }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='uk_number']", value: $.text.value, property: uk_number }
+  - { request: about_company, each: "$.results.bindings[?@.is.value=='sec_number']", value: $.text.value, property: sec_number }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='ceo']", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: chief_executive_of, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='chair']", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: chair_of, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='board']", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: board_member_of, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='founder']", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: founder_of, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='owner']", value: $.name.value, type: company, official: { register: wikidata, number: $.id.value }, relation: owned_by, reverse: true, percent: { value: $.share.value }, valid_from: $.from.value, valid_to: $.to.value }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='country']", value: $.name.value, property: country }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='occupation']", value: $.name.value, property: occupation }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='born']", value: $.text.value, property: born }
+  - { request: about_person, each: "$.results.bindings[?@.is.value=='died']", value: $.text.value, property: died }
+limits:
+  per_second: 2
+  per_minute: 60
+  timeout_seconds: 60

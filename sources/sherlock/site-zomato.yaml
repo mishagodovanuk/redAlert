@@ -1,0 +1,23 @@
+schema: 1
+name: "Zomato"
+kind: site
+description:
+  en: "Checks whether Zomato has a page with this username."
+  uk: "Перевіряє, чи є на Zomato сторінка з цим нікнеймом."
+categories: ["Usernames/Interests"]
+website: "https://www.zomato.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.zomato.com/pl/{{input.value}}/foodjourney"
+    headers: { "Accept-Language": "en-US,en;q=0.9" }
+site:
+  page: "https://www.zomato.com/pl/{{input.value}}/foodjourney"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

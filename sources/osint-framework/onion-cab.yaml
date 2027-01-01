@@ -1,0 +1,13 @@
+schema: 1
+name: "Onion Cab"
+kind: link
+description:
+  en: "Dark web search/directory endpoint with intermittent reliability and limited contemporary documentation."
+categories: ["Dark web/Search"]
+tags: ["free", "unreliable"]
+notes:
+  en: "Best for: Supplemental onion discovery when primary search tools miss coverage.\nTakes: Keywords and category browsing.\nWho notices: Directory browsing is generally passive, but gateway logging policies are often opaque."
+contact: passive
+input:
+  types: []
+link: "https://onion.cab/"

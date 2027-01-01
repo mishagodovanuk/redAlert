@@ -1,0 +1,13 @@
+schema: 1
+name: "Online Nikto scanner"
+kind: link
+description:
+  en: "Hosted version of the Nikto web server scanner for identifying vulnerabilities, misconfigurations, and exposed files."
+categories: ["Domains/Discovery", "Domains/Vulnerabilities", "Domains/Tools", "Tools"]
+tags: ["free"]
+notes:
+  en: "Best for: Web server vulnerability scanning.\nTakes: URLs.\nWho notices: Generates noisy scan traffic visible in target server logs; likely to trigger WAF/IDS alerts."
+contact: active
+input:
+  types: [domain, url]
+link: "https://nikto.online/"

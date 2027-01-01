@@ -1,0 +1,13 @@
+schema: 1
+name: "Microsoft Flow"
+kind: link
+description:
+  en: "Microsoft cloud workflow automation platform enabling complex multi-step processes with 1000+ pre-built connectors for integrating OSINT workflows."
+categories: ["Tools/Automation"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Orchestrating OSINT workflows across multiple platforms/APIs.\nTakes: Multiple connector inputs (email, web APIs, databases, spreadsheets).\nWho notices: Cloud-hosted Microsoft service; log all activities."
+contact: passive
+input:
+  types: []
+link: "https://make.powerautomate.com/en-us/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Rusprofile"
+kind: link
+description:
+  en: "Russian company registry and business intelligence platform providing information on Russian legal entities from official government sources."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid"]
+notes:
+  en: "Best for: Researching Russian companies, directors, and legal entity registration.\nTakes: Company name, INN (tax ID), or OGRN (registration number).\nWho notices: Queries routed through Rusprofile servers; aggregates from Russian government registries."
+contact: passive
+input:
+  types: [company]
+link: "https://www.rusprofile.ru/"

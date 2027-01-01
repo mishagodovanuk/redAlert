@@ -1,0 +1,13 @@
+schema: 1
+name: "Trace My IP"
+kind: link
+description:
+  en: "IP address lookup and geolocation tool that reveals current IP, ISP, location, and additional network metadata visible to websites."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Verifying visible IP and geolocation before OSINT operations.\nWho notices: Logs your IP on visit; use only for verifying anonymization setup before conducting actual OSINT work."
+contact: active
+input:
+  types: []
+link: "https://www.tracemyip.org/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenSeaMap - The free nautical chart"
+kind: link
+description:
+  en: "Open nautical chart map built on collaborative maritime data for ports, aids to navigation, and coastal context."
+categories: ["Transport/Ships"]
+tags: ["free"]
+notes:
+  en: "Best for: Nautical geolocation and maritime infrastructure mapping.\nTakes: Coordinates, port name, or map area.\nWho notices: Static map intelligence from crowd-sourced maritime geodata."
+contact: passive
+input:
+  types: [location]
+link: "https://www.openseamap.org"

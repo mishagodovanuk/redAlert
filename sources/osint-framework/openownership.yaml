@@ -1,0 +1,13 @@
+schema: 1
+name: "OpenOwnership"
+kind: link
+description:
+  en: "Global hub for beneficial ownership transparency, providing data standards and a register linking corporate ownership data across jurisdictions."
+categories: ["Companies/Ownership"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Investigating beneficial ownership of corporate entities across jurisdictions.\nTakes: Company name, jurisdiction, or person name.\nWho notices: Public web queries against open data; no notification to subjects."
+contact: passive
+input:
+  types: [person, company]
+link: "https://www.openownership.org/en/"

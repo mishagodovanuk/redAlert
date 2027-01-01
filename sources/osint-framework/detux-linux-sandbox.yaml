@@ -1,0 +1,13 @@
+schema: 1
+name: "detux Linux Sandbox"
+kind: link
+description:
+  en: "Open-source multiplatform Linux sandbox for analyzing Linux malware across multiple CPU architectures (x86, x86-64, ARM, MIPS) using QEMU emulation and traffic analysis."
+categories: ["Malware/Online analysis"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Linux malware analysis across multiple architectures.\nTakes: Linux executable files, malware samples.\nWho notices: Open-source tool; can be deployed locally or used as hosted service."
+contact: active
+input:
+  types: []
+link: "https://detux.org/"

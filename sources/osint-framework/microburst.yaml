@@ -1,0 +1,13 @@
+schema: 1
+name: "MicroBurst"
+kind: link
+description:
+  en: "PowerShell collection focused on Azure security assessment, including subscription discovery and cloud service misconfiguration checks."
+categories: ["Cloud/Discovery"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Azure subscription and service-level exposure testing.\nTakes: Azure tenant/subscription context and optional credentials.\nWho notices: Runs active checks against Azure control/data plane endpoints."
+contact: active
+input:
+  types: []
+link: "https://github.com/NetSPI/MicroBurst"

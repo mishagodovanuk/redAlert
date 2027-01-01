@@ -1,0 +1,13 @@
+schema: 1
+name: "dilisense"
+kind: link
+description:
+  en: "AML compliance platform that screens individuals and entities against sanctions, PEP, and watchlist data sources with fuzzy matching and confidence scoring."
+categories: ["Companies/Sanctions"]
+tags: ["partly paid", "needs an account", "can be automated"]
+notes:
+  en: "Best for: Commercial AML/KYC sanctions screening and PEP checks.\nTakes: Name, date of birth, citizenship, or other identifying information.\nWho notices: Queries sent to dilisense servers; registration required so searches are tied to an account."
+contact: passive
+input:
+  types: [person, company]
+link: "https://dilisense.com/en"

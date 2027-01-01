@@ -1,0 +1,13 @@
+schema: 1
+name: "Company Data Rex (EU)"
+kind: link
+description:
+  en: "European company data aggregation platform providing business intelligence on EU-registered companies from multiple national registries."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid", "unreliable"]
+notes:
+  en: "Best for: Cross-border EU company research and registry data lookup.\nTakes: Company name or registration number.\nWho notices: Queries processed through CDRex servers; aggregates from EU national registries."
+contact: passive
+input:
+  types: [company]
+link: "https://www.cdrex.com/"

@@ -1,0 +1,13 @@
+schema: 1
+name: "Decopy AI Image Detector"
+kind: link
+description:
+  en: "AI image detection tool that analyzes photographs and graphics to identify signatures of AI generation from models like Midjourney, DALL-E, and Stable Diffusion."
+categories: ["AI/Detecting AI content"]
+tags: ["partly paid", "can be automated"]
+notes:
+  en: "Best for: Detecting AI-generated profile photos, fake news images, and synthetic media.\nTakes: Image file or URL.\nWho notices: Images are uploaded to third-party servers for analysis; avoid submitting operationally sensitive images."
+contact: active
+input:
+  types: [url]
+link: "https://decopy.ai/ai-image-detector/"

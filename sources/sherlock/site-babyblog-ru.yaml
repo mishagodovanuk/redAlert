@@ -1,0 +1,23 @@
+schema: 1
+name: "BabyBlog.ru"
+kind: site
+description:
+  en: "Checks whether BabyBlog.ru has a page with this username."
+  uk: "Перевіряє, чи є на BabyBlog.ru сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.babyblog.ru/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.babyblog.ru/user/{{input.value}}"
+site:
+  page: "https://www.babyblog.ru/user/{{input.value}}"
+  moved_is_missing: true
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

@@ -1,0 +1,24 @@
+schema: 1
+name: "Gumroad"
+kind: site
+description:
+  en: "Checks whether Gumroad has a page with this username."
+  uk: "Перевіряє, чи є на Gumroad сторінка з цим нікнеймом."
+categories: ["Usernames/Shopping and money"]
+website: "https://www.gumroad.com/"
+contact: passive
+input:
+  types: [username]
+  pattern: "^[^.]*?$"
+requests:
+  - id: main
+    url: "https://www.gumroad.com/{{input.value}}"
+site:
+  page: "https://www.gumroad.com/{{input.value}}"
+  missing_texts: ["Page not found (404) - Gumroad"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

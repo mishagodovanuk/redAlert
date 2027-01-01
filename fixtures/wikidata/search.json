@@ -1,0 +1,39 @@
+{
+ "searchinfo": {
+  "search": "harbour goods"
+ },
+ "search": [
+  {
+   "id": "Q900000001",
+   "title": "Q900000001",
+   "label": "Harbour Goods",
+   "description": "trading company in Rotterdam",
+   "match": {
+    "type": "label",
+    "language": "en",
+    "text": "Harbour Goods"
+   }
+  },
+  {
+   "id": "Q900000002",
+   "title": "Q900000002",
+   "label": "Harbour Goods Building",
+   "description": "warehouse",
+   "match": {
+    "type": "label",
+    "language": "en",
+    "text": "Harbour Goods Building"
+   }
+  },
+  {
+   "id": "Q900000003",
+   "title": "Q900000003",
+   "match": {
+    "type": "alias",
+    "language": "uk",
+    "text": "Гавань"
+   }
+  }
+ ],
+ "success": 1
+}

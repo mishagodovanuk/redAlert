@@ -1,0 +1,23 @@
+schema: 1
+name: "OurDJTalk"
+kind: site
+description:
+  en: "Checks whether OurDJTalk has a page with this username."
+  uk: "Перевіряє, чи є на OurDJTalk сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://ourdjtalk.com/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://ourdjtalk.com/members?username={{input.value}}"
+site:
+  page: "https://ourdjtalk.com/members?username={{input.value}}"
+  missing_texts: ["The specified member cannot be found"]
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

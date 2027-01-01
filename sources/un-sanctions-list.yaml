@@ -1,0 +1,72 @@
+schema: 1
+name: UN Security Council sanctions list
+kind: list
+description:
+  en: Searches the list of people and groups under sanctions of the United Nations Security Council, also by other names and spellings.
+  uk: Шукає у списку людей і груп, проти яких діють санкції Ради Безпеки ООН, зокрема за іншими іменами й написаннями.
+icon: id-card
+categories: [Companies/Sanctions]
+tags: [no key, official]
+website: https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list
+terms: https://www.un.org/en/about-us/terms-of-use
+notes:
+  en: >-
+    The list is downloaded once a day and searched on this computer, so nobody learns whom you look up. Every result is
+    only a possible match: many people share a name. "Why it matched" says how well the names fit and why. A birth date
+    or a country in your case moves a match up or down. Compare the official entry before you draw any conclusion.
+    This is not a compliance check.
+    About 2 MB. The list has no page for a single entry, so its number is shown to find it in the list.
+  uk: >-
+    Список завантажується раз на день, а пошук відбувається на цьому комп'ютері, тож ніхто не дізнається, кого ви
+    шукаєте. Кожен результат — лише можливий збіг: багато людей мають однакові імена. Поле «Чому збіглося» показує,
+    наскільки схожі імена й чому. Дата народження чи країна у вашій справі піднімає або опускає збіг. Перш ніж робити
+    висновки, порівняйте з офіційним записом. Це не перевірка на відповідність санкційному законодавству.
+    Приблизно 2 МБ. Окремої сторінки для запису немає, тож показано його номер, щоб знайти його у списку.
+contact: passive
+origin: UN Security Council sanctions list
+input:
+  types: [person, company]
+  change: [trim]
+requests:
+  - id: list
+    url: https://scsanctions.un.org/resources/xml/en/consolidated.xml
+response:
+  format: xml
+list:
+  entries: [CONSOLIDATED_LIST/INDIVIDUALS/INDIVIDUAL, CONSOLIDATED_LIST/ENTITIES/ENTITY]
+  dated: "$.CONSOLIDATED_LIST[0]['@dateGenerated']"
+  types: { INDIVIDUAL: person, ENTITY: company }
+  names:
+    - { value: "$['FIRST_NAME','SECOND_NAME','THIRD_NAME','FOURTH_NAME'][*]['#text']", join: " " }
+    - { value: "$.NAME_ORIGINAL_SCRIPT[*]['#text']", means: alias }
+    - { each: "$['INDIVIDUAL_ALIAS','ENTITY_ALIAS'][?@.QUALITY[0]['#text']!='Low']", value: "$.ALIAS_NAME[*]['#text']", means: alias }
+    - { each: "$['INDIVIDUAL_ALIAS','ENTITY_ALIAS'][?@.QUALITY[0]['#text']=='Low']", value: "$.ALIAS_NAME[*]['#text']", means: weak_alias }
+  born: "$.INDIVIDUAL_DATE_OF_BIRTH[*]['DATE','YEAR','FROM_YEAR','TO_YEAR'][*]['#text']"
+  country: "$['NATIONALITY','INDIVIDUAL_ADDRESS','ENTITY_ADDRESS'][*]['VALUE','COUNTRY'][*]['#text']"
+  least: 80
+mapping:
+  - { id: person_hit, each: "$.entries[?@.type=='person']", value: $.name, type: person, official: { register: un_list, number: "$.entry.REFERENCE_NUMBER[0]['#text']" }, relation: possible_match, confidence: possible }
+  - { each: "$.entries[?@.type=='person']", value: "$.match.text", from: person_hit, property: name_match, confidence: possible }
+  - { each: "$.entries[?@.type=='person']", value: "$.names[?@.means!='name'].name", from: person_hit, property: other_name }
+  - { each: "$.entries[?@.type=='person']", value: "$.born[*]", from: person_hit, property: born }
+  - { each: "$.entries[?@.type=='person']", value: "$.countries[*]", from: person_hit, property: country }
+  - { each: "$.entries[?@.type=='person']", value: "$.entry.UN_LIST_TYPE[*]['#text']", from: person_hit, property: sanctions_program }
+  - { each: "$.entries[?@.type=='person']", value: "$.entry.LISTED_ON[*]['#text']", change: [date], from: person_hit, property: listed_on }
+  - { each: "$.entries[?@.type=='person']", value: "$.entry.REFERENCE_NUMBER[*]['#text']", from: person_hit, property: official_entry }
+  - { each: "$.entries[?@.type=='person']", value: "$.entry.COMMENTS1[*]['#text']", from: person_hit, property: description }
+  - { id: company_hit, each: "$.entries[?@.type=='company']", value: $.name, type: company, official: { register: un_list, number: "$.entry.REFERENCE_NUMBER[0]['#text']" }, relation: possible_match, confidence: possible }
+  - { each: "$.entries[?@.type=='company']", value: "$.match.text", from: company_hit, property: name_match, confidence: possible }
+  - { each: "$.entries[?@.type=='company']", value: "$.names[?@.means!='name'].name", from: company_hit, property: other_name }
+  - { each: "$.entries[?@.type=='company']", value: "$.countries[*]", from: company_hit, property: country }
+  - { each: "$.entries[?@.type=='company']", value: "$.entry.UN_LIST_TYPE[*]['#text']", from: company_hit, property: sanctions_program }
+  - { each: "$.entries[?@.type=='company']", value: "$.entry.LISTED_ON[*]['#text']", change: [date], from: company_hit, property: listed_on }
+  - { each: "$.entries[?@.type=='company']", value: "$.entry.REFERENCE_NUMBER[*]['#text']", from: company_hit, property: official_entry }
+  - { each: "$.entries[?@.type=='company']", value: "$.entry.COMMENTS1[*]['#text']", from: company_hit, property: description }
+limits:
+  per_minute: 2
+  per_day: 20
+  retries: 1
+  results: 10
+  timeout_seconds: 120
+  largest_reply_mb: 30
+  keep_hours: 24

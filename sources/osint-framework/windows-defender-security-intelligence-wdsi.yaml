@@ -1,0 +1,13 @@
+schema: 1
+name: "Windows Defender Security Intelligence (WDSI)"
+kind: link
+description:
+  en: "Microsoft's security intelligence portal for reporting malicious URLs and checking Windows Defender threat assessments."
+categories: ["Domains/Reporting bad sites"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Reporting malicious sites to Microsoft and checking URL threat status.\nTakes: URLs.\nWho notices: Microsoft-tracked; submissions aggregated for threat intelligence."
+contact: passive
+input:
+  types: [url]
+link: "https://www.microsoft.com/en-us/wdsi"

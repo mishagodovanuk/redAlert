@@ -1,0 +1,13 @@
+schema: 1
+name: "LetMeCheck.it"
+kind: link
+description:
+  en: "Multi-protocol anonymization test that checks IP, DNS, WebRTC, and browser fingerprinting for VPN and proxy users."
+categories: ["Privacy/Browsing"]
+tags: ["free"]
+notes:
+  en: "Best for: Comprehensive pre-operation anonymization check covering multiple leak vectors.\nWho notices: Exposes your current connection data to the testing service; use only for anonymization setup verification."
+contact: active
+input:
+  types: []
+link: "https://letmecheck.it/"

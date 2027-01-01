@@ -1,0 +1,8 @@
+schema: 1
+name: "Metatube"
+kind: link
+categories: ["Media and documents/Videos"]
+contact: passive
+input:
+  types: []
+link: "https://github.com/JVT038/MetaTube"

@@ -1,0 +1,22 @@
+schema: 1
+name: "Drive2"
+kind: site
+description:
+  en: "Checks whether Drive2 has a page with this username."
+  uk: "Перевіряє, чи є на Drive2 сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://www.drive2.ru/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.drive2.ru/users/{{input.value}}"
+site:
+  page: "https://www.drive2.ru/users/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

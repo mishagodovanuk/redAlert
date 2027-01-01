@@ -1,0 +1,22 @@
+schema: 1
+name: "ImgUp.cz"
+kind: site
+description:
+  en: "Checks whether ImgUp.cz has a page with this username."
+  uk: "Перевіряє, чи є на ImgUp.cz сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://imgup.cz/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://imgup.cz/{{input.value}}"
+site:
+  page: "https://imgup.cz/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

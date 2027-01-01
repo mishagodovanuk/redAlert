@@ -1,0 +1,13 @@
+schema: 1
+name: "FB Lookup ID"
+kind: link
+description:
+  en: "Web utility that resolves Facebook profile, page, or group URLs into numeric Facebook IDs for downstream investigation tools."
+categories: ["Social networks/Facebook"]
+tags: ["free"]
+notes:
+  en: "Best for: Converting Facebook profile URLs into numeric IDs for pivoting.\nTakes: Facebook profile/page/group URL.\nWho notices: Processes public Facebook URLs through a third-party service."
+contact: passive
+input:
+  types: [url]
+link: "https://lookup-id.com/"

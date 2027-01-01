@@ -1,0 +1,13 @@
+schema: 1
+name: "WhatsMyName"
+kind: link
+description:
+  en: "OSINT project maintaining a curated JSON database of website detection patterns for username enumeration. Web interface available at whatsmyname.app."
+categories: ["Usernames/Search"]
+tags: ["to install", "free"]
+notes:
+  en: "Best for: Username enumeration using community-maintained site detection data.\nTakes: Username.\nWho notices: Makes HTTP requests to each target site to check for username existence."
+contact: active
+input:
+  types: []
+link: "https://github.com/WebBreacher/WhatsMyName"

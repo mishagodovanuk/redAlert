@@ -1,0 +1,13 @@
+schema: 1
+name: "AnalyzeID"
+kind: link
+description:
+  en: "Reverse lookup service for tracking IDs such as Google Analytics, AdSense, and affiliate identifiers."
+categories: ["Domains/Discovery"]
+tags: ["free"]
+notes:
+  en: "Best for: Pivoting from shared tracking IDs to related domains.\nTakes: Tracking ID (analytics, ads, affiliate, or publisher ID).\nWho notices: Operates on indexed identifier-to-domain mappings without active target interaction."
+contact: passive
+input:
+  types: []
+link: "https://analyzeid.com/"

@@ -1,0 +1,23 @@
+schema: 1
+name: "Lobsters"
+kind: site
+description:
+  en: "Checks whether Lobsters has a page with this username."
+  uk: "Перевіряє, чи є на Lobsters сторінка з цим нікнеймом."
+categories: ["Usernames/Forums and questions"]
+website: "https://lobste.rs/"
+contact: passive
+input:
+  types: [username]
+  pattern: "[A-Za-z0-9][A-Za-z0-9_-]{0,24}"
+requests:
+  - id: main
+    url: "https://lobste.rs/u/{{input.value}}"
+site:
+  page: "https://lobste.rs/u/{{input.value}}"
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

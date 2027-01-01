@@ -1,0 +1,13 @@
+schema: 1
+name: "MapQuest"
+kind: link
+description:
+  en: "Web mapping and routing platform supporting multi-stop route planning."
+categories: ["Maps"]
+tags: ["free", "can be automated"]
+notes:
+  en: "Best for: Route analysis and multi-stop planning.\nTakes: Origin, destination, and stop list.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: []
+link: "https://www.mapquest.com/"

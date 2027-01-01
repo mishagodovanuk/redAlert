@@ -1,0 +1,23 @@
+schema: 1
+name: "Avizo"
+kind: site
+description:
+  en: "Checks whether Avizo has a page with this username."
+  uk: "Перевіряє, чи є на Avizo сторінка з цим нікнеймом."
+categories: ["Usernames/Pictures and design"]
+website: "https://www.avizo.cz/"
+contact: passive
+input:
+  types: [username]
+requests:
+  - id: main
+    url: "https://www.avizo.cz/{{input.value}}/"
+site:
+  page: "https://www.avizo.cz/{{input.value}}/"
+  moved_is_missing: true
+mapping:
+  - { id: account, each: $, value: $.page, type: account, relation: has_account, confidence: possible }
+  - { each: $, value: $.site, property: site, from: account, confidence: possible }
+limits:
+  per_second: 1
+  retries: 1

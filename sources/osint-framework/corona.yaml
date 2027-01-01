@@ -1,0 +1,13 @@
+schema: 1
+name: "Corona"
+kind: link
+description:
+  en: "Access point for historical CORONA-era satellite imagery used in long-range change analysis."
+categories: ["Maps"]
+tags: ["free", "needs an account"]
+notes:
+  en: "Best for: Cold War-era historical imagery analysis.\nTakes: Location and archive filters.\nWho notices: Uses open-source mapping/geospatial data and does not directly interact with the target."
+contact: passive
+input:
+  types: [location]
+link: "https://corona.cast.uark.edu/"

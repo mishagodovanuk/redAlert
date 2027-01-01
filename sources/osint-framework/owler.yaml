@@ -1,0 +1,13 @@
+schema: 1
+name: "Owler"
+kind: link
+description:
+  en: "Competitive intelligence platform providing company profiles, revenue estimates, employee counts, news alerts, and competitor tracking. Requires registration for full access."
+categories: ["Companies/Registers and profiles"]
+tags: ["partly paid", "needs an account"]
+notes:
+  en: "Best for: Competitive intelligence and company profile research.\nTakes: Company name or domain.\nWho notices: Queries processed through Owler servers; aggregates from public and crowdsourced data."
+contact: passive
+input:
+  types: [domain, company]
+link: "https://www.owler.com/corp"

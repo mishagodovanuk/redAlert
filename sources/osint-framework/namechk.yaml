@@ -1,0 +1,13 @@
+schema: 1
+name: "Namechk"
+kind: link
+description:
+  en: "Web-based username and domain availability checker that searches 100+ social media platforms and 36 domain extensions simultaneously."
+categories: ["Usernames/Search"]
+tags: ["free"]
+notes:
+  en: "Best for: Quick username availability check across social media and domains.\nTakes: Username or domain name.\nWho notices: Searches are routed through Namechk's servers; target accounts are not directly contacted by the user."
+contact: passive
+input:
+  types: [domain, username]
+link: "https://namechk.com/"
