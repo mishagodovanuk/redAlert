@@ -74,6 +74,30 @@ async fn a_list_is_fetched_once_and_nobody_learns_who_was_looked_up() {
     }
 }
 
+async fn only_addresses_from_sources_open(lab: &Lab) {
+    let all = lab.call("entity.list", json!({})).await;
+    let by = |e: &&Value| e["value"] == LISTED || e["display"] == LISTED;
+    let id = all.as_array().unwrap().iter().find(by).unwrap()["id"].clone();
+    let typed = json!({"entity": id, "name": "website", "value": "https://typed.example/"});
+    lab.call("property.add", typed).await;
+    let details = lab.call("entity.get", json!({"entity": id})).await;
+    let claim = |property: &str| {
+        let claims = details["claims"].as_array().unwrap();
+        let c = claims.iter().find(|c| c["property"] == property).unwrap();
+        json!({"claim": c["id"]})
+    };
+    let page = lab.call("claim.page", claim("official_entry")).await;
+    assert!(page.as_str().unwrap().ends_with("id=990001"), "{page}");
+    for refused in ["website", "occupation"] {
+        let e = lab.fails("claim.page", claim(refused)).await;
+        assert_eq!(e["code"], "not_allowed", "{refused}");
+    }
+    assert_eq!(
+        lab.fails("claim.page", json!({"claim": 99_999})).await["code"],
+        "not_found"
+    );
+}
+
 #[tokio::test]
 async fn a_match_says_why_and_is_never_more_than_possible() {
     let lab = with_list().await;
@@ -101,6 +125,7 @@ async fn a_match_says_why_and_is_never_more_than_possible() {
     }
     let entry = facts.iter().find(|f| f.starts_with("official_entry=https://"));
     assert!(entry.unwrap().ends_with("id=990001"));
+    only_addresses_from_sources_open(&lab).await;
     let why = facts.iter().find_map(|f| f.strip_prefix("name_match=")).unwrap();
     let parts: Vec<&str> = why.splitn(3, " | ").collect();
     assert_eq!(parts[1], "other_spelling, part_missing, born_same, country_same");

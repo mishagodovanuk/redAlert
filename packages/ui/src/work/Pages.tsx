@@ -7,6 +7,7 @@ import { useT } from "../app/text";
 import { ConfidenceSelect, Dialog, Field, Icon } from "../parts/parts";
 import { PictureField, usePicture } from "./Captures";
 import { content } from "./content";
+import { HOLDS } from "./ownership";
 import { PastedFields, RelationFields, usePasted, useRelation } from "./fields";
 
 const close = () => set({ ask: null });
@@ -77,6 +78,8 @@ export function AddResult({ visit }: { visit: Visit }) {
   const [value, setValue] = useState("");
   const [quote, setQuote] = useState("");
   const [sure, setSure] = useState<Confidence>("likely");
+  const [share, setShare] = useState("");
+  const held = pasted.lines.length > 0 && HOLDS.includes(relation.said);
   const [busy, setBusy] = useState(false);
   const [refused, setRefused] = useState(false);
   const goodPage = isWebPage(page);
@@ -87,7 +90,7 @@ export function AddResult({ visit }: { visit: Visit }) {
   const save = async () => {
     setBusy(true);
     setRefused(false);
-    const ok = await act.addPage(visit, { page: page.trim(), found: pasted.entries ?? [], relation: relation.said || "related_to", fact, quote: quote.trim() ? quote : null, picture: picture.file ? await content(picture.file) : null, confidence: sure },
+    const ok = await act.addPage(visit, { page: page.trim(), found: pasted.entries ?? [], relation: relation.said || "related_to", share: held && share.trim() ? share.trim() : null, fact, quote: quote.trim() ? quote : null, picture: picture.file ? await content(picture.file) : null, confidence: sure },
       (code) => { if (code === "invalid_value") setRefused(true); return code === "invalid_value"; });
     setBusy(false);
     if (ok) close();
@@ -107,6 +110,7 @@ export function AddResult({ visit }: { visit: Visit }) {
       <PastedFields of={pasted} label={t("result.found")} rows={3} />
       <div className="two">
         {pasted.lines.length ? <RelationFields of={relation} hint={`${name}: ${relation.said ? t.named("relation", relation.said) : "…"} …`} /> : null}
+        {held ? <Field label={t("relate.share")} hint={t("relate.share_hint")}><input type="text" name="share" autoComplete="off" value={share} onChange={(e) => setShare(e.target.value)} /></Field> : null}
         <Field label={t("details.confidence")}><ConfidenceSelect value={sure} onChange={setSure} /></Field>
       </div>
       <div className="two">

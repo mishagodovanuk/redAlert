@@ -524,7 +524,7 @@ mod tests {
             files
                 .open("Old", None)
                 .unwrap()
-                .runs(None, 10)
+                .runs(None, 10, None)
                 .unwrap()
                 .is_empty()
         );
@@ -556,7 +556,7 @@ mod tests {
             .open("Old", None)
             .unwrap();
         let whole = |r: osint_model::RunRow| r.whole.then_some(r.source);
-        let runs = case.runs(None, 10).unwrap();
+        let runs = case.runs(None, 10, None).unwrap();
         assert_eq!(runs.into_iter().filter_map(whole).collect::<Vec<_>>(), ["asked"]);
     }
 

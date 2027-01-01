@@ -1051,6 +1051,11 @@ export function toggleOnlineMap(): void {
   if (onlineMap?.on) return void attempt(() => setOnlineMap({ ...map, on: false }));
   set({ ask: { is: "confirm", title: "map.online_title", text: "map.online_text", yes: "map.online_yes", values: { host: hostOf(map.address) }, run: () => attempt(() => setOnlineMap({ ...map, on: true })) } });
 }
+export const openClaim = (claim: number) =>
+  attempt(async () => {
+    const page = await call({ op: "claim.page", args: { claim } });
+    set({ ask: { is: "confirm", title: "page.title", text: "page.claim_text", yes: "page.open", values: { page }, run: () => attempt(() => client.openClaim(claim)) } });
+  });
 export const openReleases = () => attempt(() => client.openReleases());
 export function openCredit(page: string): void {
   set({ ask: { is: "confirm", title: "page.title", text: "map.credit_text", yes: "page.open", values: { page }, run: () => attempt(() => client.openCredit()) } });

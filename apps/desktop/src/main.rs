@@ -57,6 +57,18 @@ async fn open_credit(api: State<'_, Api>) -> Result<(), ApiError> {
     }
 }
 
+/// Opens an address from the reply of a source, such as the official entry of a list.
+#[tauri::command]
+async fn open_claim(api: State<'_, Api>, claim: serde_json::Value) -> Result<(), ApiError> {
+    match api
+        .call(serde_json::json!({ "op": "claim.page", "args": { "claim": claim } }))
+        .await?
+    {
+        Response::ClaimPage(url) => open_in_browser(url),
+        _ => Err(ErrorCode::NotAllowed.into()),
+    }
+}
+
 /// Opens the page with all versions of the app.
 #[tauri::command]
 async fn open_releases(api: State<'_, Api>) -> Result<(), ApiError> {
@@ -172,6 +184,7 @@ fn main() -> tauri::Result<()> {
         .invoke_handler(tauri::generate_handler![
             call,
             open_page,
+            open_claim,
             open_credit,
             open_releases,
             keep_open,

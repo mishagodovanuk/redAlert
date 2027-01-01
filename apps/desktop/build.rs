@@ -4,6 +4,7 @@ fn main() {
     let manifest = tauri_build::AppManifest::new().commands(&[
         "call",
         "open_page",
+        "open_claim",
         "open_credit",
         "open_releases",
         "keep_open",

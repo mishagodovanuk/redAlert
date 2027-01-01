@@ -55,6 +55,7 @@ export function PastedFields({ of: p, label, rows, onEnter }: { of: ReturnType<t
           <input type="text" name="type-name" autoComplete="off" spellCheck={false} value={p.other} onChange={(e) => p.setOther(e.target.value)} />
         </Field>
       ) : null}
+      {!p.chosen && counts.has("email") ? <p className="small muted">{t("add.fediverse")}</p> : null}
       {!p.chosen && p.lines.length ? (
         <div className="row" aria-live="polite">
           {[...counts].map(([x, l]) => x

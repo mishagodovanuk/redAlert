@@ -2,8 +2,8 @@
 
 use crate::{CaptureKept, CaseError, Engine, LibraryError, NewCapture, RunStart, Saved};
 use osint_model::{
-    CaptureWay, Confidence, Entity, EntityId, EntityType, Finding, Found, Identity, InvalidValue, Property,
-    with_derived,
+    CaptureWay, ClaimId, Confidence, Entity, EntityId, EntityType, Finding, Found, Identity, InvalidValue,
+    Maker, Property, Share, with_derived,
 };
 use serde::Deserialize;
 
@@ -19,6 +19,9 @@ pub struct PageResult {
     pub found: Vec<PageEntity>,
     /// E.g. `related_to`.
     pub relation: String,
+    /// Percentage held, e.g. `25` or `25-50`.
+    #[serde(default)]
+    pub share: Option<String>,
     /// Property of the input: name and value.
     pub fact: Option<(String, String)>,
     /// Quoted passage, kept as evidence.
@@ -56,6 +59,19 @@ pub fn page_address(text: &str) -> Option<String> {
 }
 
 impl Engine {
+    /// Address that a source gave as a property, for opening in the browser.
+    ///
+    /// Typed and imported values are refused, so the UI can't have an address of its choice opened.
+    pub fn claim_page(&self, claim: ClaimId) -> Result<String, CaseError> {
+        let row = self.case()?.claim_row(claim)?;
+        let told =
+            row.maker == Maker::Source && row.property.is_some() && row.page.is_none() && !row.imported;
+        row.value
+            .filter(|_| told)
+            .and_then(|v| page_address(&v))
+            .ok_or(CaseError::NotAllowed)
+    }
+
     /// Saves findings from a page as one undoable step.
     pub fn add_page(&self, source: &str, entity: EntityId, result: PageResult) -> Result<Saved, CaseError> {
         let case = self.case()?;
@@ -68,6 +84,10 @@ impl Engine {
         if result.found.len() > MOST || quote.as_ref().is_some_and(|q| q.len() > LONGEST_QUOTE) {
             return Err(CaseError::TooLarge);
         }
+        let share = result
+            .share
+            .map(|s| Share::parse(&s).ok_or(InvalidValue))
+            .transpose()?;
         let capture = result
             .picture
             .map(|picture| {
@@ -99,7 +119,7 @@ impl Engine {
                     from: input.clone(),
                     to,
                     relation: result.relation.clone(),
-                    share: None,
+                    share,
                 }
             };
             findings.push(Finding::new(found, result.confidence));

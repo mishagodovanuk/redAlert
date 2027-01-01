@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-claim"
+description = "Enables the open_claim command without any pre-configured scope."
+commands.allow = ["open_claim"]
+
+[[permission]]
+identifier = "deny-open-claim"
+description = "Denies the open_claim command without any pre-configured scope."
+commands.deny = ["open_claim"]

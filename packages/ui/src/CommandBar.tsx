@@ -26,6 +26,7 @@ function actions(t: T): Command[] {
     [open && s.entities.size > 0, "command.whole", () => act.work({ is: "whole" })],
     [open && s.entities.size > 0, "command.insights", () => act.work({ is: "insights" })],
     [open && s.entities.size > 0, "command.same", () => act.work({ is: "same" })],
+    [open && s.entities.size > 0, "command.lookups", () => act.work({ is: "lookups" })],
     [open && !s.timeline, "command.timeline", () => act.showTimeline(true)],
     [open && s.timeline, "command.no_timeline", () => act.showTimeline(false)],
     [open, "command.fit", () => { set({ page: "case", view: "graph" }); screen.graph?.fit(); }],

@@ -269,7 +269,7 @@ fn a_case_goes_out_and_comes_in_as_the_same_one() {
     assert_eq!(new.search("приклад", 9).unwrap().len(), 3);
     assert_eq!(new.search("Pryklad", 9).unwrap().len(), 2);
     assert_eq!(new.undo().unwrap(), None, "the steps stay behind");
-    let run = new.runs(None, 9).unwrap().pop().unwrap().id;
+    let run = new.runs(None, 9, None).unwrap().pop().unwrap().id;
     new.withdraw_run(run).unwrap();
     assert_eq!(new.undo().unwrap(), Some(ChangeKind::WithdrawRun));
     assert_eq!(seen(&new), seen(&c));

@@ -38,7 +38,7 @@ const tile = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAAECElEQV
 let tilesWork = true;
 let listWorks = true;
 /** Current reply of the changing source, `null` for an outage. */
-let moves = { hosts: ["mail.moves.example", "old.moves.example"], registrar: "One Names Ltd" };
+let moves = { hosts: ["mail.moves.example", "old.moves.example"], registrar: "One Names Ltd", entry: "https://register.example/entry/7" };
 const provider = createServer((req, res) => {
   asked.push(req.url);
   if (req.url.startsWith("/hang")) return;
@@ -1418,7 +1418,11 @@ try {
     await fill("dialog [name=page]", "javascript:alert(1)");
     if (!await says("dialog[open]", label("result.page_bad"))) return "a bad address is taken";
     await fill("dialog [name=page]", "https://pages.example/report?id=7");
+    if (await run('!!document.querySelector("dialog [name=share]")')) return "a share is asked for without a reason";
     await fill("dialog [name=values]", "found.example.org\n198.51.100.7");
+    await fill("dialog [name=relation-kind]", "owned_by");
+    if (!await until('!!document.querySelector("dialog [name=share]")')) return "no share for an owner";
+    await fill("dialog [name=relation-kind]", "related_to");
     await fill("dialog [name=property]", "registrar");
     if (!await until('document.querySelector("dialog button[type=submit]").disabled')) return "half a property is taken";
     await fill("dialog [name=value]", "Example Registrar");
@@ -1551,7 +1555,7 @@ try {
   await step("looking again shows what changed, and a source that is down changes nothing", async () => {
     const record = {
       name: "Moving register", kind: "http", input: { types: ["domain"] }, requests: [{ id: "main", url: `${here}/moves/{{input.value}}` }],
-      mapping: [{ each: "$.hosts[*]", value: "$", type: "domain", relation: "subdomain" }, { each: "$", value: "$.registrar", property: "registrar" }]
+      mapping: [{ each: "$.hosts[*]", value: "$", type: "domain", relation: "subdomain" }, { each: "$", value: "$.registrar", property: "registrar" }, { each: "$", value: "$.entry", property: "official_entry" }]
     };
     const { row } = await api("source.add", { record });
     await api("source.allow_local", { source: row.id, addresses: [here] });
@@ -1571,7 +1575,7 @@ try {
     if (!await until(`!!document.querySelector(${q(box)})`)) return "the source is not named";
     if (await run('!!document.querySelector("[data-change]")')) return "one lookup is compared with nothing";
     await shot("changes-once");
-    moves = { hosts: ["mail.moves.example", "fresh.moves.example"], registrar: "Two Names Ltd" };
+    moves = { hosts: ["mail.moves.example", "fresh.moves.example"], registrar: "Two Names Ltd", entry: "https://register.example/entry/7" };
     await press("changes.again");
     if (!await says(`${box} [data-change=new]`, "fresh.moves.example")) return ["the new one is not shown", await words("#info")];
     if (!await says(`${box} [data-change=gone]`, "old.moves.example")) return "the lost one is not shown";
@@ -1588,6 +1592,25 @@ try {
     await look("en", "light");
     await page(0);
     await click("#views button", 0);
+    await click("#act button");
+    await click("#all-lookups");
+    await fill("#info [name=outcome]", "could_not_check");
+    if (!await says("#lookups", "Moving register")) return "the failed lookup is not in the list";
+    if (await run('!!document.querySelector("#lookups .tag.ok")')) return "the list is not narrowed down";
+    await shot("lookups-failed");
+    await fill("#info [name=outcome]", "");
+    if (!await until('!!document.querySelector("#lookups .tag.ok")')) return "the list does not show all again";
+    const shownLookups = () => run('document.querySelectorAll("#lookups > li").length');
+    const some = await shownLookups();
+    if (await run('!!document.querySelector("#more-lookups")')) {
+      await click("#more-lookups");
+      if (!await until(`document.querySelectorAll("#lookups > li").length > ${some}`)) return "earlier lookups are not shown";
+    }
+    await click(`#lookups li .lrow`);
+    await click("[data-open=official_entry]");
+    if (!await says("dialog[open]", "https://register.example/entry/7")) return "the official entry cannot be opened";
+    await shot("open-entry");
+    await press("cancel");
     const rows = await api("entity.search", { text: "moves" });
     await api("entity.delete", { entities: rows.map((e) => e.id) });
     return rows.length === 4 || rows;

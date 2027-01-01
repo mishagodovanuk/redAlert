@@ -205,7 +205,7 @@ fn only_lookups_of_the_same_kind_are_compared() {
         capture: None,
     };
     c.add_page(&begin("a", 1, id), &read).unwrap();
-    let by_hand = c.runs(None, 1).unwrap()[0].id;
+    let by_hand = c.runs(None, 1, None).unwrap()[0].id;
     let withdrawn = look(&c, &begin("a", 1, id), 4, &found, O::Found);
     c.withdraw_run(withdrawn).unwrap();
     let open = c.start_run(&begin("a", 1, id)).unwrap();
@@ -278,4 +278,19 @@ proptest! {
         let differ = x.iter().any(|f| !y.contains(f)) || y.iter().any(|f| !x.contains(f));
         prop_assert_eq!(differ, there.new_count + there.gone_count + there.changed_count > 0);
     }
+}
+
+#[test]
+fn an_unfinished_lookup_counts_as_not_checked() {
+    let (c, id) = case();
+    let cut = c.start_run(&begin("a", 1, id)).unwrap();
+    let empty = c.start_run(&begin("b", 1, id)).unwrap();
+    c.finish_run(empty, O::NothingFound, None).unwrap();
+    let only = |o| -> Vec<RunId> {
+        let runs = c.runs(None, 10, Some(o)).unwrap();
+        runs.iter().map(|r| r.id).collect()
+    };
+    assert_eq!(only(O::CouldNotCheck), [cut]);
+    assert_eq!(only(O::NothingFound), [empty]);
+    assert!(only(O::Found).is_empty());
 }

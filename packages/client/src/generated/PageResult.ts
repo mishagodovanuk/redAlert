@@ -12,6 +12,10 @@ found: Array<PageEntity>,
  */
 relation: string, 
 /**
+ * Percentage held, e.g. `25` or `25-50`.
+ */
+share: string | null, 
+/**
  * Property of the input: name and value.
  */
 fact: [string, string] | null, 

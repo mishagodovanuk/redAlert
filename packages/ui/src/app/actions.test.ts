@@ -387,7 +387,7 @@ test("the last pages that were opened are remembered, each once", () => {
 });
 
 test("what a page said is added once, and a refused result keeps the page", async () => {
-  const result = { page: "https://pages.example/a", found: [], relation: "related_to", fact: null, quote: null, picture: null, confidence: "likely" } as const;
+  const result = { page: "https://pages.example/a", found: [], relation: "related_to", share: null, fact: null, quote: null, picture: null, confidence: "likely" } as const;
   const sent: unknown[] = [];
   const answer = (entities: number[]) => act.connect(new Client(mockWith({
     "page.add": ({ args }: { args: unknown }) => { sent.push(args); return { entities, links: [], new_claims: 0, hidden: 0 }; },
