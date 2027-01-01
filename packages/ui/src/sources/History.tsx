@@ -3,10 +3,9 @@ import type { RevisionRow, SourceEntry, SourceRecord } from "@osint/client";
 import * as act from "../app/actions";
 import { useT } from "../app/text";
 import { Dialog } from "../parts/parts";
-import { compare } from "./record";
+import { compare, type Difference } from "./record";
 
 export function History({ entry, unsaved, close, restored }: { entry: SourceEntry; unsaved: boolean; close: () => void; restored: (e: SourceEntry) => void }) {
-  const t = useT();
   const [list, setList] = useState<RevisionRow[]>([]);
   const [chosen, setChosen] = useState(entry.row.revision);
   const [old, setOld] = useState<SourceRecord | null>(null);
@@ -33,8 +32,19 @@ export function History({ entry, unsaved, close, restored }: { entry: SourceEntr
     });
     if (ok) close();
   };
+  const rows = list.map((r) => ({ revision: r.revision, at: r.saved_at, name: r.name }));
+  return <Versions name={entry.row.name} rows={rows} unsaved={unsaved} chosen={chosen} choose={setChosen} differences={newest || !old ? null : differences} back={() => void back()} close={close} />;
+}
+
+/** Dialog with all versions, newest first. `differences` is `null` while loading or for the newest one. */
+export function Versions({ name, rows, unsaved, chosen, choose, differences, back, close }: {
+  name: string; rows: { revision: number; at: number | null; name: string }[]; unsaved: boolean; chosen: number; choose: (revision: number) => void;
+  differences: Difference[] | null; back: () => void; close: () => void;
+}) {
+  const t = useT();
+  const newest = !rows.length || chosen === rows[0]?.revision;
   return (
-    <Dialog wide title={t("history.title", { name: entry.row.name })} onClose={close} onSubmit={() => { if (!newest) void back(); }} actions={
+    <Dialog wide title={t("history.title", { name })} onClose={close} onSubmit={() => { if (!newest) back(); }} actions={
       <>
         <button type="button" className="btn" onClick={close}>{t("close")}</button>
         <button type="submit" className="btn main" disabled={newest}>{t("history.back")}</button>
@@ -43,18 +53,18 @@ export function History({ entry, unsaved, close, restored }: { entry: SourceEntr
       {unsaved ? <p className="note warn">{t("history.unsaved")}</p> : null}
       <div className="revs">
         <div className="opts" role="radiogroup" aria-label={t("edit.history")}>
-          {list.map((r) => (
+          {rows.map((r, i) => (
             <label className="opt" key={r.revision}>
-              <input type="radio" name="revision" checked={r.revision === chosen} onChange={() => setChosen(r.revision)} />
-              <span>{t.moment(r.saved_at)}<br /><small className="muted">{r.revision === entry.row.revision ? t("history.now") : r.name}</small></span>
+              <input type="radio" name="revision" checked={r.revision === chosen} onChange={() => choose(r.revision)} />
+              <span>{r.at === null ? t("history.no_time") : t.moment(r.at)}<br /><small className="muted">{i ? r.name : t("history.now")}</small></span>
             </label>
           ))}
         </div>
         <div aria-live="polite">
-          {newest ? <p className="muted">{t(list.length > 1 ? "history.choose" : "history.only")}</p> : old && !differences.length ? <p>{t("history.same")}</p> : (
+          {newest ? <p className="muted">{t(rows.length > 1 ? "history.choose" : "history.only")}</p> : differences && !differences.length ? <p>{t("history.same")}</p> : (
             <table className="plain">
               <thead><tr><th>{t("history.field")}</th><th>{t("history.then")}</th><th>{t("history.newest")}</th></tr></thead>
-              <tbody>{differences.map((d) => <tr key={d.field}><td className="mono">{d.field}</td><td className="mono">{d.before ?? "–"}</td><td className="mono">{d.after ?? "–"}</td></tr>)}</tbody>
+              <tbody>{differences?.map((d) => <tr key={d.field}><td className="mono">{d.field}</td><td className="mono">{d.before ?? "–"}</td><td className="mono">{d.after ?? "–"}</td></tr>)}</tbody>
             </table>
           )}
         </div>

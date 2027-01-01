@@ -165,15 +165,17 @@ export const same = (a: SourceRecord, b: SourceRecord) => JSON.stringify(plain(w
 
 export type Difference = { field: string; before: string | null; after: string | null };
 
-export function compare(a: SourceRecord, b: SourceRecord): Difference[] {
+export const compare = (a: SourceRecord, b: SourceRecord) => differences(whole(a), whole(b));
+
+export function differences(a: unknown, b: unknown): Difference[] {
   const leaves = (v: Json, at: string, out: Map<string, string>) => {
     if (v === null || typeof v !== "object") out.set(at, typeof v === "string" ? v : JSON.stringify(v));
     else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${at}[${i}]`, out));
     else for (const [k, x] of Object.entries(v)) leaves(x, at ? `${at}.${k}` : k, out);
     return out;
   };
-  const before = leaves(plain(whole(a)), "", new Map());
-  const after = leaves(plain(whole(b)), "", new Map());
+  const before = leaves(plain(a), "", new Map());
+  const after = leaves(plain(b), "", new Map());
   return [...new Set([...before.keys(), ...after.keys()])]
     .filter((k) => before.get(k) !== after.get(k))
     .map((field) => ({ field, before: before.get(field) ?? null, after: after.get(field) ?? null }));
@@ -225,6 +227,16 @@ export function newStep(s: Step): Change {
     default: return s;
   }
 }
+
+/** True if both have the same name in any language, ignoring case. */
+export function sameName(a: LocalText, b: LocalText): boolean {
+  const all = (x: LocalText) => (typeof x === "string" ? [x] : Object.values(x)).map((n) => (n ?? "").trim().toLowerCase());
+  const names = all(a);
+  return all(b).some((n) => names.includes(n));
+}
+
+/** Best guess for the name in YAML that cannot be read. */
+export const nameIn = (yaml: string) => /^name:\s*(.+)$/m.exec(yaml)?.[1]?.trim().slice(0, 100);
 
 /** Multi-document YAML. */
 export const documents = (text: string) => text.split(/^---[ \t]*\r?$/m).filter((d) => d.replace(/^\s*#.*$/gm, "").trim());

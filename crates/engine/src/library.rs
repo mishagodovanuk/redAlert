@@ -1,8 +1,8 @@
 //! Ports for the source library, credentials and source kinds.
 
 use crate::{
-    HandedOut, Limits, OnlineMap, Pack, RecipeRow, Releases, Route, RuleRow, Runner, ScriptFacts, ScriptHost,
-    Secret, Source, SourceError, Sources, Taken, scripts,
+    HandedOut, Limits, OnlineMap, Pack, RecipeRow, RecipeVersion, Releases, Route, RuleRow, RuleVersion,
+    Runner, ScriptFacts, ScriptHost, Secret, Source, SourceError, Sources, Taken, scripts,
 };
 use osint_model::{
     Contact, Entity, EntityType, Flaw, InvalidValue, LimitRules, LocalText, Problem, Recipe, Rule,
@@ -164,6 +164,13 @@ pub trait Library: Send + Sync {
     /// Restores missing or deleted defaults. Returns how many.
     fn load_default_recipes(&self) -> Result<u32, LibraryError>;
     fn delete_recipe(&self, id: &str, deleted: bool) -> Result<(), LibraryError>;
+    fn deleted_recipes(&self) -> Result<Vec<RecipeRow>, LibraryError>;
+    /// Deletes it for good. Only from the trash.
+    fn purge_recipe(&self, id: &str) -> Result<(), LibraryError>;
+    /// Newest first, including the current revision.
+    fn recipe_history(&self, id: &str) -> Result<Vec<RecipeVersion>, LibraryError>;
+    fn write_recipe(&self, recipe: &Recipe) -> Result<String, LibraryError>;
+    fn read_recipe(&self, text: &str) -> Result<Recipe, LibraryError>;
 
     fn rules(&self) -> Result<Vec<RuleRow>, LibraryError>;
     fn add_rule(&self, rule: &Rule) -> Result<RuleRow, LibraryError>;
@@ -172,6 +179,13 @@ pub trait Library: Send + Sync {
     /// Restores missing or deleted defaults. Returns how many.
     fn load_default_rules(&self) -> Result<u32, LibraryError>;
     fn delete_rule(&self, id: &str, deleted: bool) -> Result<(), LibraryError>;
+    fn deleted_rules(&self) -> Result<Vec<RuleRow>, LibraryError>;
+    /// Deletes it for good. Only from the trash.
+    fn purge_rule(&self, id: &str) -> Result<(), LibraryError>;
+    /// Newest first, including the current revision.
+    fn rule_history(&self, id: &str) -> Result<Vec<RuleVersion>, LibraryError>;
+    fn write_rule(&self, rule: &Rule) -> Result<String, LibraryError>;
+    fn read_rule(&self, text: &str) -> Result<Rule, LibraryError>;
 
     fn route(&self) -> Result<Route, LibraryError>;
     fn set_route(&self, route: &Route) -> Result<(), LibraryError>;

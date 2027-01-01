@@ -1,6 +1,6 @@
 use osint_engine::LibraryError;
 use osint_model::{Flaw, FlawKind, RECORD_SCHEMA, SourceRecord};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 /// Records are a few KB.
 const LARGEST: usize = 256 << 10;
@@ -12,26 +12,40 @@ struct Version {
     schema: u32,
 }
 
-pub(crate) fn write(record: &SourceRecord) -> Result<String, LibraryError> {
+pub(crate) fn write(record: &impl Serialize) -> Result<String, LibraryError> {
     serde_saphyr::to_string(record).map_err(|e| LibraryError::Storage(Box::new(e)))
 }
 
 pub(crate) fn read(text: &str) -> Result<SourceRecord, LibraryError> {
-    let flawed = |field: String, flaw| LibraryError::Flawed(vec![Flaw::new(field, flaw)]);
-    if text.len() > LARGEST {
-        return Err(flawed("1:1".to_owned(), FlawKind::OutOfRange));
-    }
+    limited(text)?;
     let version = serde_saphyr::from_str::<Version>(text).map_or(0, |v| v.schema);
     if version > RECORD_SCHEMA {
         return Err(LibraryError::NewerVersion);
     }
+    read_any(text)
+}
+
+fn flawed(field: String, flaw: FlawKind) -> LibraryError {
+    LibraryError::Flawed(vec![Flaw::new(field, flaw)])
+}
+
+fn limited(text: &str) -> Result<(), LibraryError> {
+    if text.len() > LARGEST {
+        return Err(flawed("1:1".to_owned(), FlawKind::OutOfRange));
+    }
+    Ok(())
+}
+
+/// Reads YAML from outside. Errors name the line and column.
+pub(crate) fn read_any<T: DeserializeOwned>(text: &str) -> Result<T, LibraryError> {
+    limited(text)?;
     serde_saphyr::from_str(text).map_err(|e| {
         let place = e.location().map_or((1, 1), |l| (l.line(), l.column()));
         flawed(format!("{}:{}", place.0, place.1), FlawKind::Unreadable)
     })
 }
 
-pub(crate) fn read_plain<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, LibraryError> {
+pub(crate) fn read_plain<T: DeserializeOwned>(text: &str) -> Result<T, LibraryError> {
     serde_saphyr::from_str(text).map_err(|e| LibraryError::Storage(Box::new(e)))
 }
 

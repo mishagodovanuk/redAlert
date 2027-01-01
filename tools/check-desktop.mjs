@@ -1599,6 +1599,93 @@ try {
     return ok || "it does not say so";
   });
 
+  await step("recipes and rules have a history and a trash, and travel as files", async () => {
+    const own = {
+      recipe: { name: "Mine to keep", input: ["domain"], steps: [{ sources: ["dns"] }, { sources: ["not-here"], types: ["ip"], most: 3 }] },
+      rule: { name: { en: "Mine to keep", uk: "Моє правило" }, types: ["domain"], common: { types: ["ip"] }, at_least: 2 }
+    };
+    for (const [one, open, field, to] of [["recipe", recipes, 'input[name="steps[1].most"]', "uk"], ["rule", rules, 'input[name="at_least"]', "en"]]) {
+      const list = `#${one}s`;
+      const rows = () => run(`document.querySelectorAll("${list} tbody tr").length`);
+      const row = async (name, key) => {
+        const ok = await until(`(() => { const r = [...document.querySelectorAll("${list} tbody tr")].find(e => e.querySelector("b").innerText === ${q(name)}); const b = r && [...r.querySelectorAll("button")].find(e => e.innerText.trim() === ${q(label(key))}); b?.click(); return !!b })()`, 4000);
+        if (!ok) throw new Error(`no "${label(key)}" beside ${name}`);
+        await sleep(250);
+      };
+      const named = async () => (await api(`${one}.list`)).filter((r) => (r[one].name.en ?? r[one].name) === "Mine to keep");
+      await api(`${one}.add`, { [one]: own[one] });
+      await look(to, to === "uk" ? "dark" : "light");
+      const name = to === "uk" ? own[one].name : own[one].name.en;
+      await open();
+      if (!await says(list, name)) return "not listed";
+      if (one === "recipe" && !await says(list, `not-here ${texts[lang]["recipes.no_source"].replace("{id} ", "")}`)) return "a missing source is not marked";
+
+      for (const value of ["4", "5"]) {
+        await row(name, "library.edit");
+        await fill(field, value);
+        await click("#save");
+        if (!await says(list, name)) return "not saved";
+      }
+      await row(name, "library.edit");
+      await press("edit.history");
+      if (!await until('document.querySelectorAll("dialog[open] input[type=radio]").length === 3')) return "not three versions";
+      await click("dialog[open] input[type=radio]", 2);
+      if (!await until('document.querySelectorAll("dialog[open] .revs tbody tr").length === 1')) return "the difference is not shown";
+      await shot(`${one}-history-${to}`);
+      await click("dialog[open] button[type=submit]");
+      const first = one === "recipe" ? "3" : "2";
+      if (!await until(`!document.querySelector("dialog[open]") && document.querySelector(${q(field)})?.value === ${q(first)}`)) return "the first version is not back";
+      const [{ id, revision }] = await named();
+      if (revision !== 4) return `revision ${revision} after going back`;
+      await open();
+
+      await press("library.export");
+      const all = await until('document.querySelector("dialog[open] textarea")?.value');
+      const count = await run('document.querySelectorAll("dialog[open] input[name=export]").length');
+      if (all.split("\n---\n").length !== count) return "not all are in the file";
+      const at = await run(`[...document.querySelectorAll("dialog[open] .chk")].findIndex(e => e.innerText.trim() === ${q(name)})`);
+      for (let i = 0; i < count; i++) if (i !== at) await run(`document.querySelectorAll("dialog[open] input[name=export]")[${i}].click()`);
+      const text = await until('(() => { const v = document.querySelector("dialog[open] textarea").value; return !v.includes("\\n---\\n") && v })()');
+      await shot(`${one}-export-${to}`);
+      await press("close");
+
+      const before = await rows();
+      await row(name, "delete");
+      if (!await until(`document.querySelectorAll("${list} tbody tr").length === ${before - 1}`)) return "not deleted";
+      await click("#trash");
+      await shot(`${one}-trash-${to}`);
+      await row(name, "library.restore");
+      await press(`nav.${one}s`);
+      await until(`document.querySelectorAll("${list} tbody tr").length === ${before}`);
+      if ((await api(`${one}.history`, { id })).length !== 4) return "it lost its history in the trash";
+      await row(name, "delete");
+      await click("#trash");
+      await row(name, "purge.yes");
+      await click("dialog[open] button[type=submit]");
+      if (!await until(`document.querySelectorAll("${list} tbody tr").length === 0`)) return "not deleted for good";
+      await click(`${list} .head button`);
+
+      await press("library.import");
+      await fill("dialog[open] textarea", "# nothing\n");
+      await press("shelf.look");
+      if (!await says("dialog[open] .err", label("import.empty"))) return "an empty file is not refused in words";
+      await fill("dialog[open] textarea", `${text}---\n${text}---\nname: Broken\ncolour: red\n`);
+      await press("shelf.look");
+      if (!await until('document.querySelectorAll("dialog[open] tbody tr").length === 3')) return "the preview is not complete";
+      const ticks = await run('[...document.querySelectorAll("dialog[open] input[name=import-pick]")].map(e => e.disabled ? "no" : e.checked ? "on" : "off").join()');
+      if (ticks !== "on,off,no") return `chosen: ${ticks}`;
+      if (one === "recipe" && !await run('document.querySelector("dialog[open] tbody").innerText.includes("not-here")')) return "the preview does not name the missing source";
+      await shot(`${one}-import-${to}`);
+      await click("dialog[open] button[type=submit]");
+      if (!await says(list, name)) return "not imported";
+      const back = await named();
+      if (back.length !== 1) return `${back.length} imported`;
+      await api(`${one}.delete`, { id: back[0].id });
+    }
+    await look("en", "light");
+    return true;
+  });
+
   await step("looking again shows what changed, and a source that is down changes nothing", async () => {
     const record = {
       name: "Moving register", kind: "http", input: { types: ["domain"] }, requests: [{ id: "main", url: `${here}/moves/{{input.value}}` }],

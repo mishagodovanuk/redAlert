@@ -52,7 +52,7 @@ function seeds() {
       "curl https://api.example.com/v1/example.com?key=1", "curl -X POST 'https://a.example/x' -H 'Accept: a/b' --data-raw '{\"q\":\"example.com\"}'",
       "curl -G https://a.example -d q=example.com --data-urlencode 'b=c d' -sSLu me:secret", 'curl.exe ^"https://a.example/^" ^\r\n  -H ^"A: b^" -k', "curl $'https://a.example/\\u0041\\x41' --json '[1]' \\\n --max-time=5"
     ],
-    record: sources.map((f) => read("sources", f)),
+    record: ["sources", "recipes", "rules"].flatMap((dir) => list(dir).filter((f) => f.endsWith(".yaml")).map((f) => read(dir, f))),
     pieces: ["2026-12-29T10:00:00.5+02:00", "1995-08-14", "808372800", "$..a[?@.b=='x']", "$[0][*]", "^(?:AS)?(.+)$", "https://{{input.value}}.a.example:8080/x?y={{param.z}}", "{{server}}domain/{{input.value}}", "Tue, 29 Dec 2026 10:00:00 GMT", "120"],
     steps: [
       [...step("claims", 1, row), ...step("notes", 1, [1, "text", 0]), ...step("tags", 1, [1, "tag"])],

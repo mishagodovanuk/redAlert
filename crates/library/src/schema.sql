@@ -55,6 +55,21 @@ CREATE TABLE rules(
     deleted INTEGER NOT NULL DEFAULT 0,
     record TEXT NOT NULL
 ) STRICT;
+-- All revisions of a recipe or rule. "saved" is NULL for those from before the history existed.
+CREATE TABLE recipes_history(
+    id TEXT NOT NULL REFERENCES recipes ON DELETE CASCADE,
+    revision INTEGER NOT NULL,
+    saved INTEGER,
+    record TEXT NOT NULL,
+    PRIMARY KEY(id, revision)
+) STRICT, WITHOUT ROWID;
+CREATE TABLE rules_history(
+    id TEXT NOT NULL REFERENCES rules ON DELETE CASCADE,
+    revision INTEGER NOT NULL,
+    saved INTEGER,
+    record TEXT NOT NULL,
+    PRIMARY KEY(id, revision)
+) STRICT, WITHOUT ROWID;
 -- Hash of the command and folder of each approved script.
 CREATE TABLE allowed_scripts(
     source TEXT PRIMARY KEY REFERENCES sources ON DELETE CASCADE,

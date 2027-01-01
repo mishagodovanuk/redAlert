@@ -64,7 +64,7 @@ pub use graph_out::export_graph;
 pub use inbox::{
     Browser, BrowserLinks, BrowserRow, BrowserState, NotTaken, WaitingContent, WaitingId, WaitingPage,
 };
-pub use insights::{Dismissal, Insight, Insights, RuleRow, Thing, insights};
+pub use insights::{Dismissal, Insight, Insights, RuleRow, RuleVersion, Thing, insights};
 pub use labels::{Label, LabelBy};
 pub use library::{
     AllowedScript, Credential, Draft, Kinds, Library, LibraryError, PastRequests, Preview, RevisionRow,
@@ -86,7 +86,7 @@ pub use paths::{
     structure,
 };
 pub use places::{Place, Places, Point, Precision, Stated, places};
-pub use recipes::{LeftOut, LeftOutBecause, RecipePlan, RecipeRow, StepPlan, StepSource};
+pub use recipes::{LeftOut, LeftOutBecause, RecipePlan, RecipeRow, RecipeVersion, StepPlan, StepSource};
 pub use releases::{Release, Releases};
 pub use report::{
     Basis, Citable, Cited, Conclusion, DrawnEntity, DrawnGraph, DrawnLink, DrawnPlace, Exhibit, HiddenFact,
