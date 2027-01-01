@@ -534,8 +534,8 @@ impl Case for SqliteCase {
         self.writer.is_none()
     }
 
-    fn runs(&self, before: Option<RunId>, limit: u32) -> Result<Vec<RunRow>> {
-        self.read(|c| read::runs(c, before, limit))
+    fn runs(&self, before: Option<RunId>, limit: u32, only: Option<Outcome>) -> Result<Vec<RunRow>> {
+        self.read(|c| read::runs(c, before, limit, only))
     }
 
     fn is_protected(&self) -> bool {
@@ -623,6 +623,10 @@ impl Case for SqliteCase {
 
     fn search(&self, text: &str, limit: u32) -> Result<Vec<EntityRow>> {
         self.read(|c| read::search(c, text, limit))
+    }
+
+    fn claim_row(&self, claim: ClaimId) -> Result<ClaimRow> {
+        self.read(|c| read::claim(c, claim))
     }
 
     fn reply(&self, claim: ClaimId) -> Result<Vec<u8>> {

@@ -11,6 +11,7 @@ import { Findings } from "./Findings";
 import { MaybeSame } from "./Same";
 import { facts, isNot, MANY_NAMES, namesAt, USED_BY_MANY, verdicts } from "./facts";
 import { isOwning } from "./ownership";
+import { isWebPage } from "./Pages";
 import { PRECISIONS, said } from "./said";
 
 type Tab = "info" | "evidence" | "links" | "notes";
@@ -27,7 +28,7 @@ export function Details() {
   return (
     <>
       {finding ? (
-        <button type="button" className="quiet back" onClick={() => act.work(finding)}><Icon name="back" /> {t(finding.is === "ways" ? "ways.back" : finding.is === "insights" ? "insights.back" : finding.is === "same" ? "same.back" : finding.is === "events" ? "events.back" : finding.is === "changes" ? "changes.back" : "whole.back")}</button>
+        <button type="button" className="quiet back" onClick={() => act.work(finding)}><Icon name="back" /> {t(finding.is === "ways" ? "ways.back" : finding.is === "insights" ? "insights.back" : finding.is === "same" ? "same.back" : finding.is === "events" ? "events.back" : finding.is === "changes" ? "changes.back" : finding.is === "lookups" ? "lookups.back" : "whole.back")}</button>
       ) : null}
       {line ? <LineDetails ids={line} /> : <Selected ids={selected} empty={empty} />}
     </>
@@ -105,6 +106,13 @@ function One({ id }: { id: number }) {
 
 const who = (t: T, c: ClaimRow) => c.source ?? t(`maker.${c.maker}`);
 const period = (t: T, c: ClaimRow) => act.periodText(t, c.period);
+
+/** Opens an address given by a source. The engine refuses any other. */
+function OpenValue({ claims }: { claims: ClaimRow[] }) {
+  const t = useT();
+  const c = claims.find((x) => x.maker === "source" && x.page === null && !x.imported && x.value !== null && isWebPage(x.value));
+  return c ? <button type="button" className="quiet" data-open={c.property} aria-haspopup="dialog" onClick={() => void act.openClaim(c.id)}>{t("page.open")}</button> : null;
+}
 
 /** Verdicts per source, never combined into one score. */
 function Verdicts({ claims, looks }: { claims: ClaimRow[]; looks: RunRow[] }) {
@@ -208,6 +216,7 @@ function Info({ d, readOnly }: { d: EntityDetails; readOnly: boolean }) {
           {f.values.map((v) => (
             <div className="ev" key={v.value}>
               <div className="val">{said(t, f.property, v.value)}</div>
+              <OpenValue claims={v.claims} />
               <div className="small muted">{[...new Set(v.claims.map((c) => [who(t, c), t.day(c.fetched_at), period(t, c)].filter(Boolean).join(", ")))].join("; ")}</div>
             </div>
           ))}

@@ -8,6 +8,7 @@ import { Entity, useAnswer } from "./answer";
 import { Changes } from "./Changes";
 import { MANY_NAMES } from "./facts";
 import { Insights } from "./Insights";
+import { Lookups } from "./Lookups";
 import { Same } from "./Same";
 import { fits, moments } from "./time";
 import { goTo } from "./Workspace";
@@ -15,7 +16,7 @@ import { goTo } from "./Workspace";
 const SURE: Confidence[] = ["possible", "likely", "confirmed"];
 
 export function Findings({ of }: { of: Finding }) {
-  return of.is === "ways" ? <Ways {...of} key={`${of.from} ${of.to}`} /> : of.is === "events" ? <Events /> : of.is === "insights" ? <Insights /> : of.is === "same" ? <Same /> : of.is === "changes" ? <Changes entity={of.entity} key={of.entity} /> : <Whole />;
+  return of.is === "ways" ? <Ways {...of} key={`${of.from} ${of.to}`} /> : of.is === "events" ? <Events /> : of.is === "insights" ? <Insights /> : of.is === "same" ? <Same /> : of.is === "changes" ? <Changes entity={of.entity} key={of.entity} /> : of.is === "lookups" ? <Lookups /> : <Whole />;
 }
 
 function Ways({ from, to, scope }: Extract<Finding, { is: "ways" }>) {

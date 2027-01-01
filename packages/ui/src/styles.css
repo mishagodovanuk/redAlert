@@ -285,6 +285,7 @@ progress { width: 260px; accent-color: var(--action); }
 #jobs { position: absolute; left: 0; right: 0; bottom: 34px; max-height: 46%; overflow: auto; background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgb(10 25 33 / 0.16); z-index: 6; padding: 10px 14px; overscroll-behavior: contain; }
 .jobrow { border-top: 1px solid var(--line); padding: 6px 0; }
 .jobrow p { margin: 2px 0 0; overflow-wrap: anywhere; }
+#lookups { list-style: none; margin: 0; padding: 0; }
 
 /* Menu, dialogs, messages */
 .menu { position: fixed; z-index: 20; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 10px 30px rgb(10 25 33 / 0.28); width: 280px; max-height: min(480px, calc(100vh - 20px)); overflow: auto; padding: 6px; overscroll-behavior: contain; }

@@ -251,7 +251,7 @@ async fn results_arrive_with_their_evidence_and_can_be_undone() {
     assert_eq!(claim.source.as_deref(), Some("S"));
     assert_eq!(claim.origin.as_deref(), Some("logs"));
     assert_eq!(&*case.reply(claim.id).unwrap(), b"www.example.com\nm.example.com");
-    let run = &case.runs(None, 10).unwrap()[0];
+    let run = &case.runs(None, 10, None).unwrap()[0];
     assert_eq!((Some(run.id), run.outcome), (job.run, Some(O::Found)));
 
     case.undo().unwrap();
@@ -300,7 +300,7 @@ async fn finding_nothing_is_an_answer() {
     let lab = lab().await;
     lab.library.add("s", &Fake::new(&[Say::Names("")]), |_| ());
     assert_eq!(ended(&lab.run("s").await), (O::NothingFound, None));
-    let runs = lab.engine.case().unwrap().runs(None, 10).unwrap();
+    let runs = lab.engine.case().unwrap().runs(None, 10, None).unwrap();
     assert_eq!(
         runs[0].outcome,
         Some(O::NothingFound),
@@ -420,12 +420,16 @@ async fn the_stand_in_is_named_and_used_only_when_the_source_is_down() {
         case.link_claims(link).unwrap()[0].source.as_deref(),
         Some("OTHER")
     );
-    let runs = case.runs(None, 2).unwrap();
+    let runs = case.runs(None, 2, None).unwrap();
     assert_eq!(
         (runs[0].outcome, runs[1].outcome),
         (Some(O::Found), Some(O::CouldNotCheck))
     );
     assert_eq!(runs[1].problem, Some(P::Unavailable));
+    let failed = case.runs(None, 1, Some(O::CouldNotCheck)).unwrap();
+    assert_eq!(failed, runs[1..]);
+    let earlier = case.runs(Some(failed[0].id), 10, Some(O::CouldNotCheck)).unwrap();
+    assert!(earlier.iter().all(|r| r.id < failed[0].id && r.problem.is_some()));
 
     // Mutual fallbacks must not loop.
     lab.library
@@ -637,7 +641,7 @@ async fn closing_a_case_stops_its_lookups_and_frees_the_file() {
     assert!(lab.engine.jobs(0, Duration::ZERO).await.jobs.is_empty());
     let info = lab.engine.open_case("a", None).await.unwrap();
     assert!(!info.read_only, "we must not lock ourselves out");
-    let runs = lab.engine.case().unwrap().runs(None, 10).unwrap();
+    let runs = lab.engine.case().unwrap().runs(None, 10, None).unwrap();
     assert!(
         runs.iter()
             .all(|r| r.finished.is_some() && r.problem == Some(P::Cancelled)),

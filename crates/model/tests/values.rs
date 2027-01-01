@@ -167,6 +167,7 @@ fn pasted_text_is_recognised() {
         ("50.4501, 30.5234", T::LOCATION),
         ("@someone", T::USERNAME),
         ("someone", T::USERNAME),
+        ("@someone@social.example", T::USERNAME),
         ("John Example", T::PERSON),
     ];
     for (text, first) in table {

@@ -131,7 +131,7 @@ fn what_was_read_on_a_page_is_a_lookup_of_its_own() {
     assert_eq!(claims[0].page.as_ref(), Some(&read.page));
     assert_eq!(claims[0].source.as_deref(), Some("P"));
     assert_eq!(c.reply(claims[0].id).unwrap(), b"found.example belongs to it");
-    let look = c.runs(None, 1).unwrap().pop().unwrap();
+    let look = c.runs(None, 1, None).unwrap().pop().unwrap();
     assert_eq!(
         (look.outcome, look.page.as_ref()),
         (Some(Outcome::Found), Some(&read.page))
@@ -894,7 +894,7 @@ proptest! {
             all.map(|l| (l.relation, l.support)).collect::<Vec<_>>()
         };
         prop_assert_eq!(links(&new), links(&c));
-        prop_assert_eq!(new.runs(None, 1000).unwrap().len(), data.runs.len());
+        prop_assert_eq!(new.runs(None, 1000, None).unwrap().len(), data.runs.len());
     }
 
     #[test]

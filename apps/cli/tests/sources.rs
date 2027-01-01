@@ -2086,3 +2086,24 @@ async fn a_phone_number_is_read_without_asking_anybody() {
     assert!(reply.to_string().contains("+380441234567"), "{reply}");
     assert!(lab.net.asked().is_empty());
 }
+
+#[tokio::test]
+async fn a_page_can_say_how_much_is_owned() {
+    let lab = Lab::new().await;
+    let sources = lab.call("source.list", json!({})).await;
+    let saved = lab
+        .call("entity.add", json!({"type": "company", "value": "Example Ltd"}))
+        .await;
+    let result = |share: &str| {
+        json!({"source": sources[0]["id"], "entity": saved["entities"][0], "result": {
+            "page": "https://register.example/7", "found": [{"type": "person", "value": "Made-up Owner"}],
+            "relation": "owned_by", "share": share, "fact": null, "quote": null, "confidence": "likely"
+        }})
+    };
+    assert_eq!(
+        lab.fails("page.add", result("half")).await["code"],
+        "invalid_value"
+    );
+    lab.call("page.add", result("12,5")).await;
+    assert_eq!(lab.shares().await, ["owned_by 12.5"]);
+}

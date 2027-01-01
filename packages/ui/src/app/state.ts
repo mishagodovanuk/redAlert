@@ -58,8 +58,8 @@ export type SourceStatus = "tested" | "untested" | "failing" | "needs_key" | "of
 export type Library = { find: string; category: string | null; trash: boolean; favourites: boolean; kind: SourceKind | ""; input: string; status: SourceStatus | "" };
 export const ALL_SOURCES: Library = { find: "", category: null, trash: false, favourites: false, kind: "", input: "", status: "" };
 
-/** Result panel: paths, structure, timeline, insights, duplicates, accounts or changes. */
-export type Finding = { is: "ways"; from: number; to: number; scope: PathScope } | { is: "whole" } | { is: "events" } | { is: "insights" } | { is: "same" } | { is: "changes"; entity: number };
+/** Result panel: paths, structure, timeline, insights, duplicates, accounts, changes or lookups. */
+export type Finding = { is: "ways"; from: number; to: number; scope: PathScope } | { is: "whole" } | { is: "events" } | { is: "insights" } | { is: "same" } | { is: "changes"; entity: number } | { is: "lookups" };
 
 export type App = {
   lang: Lang;

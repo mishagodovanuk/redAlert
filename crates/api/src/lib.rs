@@ -23,8 +23,8 @@ use osint_engine::{
 };
 use osint_model::{
     CaptureId, CaptureWay, ClaimId, ClaimRow, Confidence, EntityDetails, EntityId, EntityRow, EntityType,
-    Flaw, GraphId, GraphRow, InvalidValue, Language, LinkId, LinkRow, MergeId, NoteId, Period, Recipe, Rule,
-    RunId, RunRow, Share, SourcePage, SourceRecord, detect,
+    Flaw, GraphId, GraphRow, InvalidValue, Language, LinkId, LinkRow, MergeId, NoteId, Outcome, Period,
+    Recipe, Rule, RunId, RunRow, Share, SourcePage, SourceRecord, detect,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -214,6 +214,9 @@ pub enum Request {
     LinkDelete { link: LinkId },
     #[serde(rename = "claim.reply")]
     ClaimReply { claim: ClaimId },
+    /// Address in a claim of a source, for the browser.
+    #[serde(rename = "claim.page")]
+    ClaimPage { claim: ClaimId },
     #[serde(rename = "claim.delete")]
     ClaimDelete { claim: ClaimId },
     #[serde(rename = "note.add")]
@@ -352,6 +355,8 @@ pub enum Request {
         before: Option<RunId>,
         /// At most [`PAGE`].
         limit: Option<u32>,
+        /// `could_not_check` includes lookups that never finished.
+        outcome: Option<Outcome>,
     },
     #[serde(rename = "run.entities")]
     RunEntities { run: RunId },
@@ -768,6 +773,8 @@ pub enum Response {
     LinkDelete(()),
     #[serde(rename = "claim.reply")]
     ClaimReply(ReplyText),
+    #[serde(rename = "claim.page")]
+    ClaimPage(String),
     #[serde(rename = "claim.delete")]
     ClaimDelete(()),
     #[serde(rename = "note.add")]
@@ -1335,6 +1342,7 @@ impl Api {
             Q::OwnershipShow { about, past } => A::OwnershipShow(engine.ownership(about, past)?),
             Q::LinkDelete { link } => A::LinkDelete(engine.case()?.delete_link(link)?),
             Q::ClaimReply { claim } => A::ClaimReply(ReplyText::new(&engine.case()?.reply(claim)?)),
+            Q::ClaimPage { claim } => A::ClaimPage(engine.claim_page(claim)?),
             Q::ClaimDelete { claim } => A::ClaimDelete(engine.case()?.delete_claim(claim)?),
             Q::NoteAdd { entity, text } => A::NoteAdd(engine.case()?.add_note(entity, &text)?),
             Q::NoteDelete { note } => A::NoteDelete(engine.case()?.delete_note(note)?),
@@ -1395,7 +1403,11 @@ impl Api {
                 };
                 A::RunStart(engine.start_run(&source, entity, options)?)
             }
-            Q::RunList { before, limit } => A::RunList(engine.case()?.runs(before, page(limit))?),
+            Q::RunList {
+                before,
+                limit,
+                outcome,
+            } => A::RunList(engine.case()?.runs(before, page(limit), outcome)?),
             Q::RunEntities { run } => A::RunEntities(engine.case()?.run_entities(run)?),
             Q::RunHistory { entity } => A::RunHistory(osint_engine::run_history(&*engine.case()?, entity)?),
             Q::RunCompare { before, after } => A::RunCompare(Box::new(osint_engine::compare_runs(

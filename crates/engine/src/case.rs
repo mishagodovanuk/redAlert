@@ -189,6 +189,7 @@ pub trait Case: Send + Sync {
     fn merged(&self) -> Result<Vec<Merged>, CaseError>;
     /// Prefix search over values, properties and notes. All words must match.
     fn search(&self, text: &str, limit: u32) -> Result<Vec<EntityRow>, CaseError>;
+    fn claim_row(&self, claim: ClaimId) -> Result<ClaimRow, CaseError>;
     fn reply(&self, claim: ClaimId) -> Result<Vec<u8>, CaseError>;
     fn graphs(&self) -> Result<Vec<GraphRow>, CaseError>;
     /// The main graph covers the whole case, including entities without a position. Other graphs contain
@@ -285,7 +286,13 @@ pub trait Case: Send + Sync {
     fn has_results(&self, run: RunId) -> Result<bool, CaseError>;
     /// Finishes a run and makes it undoable.
     fn finish_run(&self, run: RunId, outcome: Outcome, problem: Option<Problem>) -> Result<(), CaseError>;
-    fn runs(&self, before: Option<RunId>, limit: u32) -> Result<Vec<RunRow>, CaseError>;
+    /// Newest first. `CouldNotCheck` includes runs that never finished.
+    fn runs(
+        &self,
+        before: Option<RunId>,
+        limit: u32,
+        only: Option<Outcome>,
+    ) -> Result<Vec<RunRow>, CaseError>;
     /// Removes what only this run claimed, even if there are later changes.
     fn withdraw_run(&self, run: RunId) -> Result<(), CaseError>;
 }

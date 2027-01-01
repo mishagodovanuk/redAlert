@@ -63,7 +63,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F1 | Updates of the default sources have no download address yet. They need the signing key (O3) first. Until then they can only come with a new version of the app | publish |
 | F2 | Installers for Linux and macOS are built ([0049](adr/0049-installers-are-built-on-github-from-a-tag.md)) but were never installed. There is none for Intel Macs | publish, v1 |
 | F80 | The AppImage cannot be connected to a browser, and may pass its own library paths to programs it opens, such as the browser | v1 |
-| F3 | A list of all lookups of a case, also those that found nothing or could not check. The engine has it (`run.list`), the window does not show it | v1 |
 | F4 | Recipes and rules have no trash, no history and no export, and packs do not bring new ones | v1 |
 | F5 | A proxy that needs a password | later |
 | F6 | More than one link type or property in one "Add result" | later |
@@ -83,7 +82,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F22 | SEC EDGAR: no list of filings on the graph, only the date of the last one and a link. Directors and owners stand only inside the filings | later |
 | F24 | A number from one register that is known to another, such as the British company number in Wikidata, is shown but cannot be followed with one click | v1 |
 | F25 | Name matching: names in Arabic, Chinese and other scripts are not turned into Latin letters. Only the main name of the looked-up entity is compared, not its other names ([0032](adr/0032-a-name-on-a-list-is-only-a-possible-match.md)) | v1 |
-| F26 | The official entry of a match is shown as an address to copy. The app opens only the pages of a source, not addresses from a reply | v1 |
 | F27 | UN list: a range of birth years is compared only by its first and last year | later |
 | F28 | Lists show their age in the editor of the source and in the lookup that used an old one, not in one place for all lists | later |
 | F29 | Who may be the same: only people and companies are compared. The comparison marks a value as the same only if it is written the same, so "1971" and "1971-03-12" are not marked ([0033](adr/0033-the-app-suggests-and-the-user-merges.md)) | later |
@@ -91,7 +89,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F31 | Ownership view: it does not follow the time chosen in the timeline, cannot be made smaller or larger, and cannot be saved as a picture | later |
 | F32 | Ownership view: links with a name of the user's own, such as "shareholder", are not read as ownership | later |
 | F33 | GLEIF: since when the companies below another one belong to it is not read, only for the parents. It would take one request for each | later |
-| F34 | "Add result" for an opened page cannot give a share. It can be added by linking the two by hand | v1 |
 | F35 | Shares from Wikidata, and since when a parent is one from GLEIF, were seen only in made-up replies. The new requests were answered for real, but the entries asked for have neither | v1 |
 | F36 | In a window of 1280 pixels with both panels open, the names of further graphs are cut off beside the buttons for the views, most of all in Ukrainian | later |
 | F37 | Site check: a site that wrongly says "no such account" to everybody is not noticed in a lookup, only by testing it with a known account, as `tools/check-sites.mjs` does for those that are on ([0035](adr/0035-a-found-account-is-asked-for-twice.md)) | later |
@@ -99,7 +96,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F39 | 555 of the 583 site checks were never asked for real and are switched off, so nobody knows which ones work. The 28 that are on were right about one known and one made-up name each. How often they are wrong (goal: under 5%) needs more names ([0036](adr/0036-default-sources-can-arrive-switched-off.md)) | v1 |
 | F42 | A limit slower than one request a second, such as one in two seconds, cannot be set. A limit per minute comes closest | later |
 | F43 | An account added by hand with capital letters in its address stands beside the same one from a lookup, which writes it small. Joining the two by hand helps ([0037](adr/0037-profiles-are-what-an-account-says.md)) | later |
-| F44 | A Mastodon name such as `name@server` looks like an email address. It has to be added as a username by hand, and nothing hints at that | v1 |
 | F45 | Mastodon profile was tried only on mastodon.social. Other servers, and other software that speaks the same language, may refuse or answer differently | v1 |
 | F46 | Gravatar ignores a wrong key, so the app cannot say whether one works. What only a key shows was seen only in made-up replies | v1 |
 | F47 | The numbering plans for phone numbers are renewed by hand with `tools/make-phones.mjs`, and nothing reminds of it | each release |

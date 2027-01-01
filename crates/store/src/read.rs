@@ -8,7 +8,7 @@ use osint_engine::{
 use osint_model::{
     CaptureId, CaptureRow, CaptureWay, ClaimId, ClaimRow, Confidence, EntityDetails, EntityId, EntityRow,
     EntityType, GraphId, GraphRow, LinkId, LinkRow, Maker, MergeId, MergeRow, NOT_USED_BY_MANY, NoteId,
-    NoteRow, Period, RunId, RunRow, Support, USED_BY_MANY, fold,
+    NoteRow, Outcome, Period, RunId, RunRow, Support, USED_BY_MANY, fold,
 };
 use rusqlite::{Connection, OptionalExtension, Params, Row, params};
 use sha2::{Digest, Sha256};
@@ -393,6 +393,12 @@ fn claims(c: &Connection, column: &str, ids: &str) -> Result<Vec<ClaimRow>> {
     })
 }
 
+pub(crate) fn claim(c: &Connection, id: ClaimId) -> Result<ClaimRow> {
+    claims(c, "id", &id_list(&[id.0]))?
+        .pop()
+        .ok_or(CaseError::NotFound)
+}
+
 pub(crate) fn link_claims(c: &Connection, id: LinkId) -> Result<Vec<ClaimRow>> {
     if link_rows(c, "AND l.id = ?1", "", [id.0])?.is_empty() {
         return Err(CaseError::NotFound);
@@ -756,11 +762,20 @@ pub(crate) fn info(c: &Connection, name: &str, read_only: bool, protected: bool)
     })
 }
 
-pub(crate) fn runs(c: &Connection, before: Option<RunId>, limit: u32) -> Result<Vec<RunRow>> {
+pub(crate) fn runs(
+    c: &Connection,
+    before: Option<RunId>,
+    limit: u32,
+    only: Option<Outcome>,
+) -> Result<Vec<RunRow>> {
     run_rows(
         c,
-        "WHERE id < ?1 ORDER BY id DESC LIMIT ?2",
-        params![before.map_or(i64::MAX, |i| i.0), limit],
+        "WHERE id < ?1 AND (?3 IS NULL OR coalesce(outcome, 'could_not_check') = ?3) ORDER BY id DESC LIMIT ?2",
+        params![
+            before.map_or(i64::MAX, |i| i.0),
+            limit,
+            only.map(crate::act::word).transpose()?
+        ],
     )
 }
 

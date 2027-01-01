@@ -194,6 +194,8 @@ function isApiError(x: unknown): x is ApiError {
 /** Functions of the desktop shell. */
 export type Shell = {
   openPage(source: string, input: Sample | null, page: SourcePage): Promise<void>;
+  /** Opens an address that a source gave. */
+  openClaim(claim: number): Promise<void>;
   /** Opens the homepage of the tile provider. */
   openCredit(): Promise<void>;
   /** Opens the page with all versions of the app. */
@@ -218,6 +220,15 @@ export class Client {
     if (!this.shell) throw new ApiFailure(undefined);
     try {
       await this.shell.openPage(source, input, page);
+    } catch (cause) {
+      throw new ApiFailure(cause);
+    }
+  }
+
+  async openClaim(claim: number): Promise<void> {
+    if (!this.shell) throw new ApiFailure(undefined);
+    try {
+      await this.shell.openClaim(claim);
     } catch (cause) {
       throw new ApiFailure(cause);
     }

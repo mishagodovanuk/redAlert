@@ -16,6 +16,7 @@ import type { NewCapture } from "./NewCapture";
 import type { NoteId } from "./NoteId";
 import type { Official } from "./Official";
 import type { OnlineMap } from "./OnlineMap";
+import type { Outcome } from "./Outcome";
 import type { PageResult } from "./PageResult";
 import type { Period } from "./Period";
 import type { Position } from "./Position";
@@ -108,7 +109,7 @@ through_shared?: boolean | null, } } | { "op": "case.timeline", "args": { after?
 /**
  * Up to 1,000.
  */
-limit?: number | null, } } | { "op": "case.labels", "args": { by: LabelBy, } } | { "op": "case.places" } | { "op": "link.delete", "args": { link: LinkId, } } | { "op": "claim.reply", "args": { claim: ClaimId, } } | { "op": "claim.delete", "args": { claim: ClaimId, } } | { "op": "note.add", "args": { entity: EntityId, text: string, } } | { "op": "note.delete", "args": { note: NoteId, } } | { "op": "capture.add", "args": { entity: EntityId, capture: NewCapture, } } | { "op": "capture.get", "args": { capture: CaptureId, } } | { "op": "report.get" } | { "op": "report.save", "args": { report: Report, } } | { "op": "report.build", "args": { 
+limit?: number | null, } } | { "op": "case.labels", "args": { by: LabelBy, } } | { "op": "case.places" } | { "op": "link.delete", "args": { link: LinkId, } } | { "op": "claim.reply", "args": { claim: ClaimId, } } | { "op": "claim.page", "args": { claim: ClaimId, } } | { "op": "claim.delete", "args": { claim: ClaimId, } } | { "op": "note.add", "args": { entity: EntityId, text: string, } } | { "op": "note.delete", "args": { note: NoteId, } } | { "op": "capture.add", "args": { entity: EntityId, capture: NewCapture, } } | { "op": "capture.get", "args": { capture: CaptureId, } } | { "op": "report.get" } | { "op": "report.save", "args": { report: Report, } } | { "op": "report.build", "args": { 
 /**
  * May contain unsaved changes.
  */
@@ -180,7 +181,11 @@ same: boolean, } } | { "op": "run.list", "args": { before?: RunId | null,
 /**
  * At most [`PAGE`].
  */
-limit?: number | null, } } | { "op": "run.entities", "args": { run: RunId, } } | { "op": "run.history", "args": { entity: EntityId, } } | { "op": "run.compare", "args": { before: RunId, after: RunId, } } | { "op": "run.withdraw", "args": { run: RunId, } } | { "op": "job.list", "args": { 
+limit?: number | null, 
+/**
+ * `could_not_check` includes lookups that never finished.
+ */
+outcome?: Outcome | null, } } | { "op": "run.entities", "args": { run: RunId, } } | { "op": "run.history", "args": { entity: EntityId, } } | { "op": "run.compare", "args": { before: RunId, after: RunId, } } | { "op": "run.withdraw", "args": { run: RunId, } } | { "op": "job.list", "args": { 
 /**
  * Version of the previous answer. Everything if omitted.
  */

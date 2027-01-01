@@ -23,6 +23,7 @@ export function StatusBar() {
         <section id="jobs" aria-label={t("jobs.label")}>
           <div className="row">
             <h2 className="grow">{t("jobs.label")}</h2>
+            <button type="button" className="quiet" id="all-lookups" onClick={() => { setOpen(false); act.work({ is: "lookups" }); }}>{t("lookups.open")}</button>
             <button type="button" className="quiet" aria-label={t("close")} onClick={() => setOpen(false)}><Icon name="close" /></button>
           </div>
           {s.chains.toReversed().map((r) => <Chain key={r.run} r={r} />)}
