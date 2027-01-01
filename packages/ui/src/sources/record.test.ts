@@ -1,6 +1,6 @@
 import type { SourceRecord } from "@osint/client";
 import { expect, test } from "vitest";
-import { asKind, blank, compare, covers, documents, KINDS, linesOf, read, same, tabOf, tabsOf, takeSecret, textIn, whole, write } from "./record";
+import { asKind, blank, compare, covers, differences, documents, KINDS, linesOf, nameIn, read, same, sameName, tabOf, tabsOf, takeSecret, textIn, whole, write } from "./record";
 
 // Engine format, without empty fields.
 const bare = {
@@ -130,4 +130,21 @@ test("a script has no mapping, gets its key with the value, and gives another ki
 
 test("arguments keep their order, their spaces and what is there twice", () => {
   expect(linesOf("-v\r\n-v\n\n two words \n")).toEqual(["-v", "-v", " two words "]);
+});
+
+test("versions of recipes and rules are compared by field", () => {
+  const old = { name: "A", steps: [{ sources: ["dns"], most: 10 }], dates: null };
+  expect(differences(old, { ...old })).toEqual([]);
+  expect(differences(old, { name: "A", steps: [{ sources: ["dns", "rdap"], most: 5 }] })).toEqual([
+    { field: "steps[0].most", before: "10", after: "5" },
+    { field: "steps[0].sources[1]", before: null, after: "rdap" }
+  ]);
+});
+
+test("the same name is noticed in any language", () => {
+  expect(sameName("Domain overview", " domain OVERVIEW")).toBe(true);
+  expect(sameName({ en: "Same address", uk: "Та сама адреса" }, "та сама адреса")).toBe(true);
+  expect(sameName({ en: "A", uk: "Б" }, { en: "B", uk: "В" })).toBe(false);
+  expect(nameIn("input: []\nname:  Mine \nx: [")).toBe("Mine");
+  expect(nameIn("PNG")).toBeUndefined();
 });

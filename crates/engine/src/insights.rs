@@ -21,6 +21,16 @@ pub struct RuleRow {
     pub rule: Rule,
 }
 
+/// Earlier or current revision of a rule.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub struct RuleVersion {
+    pub revision: i64,
+    /// Unix ms, `None` if it was not recorded.
+    pub saved_at: Option<i64>,
+    pub rule: Rule,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
 pub struct Dismissal {
@@ -75,6 +85,13 @@ impl Engine {
     /// `base` is the revision that was edited. Fails if it is outdated.
     pub fn update_rule(&self, id: &str, base: i64, rule: &Rule) -> Result<RuleRow, LibraryError> {
         self.checked_rule(rule)?.update_rule(id, base, rule)
+    }
+
+    /// Reads and validates a rule from YAML without saving it.
+    pub fn parse_rule(&self, text: &str) -> Result<Rule, LibraryError> {
+        let rule = self.library()?.read_rule(text)?;
+        self.checked_rule(&rule)?;
+        Ok(rule)
     }
 
     pub fn checked_rule(&self, rule: &Rule) -> Result<&dyn crate::Library, LibraryError> {

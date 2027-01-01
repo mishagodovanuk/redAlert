@@ -1,9 +1,9 @@
-//! Source records (YAML).
+//! Source records, recipes and rules (YAML).
 #![no_main]
 
 use libfuzzer_sys::{Corpus, fuzz_target};
 use osint_fuzz::samples;
-use osint_model::find_secrets;
+use osint_model::{Recipe, Rule, find_secrets};
 use serde_json::{Value, json};
 use std::sync::LazyLock;
 
@@ -16,6 +16,12 @@ fuzz_target!(init: osint_fuzz::keep_crashes(), |data: &[u8]| -> Corpus {
     let Ok(text) = std::str::from_utf8(data) else {
         return Corpus::Reject;
     };
+    if let Some(recipe) = osint_library::fuzzing::shelf::<Recipe>(text) {
+        let _ = recipe.check();
+    }
+    if let Some(rule) = osint_library::fuzzing::shelf::<Rule>(text) {
+        let _ = rule.check();
+    }
     let Some(record) = osint_library::fuzzing::read(text) else {
         return Corpus::Keep;
     };

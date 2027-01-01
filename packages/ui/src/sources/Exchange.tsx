@@ -1,7 +1,8 @@
 // YAML import and export of sources.
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import * as act from "../app/actions";
 import { useT } from "../app/text";
+import type { Key } from "../i18n";
 import { Dialog, Field } from "../parts/parts";
 import { download, type Imported, take } from "./do";
 
@@ -45,30 +46,46 @@ export function Import({ close }: { close: () => void }) {
       </>
     }>
       <p>{t("import.text")}</p>
-      <Field label={t("import.file")}>
-        <input type="file" accept=".yaml,.yml,.txt" multiple onChange={(e) => {
-          const files = [...(e.target.files ?? [])];
-          // File size limit.
-          if (files.reduce((n, f) => n + f.size, 0) > 20_000_000) return act.say("import.too_large", undefined, { bad: true });
-          void Promise.all(files.map((f) => f.text())).then((all) => setText(all.join("\n---\n")));
-        }} />
-      </Field>
-      <Field label={t("import.paste")}><textarea className="mono" name="import" rows={12} spellCheck={false} value={text} onChange={(e) => setText(e.target.value)} /></Field>
+      <Yaml text={text} change={setText} />
     </Dialog>
   );
 }
 
-export function Export({ text, close }: { text: string; close: () => void }) {
+/** YAML from files or the clipboard. */
+export function Yaml({ text, change }: { text: string; change: (text: string) => void }) {
+  const t = useT();
+  const [bad, setBad] = useState<Key | null>(null);
+  return (
+    <>
+      <Field label={t("import.file")}>
+        <input type="file" accept=".yaml,.yml,.txt" multiple onChange={(e) => {
+          const files = [...(e.target.files ?? [])];
+          // File size limit.
+          if (files.reduce((n, f) => n + f.size, 0) > 20_000_000) return setBad("import.too_large");
+          void Promise.all(files.map((f) => f.text())).then((all) => {
+            setBad(all.some((x) => x.trim()) ? null : "import.empty");
+            change(all.join("\n---\n"));
+          });
+        }} />
+      </Field>
+      {bad ? <p className="err" role="alert">{t(bad)}</p> : null}
+      <Field label={t("import.paste")}><textarea className="mono" name="import" rows={12} spellCheck={false} value={text} onChange={(e) => { setBad(null); change(e.target.value); }} /></Field>
+    </>
+  );
+}
+
+export function Export({ text, close, title = "export.title", file = "sources.yaml", children }: { text: string; close: () => void; title?: Key; file?: string; children?: ReactNode }) {
   const t = useT();
   return (
-    <Dialog wide title={t("export.title")} onClose={close} actions={
+    <Dialog wide title={t(title)} onClose={close} actions={
       <>
-        <button type="button" className="btn" onClick={() => download("sources.yaml", text)}>{t("export.file")}</button>
-        <button type="button" className="btn" onClick={() => void navigator.clipboard.writeText(text).then(() => act.say("say.copied"))}>{t("menu.copy")}</button>
+        <button type="button" className="btn" disabled={!text} onClick={() => download(file, text)}>{t("export.file")}</button>
+        <button type="button" className="btn" disabled={!text} onClick={() => void navigator.clipboard.writeText(text).then(() => act.say("say.copied"))}>{t("menu.copy")}</button>
         <button type="button" className="btn main" autoFocus onClick={close}>{t("close")}</button>
       </>
     }>
       <p>{t("export.text")}</p>
+      {children}
       <textarea className="mono" aria-label="YAML" rows={16} readOnly value={text} />
     </Dialog>
   );

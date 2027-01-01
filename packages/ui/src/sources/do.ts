@@ -2,7 +2,7 @@
 import { ApiFailure, type Problem, type SourceRecord, type SourceRow } from "@osint/client";
 import { attempt, call, failed, forget, go, loadSources, say } from "../app/actions";
 import { get, set, type SourceStatus } from "../app/state";
-import { documents } from "./record";
+import { documents, nameIn } from "./record";
 
 export function statusOf(s: SourceRow, keys: ReadonlySet<string>): SourceStatus {
   if (!s.enabled) return "off";
@@ -128,7 +128,7 @@ export async function take(text: string): Promise<Imported[]> {
       out.push({ name: row.name, id: row.id, hosts, credential, failure: null });
     } catch (e) {
       if (!(e instanceof ApiFailure)) throw e;
-      out.push({ name: /^name:\s*(.+)$/m.exec(part)?.[1]?.trim() ?? `#${n}`, id: null, hosts: [], credential: null, failure: e });
+      out.push({ name: nameIn(part) ?? `#${n}`, id: null, hosts: [], credential: null, failure: e });
     }
   }
   await attempt(loadSources);

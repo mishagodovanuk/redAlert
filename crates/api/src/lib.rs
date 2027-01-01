@@ -14,10 +14,10 @@ use osint_engine::{
     CaseSummary, ChangeKind, Citable, Connections, Credential, Draft, Engine, ExportOptions, FileFacts,
     GraphFacts, GraphSaved, Insights, JobId, JobList, JobStatus, Label, LabelBy, LibraryError, ListState,
     NewCapture, OnlineMap, Ownership, PageResult, PathScope, Places, Position, Preview, Quota, RecipePlan,
-    RecipeRow, RecipeRunId, Release, Report, ReportBuilt, RevisionRow, Route, RuleRow, RunChanges,
-    RunOptions, SamePairs, Saved, ScriptLook, Secret, Separator, SourceEntry, SourceRow, Structure, Table,
-    TablePlan, TablePreview, TableSaved, Take, TestReport, TileAt, Timeline, Updates, WaitingContent,
-    WaitingId, WaitingPage,
+    RecipeRow, RecipeRunId, RecipeVersion, Release, Report, ReportBuilt, RevisionRow, Route, RuleRow,
+    RuleVersion, RunChanges, RunOptions, SamePairs, Saved, ScriptLook, Secret, Separator, SourceEntry,
+    SourceRow, Structure, Table, TablePlan, TablePreview, TableSaved, Take, TestReport, TileAt, Timeline,
+    Updates, WaitingContent, WaitingId, WaitingPage,
     names::{CommonName, common},
     preview_table,
 };
@@ -477,6 +477,20 @@ pub enum Request {
     RuleDelete { id: String },
     #[serde(rename = "rule.restore")]
     RuleRestore { id: String },
+    /// Deleted rules.
+    #[serde(rename = "rule.trash")]
+    RuleTrash,
+    /// Deletes a rule in the trash for good.
+    #[serde(rename = "rule.purge")]
+    RulePurge { id: String },
+    /// All revisions, newest first. To go back, save an old one with `rule.update`.
+    #[serde(rename = "rule.history")]
+    RuleHistory { id: String },
+    #[serde(rename = "rule.yaml")]
+    RuleYaml { rule: Rule },
+    /// Reads and validates YAML without saving it.
+    #[serde(rename = "rule.parse")]
+    RuleParse { text: String },
     /// Restores missing or deleted defaults. Returns how many.
     #[serde(rename = "rule.defaults")]
     RuleDefaults,
@@ -536,6 +550,20 @@ pub enum Request {
     RecipeDelete { id: String },
     #[serde(rename = "recipe.restore")]
     RecipeRestore { id: String },
+    /// Deleted recipes.
+    #[serde(rename = "recipe.trash")]
+    RecipeTrash,
+    /// Deletes a recipe in the trash for good.
+    #[serde(rename = "recipe.purge")]
+    RecipePurge { id: String },
+    /// All revisions, newest first. To go back, save an old one with `recipe.update`.
+    #[serde(rename = "recipe.history")]
+    RecipeHistory { id: String },
+    #[serde(rename = "recipe.yaml")]
+    RecipeYaml { recipe: Recipe },
+    /// Reads and validates YAML without saving it.
+    #[serde(rename = "recipe.parse")]
+    RecipeParse { text: String },
     /// Restores missing or deleted defaults. Returns how many.
     #[serde(rename = "recipe.defaults")]
     RecipeDefaults,
@@ -904,6 +932,16 @@ pub enum Response {
     RuleDelete(()),
     #[serde(rename = "rule.restore")]
     RuleRestore(()),
+    #[serde(rename = "rule.trash")]
+    RuleTrash(Vec<RuleRow>),
+    #[serde(rename = "rule.purge")]
+    RulePurge(()),
+    #[serde(rename = "rule.history")]
+    RuleHistory(Vec<RuleVersion>),
+    #[serde(rename = "rule.yaml")]
+    RuleYaml(String),
+    #[serde(rename = "rule.parse")]
+    RuleParse(Rule),
     #[serde(rename = "rule.defaults")]
     RuleDefaults(u32),
     #[serde(rename = "rule.try")]
@@ -934,6 +972,16 @@ pub enum Response {
     RecipeDelete(()),
     #[serde(rename = "recipe.restore")]
     RecipeRestore(()),
+    #[serde(rename = "recipe.trash")]
+    RecipeTrash(Vec<RecipeRow>),
+    #[serde(rename = "recipe.purge")]
+    RecipePurge(()),
+    #[serde(rename = "recipe.history")]
+    RecipeHistory(Vec<RecipeVersion>),
+    #[serde(rename = "recipe.yaml")]
+    RecipeYaml(String),
+    #[serde(rename = "recipe.parse")]
+    RecipeParse(Recipe),
     #[serde(rename = "recipe.defaults")]
     RecipeDefaults(u32),
     #[serde(rename = "recipe.preview")]
@@ -1552,6 +1600,11 @@ impl Api {
             Q::RuleUpdate { id, base, rule } => A::RuleUpdate(engine.update_rule(&id, base, &rule)?),
             Q::RuleDelete { id } => A::RuleDelete(library.delete_rule(&id, true)?),
             Q::RuleRestore { id } => A::RuleRestore(library.delete_rule(&id, false)?),
+            Q::RuleTrash => A::RuleTrash(library.deleted_rules()?),
+            Q::RulePurge { id } => A::RulePurge(library.purge_rule(&id)?),
+            Q::RuleHistory { id } => A::RuleHistory(library.rule_history(&id)?),
+            Q::RuleYaml { rule } => A::RuleYaml(library.write_rule(&rule)?),
+            Q::RuleParse { text } => A::RuleParse(engine.parse_rule(&text)?),
             Q::RecipeList => A::RecipeList(library.recipes()?),
             Q::RecipeDefaults => A::RecipeDefaults(library.load_default_recipes()?),
             Q::RecipeAdd { recipe } => A::RecipeAdd(engine.add_recipe(&recipe)?),
@@ -1560,6 +1613,11 @@ impl Api {
             }
             Q::RecipeDelete { id } => A::RecipeDelete(library.delete_recipe(&id, true)?),
             Q::RecipeRestore { id } => A::RecipeRestore(library.delete_recipe(&id, false)?),
+            Q::RecipeTrash => A::RecipeTrash(library.deleted_recipes()?),
+            Q::RecipePurge { id } => A::RecipePurge(library.purge_recipe(&id)?),
+            Q::RecipeHistory { id } => A::RecipeHistory(library.recipe_history(&id)?),
+            Q::RecipeYaml { recipe } => A::RecipeYaml(library.write_recipe(&recipe)?),
+            Q::RecipeParse { text } => A::RecipeParse(engine.parse_recipe(&text)?),
             Q::ListState { sources } => A::ListState(engine.lists(&sources)?),
             Q::ListUpdate { source } => A::ListUpdate(engine.update_list(&source).await?),
             Q::SourceQuota { sources } => A::SourceQuota(engine.quotas(&sources).await),

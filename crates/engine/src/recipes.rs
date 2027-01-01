@@ -20,6 +20,16 @@ pub struct RecipeRow {
     pub recipe: Recipe,
 }
 
+/// Earlier or current revision of a recipe.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub struct RecipeVersion {
+    pub revision: i64,
+    /// Unix ms, `None` if it was not recorded.
+    pub saved_at: Option<i64>,
+    pub recipe: Recipe,
+}
+
 /// Why a source is skipped.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -79,6 +89,13 @@ impl Engine {
     /// `base` is the revision that was edited. Fails if it is outdated.
     pub fn update_recipe(&self, id: &str, base: i64, recipe: &Recipe) -> Result<RecipeRow, LibraryError> {
         self.checked(recipe)?.update_recipe(id, base, recipe)
+    }
+
+    /// Reads and validates a recipe from YAML without saving it.
+    pub fn parse_recipe(&self, text: &str) -> Result<Recipe, LibraryError> {
+        let recipe = self.library()?.read_recipe(text)?;
+        self.checked(&recipe)?;
+        Ok(recipe)
     }
 
     fn checked(&self, recipe: &Recipe) -> Result<&dyn crate::Library, LibraryError> {

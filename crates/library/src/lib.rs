@@ -13,6 +13,7 @@ pub use pack::Origin;
 #[doc(hidden)]
 pub mod fuzzing {
     use osint_model::SourceRecord;
+    use serde::{Serialize, de::DeserializeOwned};
 
     #[must_use]
     pub fn read(text: &str) -> Option<SourceRecord> {
@@ -22,11 +23,23 @@ pub mod fuzzing {
     pub fn write(record: &SourceRecord) -> Option<String> {
         crate::yaml::write(record).ok()
     }
+    /// Reads a recipe or rule and checks the round trip.
+    pub fn shelf<T: Serialize + DeserializeOwned + PartialEq + std::fmt::Debug>(text: &str) -> Option<T> {
+        let item: T = crate::yaml::read_any(text).ok()?;
+        let written = crate::yaml::write(&item).expect("every item can be written");
+        assert_eq!(
+            crate::yaml::read_any::<T>(&written).ok().as_ref(),
+            Some(&item),
+            "{written}"
+        );
+        Some(item)
+    }
 }
 
 use osint_engine::{
-    Clock, Credential, HandedOut, Library, LibraryError, OnlineMap, Pack, PastRequests, RecipeRow, Releases,
-    RevisionRow, Route, RuleRow, SourceEntry, SourceRow, SystemClock, Taken,
+    Clock, Credential, HandedOut, Library, LibraryError, OnlineMap, Pack, PastRequests, RecipeRow,
+    RecipeVersion, Releases, RevisionRow, Route, RuleRow, RuleVersion, SourceEntry, SourceRow, SystemClock,
+    Taken,
 };
 use osint_model::{Recipe, Rule, SourceKind, SourceRecord, fold};
 use osint_sqlite as _;
@@ -41,7 +54,7 @@ use std::{
 };
 
 const SCHEMA: &str = include_str!("schema.sql");
-const VERSION: i64 = 8;
+const VERSION: i64 = 9;
 const DAY: i64 = 24 * 3600 * 1000;
 
 /// Migration to version 2.
@@ -89,6 +102,25 @@ const SCRIPTS: &str = "
         mark TEXT NOT NULL,
         at INTEGER NOT NULL
     ) STRICT;";
+
+/// Migration to version 9. Times of earlier changes are unknown.
+const HISTORY: &str = "
+    CREATE TABLE recipes_history(
+        id TEXT NOT NULL REFERENCES recipes ON DELETE CASCADE,
+        revision INTEGER NOT NULL,
+        saved INTEGER,
+        record TEXT NOT NULL,
+        PRIMARY KEY(id, revision)
+    ) STRICT, WITHOUT ROWID;
+    CREATE TABLE rules_history(
+        id TEXT NOT NULL REFERENCES rules ON DELETE CASCADE,
+        revision INTEGER NOT NULL,
+        saved INTEGER,
+        record TEXT NOT NULL,
+        PRIMARY KEY(id, revision)
+    ) STRICT, WITHOUT ROWID;
+    INSERT INTO recipes_history SELECT id, revision, NULL, record FROM recipes;
+    INSERT INTO rules_history SELECT id, revision, NULL, record FROM rules;";
 
 /// (id, YAML)
 const DEFAULT_RULES: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/rules.rs"));
@@ -266,7 +298,7 @@ impl LibraryFile {
             origin,
         };
         library.back_up(path)?;
-        library.change(|tx, _| {
+        library.change(|tx, now| {
             let version: i64 = tx
                 .query_row("PRAGMA user_version", [], |r| r.get(0))
                 .map_err(db)?;
@@ -277,8 +309,8 @@ impl LibraryFile {
                         return Err(LibraryError::Damaged); // not one of our databases
                     }
                     tx.execute_batch(SCHEMA).map_err(db)?;
-                    shelf::give::<Recipe>(tx)?;
-                    shelf::give::<Rule>(tx)?;
+                    shelf::give::<Recipe>(tx, now)?;
+                    shelf::give::<Rule>(tx, now)?;
                     tx.pragma_update(None, "user_version", VERSION).map_err(db)
                 }
                 1..VERSION => {
@@ -290,6 +322,7 @@ impl LibraryFile {
                         (5, FAVOURITES),
                         (6, RULES),
                         (7, SCRIPTS),
+                        (8, HISTORY),
                     ] {
                         if version <= made {
                             tx.execute_batch(step).map_err(db)?;
@@ -297,10 +330,10 @@ impl LibraryFile {
                     }
                     // Only when the table is created, so that deleted defaults stay deleted.
                     if version <= 4 {
-                        shelf::give::<Recipe>(tx)?;
+                        shelf::give::<Recipe>(tx, now)?;
                     }
                     if version <= 6 {
-                        shelf::give::<Rule>(tx)?;
+                        shelf::give::<Rule>(tx, now)?;
                     }
                     tx.pragma_update(None, "user_version", VERSION).map_err(db)
                 }
@@ -733,7 +766,10 @@ impl Library for LibraryFile {
     }
 
     fn recipes(&self) -> Result<Vec<RecipeRow>> {
-        Ok(shelf::all(&self.lock())?.into_iter().map(recipe_row).collect())
+        Ok(shelf::all(&self.lock(), false)?
+            .into_iter()
+            .map(recipe_row)
+            .collect())
     }
 
     fn recipe(&self, id: &str) -> Result<RecipeRow> {
@@ -741,41 +777,104 @@ impl Library for LibraryFile {
     }
 
     fn add_recipe(&self, recipe: &Recipe) -> Result<RecipeRow> {
-        shelf::add(&self.lock(), recipe).map(recipe_row)
+        self.change(|tx, now| shelf::add(tx, recipe, now)).map(recipe_row)
     }
 
     fn update_recipe(&self, id: &str, base: i64, recipe: &Recipe) -> Result<RecipeRow> {
-        self.change(|tx, _| shelf::update(tx, id, base, recipe))
+        self.change(|tx, now| shelf::update(tx, id, base, recipe, now))
             .map(recipe_row)
     }
 
     fn load_default_recipes(&self) -> Result<u32> {
-        self.change(|tx, _| shelf::give::<Recipe>(tx))
+        self.change(shelf::give::<Recipe>)
     }
 
     fn delete_recipe(&self, id: &str, deleted: bool) -> Result<()> {
         shelf::delete::<Recipe>(&self.lock(), id, deleted)
     }
 
+    fn deleted_recipes(&self) -> Result<Vec<RecipeRow>> {
+        Ok(shelf::all(&self.lock(), true)?
+            .into_iter()
+            .map(recipe_row)
+            .collect())
+    }
+
+    fn purge_recipe(&self, id: &str) -> Result<()> {
+        self.change(|tx, _| shelf::purge::<Recipe>(tx, id))
+    }
+
+    fn recipe_history(&self, id: &str) -> Result<Vec<RecipeVersion>> {
+        let all = shelf::history(&self.lock(), id)?.into_iter();
+        Ok(all
+            .map(|(revision, saved_at, recipe)| RecipeVersion {
+                revision,
+                saved_at,
+                recipe,
+            })
+            .collect())
+    }
+
+    fn write_recipe(&self, recipe: &Recipe) -> Result<String> {
+        yaml::write(recipe)
+    }
+
+    fn read_recipe(&self, text: &str) -> Result<Recipe> {
+        yaml::read_any(text)
+    }
+
     fn rules(&self) -> Result<Vec<RuleRow>> {
-        Ok(shelf::all(&self.lock())?.into_iter().map(rule_row).collect())
+        Ok(shelf::all(&self.lock(), false)?
+            .into_iter()
+            .map(rule_row)
+            .collect())
     }
 
     fn add_rule(&self, rule: &Rule) -> Result<RuleRow> {
-        shelf::add(&self.lock(), rule).map(rule_row)
+        self.change(|tx, now| shelf::add(tx, rule, now)).map(rule_row)
     }
 
     fn update_rule(&self, id: &str, base: i64, rule: &Rule) -> Result<RuleRow> {
-        self.change(|tx, _| shelf::update(tx, id, base, rule))
+        self.change(|tx, now| shelf::update(tx, id, base, rule, now))
             .map(rule_row)
     }
 
     fn load_default_rules(&self) -> Result<u32> {
-        self.change(|tx, _| shelf::give::<Rule>(tx))
+        self.change(shelf::give::<Rule>)
     }
 
     fn delete_rule(&self, id: &str, deleted: bool) -> Result<()> {
         shelf::delete::<Rule>(&self.lock(), id, deleted)
+    }
+
+    fn deleted_rules(&self) -> Result<Vec<RuleRow>> {
+        Ok(shelf::all(&self.lock(), true)?
+            .into_iter()
+            .map(rule_row)
+            .collect())
+    }
+
+    fn purge_rule(&self, id: &str) -> Result<()> {
+        self.change(|tx, _| shelf::purge::<Rule>(tx, id))
+    }
+
+    fn rule_history(&self, id: &str) -> Result<Vec<RuleVersion>> {
+        let all = shelf::history(&self.lock(), id)?.into_iter();
+        Ok(all
+            .map(|(revision, saved_at, rule)| RuleVersion {
+                revision,
+                saved_at,
+                rule,
+            })
+            .collect())
+    }
+
+    fn write_rule(&self, rule: &Rule) -> Result<String> {
+        yaml::write(rule)
+    }
+
+    fn read_rule(&self, text: &str) -> Result<Rule> {
+        yaml::read_any(text)
     }
 
     fn write_yaml(&self, record: &SourceRecord) -> Result<String> {
@@ -872,7 +971,7 @@ mod tests {
         let path = folder.path().join("library.sqlite");
         let library = LibraryFile::open(&path).unwrap();
         let sources = library.list(false).unwrap().len();
-        let old = "ALTER TABLE handed_out DROP COLUMN record; DROP TABLE settings; DROP TABLE requests; DROP TABLE pauses; DROP TABLE recipes; DROP TABLE rules; DROP TABLE allowed_scripts; ALTER TABLE sources DROP COLUMN favourite; PRAGMA user_version = 1;";
+        let old = "ALTER TABLE handed_out DROP COLUMN record; DROP TABLE settings; DROP TABLE requests; DROP TABLE pauses; DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE recipes; DROP TABLE rules; DROP TABLE allowed_scripts; ALTER TABLE sources DROP COLUMN favourite; PRAGMA user_version = 1;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
 
@@ -966,7 +1065,7 @@ mod tests {
         // Deleted recipes stay deleted after a migration.
         let recipe = library.recipes().unwrap().remove(0).id;
         library.delete_recipe(&recipe, true).unwrap();
-        let old = "DROP TABLE rules; DROP TABLE allowed_scripts; PRAGMA user_version = 6;";
+        let old = "DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE rules; DROP TABLE allowed_scripts; PRAGMA user_version = 6;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
         let library = LibraryFile::open(&path).unwrap();
@@ -975,6 +1074,110 @@ mod tests {
         assert_eq!(library.load_default_rules().unwrap(), 0);
         library.delete_rule(&all[0].id, true).unwrap();
         assert_eq!(library.load_default_rules().unwrap(), 1);
+    }
+
+    #[test]
+    fn recipes_and_rules_have_a_history_and_a_trash() {
+        struct Fixed(std::sync::atomic::AtomicI64);
+        impl Clock for Fixed {
+            fn now(&self) -> i64 {
+                self.0.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+            }
+        }
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("library.sqlite");
+        let clock = Arc::new(Fixed(1000.into()));
+        let open = || LibraryFile::with(&path, clock.clone(), Origin::of_this_app().unwrap()).unwrap();
+        let library = open();
+        let first = library.recipes().unwrap().remove(0);
+        let other = Recipe {
+            name: "Other".to_owned(),
+            ..first.recipe.clone()
+        };
+        let next = library.update_recipe(&first.id, 1, &other).unwrap();
+        assert_eq!(
+            library.update_recipe(&first.id, 2, &other).unwrap(),
+            next,
+            "nothing changed"
+        );
+        library.update_recipe(&first.id, 2, &first.recipe).unwrap();
+        let all = library.recipe_history(&first.id).unwrap();
+        assert_eq!(all.iter().map(|v| v.revision).collect::<Vec<_>>(), [3, 2, 1]);
+        assert_eq!(all[0].recipe, all[2].recipe);
+        assert_eq!(all[1].recipe, other);
+        assert!(all.is_sorted_by(|a, b| a.saved_at > b.saved_at));
+
+        assert!(matches!(
+            library.purge_recipe(&first.id),
+            Err(LibraryError::NotAllowed)
+        ));
+        library.delete_recipe(&first.id, true).unwrap();
+        assert!(matches!(
+            library.recipe_history(&first.id),
+            Err(LibraryError::NotFound)
+        ));
+        drop(library);
+        let library = open();
+        assert_eq!(library.deleted_recipes().unwrap()[0].recipe, first.recipe);
+        library.delete_recipe(&first.id, false).unwrap();
+        assert_eq!(
+            library.recipe_history(&first.id).unwrap(),
+            all,
+            "it comes back with its history"
+        );
+        library.delete_recipe(&first.id, true).unwrap();
+        library.purge_recipe(&first.id).unwrap();
+        assert_eq!(library.deleted_recipes().unwrap(), []);
+        assert!(library.delete_recipe(&first.id, false).is_err());
+        assert_eq!(library.load_default_recipes().unwrap(), 1);
+        assert_eq!(
+            library.recipe_history(&first.id).unwrap().len(),
+            1,
+            "a default starts anew"
+        );
+
+        // The same for rules, in a library from before the history.
+        let rule = library.rules().unwrap().remove(0);
+        let old = "DROP TABLE recipes_history; DROP TABLE rules_history; PRAGMA user_version = 8;";
+        library.lock().execute_batch(old).unwrap();
+        drop(library);
+        let library = open();
+        assert!(folder.path().join("library.version-8.sqlite").exists());
+        let all = library.rule_history(&rule.id).unwrap();
+        assert_eq!((all.len(), all[0].saved_at, &all[0].rule), (1, None, &rule.rule));
+        let mut edited = rule.rule.clone();
+        edited.at_least += 1;
+        library.update_rule(&rule.id, rule.revision, &edited).unwrap();
+        let all = library.rule_history(&rule.id).unwrap();
+        assert!(all.len() == 2 && all[0].saved_at.is_some() && all[0].rule == edited);
+        library.delete_rule(&rule.id, true).unwrap();
+        assert_eq!(library.deleted_rules().unwrap()[0].rule, edited);
+        library.purge_rule(&rule.id).unwrap();
+        assert!(library.deleted_rules().unwrap().is_empty());
+    }
+
+    #[test]
+    fn recipes_and_rules_survive_yaml() {
+        let folder = tempfile::tempdir().unwrap();
+        let library = LibraryFile::open(&folder.path().join("library.sqlite")).unwrap();
+        for r in library.recipes().unwrap() {
+            let text = library.write_recipe(&r.recipe).unwrap();
+            assert_eq!(library.read_recipe(&text).unwrap(), r.recipe);
+            assert!(library.read_rule(&text).is_err(), "a recipe is no rule");
+        }
+        for r in library.rules().unwrap() {
+            let text = library.write_rule(&r.rule).unwrap();
+            assert_eq!(library.read_rule(&text).unwrap(), r.rule);
+            assert!(library.read_recipe(&text).is_err());
+        }
+        for bad in [
+            "",
+            "name: A\ninput: [domain]\nsteps: []\nmore: 1",
+            "\u{89}PNG",
+            &"a".repeat(300_000),
+        ] {
+            assert!(matches!(library.read_recipe(bad), Err(LibraryError::Flawed(_))));
+        }
     }
 
     #[test]

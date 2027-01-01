@@ -1,14 +1,16 @@
-import type { Recipe } from "@osint/client";
-import { useMemo } from "react";
+import type { Recipe, RecipeRow } from "@osint/client";
+import { Fragment, useMemo } from "react";
 import * as act from "./app/actions";
 import { get, useApp } from "./app/state";
 import { useT } from "./app/text";
 import { Icon } from "./parts/parts";
-import { type Shelf, ShelfPage } from "./shelf";
+import { type Row, type Shelf, ShelfPage } from "./shelf";
 import { Flaws, Languages, Num, Text, Types, useForm } from "./sources/form";
 import { read, write } from "./sources/record";
 
 const blankStep = (): Recipe["steps"][number] => ({ sources: [], types: [], most: 10 });
+
+const row = ({ id, revision, recipe }: RecipeRow): Row<Recipe> => ({ id, revision, item: recipe });
 
 const RECIPES: Shelf<Recipe> = {
   page: "recipes",
@@ -16,14 +18,20 @@ const RECIPES: Shelf<Recipe> = {
   one: "recipe",
   words: {
     title: "nav.recipes", text: "recipes.text", none: "recipes.none", create: "recipes.create", new: "recipes.new", defaults: "recipes.defaults",
-    back: "say.recipe_back", deleted: "say.recipe_deleted", saved: "say.recipe_saved", had_defaults: "say.default_recipes", no_defaults: "say.no_default_recipes"
+    back: "say.recipe_back", deleted: "say.recipe_deleted", saved: "say.recipe_saved", had_defaults: "say.default_recipes", no_defaults: "say.no_default_recipes",
+    trash: "recipes.trash", purge: "recipes.purge", import: "recipes.import", export: "recipes.export"
   },
-  rows: () => get().recipes.map(({ id, revision, recipe }) => ({ id, revision, item: recipe })),
+  rows: () => get().recipes.map(row),
   load: () => Promise.all([act.loadRecipes(), act.loadSources()]),
   add: (recipe) => act.call({ op: "recipe.add", args: { recipe } }),
-  update: ({ id, revision }, recipe) => act.call({ op: "recipe.update", args: { id, base: revision, recipe } }),
+  update: async ({ id, revision }, recipe) => row(await act.call({ op: "recipe.update", args: { id, base: revision, recipe } })),
   drop: (id, gone) => (gone ? act.call({ op: "recipe.delete", args: { id } }) : act.call({ op: "recipe.restore", args: { id } })),
   defaults: () => act.call({ op: "recipe.defaults" }),
+  trash: async () => (await act.call({ op: "recipe.trash" })).map(row),
+  purge: (id) => act.call({ op: "recipe.purge", args: { id } }),
+  history: async (id) => (await act.call({ op: "recipe.history", args: { id } })).map(({ recipe, ...v }) => ({ ...v, item: recipe })),
+  yaml: (recipe) => act.call({ op: "recipe.yaml", args: { recipe } }),
+  parse: (text) => act.call({ op: "recipe.parse", args: { text } }),
   blank: () => ({ name: "", description: "", input: ["domain"], steps: [blankStep()] })
 };
 
@@ -36,7 +44,7 @@ export function Recipes() {
     <ShelfPage of={RECIPES} columns={<><th>{t("recipes.input")}</th><th>{t("recipes.steps")}</th></>} cells={(r) => (
       <>
         <td>{r.input.map((x) => t.named("type", x)).join(", ")}</td>
-        <td><ol>{r.steps.map((s, i) => <li key={i}>{s.sources.map((id) => names.get(id) ?? id).join(", ")}</li>)}</ol></td>
+        <td><ol>{r.steps.map((s, i) => <li key={i}>{s.sources.map((id, n) => <Fragment key={id}>{n ? ", " : null}{names.get(id) ?? (names.size ? <span className="tag warn">{t("recipes.no_source", { id })}</span> : id)}</Fragment>)}</li>)}</ol></td>
       </>
     )}>
       {(recipe, change) => <Fields recipe={recipe} setSteps={(steps) => change({ ...recipe, steps })} />}

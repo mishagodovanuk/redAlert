@@ -22,7 +22,7 @@ There is no public download yet. To build the installer yourself, see "Make the 
 
 - It installs for you only and needs no administrator. **It is not signed**, so Windows may warn that it does not know the app.
 - It needs WebView2, which Windows 11 has. If it is missing, the installer downloads it from Microsoft.
-- **Removing the app keeps your cases and keys.** If you tick the box to delete the application data, all sources, recipes and rules you made or changed are deleted too. Export the sources first; recipes and rules cannot be exported yet.
+- **Removing the app keeps your cases and keys.** If you tick the box to delete the application data, all sources, recipes and rules you made or changed are deleted too. Export them first.
 
 ## Build it
 

@@ -1,15 +1,17 @@
-import type { Insights, Rule, When } from "@osint/client";
+import type { Insights, Rule, RuleRow, When } from "@osint/client";
 import { ApiFailure } from "@osint/client";
 import { useState } from "react";
 import * as act from "./app/actions";
 import { get, useApp } from "./app/state";
 import { known, useT } from "./app/text";
-import { type Shelf, ShelfPage } from "./shelf";
+import { type Row, type Shelf, ShelfPage } from "./shelf";
 import { Check, Flaws, Languages, Num, Types, useForm } from "./sources/form";
 import { read, write } from "./sources/record";
 import { alone, conditions } from "./work/rule";
 
 const COMMON = { types: ["ip"], relations: [], used_by_many: false };
+
+const row = ({ id, revision, rule }: RuleRow): Row<Rule> => ({ id, revision, item: rule });
 
 const RULES: Shelf<Rule> = {
   page: "rules",
@@ -17,14 +19,20 @@ const RULES: Shelf<Rule> = {
   one: "rule",
   words: {
     title: "nav.rules", text: "rules.text", none: "rules.none", create: "rules.create", new: "rules.new", defaults: "rules.defaults",
-    back: "say.rule_back", deleted: "say.rule_deleted", saved: "say.rule_saved", had_defaults: "say.default_rules", no_defaults: "say.no_default_rules"
+    back: "say.rule_back", deleted: "say.rule_deleted", saved: "say.rule_saved", had_defaults: "say.default_rules", no_defaults: "say.no_default_rules",
+    trash: "rules.trash", purge: "rules.purge", import: "rules.import", export: "rules.export"
   },
-  rows: () => get().rules.map(({ id, revision, rule }) => ({ id, revision, item: rule })),
+  rows: () => get().rules.map(row),
   load: act.loadRules,
   add: (rule) => act.call({ op: "rule.add", args: { rule } }),
-  update: ({ id, revision }, rule) => act.call({ op: "rule.update", args: { id, base: revision, rule } }),
+  update: async ({ id, revision }, rule) => row(await act.call({ op: "rule.update", args: { id, base: revision, rule } })),
   drop: (id, gone) => (gone ? act.call({ op: "rule.delete", args: { id } }) : act.call({ op: "rule.restore", args: { id } })),
   defaults: () => act.call({ op: "rule.defaults" }),
+  trash: async () => (await act.call({ op: "rule.trash" })).map(row),
+  purge: (id) => act.call({ op: "rule.purge", args: { id } }),
+  history: async (id) => (await act.call({ op: "rule.history", args: { id } })).map(({ rule, ...v }) => ({ ...v, item: rule })),
+  yaml: (rule) => act.call({ op: "rule.yaml", args: { rule } }),
+  parse: (text) => act.call({ op: "rule.parse", args: { text } }),
   blank: () => ({ name: "", description: "", types: ["domain"], common: COMMON, at_least: 3, dates: null })
 };
 
