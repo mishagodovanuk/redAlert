@@ -13,6 +13,8 @@ const NOTE: &str = "browser.json";
 pub const PATIENCE: Duration = Duration::from_secs(30);
 /// Connections handled in parallel. Each may hold a large picture.
 const AT_ONCE: usize = 2;
+/// Pause after a failed connection.
+const PAUSE: Duration = Duration::from_millis(500);
 
 #[derive(Debug, Serialize, Deserialize)]
 struct Note {
@@ -61,7 +63,8 @@ impl Door {
     #[cfg(windows)]
     pub fn open(folder: &Path) -> io::Result<Self> {
         let name = format!(r"\\.\pipe\{}", new_name()?);
-        // The default ACL only allows the current user, and remote clients are rejected.
+        // By default other local users can connect to read but not write, so they can't send a message.
+        // Remote clients are rejected.
         let first = tokio::net::windows::named_pipe::ServerOptions::new()
             .first_pipe_instance(true)
             .create(&name)?;
@@ -104,13 +107,14 @@ impl Door {
                 .await
                 .map_err(io::Error::other)?;
             #[cfg(windows)]
-            let guest = {
-                next.connect().await?;
-                let after = tokio::net::windows::named_pipe::ServerOptions::new().create(&self.name)?;
-                std::mem::replace(&mut next, after)
-            };
+            let guest = next_guest(&mut next, &self.name).await;
             #[cfg(unix)]
-            let guest = self.listener.accept().await?.0;
+            let guest = self.listener.accept().await.map(|(guest, _)| guest);
+            // E.g. out of handles. Must not end the channel.
+            let Ok(guest) = guest else {
+                tokio::time::sleep(PAUSE).await;
+                continue;
+            };
             let hear = Arc::clone(&hear);
             tokio::spawn(async move {
                 let _ = timeout(PATIENCE, one(guest, most, &*hear)).await;
@@ -118,6 +122,21 @@ impl Door {
             });
         }
     }
+}
+
+/// Waits for a connection and replaces the pipe instance it took.
+#[cfg(windows)]
+async fn next_guest(
+    next: &mut tokio::net::windows::named_pipe::NamedPipeServer,
+    name: &str,
+) -> io::Result<tokio::net::windows::named_pipe::NamedPipeServer> {
+    if let Err(e) = next.connect().await {
+        // A client that already left keeps the instance busy until it is reset.
+        let _ = next.disconnect();
+        return Err(e);
+    }
+    let after = tokio::net::windows::named_pipe::ServerOptions::new().create(name)?;
+    Ok(std::mem::replace(next, after))
 }
 
 async fn one(
@@ -195,6 +214,22 @@ mod tests {
             knock(folder.path(), b"x", 100).await.is_err(),
             "the note is old, the app is gone"
         );
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn guests_who_leave_at_once_do_not_end_it() {
+        let folder = tempfile::tempdir().unwrap();
+        let door = Door::open(folder.path()).unwrap();
+        let open = tokio::spawn(door.answer(100, |m| m.to_vec()));
+        let name = read_note(folder.path()).unwrap();
+        for _ in 0..50 {
+            #[cfg(windows)]
+            drop(tokio::net::windows::named_pipe::ClientOptions::new().open(&name));
+            #[cfg(unix)]
+            drop(tokio::net::UnixStream::connect(&name).await);
+        }
+        assert_eq!(knock(folder.path(), b"x", 100).await.unwrap(), b"x");
+        open.abort();
     }
 
     #[tokio::test]

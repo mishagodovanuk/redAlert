@@ -1720,6 +1720,7 @@ dependencies = [
  "base64 0.22.1",
  "csv",
  "osint-model",
+ "semver",
  "serde",
  "serde_json",
  "thiserror",

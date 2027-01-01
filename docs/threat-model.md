@@ -48,7 +48,7 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 | A harmful exported case or table is imported | Every part checked by our own rules, all or nothing, size limits, fuzzed; it becomes a new case, or one step to undo | In place |
 | A cell of an exported table runs as a formula in a spreadsheet | A `'` in front of every cell that could be one | In place |
 | Search text changes a database query | Bound values; search text quoted as a phrase | In place |
-| A library we use is replaced or has a known flaw | Locked versions, `cargo deny`, three-day wait for new JavaScript packages, CI actions pinned to exact commits | In place; CI not yet run |
+| A library we use is replaced or has a known flaw | Locked versions, `cargo deny`, three-day wait for new JavaScript packages, CI actions pinned to exact commits | In place |
 
 ### Repudiation: "where did this come from?"
 | Threat | Protection | Status |
@@ -85,12 +85,12 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 ### Elevation: getting more power than allowed
 | Threat | Protection | Status |
 |---|---|---|
-| Code in the window reaches files or programs | Five allowed commands: run an operation, open the page of a source, open the credit page of the map service, say that something is unsaved, close the window. Cases by name, never by path; no file or shell plugin; other calls refused | In place |
+| Code in the window reaches files or programs | Seven allowed commands: run an operation, open the page of a source, an address that a source gave, the credit page of the map service or the page with the versions of the app, say that something is unsaved, close the window. On Linux and macOS also the zoom of the window. Cases by name, never by path; no file or shell plugin; other calls refused | In place |
 | A source or redirect reaches your router or local services | The resolved address is checked and used, again on each redirect; approval needed | In place |
 | A dropped file takes over the program that reads it | No unsafe code of ours; that copy gets no path, case or key, and no environment. **It still has the rights of the user** | Accepted |
 | A script does harm | Clear warning; it runs only as the user saw it, and any change of the command, the folder or the key asks again; it ends with its lookup ([ADR 0041](adr/0041-a-script-runs-only-as-the-user-saw-it.md)). **Scripts are not sandboxed** | Accepted |
 | A shared source, a copy or an update brings a script that runs | The permission is kept outside the source and belongs to one computer; packs with scripts are refused | In place |
-| Code in the window lets a script run | The question comes from the system. The first button, Enter, Esc and closing it mean no | In place |
+| Code in the window lets a script run | The question comes from the system, one at a time. The first button, Enter, Esc and closing it mean no | In place |
 | A looked-up value becomes a command | No shell, no batch files, no placeholders in arguments; the value goes to the input of the script | In place |
 
 ### Harm to people
@@ -108,10 +108,11 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 | The app is used to harass someone | Public data only, no leaked passwords, no login bypass, careful default list. Open source cannot prevent misuse | Ongoing |
 
 ## Network, keys and parsers
-- **The window may do two things:** call our API, and ask to open the page of a source or of the map service. It names the source and the value, never the address. This makes misuse harder but not impossible: code that ran in the window could first change a source or the map service through our API. What keeps such code out is the strict content policy. Only `http` and `https` pages open, and the address goes to the system as data, not through a command line.
+- **The window may do little more than call our API and ask to open a page.** It names the source, the claim or the value, never the address. This makes misuse harder but not impossible: code that ran in the window could first change a source or the map service through our API. What keeps such code out is the strict content policy. Only `http` and `https` pages open, and the address goes to the system as data, not through a command line.
 - **The proxy code was reviewed as an attacker would.** Found and fixed: behind a proxy, a shared source could reach names such as `localhost` or `router.lan` without approval. What remains: a public name that leads into the network of the proxy, see [ADR 0009](adr/0009-one-route-for-every-request.md).
 - **The request, key and library code was reviewed as an attacker would.** Found and fixed: a redirect could copy a key out of an approved address, and a failed key change could leave the old key paired with new addresses.
 - **A shared source can name one of your credentials.** It still reaches only addresses you approved for it. Imported sources arrive disabled, and their preview names the credential and the addresses.
+- **The add-on's channel, the script question and the opened addresses were reviewed as an attacker would.** Found and fixed: an address such as `https://known.example@other.example/` was opened although it reads like another site, several script questions could be open at once, a few invisible characters were left in the question, and one failed connection ended the channel until the next start.
 - **The parsers are fuzzed** with `pnpm fuzz`: replies in every format, pasted cURL commands, source records, values, dates, paths, templates and the undo steps of a case. It found one mistake, now fixed: a certificate number with a hidden character got a value that could not be read back. Not fuzzed: SQLite, and the libraries for HTTP, TLS and DNS, which have their own tests.
 - **The library shows which sources were asked in the last 24 hours, and when.** It never says what was looked up.
 - **An "approved" key can still be misused by the approved host.** Approval says where a key goes, not what happens there.
@@ -127,6 +128,7 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 - **What the add-on sends is read like a reply from a stranger.** Its messages have a limit, an unknown word is refused, and they are fuzzed. It learns nothing about cases, not even whether one is open.
 - **The user's own page can hold more than they want to save,** for example their name on a site where they are signed in. The add-on takes no typed text, and the page is shown in full before it is saved.
 - **The way from a real browser through the registry was never tried** ([gaps](gaps.md)).
+- **Another account on the same Windows computer can see that the app is open** and keep the pipe of the add-on busy for a while. It cannot send a page or read one.
 
 ## Scripts
 - **What a script writes is read like a reply from a stranger,** also if the user wrote it: it passes on what others say. Its output is limited, its key is blacked out, and its lines are fuzzed.
@@ -135,7 +137,7 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 
 ## Packs, passwords and imports
 - **The check for a newer version believes the release page.** A false one can hide a version or name one that does not exist, but the app opens only its own address and installs nothing ([0050](adr/0050-the-app-names-a-newer-version-but-never-installs-it.md)).
-- **A source can name an address that leads somewhere else.** The app opens it only after showing it in full, and only if the source itself gave it: a typed or imported address is refused by the engine, so injected content cannot choose what the browser opens ([0051](adr/0051-an-address-from-a-source-opens-after-a-look.md)).
+- **A source can name an address that leads somewhere else.** The app opens it only after showing it in full, never with a name before an `@`, which reads like another site, and only if the source itself gave it: a typed or imported address is refused by the engine, so injected content cannot choose what the browser opens ([0051](adr/0051-an-address-from-a-source-opens-after-a-look.md)).
 - **The key that signs packs is the most valuable secret of the project.** Whoever has it and its password can offer changed sources to every user. It stays outside the repository and is never given to a build service.
 - **A signed pack is still checked like a stranger's file:** records with a flaw, a secret or an unknown version are left out and named.
 - **Only the copy for `check:desktop` trusts a test key.** Its private part is public. That copy must never be shared, for this reason too.

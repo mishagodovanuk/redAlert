@@ -58,6 +58,13 @@ pub fn page_address(text: &str) -> Option<String> {
     (page.starts_with("https://") || page.starts_with("http://")).then_some(page)
 }
 
+/// Like [`page_address`], but refuses `https://known.example@other.example/`, which reads like the wrong site.
+fn plain_address(text: &str) -> Option<String> {
+    let page = page_address(text)?;
+    let url = url::Url::parse(&page).ok()?;
+    (url.username().is_empty() && url.password().is_none()).then_some(page)
+}
+
 impl Engine {
     /// Address that a source gave as a property, for opening in the browser.
     ///
@@ -68,7 +75,7 @@ impl Engine {
             row.maker == Maker::Source && row.property.is_some() && row.page.is_none() && !row.imported;
         row.value
             .filter(|_| told)
-            .and_then(|v| page_address(&v))
+            .and_then(|v| plain_address(&v))
             .ok_or(CaseError::NotAllowed)
     }
 
@@ -145,5 +152,24 @@ impl Engine {
                 capture,
             },
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::plain_address;
+
+    #[test]
+    fn an_address_shows_where_it_leads() {
+        assert!(plain_address("https://a.example/@user?q=a@b").is_some());
+        for bad in [
+            "https://known.example@other.example/",
+            "https://known.example:443@other.example/",
+            "https://:x@other.example/",
+            "javascript:alert(1)",
+            "file:///etc/passwd",
+        ] {
+            assert_eq!(plain_address(bad), None, "{bad}");
+        }
     }
 }
