@@ -57,6 +57,15 @@ async fn open_credit(api: State<'_, Api>) -> Result<(), ApiError> {
     }
 }
 
+/// Opens the page with all versions of the app.
+#[tauri::command]
+async fn open_releases(api: State<'_, Api>) -> Result<(), ApiError> {
+    match api.call(serde_json::json!({ "op": "app.page" })).await? {
+        Response::AppPage(url) => open_in_browser(url),
+        _ => Err(ErrorCode::NotAllowed.into()),
+    }
+}
+
 fn open_in_browser(url: String) -> Result<(), ApiError> {
     if url.starts_with("https://") || url.starts_with("http://") {
         return open::that_detached(url).map_err(|_| ErrorCode::NotAllowed.into());
@@ -164,6 +173,7 @@ fn main() -> tauri::Result<()> {
             call,
             open_page,
             open_credit,
+            open_releases,
             keep_open,
             close_window
         ])

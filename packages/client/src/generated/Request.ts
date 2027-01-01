@@ -36,7 +36,7 @@ import type { Take } from "./Take";
 import type { TileAt } from "./TileAt";
 import type { WaitingId } from "./WaitingId";
 
-export type Request = { "op": "app.info" } | { "op": "case.list" } | { "op": "case.create", "args": { name: string, 
+export type Request = { "op": "app.info" } | { "op": "app.newer" } | { "op": "app.page" } | { "op": "case.list" } | { "op": "case.create", "args": { name: string, 
 /**
  * Can't be recovered if lost.
  */

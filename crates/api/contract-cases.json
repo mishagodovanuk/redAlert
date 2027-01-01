@@ -1,6 +1,7 @@
 [
   { "name": "app.info describes the app", "request": { "op": "app.info" },
     "ok": { "op": "app.info", "data": { "contract": 1, "languages": ["en", "uk"] } } },
+  { "name": "the download page is known without asking anybody", "request": { "op": "app.page" }, "ok": { "op": "app.page" } },
   { "name": "an unknown operation is refused", "request": { "op": "app.unknown" }, "error": { "code": "bad_request" } },
   { "name": "a request without an operation is refused", "request": {}, "error": { "code": "bad_request" } },
   { "name": "an unknown argument is refused", "request": { "op": "case.create", "args": { "name": "A", "path": "C:/" } }, "error": { "code": "bad_request" } },

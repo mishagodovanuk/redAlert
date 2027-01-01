@@ -6,13 +6,13 @@
 use crate::{DEFAULTS, Result};
 use aws_lc_rs::signature::{ED25519, UnparsedPublicKey};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use osint_engine::{LARGEST_PACK, LibraryError, Pack};
+use osint_engine::{LARGEST_PACK, LibraryError, Pack, Releases};
 use serde::Deserialize;
 use std::collections::{BTreeMap, HashSet};
 
 /// Domain separation: part of the signed message.
 const CONTEXT: &[u8] = b"osint default sources 1\n";
-/// Bundled pack version, download address and trusted keys.
+/// Bundled pack version, download addresses and trusted keys.
 const ORIGIN: &str = include_str!("../../../sources/updates.json");
 /// Sources that are added disabled.
 const OFF: &str = include_str!("../../../sources/off.json");
@@ -23,6 +23,7 @@ struct About {
     number: u32,
     made: String,
     address: Option<String>,
+    releases: Option<Releases>,
     keys: Vec<String>,
 }
 
@@ -41,6 +42,7 @@ pub struct Origin {
     number: u32,
     made: String,
     address: Option<String>,
+    releases: Option<Releases>,
     keys: Vec<Vec<u8>>,
     off: HashSet<String>,
 }
@@ -55,6 +57,7 @@ impl Origin {
             number: about.number,
             made: about.made,
             address: about.address,
+            releases: about.releases,
             off: serde_json::from_str(OFF).map_err(|_| LibraryError::Damaged)?,
             keys: keys
                 .map(|k| STANDARD.decode(k).ok().filter(|k| k.len() == 32))
@@ -71,6 +74,10 @@ impl Origin {
             keys: keys.iter().map(|k| k.to_vec()).collect(),
             ..self
         }
+    }
+
+    pub(crate) const fn releases(&self) -> Option<&Releases> {
+        self.releases.as_ref()
     }
 
     pub(crate) fn address(&self) -> Option<&str> {

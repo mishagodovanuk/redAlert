@@ -25,6 +25,7 @@ mod page;
 mod paths;
 mod places;
 mod recipes;
+mod releases;
 mod report;
 mod run;
 mod same;
@@ -86,6 +87,7 @@ pub use paths::{
 };
 pub use places::{Place, Places, Point, Precision, Stated, places};
 pub use recipes::{LeftOut, LeftOutBecause, RecipePlan, RecipeRow, StepPlan, StepSource};
+pub use releases::{Release, Releases};
 pub use report::{
     Basis, Citable, Cited, Conclusion, DrawnEntity, DrawnGraph, DrawnLink, DrawnPlace, Exhibit, HiddenFact,
     ListedRun, MOST_DRAWN, Odds, OwnText, Renumber, Report, ReportBuilt, ReportItem, ReportView,

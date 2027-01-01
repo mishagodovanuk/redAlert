@@ -14,10 +14,10 @@ use osint_engine::{
     CaseSummary, ChangeKind, Citable, Connections, Credential, Draft, Engine, ExportOptions, FileFacts,
     GraphFacts, GraphSaved, Insights, JobId, JobList, JobStatus, Label, LabelBy, LibraryError, ListState,
     NewCapture, OnlineMap, Ownership, PageResult, PathScope, Places, Position, Preview, Quota, RecipePlan,
-    RecipeRow, RecipeRunId, Report, ReportBuilt, RevisionRow, Route, RuleRow, RunChanges, RunOptions,
-    SamePairs, Saved, ScriptLook, Secret, Separator, SourceEntry, SourceRow, Structure, Table, TablePlan,
-    TablePreview, TableSaved, Take, TestReport, TileAt, Timeline, Updates, WaitingContent, WaitingId,
-    WaitingPage,
+    RecipeRow, RecipeRunId, Release, Report, ReportBuilt, RevisionRow, Route, RuleRow, RunChanges,
+    RunOptions, SamePairs, Saved, ScriptLook, Secret, Separator, SourceEntry, SourceRow, Structure, Table,
+    TablePlan, TablePreview, TableSaved, Take, TestReport, TileAt, Timeline, Updates, WaitingContent,
+    WaitingId, WaitingPage,
     names::{CommonName, common},
     preview_table,
 };
@@ -52,6 +52,12 @@ const REPLY_TEXT: usize = 1 << 20;
 pub enum Request {
     #[serde(rename = "app.info")]
     AppInfo,
+    /// Asks where the app is published for a newer version. Goes out to the internet.
+    #[serde(rename = "app.newer")]
+    AppNewer,
+    /// Address of the page with all versions. Offline.
+    #[serde(rename = "app.page")]
+    AppPage,
     #[serde(rename = "case.list")]
     CaseList,
     #[serde(rename = "case.create")]
@@ -689,6 +695,11 @@ pub struct Official {
 pub enum Response {
     #[serde(rename = "app.info")]
     AppInfo(AppInfo),
+    /// `null` if this is the newest version.
+    #[serde(rename = "app.newer")]
+    AppNewer(Option<Release>),
+    #[serde(rename = "app.page")]
+    AppPage(String),
     #[serde(rename = "case.list")]
     CaseList(Vec<CaseSummary>),
     #[serde(rename = "case.create")]
@@ -1180,6 +1191,8 @@ impl Api {
                 contract: CONTRACT_VERSION,
                 languages: engine.languages().to_vec(),
             }),
+            Q::AppNewer => A::AppNewer(engine.newer_release().await?),
+            Q::AppPage => A::AppPage(engine.release_page()?),
             Q::CaseList => A::CaseList(engine.files()?.list()?),
             Q::CaseCreate { name, password } => {
                 A::CaseCreate(engine.create_case(&name, password.as_ref()).await?)

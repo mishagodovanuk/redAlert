@@ -51,6 +51,7 @@ rfd = { version = "0.18", default-features = false, features = ["common-controls
 rusqlite = { version = "0.44", default-features = false, features = ["cache", "in_gecko"] }
 serde = { version = "1", features = ["derive"] }
 serde-saphyr = "3.2"
+semver = "1"
 serde_json = { version = "1", features = ["float_roundtrip"] }
 serde_json_path = "0.7"
 sha2 = "0.11"

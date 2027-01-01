@@ -25,7 +25,7 @@ pub mod fuzzing {
 }
 
 use osint_engine::{
-    Clock, Credential, HandedOut, Library, LibraryError, OnlineMap, Pack, PastRequests, RecipeRow,
+    Clock, Credential, HandedOut, Library, LibraryError, OnlineMap, Pack, PastRequests, RecipeRow, Releases,
     RevisionRow, Route, RuleRow, SourceEntry, SourceRow, SystemClock, Taken,
 };
 use osint_model::{Recipe, Rule, SourceKind, SourceRecord, fold};
@@ -579,6 +579,10 @@ impl Library for LibraryFile {
 
     fn pack_address(&self) -> Option<&str> {
         self.origin.address()
+    }
+
+    fn releases(&self) -> Option<&Releases> {
+        self.origin.releases()
     }
 
     fn handed_out(&self) -> Result<Vec<HandedOut>> {

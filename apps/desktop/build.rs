@@ -5,6 +5,7 @@ fn main() {
         "call",
         "open_page",
         "open_credit",
+        "open_releases",
         "keep_open",
         "close_window",
     ]);

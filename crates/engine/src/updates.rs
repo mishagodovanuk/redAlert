@@ -231,7 +231,9 @@ impl Engine {
     pub async fn download_updates(&self) -> Result<Updates, LibraryError> {
         let address = self.library()?.pack_address().ok_or(LibraryError::NotAllowed)?;
         let http = self.http.as_deref().ok_or(LibraryError::Missing)?;
-        let body = download(http, address).await.map_err(LibraryError::Download)?;
+        let body = download(http, address, LARGEST_PACK)
+            .await
+            .map_err(LibraryError::Download)?;
         let text = String::from_utf8(body).map_err(|_| LibraryError::BadSignature)?;
         self.read_updates(&text)
     }
@@ -293,8 +295,8 @@ impl Engine {
     }
 }
 
-/// Fetches a pack. Redirects are fine because the signature is checked, but never to plain HTTP.
-async fn download(http: &dyn Http, address: &str) -> Result<Vec<u8>, SourceError> {
+/// Fetches a file of the project. Follows redirects, but never to plain HTTP.
+pub(crate) async fn download(http: &dyn Http, address: &str, largest: usize) -> Result<Vec<u8>, SourceError> {
     let mut url = address.to_owned();
     for _ in 0..=MOST_REDIRECTS {
         if !url.starts_with("https://") {
@@ -307,7 +309,7 @@ async fn download(http: &dyn Http, address: &str) -> Result<Vec<u8>, SourceError
                 headers: Vec::new(),
                 body: None,
                 allow_local: false,
-                largest: LARGEST_PACK,
+                largest,
             })
             .await?;
         match (reply.status, reply.location) {
