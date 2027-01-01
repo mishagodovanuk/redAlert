@@ -33,7 +33,7 @@ env.CFLAGS = windows ? `'/d1trimfile:${home}\\'` : `'-ffile-prefix-map=${home}=~
 
 for (const [folder] of MADE) rmSync(path.join(target, "release/bundle", folder), { recursive: true, force: true });
 const cli = path.join(root, "node_modules/@tauri-apps/cli/tauri.js");
-if (spawnSync(process.execPath, [cli, "build"], { cwd: path.join(root, "apps/desktop"), stdio: "inherit", env }).status !== 0) stop("the build failed");
+if (spawnSync(process.execPath, [cli, "build", "--", "--locked"], { cwd: path.join(root, "apps/desktop"), stdio: "inherit", env }).status !== 0) stop("the build failed");
 
 // Must not appear in a release binary.
 const exe = readFileSync(path.join(target, `release/osint-desktop${windows ? ".exe" : ""}`));

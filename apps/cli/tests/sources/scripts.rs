@@ -61,6 +61,16 @@ async fn a_script_runs_only_as_the_user_allowed_it() {
     assert_eq!(lab.fails("script.allow", args).await["code"], "changed");
     assert_eq!(lab.net.questions.lock().unwrap().len(), 1);
 
+    // Only one question at a time.
+    let args = json!({"source": id, "mark": look["mark"], "language": "en"});
+    let (first, second) = tokio::join!(
+        lab.try_call("script.allow", args.clone()),
+        lab.try_call("script.allow", args)
+    );
+    assert_eq!(first.unwrap()["allowed"], false);
+    assert_eq!(second.unwrap_err()["code"], "not_allowed");
+    assert_eq!(lab.net.questions.lock().unwrap().len(), 2);
+
     assert_eq!(lab.allow(&id, true).await["allowed"], true);
     let end = run().await;
     assert_eq!(end["outcome"], "found", "{end}");

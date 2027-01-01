@@ -98,7 +98,10 @@ impl Consent for Wire {
     fn script<'a>(&'a self, look: &'a ScriptLook, _: Language) -> Pending<'a, bool> {
         self.0.questions.lock().unwrap().push(look.clone());
         let yes = *self.0.says_yes.lock().unwrap();
-        Box::pin(async move { yes })
+        Box::pin(async move {
+            tokio::time::sleep(Duration::from_millis(50)).await;
+            yes
+        })
     }
 }
 

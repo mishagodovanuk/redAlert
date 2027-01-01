@@ -157,6 +157,8 @@ impl Engine {
         language: Language,
     ) -> Result<ScriptLook, LibraryError> {
         let consent = self.consent.as_ref().ok_or(LibraryError::NotAllowed)?;
+        // One prompt at a time. A pile of them invites a careless yes.
+        let _asking = self.asking.try_lock().map_err(|_| LibraryError::NotAllowed)?;
         let seen = self.look_at_script(id).await?;
         if seen.mark.as_deref() != Some(mark) {
             return Err(LibraryError::Changed);

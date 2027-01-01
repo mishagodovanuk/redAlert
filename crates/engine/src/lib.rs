@@ -172,6 +172,8 @@ pub struct Engine {
     reader: Option<Arc<dyn FileReader>>,
     scripts: Option<Arc<dyn ScriptHost>>,
     consent: Option<Arc<dyn Consent>>,
+    /// Held while the user is asked.
+    asking: tokio::sync::Mutex<()>,
     held_file: Mutex<Option<files::HeldFile>>,
     held_graph: Mutex<Option<graph_files::HeldGraph>>,
     browsers: Option<Arc<dyn BrowserLinks>>,
@@ -227,6 +229,7 @@ impl Engine {
             reader: ports.reader,
             scripts: ports.scripts,
             consent: ports.consent,
+            asking: tokio::sync::Mutex::default(),
             held_file: Mutex::default(),
             held_graph: Mutex::default(),
             browsers: ports.browsers,

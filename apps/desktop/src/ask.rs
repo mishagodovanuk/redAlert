@@ -40,7 +40,12 @@ impl Texts {
 
 /// Single line, without invisible or bidi characters.
 fn plain(text: &str, longest: usize) -> String {
-    let hidden = |c: &char| matches!(c, '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{2069}' | '\u{feff}');
+    let hidden = |c: &char| {
+        matches!(c, '\u{ad}' | '\u{34f}' | '\u{61c}' | '\u{115f}' | '\u{1160}' | '\u{17b4}' | '\u{17b5}'
+            | '\u{180b}'..='\u{180f}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{206f}'
+            | '\u{3164}' | '\u{fe00}'..='\u{fe0f}' | '\u{feff}' | '\u{ffa0}' | '\u{fff0}'..='\u{fffb}'
+            | '\u{e0000}'..='\u{e0fff}')
+    };
     let mut all = text.chars().filter(|c| !hidden(c)).map(|c| {
         if c.is_control() || matches!(c, '\u{2028}' | '\u{2029}') {
             ' '
@@ -139,6 +144,15 @@ impl Consent for Window {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nothing_hides_in_the_question() {
+        assert_eq!(
+            plain("a\u{ad}\u{61c}\u{202e}\u{2066}\u{3164}\u{e0041}b\u{2028}c\nd", 99),
+            "ab c d"
+        );
+        assert_eq!(plain("Ім’я – файл (1).py", 99), "Ім’я – файл (1).py");
+    }
 
     #[test]
     fn everything_that_matters_is_in_the_question() {
