@@ -20,6 +20,9 @@ const EXTENSION: &str = "osint-case";
 const BACKUPS_KEPT: usize = 5;
 /// Suffix of unfinished files in the backup folder, removed when the case is opened.
 const UNFINISHED: &str = "unfinished";
+/// Folders of the lock files.
+const WRITER: &str = ".locks";
+const READERS: &str = ".readers";
 
 pub struct CaseFolder {
     folder: PathBuf,
@@ -92,8 +95,7 @@ fn in_use(e: std::io::Error) -> CaseError {
     }
 }
 
-/// Checks for other users of a file before changing anything. On Unix an open file can be replaced, and the
-/// other process keeps the old one.
+/// Checks for other programs that use the file, such as a backup tool. Unix has no such check.
 #[cfg(windows)]
 fn is_free(path: &Path) -> Result<()> {
     use std::os::windows::fs::OpenOptionsExt;
@@ -113,6 +115,15 @@ fn is_free(path: &Path) -> Result<()> {
 #[expect(clippy::unnecessary_wraps, reason = "the same as on Windows")]
 const fn is_free(_: &Path) -> Result<()> {
     Ok(())
+}
+
+/// Whether the lock was free.
+fn taken(lock: std::result::Result<(), TryLockError>) -> Result<bool> {
+    match lock {
+        Ok(()) => Ok(true),
+        Err(TryLockError::WouldBlock) => Ok(false),
+        Err(TryLockError::Error(e)) => Err(io(e)),
+    }
 }
 
 /// SQLite's `-wal` and `-shm` files.
@@ -160,20 +171,41 @@ impl CaseFolder {
         self.folder.join("Backups").join(name)
     }
 
-    /// Write lock, `None` if another process holds it.
-    fn lock(&self, name: &str) -> Result<Option<File>> {
-        let folder = self.folder.join(".locks");
+    fn lock_file(&self, kind: &str, name: &str) -> Result<File> {
+        let folder = self.folder.join(kind);
         fs::create_dir_all(&folder).map_err(io)?;
-        let file = File::options()
+        File::options()
             .create(true)
             .truncate(false)
             .write(true)
             .open(folder.join(name))
-            .map_err(io)?;
-        match file.try_lock() {
-            Ok(()) => Ok(Some(file)),
-            Err(TryLockError::WouldBlock) => Ok(None),
-            Err(TryLockError::Error(e)) => Err(io(e)),
+            .map_err(io)
+    }
+
+    /// Write lock, `None` if another process holds it.
+    fn lock(&self, name: &str) -> Result<Option<File>> {
+        let file = self.lock_file(WRITER, name)?;
+        Ok(taken(file.try_lock())?.then_some(file))
+    }
+
+    /// Shared lock of a window that only reads.
+    fn lock_reading(&self, name: &str) -> Result<File> {
+        let file = self.lock_file(READERS, name)?;
+        if taken(file.try_lock_shared())? {
+            Ok(file)
+        } else {
+            Err(CaseError::ReadOnly)
+        }
+    }
+
+    /// Keeps readers out while the file is replaced or deleted. Replacing a database in use can damage it, and
+    /// only Windows prevents that by itself.
+    fn lock_out_readers(&self, name: &str) -> Result<File> {
+        let file = self.lock_file(READERS, name)?;
+        if taken(file.try_lock())? {
+            Ok(file)
+        } else {
+            Err(CaseError::ReadOnly)
         }
     }
 
@@ -248,9 +280,14 @@ impl CaseFolder {
             return Err(CaseError::NotFound);
         }
         let lock = self.lock(&name)?;
+        let writes = lock.is_some();
+        let lock = match lock {
+            Some(lock) => lock,
+            None => self.lock_reading(&name)?,
+        };
         let c = sound::reader(&path, key)?;
         let old = sound::inspect(&c)?;
-        if lock.is_some() {
+        if writes {
             self.sweep(&name)?;
             if let Some(key) = key {
                 self.protect_leftovers(&name, key)?;
@@ -269,6 +306,7 @@ impl CaseFolder {
             &path,
             key,
             Arc::clone(&self.clock),
+            writes,
             lock,
         )?))
     }
@@ -365,6 +403,7 @@ impl CaseFiles for CaseFolder {
         if fs::metadata(&wal).is_ok_and(|m| m.len() > 0) {
             return Err(CaseError::ReadOnly);
         }
+        let _alone = self.lock_out_readers(&name)?;
         is_free(&path)?;
         // Stale WAL files must not be applied to the new database. An empty one may remain after closing.
         remove(&wal)?;
@@ -448,6 +487,7 @@ impl CaseFiles for CaseFolder {
             return Err(CaseError::NotFound);
         }
         let lock = self.lock(&name)?.ok_or(CaseError::ReadOnly)?;
+        let alone = self.lock_out_readers(&name)?;
         is_free(&path)?;
         // Delete the case last, so a failed attempt can be repeated.
         self.sweep(&name)?;
@@ -460,8 +500,10 @@ impl CaseFiles for CaseFolder {
             remove(&beside(&path, what))?;
         }
         remove(&path)?;
-        drop(lock);
-        let _ = fs::remove_file(self.folder.join(".locks").join(name));
+        drop((lock, alone));
+        for kind in [WRITER, READERS] {
+            let _ = fs::remove_file(self.folder.join(kind).join(&name));
+        }
         Ok(())
     }
 }

@@ -43,7 +43,7 @@ pub struct SqliteCase {
     writer: Option<Mutex<Connection>>,
     clock: Arc<dyn Clock>,
     protected: bool,
-    /// Write lock. Released by the OS even after a crash.
+    /// Lock for writing or reading. Released by the OS even after a crash.
     _lock: Option<File>,
 }
 
@@ -91,16 +91,16 @@ impl SqliteCase {
         Ok(case)
     }
 
-    /// Opens an inspected file. Writable if the lock is held.
+    /// Opens an inspected file. `lock` is the one for writing or the shared one for reading.
     pub(crate) fn open(
         name: String,
         path: &Path,
         key: Option<&Key>,
         clock: Arc<dyn Clock>,
-        lock: Option<File>,
+        writes: bool,
+        lock: File,
     ) -> Result<Self> {
-        let writer = lock
-            .is_some()
+        let writer = writes
             .then(|| sound::writer(path, key))
             .transpose()?
             .map(Mutex::new);
@@ -111,7 +111,7 @@ impl SqliteCase {
             writer,
             clock,
             protected: key.is_some(),
-            _lock: lock,
+            _lock: Some(lock),
         };
         if case.writer.is_some() {
             case.end_interrupted_runs()?;

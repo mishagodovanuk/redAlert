@@ -1,9 +1,11 @@
 name: Release
-# A tag makes a draft release. Started by hand, it only builds the installers.
+# A tag makes a draft release. Everything else only builds the installers.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/release.yml, tools/release.mjs, tools/notices.mjs, "apps/desktop/tauri*.json"]
 permissions:
   contents: read
 env:

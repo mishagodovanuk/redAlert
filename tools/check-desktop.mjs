@@ -82,6 +82,16 @@ try {
     do { last = await run(js); if (last) return last; await sleep(60); } while (Date.now() < end);
     return last;
   };
+  /** Waits until an expression gives the same value twice, 300 ms apart. */
+  const still = async (js) => {
+    let last;
+    for (let i = 0; i < 30; i++) {
+      const now = q(await run(js));
+      if (now === last) return;
+      last = now;
+      await sleep(300);
+    }
+  };
   const invoke = (request) => run(`window.__TAURI_INTERNALS__.invoke("call", { request: ${q(request)} }).then(ok => ({ ok }), error => ({ error }))`);
   const api = async (op, args) => {
     const a = await invoke(args ? { op, args } : { op });
@@ -2377,6 +2387,7 @@ try {
       // A lasso around everything.
       await click("#map-fit");
       await sleep(900);
+      await still('[...document.querySelectorAll(".pin")].map(p => { const r = p.getBoundingClientRect(); return [r.x, r.y] })');
       await click("#map-lasso");
       const [x, y, w, h] = await run('(() => { const r = document.querySelector(".lasso").getBoundingClientRect(); return [r.x, r.y, r.width, r.height] })()');
       const corners = [[.02, .1], [.98, .1], [.98, .85], [.5, .86], [.02, .85]].map(([a, b]) => [x + w * a, y + h * b]);
