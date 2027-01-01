@@ -2392,7 +2392,8 @@ try {
       const [x, y, w, h] = await run('(() => { const r = document.querySelector(".lasso").getBoundingClientRect(); return [r.x, r.y, r.width, r.height] })()');
       const corners = [[.02, .1], [.98, .1], [.98, .85], [.5, .86], [.02, .85]].map(([a, b]) => [x + w * a, y + h * b]);
       await mouse("mousePressed", corners[0], "left");
-      for (const [cx, cy] of corners.slice(1)) await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: cx, y: cy, button: "left", buttons: 1 });
+      // The last corner is only known from the release.
+      for (const [cx, cy] of corners.slice(1, -1)) await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: cx, y: cy, button: "left", buttons: 1 });
       await shot(`map-lasso-${to}`);
       await mouse("mouseReleased", corners.at(-1), "left");
       if (!await until('!document.querySelector(".lasso")') || await chosen() !== "6") return ["the lasso took", await chosen()];
