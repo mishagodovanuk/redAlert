@@ -21,7 +21,9 @@ const q = JSON.stringify;
 let failed = 0;
 const check = (name, ok, more = "") => {
   if (!ok) failed++;
-  console.log(`${ok ? "ok  " : "FAIL"} ${name}${ok ? "" : ` ${typeof more === "string" ? more : q(more)}`}`);
+  const line = `${name}${ok ? "" : ` ${typeof more === "string" ? more : q(more)}`}`;
+  console.log(`${ok ? "ok  " : "FAIL"} ${line}`);
+  if (!ok && process.env.GITHUB_ACTIONS) console.log(`::error::${line.replaceAll("%", "%25").replaceAll("\r", "").replaceAll("\n", "%0A")}`);
 };
 const covers = (a, e) => {
   if (Array.isArray(e)) return Array.isArray(a) && a.length === e.length && e.every((v, i) => covers(a[i], v));
