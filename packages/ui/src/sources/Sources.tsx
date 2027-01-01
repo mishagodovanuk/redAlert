@@ -154,7 +154,7 @@ function LibraryPage() {
         ) : null}
         <div className="scroll stable" ref={frame} role="table" aria-label={t("nav.sources")} aria-rowcount={rows.length + 1}>
           <div className="thead" role="row">
-            <div role="columnheader"><input type="checkbox" aria-label={t("library.choose_all")} checked={rows.length > 0 && chosen.length === rows.length} ref={(el) => { if (el) el.indeterminate = chosen.length > 0 && chosen.length < rows.length; }} onChange={(e) => setPicked(new Set(e.target.checked ? rows.map((s) => s.id) : []))} /></div>
+            <div role="columnheader"><label className="hit"><input type="checkbox" aria-label={t("library.choose_all")} checked={rows.length > 0 && chosen.length === rows.length} ref={(el) => { if (el) el.indeterminate = chosen.length > 0 && chosen.length < rows.length; }} onChange={(e) => setPicked(new Set(e.target.checked ? rows.map((s) => s.id) : []))} /></label></div>
             {([t("edit.name"), t("source.kind"), t("library.input"), t("library.status")]).map((n) => <div role="columnheader" key={n}>{n}</div>)}
             <div role="columnheader">{view.trash ? "" : t("library.on")}</div>
             <div role="columnheader" aria-label={t("library.menu")} />
@@ -164,12 +164,12 @@ function LibraryPage() {
               const status = does.statusOf(s, keys);
               return (
                 <div className={picked.has(s.id) ? "tr on" : "tr"} role="row" key={s.id} aria-rowindex={from + i + 2} style={{ top: (from + i) * HIGH }}>
-                  <div role="cell"><input type="checkbox" aria-label={t("library.choose", { name: s.name })} checked={picked.has(s.id)} onChange={(e) => {
+                  <div role="cell"><label className="hit"><input type="checkbox" aria-label={t("library.choose", { name: s.name })} checked={picked.has(s.id)} onChange={(e) => {
                     const next = new Set(picked);
                     if (e.target.checked) next.add(s.id);
                     else next.delete(s.id);
                     setPicked(next);
-                  }} /></div>
+                  }} /></label></div>
                   <div role="cell" className="sname">
                     <TypeIcon type={ICONS[s.icon ?? ""] ?? s.icon ?? s.inputs[0] ?? ""} />
                     <div className="grow">
@@ -181,7 +181,7 @@ function LibraryPage() {
                   <div role="cell">{t(`kind.${s.kind}`)}</div>
                   <div role="cell" className="clip" title={s.inputs.map((x) => t.named("type", x)).join(", ")}>{s.inputs.map((x) => t.named("type", x)).join(", ")}</div>
                   <div role="cell">{s.kind === "link" && status === "untested" ? "–" : <span className={`tag ${TONE[status]}`}>{t(`status.${status}`)}</span>}</div>
-                  <div role="cell">{view.trash ? null : <input type="checkbox" aria-label={t("library.turn_on", { name: s.name })} checked={s.enabled} onChange={(e) => void does.enable([s.id], e.target.checked)} />}</div>
+                  <div role="cell">{view.trash ? null : <label className="hit"><input type="checkbox" aria-label={t("library.turn_on", { name: s.name })} checked={s.enabled} onChange={(e) => void does.enable([s.id], e.target.checked)} /></label>}</div>
                   <div role="cell"><MenuButton label={t("library.actions", { name: s.name })} items={items(s)} /></div>
                 </div>
               );

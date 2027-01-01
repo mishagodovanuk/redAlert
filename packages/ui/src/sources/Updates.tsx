@@ -102,7 +102,7 @@ export function Updates({ close }: { close: () => void }) {
           {found.skipped.length ? <p className="note warn">{t("updates.skipped", { count: found.skipped.length })} <span className="mono">{found.skipped.join(", ")}</span></p> : null}
           <p className="muted small">{t("updates.deleted")}</p>
         </div>
-      ) : null}
+      ) : busy ? <p className="muted" role="status">{t("updates.looking")}</p> : null}
       {found?.can_download ? <p><button type="button" className="btn" disabled={busy} onClick={() => void look({ download: true })}>{t("updates.download")}</button> <small>{t("updates.download_hint")}</small></p> : null}
       <Field label={t("updates.file")} hint={found && !found.can_download ? t("updates.no_place") : undefined}>
         <input type="file" name="pack" accept=".pack,.txt" disabled={busy} onChange={(e) => {

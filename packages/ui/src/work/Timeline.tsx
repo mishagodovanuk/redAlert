@@ -83,7 +83,10 @@ function Chart({ t, list, view, range }: { t: T; list: ReturnType<typeof moments
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [over, setOver] = useState<number | null>(null);
-  const [drag, setDrag] = useState<[number, number] | null>(null);
+  const [drag, setDrawn] = useState<[number, number] | null>(null);
+  // The release can arrive before the last move is rendered.
+  const dragged = useRef<[number, number] | null>(null);
+  const setDrag = (to: [number, number] | null) => { dragged.current = to; setDrawn(to); };
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -110,9 +113,9 @@ function Chart({ t, list, view, range }: { t: T; list: ReturnType<typeof moments
   const chosen = (a: number, b: number): Range => ({ from: at(Math.min(a, b)), to: at(Math.max(a, b) + 1) - 1 });
   const shown = drag ? chosen(...drag) : range;
   const lit = (i: number) => !shown || ((shown.from === null || at(i + 1) > shown.from) && (shown.to === null || at(i) <= shown.to));
-  const release = () => {
-    if (!drag) return;
-    const r = chosen(...drag);
+  const release = (e: PointerEvent) => {
+    if (!dragged.current) return;
+    const r = chosen(dragged.current[0], binAt(e));
     setDrag(null);
     // Clicking the selected bar clears the range.
     act.setRange(range?.from === r.from && range.to === r.to ? null : r);
@@ -130,7 +133,7 @@ function Chart({ t, list, view, range }: { t: T; list: ReturnType<typeof moments
     <div className="chart" ref={box}>
       <svg width={width} height={HEIGHT + 18} role="img" aria-label={t("time.chart", { when: between(t, view.from, view.to), count: list.length })}
         onPointerDown={(e) => { if (e.button === 0) { e.currentTarget.setPointerCapture(e.pointerId); const i = binAt(e); setDrag([i, i]); } }}
-        onPointerMove={(e) => { const i = binAt(e); setOver(i); if (drag && drag[1] !== i) setDrag([drag[0], i]); }}
+        onPointerMove={(e) => { const i = binAt(e); setOver(i); const from = dragged.current; if (from && from[1] !== i) setDrag([from[0], i]); }}
         onPointerUp={release} onPointerCancel={() => setDrag(null)} onPointerLeave={() => setOver(null)}>
         {shown ? <rect className="chosen" x={Math.max(0, x(shown.from ?? start))} width={Math.max(0, Math.min(width, x((shown.to ?? end) + 1)) - Math.max(0, x(shown.from ?? start)))} y={0} height={HEIGHT} /> : null}
         {over !== null ? <rect className="over-bin" x={x(at(over))} width={Math.max(1, x(at(over + 1)) - x(at(over)))} y={0} height={HEIGHT} /> : null}

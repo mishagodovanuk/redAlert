@@ -55,7 +55,7 @@ export function Workspace() {
   return (
     <div id="work">
       <Toolbar readOnly={readOnly} />
-      <div id="mid" style={{ gridTemplateColumns: `${panels.left ? `${panels.leftWidth}px 0` : ""} minmax(0, 1fr) ${panels.right ? `0 ${panels.rightWidth}px` : ""}` }}>
+      <div id="mid" style={{ gridTemplateColumns: `${panels.left ? `${panels.leftWidth}px 0` : ""} minmax(var(--middle, 0px), 1fr) ${panels.right ? `0 ${panels.rightWidth}px` : ""}` }}>
         {panels.left ? <><Palette readOnly={readOnly} /><Splitter side="left" /></> : null}
         <main id="center" aria-label={name}>
           <div id="tabs">

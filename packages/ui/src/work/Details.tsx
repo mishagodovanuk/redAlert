@@ -88,9 +88,16 @@ function One({ id }: { id: number }) {
         {d.looks.some((r) => r.whole) ? <button type="button" className="btn" id="changes-open" onClick={() => act.work({ is: "changes", entity: id })}>{t("changes.title")}</button> : null}
         {d.links.some(isOwning) ? <button type="button" className="btn" id="owners-open" onClick={() => set({ view: "owners", owner: id })}>{t("owners.open")}</button> : null}
       </div>
-      <div className="stabs" role="tablist" aria-label={t("details.label")}>
+      <div className="stabs" role="tablist" aria-label={t("details.label")} onKeyDown={(ev) => {
+        const by = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+        if (!by) return;
+        ev.preventDefault();
+        const to = TABS[(TABS.indexOf(tab) + by + TABS.length) % TABS.length] as Tab;
+        setTab(to);
+        document.getElementById(`tab-${to}`)?.focus();
+      }}>
         {TABS.map((x) => (
-          <button type="button" key={x} role="tab" id={`tab-${x}`} aria-selected={tab === x} aria-controls="tabpanel" className="quiet" onClick={() => setTab(x)}>
+          <button type="button" key={x} role="tab" id={`tab-${x}`} aria-selected={tab === x} tabIndex={tab === x ? 0 : -1} aria-controls="tabpanel" className="quiet" onClick={() => setTab(x)}>
             {t(`details.${x}`)}
             {x === "notes" && d.notes.length ? ` ${t.number(d.notes.length)}` : ""}
           </button>

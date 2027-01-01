@@ -2202,6 +2202,7 @@
   "updates.edited_text": "Зміняться лише вибрані поля. Решта лишиться вашою.",
   "updates.file": "З файлу",
   "updates.list": "Показати",
+  "updates.looking": "Порівнюємо з вашими джерелами…",
   "updates.new": {"one": "{count} нове джерело", "few": "{count} нові джерела", "many": "{count} нових джерел", "other": "{count} нового джерела"},
   "updates.new_address": "Нова адреса",
   "updates.no_key": "Без вашого дозволу вона не отримає жодного ключа.",

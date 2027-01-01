@@ -21,7 +21,7 @@ export function People({ report, built, captures, change, hideAll }: { report: R
   const groups = useMemo(() => [...Map.groupBy(built.items, (i) => i.entity).values()].filter((all) =>
     (!only || all.some((i) => i.personal || i.hidden || i.near)) && (!wanted || all.some((i) => i.display.toLowerCase().includes(wanted) || i.values.some((v) => v.toLowerCase().includes(wanted))))
   ), [built, only, wanted]);
-  const check = (i: ReportItem, name: string) => <input type="checkbox" checked={i.hidden} aria-label={t("report.leave_out_of", { name })} onChange={(e) => change(leaveOut(report, i, e.target.checked))} />;
+  const check = (i: ReportItem, name: string) => <label className="hit"><input type="checkbox" checked={i.hidden} aria-label={t("report.leave_out_of", { name })} onChange={(e) => change(leaveOut(report, i, e.target.checked))} /></label>;
   const near = (i: ReportItem) => (i.near ? <span className="tag warn">{t("report.near")}</span> : null);
   const cited = new Set(report.conclusions.flatMap((c) => c.evidence.flatMap((e) => ("capture" in e ? [e.capture] : []))));
   const pages = captures.filter((c) => cited.has(c.id) && c.has_picture);

@@ -38,6 +38,41 @@ const tile = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAAECElEQV
 let tilesWork = true;
 let listWorks = true;
 /** Current reply of the changing source, `null` for an outage. */
+/** Runs in the page. WCAG 2.2: 2.5.8 (24 px targets) and 1.4.3 (contrast of text). */
+function weak() {
+  const scope = document.querySelector("dialog[open]") ?? document;
+  const told = (e) => `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ""}${typeof e.className === "string" && e.className ? `.${e.className.trim().split(/\s+/).join(".")}` : ""}`;
+  const seen = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 0;
+  const out = [];
+  for (const e of scope.querySelectorAll("button, a[href], input, select, textarea, summary, [role=tab]")) {
+    if (!seen(e) || e.closest("p") || e.matches("label input, .pin")) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width < 23.5 || r.height < 23.5) out.push(`small: ${told(e)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+  }
+  for (const e of document.querySelectorAll("#top button")) if (seen(e) && e.getBoundingClientRect().right > innerWidth + 1) out.push(`cut: ${told(e)}`);
+  const rgb = (c) => { const [r, g, b, a = 1] = c.match(/[\d.]+/g).map(Number); return [r, g, b, a]; };
+  const light = (c) => c.slice(0, 3).map((v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((n, x, i) => n + x * [0.2126, 0.7152, 0.0722][i], 0);
+  const behind = (e) => { for (let p = e; p; p = p.parentElement) { const c = rgb(getComputedStyle(p).backgroundColor); if (c[3] === 1) return c; if (c[3] > 0) return null; } return null; };
+  const walk = document.createTreeWalker(scope === document ? document.body : scope, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const e = walk.currentNode.parentElement;
+    if (!walk.currentNode.data.trim() || !seen(e) || e.closest(":disabled, [aria-busy=true], svg, option, .graph, .over") || e.closest("label:has(:disabled)")) continue;
+    let faint = 1;
+    for (let p = e; p; p = p.parentElement) faint *= Number(getComputedStyle(p).opacity);
+    const s = getComputedStyle(e);
+    const back = behind(e);
+    const ink = rgb(s.color);
+    if (!back || !ink || ink[3] === 0) continue;
+    const mixed = ink.slice(0, 3).map((v, i) => v * faint * ink[3] + back[i] * (1 - faint * ink[3]));
+    const [a, b] = [light(mixed), light(back)].sort((x, y) => y - x);
+    const size = parseFloat(s.fontSize);
+    const least = size >= 24 || (size >= 18.66 && Number(s.fontWeight) >= 700) ? 3 : 4.5;
+    const ratio = (a + 0.05) / (b + 0.05);
+    if (ratio < least) out.push(`weak: ${told(e)} ${ratio.toFixed(1)} ${document.documentElement.dataset.theme}`);
+  }
+  return [...new Set(out)];
+}
+
 let moves = { hosts: ["mail.moves.example", "old.moves.example"], registrar: "One Names Ltd", entry: "https://register.example/entry/7" };
 const provider = createServer((req, res) => {
   asked.push(req.url);
@@ -75,7 +110,19 @@ try {
   /** Default window size, independent of the screen. */
   const usualSize = () => send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 0, mobile: false });
   await usualSize();
-  const shot = async (name) => shots && writeFileSync(path.join(shots, `${name}.png`), await picture());
+  /** Controls without a name, small targets and weak text, by screen. */
+  const unusable = new Map();
+  const CONTROLS = new Set(["button", "link", "textbox", "searchbox", "combobox", "checkbox", "radio", "tab", "menuitem", "slider", "listbox", "dialog"]);
+  const audit = async (name) => {
+    const { nodes } = await send("Accessibility.getFullAXTree");
+    const found = nodes.filter((n) => !n.ignored && CONTROLS.has(n.role?.value) && !n.name?.value?.trim()).map((n) => `no name: ${n.role.value}`);
+    found.push(...await run(`(${weak})()`));
+    for (const f of found) if (!unusable.has(f)) unusable.set(f, name);
+  };
+  const shot = async (name) => {
+    await audit(name);
+    if (shots) writeFileSync(path.join(shots, `${name}.png`), await picture());
+  };
   const until = async (js, ms = 8000) => {
     const end = Date.now() + ms;
     let last;
@@ -327,7 +374,7 @@ try {
     all["new-page"] = "schema: 1\nname: Нова сторінка\nkind: link\ninput: {types: []}\nlink: https://example.com/\n";
     const give = (text) => run(`(() => { const d = new DataTransfer(); d.items.add(new File([${q("")} + ${q(text)}], "a.pack")); const e = document.querySelector("input[name=pack]"); e.files = d.files; e.dispatchEvent(new Event("change", { bubbles: true })) })()`);
     await click("#updates");
-    if (!await says("dialog[open]", label("updates.none"))) return "not up to date at first";
+    if (!await until(`document.querySelector("dialog[open]")?.innerText.includes(${q(label("updates.none"))})`, 20000)) return "not up to date at first";
     await shot("updates-none-uk");
     const good = pack({ number: 2, made: "2027-01-01", sources: all, off: off() }, testKey(7));
     await give(good.replace("moved.example", "other.example"));
@@ -2687,6 +2734,29 @@ try {
   });
 
   if (load) await measure();
+
+  await step("at 200 % nothing is cut off, and the main parts can be reached", async () => {
+    await page(0);
+    try {
+      await send("Emulation.setDeviceMetricsOverride", { width: 640, height: 400, deviceScaleFactor: 0, mobile: false });
+      await sleep(400);
+      for (const [name, n] of [["case", 0], ["sources", 1], ["settings", 3]]) {
+        await page(n);
+        await sleep(300);
+        await shot(`large-text-${name}`);
+        const out = await run(`[...document.querySelectorAll("#top button, #tools button, #tools select, #tabs button, #act button")].filter(e => { if (e.closest("#tabs")) e.scrollIntoView({ inline: "nearest", block: "nearest" }); const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1) && !e.closest("#top nav, #graphs"); }).map(e => e.innerText || e.id)`);
+        if (out.length) return [name, out];
+      }
+    } finally {
+      await usualSize();
+      await page(0);
+    }
+  });
+
+  await step("every control seen so far has a name, a size to hit and readable text", () => {
+    const list = [...unusable].map(([what, where]) => `${what} (${where})`);
+    return !list.length || list;
+  });
 
   await step("closing the window does not lose what is not saved", async () => {
     await page(1);

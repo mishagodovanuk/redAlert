@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "zoom",
+  "description": "Ctrl or Cmd with + and - makes everything larger. Windows does this without a permission.",
+  "windows": ["main"],
+  "platforms": ["linux", "macOS"],
+  "permissions": ["core:webview:allow-set-webview-zoom"]
+}

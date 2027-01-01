@@ -132,6 +132,7 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F77 | Reports: names are found in Ukrainian and English word forms and in the spelling of the case. Another Latin spelling or a nickname is not found, and names in a screenshot never are | v1 |
 | F78 | Reports: a case has one report. Notes and tags of entities are not in it | later |
 | F79 | Reports: the Ukrainian words for likelihood were chosen by us. Somebody who writes such reports should check them | v1 |
+| F80 | Without a mouse a node cannot be moved in the graph. The layouts and the table work with the keyboard | later |
 
 ## 5. Known limits we accept for now
 
