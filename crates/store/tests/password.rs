@@ -90,6 +90,7 @@ fn add(c: &dyn Case, name: &str) {
 fn count(c: &dyn Case) -> u32 {
     c.info().unwrap().entities
 }
+#[track_caller]
 fn error<T>(r: Result<T, CaseError>) -> CaseError {
     r.err().unwrap()
 }
@@ -230,7 +231,6 @@ fn a_case_that_is_open_elsewhere_is_not_touched() {
     // No writer, but still a reader.
     let e = error(p.files.protect("a", None, Some(&secret("a new password"))));
     assert!(matches!(e, CaseError::ReadOnly), "{e:?}");
-    #[cfg(windows)]
     assert!(matches!(error(p.files.delete("a")), CaseError::ReadOnly));
     drop(reader);
     assert_eq!(p.files.backups("a").unwrap().len(), 2);

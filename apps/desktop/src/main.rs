@@ -193,10 +193,15 @@ fn main() -> tauri::Result<()> {
     };
     let session = std::env::var_os("OSINT_KEYS").is_some_and(|k| k == "session");
     let addon = app.path().resource_dir().ok().map(|r| r.join("addon"));
-    let browsers = Links::new(data.clone(), addon).ok().map(|links| {
-        // The browser would start the normal app, which doesn't use this folder.
-        if own.is_some() { links.apart() } else { links }
-    });
+    // An AppImage is mounted at a new path each time, so a browser couldn't find it again.
+    let fixed = std::env::var_os("APPIMAGE").is_none();
+    let browsers = Links::new(data.clone(), addon)
+        .ok()
+        .filter(|_| fixed)
+        .map(|links| {
+            // The browser would start the normal app, which doesn't use this folder.
+            if own.is_some() { links.apart() } else { links }
+        });
     app.manage(Unsaved::default());
     // Before `run`, as windows may call commands immediately.
     app.manage(Api::new(Engine::new(Ports {

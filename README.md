@@ -18,7 +18,7 @@ Principles:
 
 ## Install it
 
-There is no public download yet. To build the installer yourself, see "Make the installer" below.
+There is no public download yet. To build the installer yourself, see "Make the installers" below.
 
 - It installs for you only and needs no administrator. **It is not signed**, so Windows may warn that it does not know the app.
 - It needs WebView2, which Windows 11 has. If it is missing, the installer downloads it from Microsoft.
@@ -147,22 +147,24 @@ node tools/pack.mjs key ../osint-signing.pem                    # once; keep the
 node tools/pack.mjs make ../osint-signing.pem ../newest.pack    # after raising "number" and "made" in sources/updates.json
 ```
 
-## Make the installer
-
-On Windows. It publishes nothing; the result and its SHA-256 checksum are in `target/installer/out`. The first run downloads the installer maker (NSIS).
+## Make the installers
 
 ```sh
 pnpm release
 ```
 
+It builds the installers for the system it runs on: NSIS on Windows, deb and AppImage on Linux, dmg on macOS. They are in `target/installer/out` with their SHA-256 checksums, and nothing is published. The first run downloads the packaging tools. Linux also needs `patchelf`, `file` and `xdg-utils`.
+
+A pushed tag such as `v0.1.0-alpha.1` builds all of them on GitHub and makes a draft release.
+
 The version is in `Cargo.toml`. Two files that the app shows are made by scripts. After changing what the app is built with, or the format of cases, make them again:
 
 ```sh
-node tools/notices.mjs                       # licences of everything in the Windows app
+node tools/notices.mjs                       # licences of everything in the app
 node tools/sample-case.mjs                   # the sample case in both languages
 ```
 
-Why it is done this way is in [ADR 0022](docs/adr/0022-the-alpha-is-an-unsigned-installer-for-one-user.md).
+Why it is done this way is in [ADR 0022](docs/adr/0022-the-alpha-is-an-unsigned-installer-for-one-user.md) and [ADR 0049](docs/adr/0049-installers-are-built-on-github-from-a-tag.md).
 
 ## Find your way
 

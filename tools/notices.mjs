@@ -1,4 +1,4 @@
-// Collects the licences of everything bundled with the desktop app (Windows build).
+// Collects the licences of everything bundled with the desktop app, for all systems together.
 //
 // node tools/notices.mjs           write packages/ui/src/notices.txt
 // node tools/notices.mjs --check   fail if it is outdated
@@ -13,11 +13,14 @@ const text = (file) => readFileSync(file, "utf8").replace(/^\uFEFF/, "").replace
 const LICENCE = /^(un)?licen[cs]e|^copying|^notice|^copyright/i;
 
 /** Packages without a licence file. Texts taken from their repositories. */
-const LEFT_OUT = { "webview2-com": "licences/webview2-com.txt", "webview2-com-sys": "licences/webview2-com.txt", "alloc-stdlib": "licences/alloc-stdlib.txt", "ts-rs": "licences/ts-rs.txt", "murmurhash-js": "licences/murmurhash-js.txt" };
+const LEFT_OUT = { "webview2-com": "licences/webview2-com.txt", "webview2-com-sys": "licences/webview2-com.txt", "alloc-stdlib": "licences/alloc-stdlib.txt", "ts-rs": "licences/ts-rs.txt", "murmurhash-js": "licences/murmurhash-js.txt", dlopen2: "licences/dlopen2.txt", "libappindicator-sys": "licences/libappindicator-sys.txt" };
+// One repository with many packages.
+for (const n of ["block2", "dispatch2", "objc2", "objc2-encode", "objc2-exception-helper", "objc2-app-kit", "objc2-core-foundation", "objc2-core-graphics", "objc2-foundation", "objc2-io-surface", "objc2-quartz-core", "objc2-uniform-type-identifiers", "objc2-web-kit"]) LEFT_OUT[n] = "licences/objc2.txt";
 
 const parts = [];
+const missing = [];
 const add = (name, licence, texts, from) => {
-  if (!texts.length) throw new Error(`no licence text for ${name}`);
+  if (!texts.length) missing.push(`${name} (${licence}) ${from}`);
   parts.push({ name, licence, texts, from });
 };
 
@@ -42,22 +45,27 @@ function inCode(dir) {
 
 // ---- Rust
 
-const r = spawnSync("cargo", ["metadata", "--format-version", "1", "--locked", "--filter-platform", "x86_64-pc-windows-msvc"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
-if (r.status !== 0) throw new Error(r.stderr || "cargo metadata failed");
-const meta = JSON.parse(r.stdout);
-const packages = new Map(meta.packages.map((p) => [p.id, p]));
-const nodes = new Map(meta.resolve.nodes.map((n) => [n.id, n]));
+const packages = new Map();
 const seen = new Set();
-const visit = (id) => {
-  const p = packages.get(id);
-  // Skip build-only dependencies.
-  if (seen.has(id) || p.targets.every((t) => t.kind.includes("proc-macro") || t.kind.includes("custom-build"))) return;
-  seen.add(id);
-  for (const d of nodes.get(id).deps) if (d.dep_kinds.some((k) => k.kind === null)) visit(d.pkg);
-};
-visit(meta.packages.find((p) => p.name === "osint-desktop" && !p.source).id);
+for (const platform of ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-apple-darwin"]) {
+  const r = spawnSync("cargo", ["metadata", "--format-version", "1", "--locked", "--filter-platform", platform], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
+  if (r.status !== 0) throw new Error(r.stderr || "cargo metadata failed");
+  const meta = JSON.parse(r.stdout);
+  for (const p of meta.packages) packages.set(p.id, p);
+  const nodes = new Map(meta.resolve.nodes.map((n) => [n.id, n]));
+  const visited = new Set();
+  const visit = (id) => {
+    const p = packages.get(id);
+    // Skip build-only dependencies.
+    if (visited.has(id) || p.targets.every((t) => t.kind.includes("proc-macro") || t.kind.includes("custom-build"))) return;
+    visited.add(id);
+    seen.add(id);
+    for (const d of nodes.get(id).deps) if (d.dep_kinds.some((k) => k.kind === null)) visit(d.pkg);
+  };
+  visit(meta.packages.find((p) => p.name === "osint-desktop" && !p.source).id);
+}
 // A build dependency for Cargo, but its C code is linked into the app.
-for (const p of meta.packages) if (p.name === "sqlite3mc-src") seen.add(p.id);
+for (const p of packages.values()) if (p.name === "sqlite3mc-src") seen.add(p.id);
 for (const id of seen) {
   const p = packages.get(id);
   if (!p.source) continue;
@@ -102,6 +110,7 @@ add("Rust standard library", "MIT OR Apache-2.0", [`Copyright (c) The Rust Proje
 
 // ---- Output, each licence text once
 
+if (missing.length) throw new Error(`no licence text for\n${missing.join("\n")}`);
 const byText = Map.groupBy(parts.flatMap((p) => [...new Set(p.texts)].map((t) => ({ t, p }))), (x) => x.t);
 const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const line = "=".repeat(72);

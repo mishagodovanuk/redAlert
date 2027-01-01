@@ -288,6 +288,9 @@ function Pins({ map, pins, entities, selected, undated }: { map: WorldMap; pins:
 function Lasso({ map, onDone, onCancel }: { map: WorldMap; onDone: (inside: (pin: Pin) => boolean, add: boolean) => void; onCancel: () => void }) {
   const t = useT();
   const [line, setLine] = useState<[number, number][]>([]);
+  // The release can arrive before the last move is rendered.
+  const drawn = useRef<[number, number][]>([]);
+  const draw = (points: [number, number][]) => { drawn.current = points; setLine(points); };
   useEffect(() => {
     const stop = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); onCancel(); } };
     window.addEventListener("keydown", stop, true);
@@ -300,12 +303,13 @@ function Lasso({ map, onDone, onCancel }: { map: WorldMap; onDone: (inside: (pin
   return (
     <>
       <svg className="lasso" role="img" aria-label={t("map.lasso_hint")}
-        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setLine([at(e)]); }}
-        onPointerMove={(e) => { if (line.length) { const p = at(e); setLine((l) => [...l, p]); } }}
+        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); draw([at(e)]); }}
+        onPointerMove={(e) => { if (drawn.current.length) draw([...drawn.current, at(e)]); }}
         onPointerUp={(e) => {
+          const around = [...drawn.current, at(e)];
           // A click without dragging resets the lasso.
-          if (line.length < 4) return setLine([]);
-          onDone((pin) => { const { x, y } = map.project([...pin.at] as [number, number]); return isInside(line, [x, y]); }, e.ctrlKey || e.metaKey || e.shiftKey);
+          if (around.length < 4) return draw([]);
+          onDone((pin) => { const { x, y } = map.project([...pin.at] as [number, number]); return isInside(around, [x, y]); }, e.ctrlKey || e.metaKey || e.shiftKey);
         }}>
         <polygon points={line.map((p) => p.join()).join(" ")} />
       </svg>
