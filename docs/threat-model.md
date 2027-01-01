@@ -37,7 +37,7 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 | Threat | Protection | Status |
 |---|---|---|
 | A source address changes and your key goes to a stranger | A key works only with approved hosts, exact host and port, checked again on redirects | In place |
-| A false update replaces the default sources | Signed packs, no older versions, every new address shown, nothing taken without a choice ([ADR 0014](adr/0014-signed-packs-compared-field-by-field.md)) | In place; no key made yet, so no pack is accepted |
+| A false update replaces default sources, recipes or rules | Signed packs, no older versions, every new address shown, nothing taken without a choice ([ADR 0014](adr/0014-signed-packs-compared-field-by-field.md)) | In place; no key made yet, so no pack is accepted |
 | Another program poses as our browser add-on | The browser lets in only our add-on, and the app looks at who asks again; no open network port. **Another program of the same user can still hand over a false page**, which the user sees before it is saved ([ADR 0047](adr/0047-a-browser-only-hands-a-page-over.md)) | In place |
 
 ### Tampering: changing data
@@ -139,7 +139,7 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 ## Packs, passwords and imports
 - **The check for a newer version believes the release page.** A false one can hide a version or name one that does not exist, but the app opens only its own address and installs nothing ([0050](adr/0050-the-app-names-a-newer-version-but-never-installs-it.md)).
 - **A source can name an address that leads somewhere else.** The app opens it only after showing it in full, never with a name before an `@`, which reads like another site, and only if the source itself gave it: a typed or imported address is refused by the engine, so injected content cannot choose what the browser opens ([0051](adr/0051-an-address-from-a-source-opens-after-a-look.md)).
-- **The key that signs packs is the most valuable secret of the project.** Whoever has it and its password can offer changed sources to every user. It stays outside the repository and is never given to a build service.
+- **The key that signs packs is the most valuable secret of the project.** Whoever has it and its password can offer changed sources, recipes and rules to every user. It stays outside the repository and is never given to a build service.
 - **A signed pack is still checked like a stranger's file:** records with a flaw, a secret or an unknown version are left out and named.
 - **Only the copy for `check:desktop` trusts a test key.** Its private part is public. That copy must never be shared, for this reason too.
 - **A password protects a lost file, not a taken-over computer.** While a case is open, its text, password and key are in memory. Names, sizes and times of cases are always visible.

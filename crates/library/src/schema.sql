@@ -70,6 +70,9 @@ CREATE TABLE rules_history(
     record TEXT NOT NULL,
     PRIMARY KEY(id, revision)
 ) STRICT, WITHOUT ROWID;
+-- The same as "handed_out" for recipes and rules.
+CREATE TABLE recipes_given(id TEXT PRIMARY KEY, record TEXT NOT NULL) STRICT;
+CREATE TABLE rules_given(id TEXT PRIMARY KEY, record TEXT NOT NULL) STRICT;
 -- Hash of the command and folder of each approved script.
 CREATE TABLE allowed_scripts(
     source TEXT PRIMARY KEY REFERENCES sources ON DELETE CASCADE,

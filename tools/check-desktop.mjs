@@ -9,7 +9,7 @@ import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { openDesktop, sleep } from "./desktop-window.mjs";
-import { off, pack, sources, testKey } from "./pack.mjs";
+import { off, pack, recipes as allRecipes, rules as allRules, sources, testKey } from "./pack.mjs";
 
 const root = path.join(import.meta.dirname, "..");
 const read = (file) => JSON.parse(readFileSync(path.join(root, file), "utf8"));
@@ -376,19 +376,34 @@ try {
     await click("#updates");
     if (!await until(`document.querySelector("dialog[open]")?.innerText.includes(${q(label("updates.none"))})`, 20000)) return "not up to date at first";
     await shot("updates-none-uk");
-    const good = pack({ number: 2, made: "2027-01-01", sources: all, off: off() }, testKey(7));
+    const moreRecipes = { ...allRecipes(), "new-recipe": "name: Новий рецепт\ninput: [domain]\nsteps:\n  - sources: [new-page, not-here]\n" };
+    const moreRules = { ...allRules(), "new-rule": "name: {en: New rule, uk: Нове правило}\ntypes: [domain]\ncommon: {types: [ip]}\nat_least: 2\n" };
+    moreRecipes["threat-check"] = moreRecipes["threat-check"].replace(/^name: .*$/m, "name: Threat check 2");
+    const good = pack({ number: 2, made: "2027-01-01", sources: all, recipes: moreRecipes, rules: moreRules, off: off() }, testKey(7));
     await give(good.replace("moved.example", "other.example"));
     if (!await says("body", label("error.bad_signature"))) return "an altered pack was taken";
     const from = Date.now();
     await give(good);
-    if (!await says("dialog[open]", "moved.example")) return "the changes are not shown";
+    if (!await until(`document.querySelector("dialog[open]")?.innerText.includes("moved.example")`, 20000)) return "the changes are not shown";
     console.log(`     reading a pack of ${Object.keys(all).length} sources took ${Date.now() - from} ms`);
     await shot("updates-uk");
     const on = await run('[...document.querySelectorAll(".offer > label input")].map(e => e.parentElement.innerText.trim().split("\\n")[0] + ":" + e.checked)');
+    if (!await says("dialog[open]", "Threat check 2")) return "the changed recipe is not shown";
+    await click(".offer summary");
+    const lacks = await run('[...document.querySelectorAll(".offer .many label")].find(e => e.innerText.includes("Новий рецепт"))?.innerText');
+    if (!lacks?.includes("not-here") || lacks.includes("new-page")) return `of the new recipe: ${lacks}`;
+    await run('document.querySelector(".offer .many").scrollIntoView()');
+    await shot("updates-new-uk");
     const field = await run('[...document.querySelectorAll(".offer td label")].findIndex(e => e.innerText.trim() === "website")');
     await click(".offer td label", field);
     await click("dialog[open] button[type=submit]");
     if (!await until('!document.querySelector("dialog[open]")')) return "not taken";
+    const names = [...(await api("recipe.list")).map((r) => r.recipe.name), ...(await api("rule.list")).map((r) => r.rule.name.uk ?? r.rule.name)];
+    if (!["Threat check 2", "Новий рецепт", "Нове правило"].every((n) => names.includes(n))) return `taken: ${names}`;
+    for (const [op, id] of [["recipe", "new-recipe"], ["rule", "new-rule"]]) {
+      await api(`${op}.delete`, { id });
+      await api(`${op}.purge`, { id });
+    }
     const now = Object.fromEntries(await Promise.all(["dns", "rdap", "crtsh", "new-page"].map(async (source) => [source, (await api("source.get", { source })).record])));
     const right = now.dns.name === "Мій DNS" && now.dns.website === "https://dns.example/" && q(now.rdap.tags) === q(["швидке"]) && !q(now.crtsh).includes("moved.example") && now["new-page"].name === "Нова сторінка";
     return right || [on, now.dns.name, now.dns.website, now.rdap.tags];

@@ -1,8 +1,8 @@
 //! Ports for the source library, credentials and source kinds.
 
 use crate::{
-    HandedOut, Limits, OnlineMap, Pack, RecipeRow, RecipeVersion, Releases, Route, RuleRow, RuleVersion,
-    Runner, ScriptFacts, ScriptHost, Secret, Source, SourceError, Sources, Taken, scripts,
+    HandedOut, Limits, OnlineMap, Pack, Picks, RecipeRow, RecipeVersion, Releases, Route, RuleRow,
+    RuleVersion, Runner, ScriptFacts, ScriptHost, Secret, Source, SourceError, Sources, scripts,
 };
 use osint_model::{
     Contact, Entity, EntityType, Flaw, InvalidValue, LimitRules, LocalText, Problem, Recipe, Rule,
@@ -139,8 +139,12 @@ pub trait Library: Send + Sync {
     fn releases(&self) -> Option<&Releases>;
     /// Every default source ever added to this library, including deleted ones.
     fn handed_out(&self) -> Result<Vec<HandedOut>, LibraryError>;
-    /// Applies pack changes atomically. New sources are enabled.
-    fn take(&self, all: &[Taken]) -> Result<(), LibraryError>;
+    /// The same for recipes.
+    fn handed_out_recipes(&self) -> Result<Vec<HandedOut<Recipe>>, LibraryError>;
+    /// The same for rules.
+    fn handed_out_rules(&self) -> Result<Vec<HandedOut<Rule>>, LibraryError>;
+    /// Applies pack changes atomically.
+    fn take(&self, all: &Picks) -> Result<(), LibraryError>;
     fn allow_local(&self, id: &str, addresses: &[String]) -> Result<(), LibraryError>;
 
     /// Fingerprint of the script at the time it was approved, `None` if not approved.
