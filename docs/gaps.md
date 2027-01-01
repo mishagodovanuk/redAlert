@@ -9,7 +9,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | # | What | Why | When |
 |---|---|---|---|
 | O1 | Install the app from the installer on a clean Windows computer, use it, remove it | The installer itself was never run, only the program inside it | publish |
-| O2 | A public address: repository and download place | Needed for CI, private security reports, "Check for updates" and packs | publish |
 | O3 | Make the key that signs source updates (`node tools/pack.mjs key`) and keep a copy | It must never be on a build service. Until it exists, no app accepts a pack | publish |
 | O4 | Someone who speaks Ukrainian natively and knows the field reads all texts | The texts were never proofread by somebody who knows the field | publish |
 | O5 | Try the five sources with real free keys, entered in the app | URLhaus, ThreatFox, MalwareBazaar, VirusTotal and AbuseIPDB were tested with made-up replies only | publish |
@@ -51,7 +50,7 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | # | What | When |
 |---|---|---|
 | T2 | A slower laptop | publish |
-| T3 | Linux and macOS, also for case passwords. CI is written but has never run | publish for Linux, v1 for macOS |
+| T3 | Linux and macOS: the app compiles there, but nobody has used it. The tests and the installers run only on GitHub so far | publish for Linux, v1 for macOS |
 | T4 | A screen reader | publish |
 | T5 | The installer's own pages in Ukrainian, installing over an older version, and removing the app | publish |
 | T6 | Importing a real Maltego export as CSV | v1 |
@@ -61,8 +60,9 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 
 | # | What | When |
 |---|---|---|
-| F1 | "Check for updates" button (needs O2 and O3) | publish |
-| F2 | Linux AppImage, with its own list of licences; macOS after signing | publish, v1 |
+| F1 | "Check for updates" button (needs O3) | publish |
+| F2 | Installers for Linux and macOS are built ([0049](adr/0049-installers-are-built-on-github-from-a-tag.md)) but were never installed. There is none for Intel Macs | publish, v1 |
+| F80 | The AppImage cannot be connected to a browser, and may pass its own library paths to programs it opens, such as the browser | v1 |
 | F3 | A list of all lookups of a case, also those that found nothing or could not check. The engine has it (`run.list`), the window does not show it | v1 |
 | F4 | Recipes and rules have no trash, no history and no export, and packs do not bring new ones | v1 |
 | F5 | A proxy that needs a password | later |
@@ -72,7 +72,7 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F9 | Connection finder: denser clusters inside one group are not pointed out, only separate groups and what holds them together ([0023](adr/0023-a-connection-is-the-shortest-or-a-firmer-way.md)) | later |
 | F10 | Detailed map: map services that need a key do not work, because the key would be kept in plain text ([0027](adr/0027-detailed-map-pictures-need-a-yes.md)) | later |
 | F14 | Detailed map: pictures older than a week are loaded in full, without asking whether they changed, and the times that the service names are not read | v1 |
-| F15 | The app names itself to services, but no contact address or page. OpenStreetMap suggests one. Needs the public repository | publish |
+| F15 | The app names itself to services, but no contact address or page. OpenStreetMap suggests one. | publish |
 | F12 | No source turns an address into coordinates. The public OpenStreetMap service (Nominatim) wants every app to decide on it with care and allows one request a second for all users of an app together, so the project owner has to choose | v1 |
 | F13 | Borders on the map cannot be changed, and Kosovo has no shape of its own | later |
 | F11 | Dates known only to the month or year are not read, and cannot be entered. They should be shown as a range ([0024](adr/0024-a-chosen-time-hides-only-what-is-dated-elsewhere.md)) | v1 |

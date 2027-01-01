@@ -34,7 +34,8 @@ jobs:
       - run: pnpm build # the desktop crate embeds the built UI
       - run: cargo clippy --locked --workspace --all-targets --all-features
         env: { CARGO_BUILD_WARNINGS: deny }
-      - run: cargo test --locked --workspace --all-features
+      - run: echo "::add-matcher::.github/rust-tests.json" # failed tests become annotations
+      - run: cargo test --locked --workspace --all-features --no-fail-fast
       - name: The generated TypeScript types are up to date
         run: git diff --exit-code -- packages/client/src/generated
       - run: pnpm typecheck

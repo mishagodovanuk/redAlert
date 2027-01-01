@@ -29,12 +29,14 @@ pub struct Door {
     name: String,
 }
 
-/// Random name, so no other process can squat it.
+/// Random name, so no other process can squat it. Short on Unix, where the whole path of a socket is limited to
+/// 104 bytes on macOS, and the folder belongs to the user anyway.
 fn new_name() -> io::Result<String> {
     use std::fmt::Write;
-    let mut random = [0; 16];
+    let mut random = [0; if cfg!(windows) { 16 } else { 4 }];
     getrandom::fill(&mut random).map_err(io::Error::other)?;
-    Ok(random.iter().fold("osint-graph-".to_owned(), |mut name, b| {
+    let start = if cfg!(windows) { "osint-graph-" } else { "door-" };
+    Ok(random.iter().fold(start.to_owned(), |mut name, b| {
         let _ = write!(name, "{b:02x}");
         name
     }))
