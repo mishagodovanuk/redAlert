@@ -134,6 +134,7 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 - **The app cannot say what a script contacts.** The question before a lookup says that, and that the proxy does not cover it.
 
 ## Packs, passwords and imports
+- **The check for a newer version believes the release page.** A false one can hide a version or name one that does not exist, but the app opens only its own address and installs nothing ([0050](adr/0050-the-app-names-a-newer-version-but-never-installs-it.md)).
 - **The key that signs packs is the most valuable secret of the project.** Whoever has it and its password can offer changed sources to every user. It stays outside the repository and is never given to a build service.
 - **A signed pack is still checked like a stranger's file:** records with a flaw, a secret or an unknown version are left out and named.
 - **Only the copy for `check:desktop` trusts a test key.** Its private part is public. That copy must never be shared, for this reason too.

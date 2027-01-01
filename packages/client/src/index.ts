@@ -117,6 +117,7 @@ export type { RunChanges } from "./generated/RunChanges";
 export type { Difference } from "./generated/Difference";
 export type { Named } from "./generated/Named";
 export type { Said } from "./generated/Said";
+export type { Release } from "./generated/Release";
 export type { RevisionRow } from "./generated/RevisionRow";
 export type { OnlineMap } from "./generated/OnlineMap";
 export type { Route } from "./generated/Route";
@@ -195,6 +196,8 @@ export type Shell = {
   openPage(source: string, input: Sample | null, page: SourcePage): Promise<void>;
   /** Opens the homepage of the tile provider. */
   openCredit(): Promise<void>;
+  /** Opens the page with all versions of the app. */
+  openReleases(): Promise<void>;
   /** Set if there are unsaved changes. Closing the window then calls `onClose` instead. */
   keepOpen(on: boolean): Promise<void>;
   /** Closes without asking. */
@@ -215,6 +218,15 @@ export class Client {
     if (!this.shell) throw new ApiFailure(undefined);
     try {
       await this.shell.openPage(source, input, page);
+    } catch (cause) {
+      throw new ApiFailure(cause);
+    }
+  }
+
+  async openReleases(): Promise<void> {
+    if (!this.shell) throw new ApiFailure(undefined);
+    try {
+      await this.shell.openReleases();
     } catch (cause) {
       throw new ApiFailure(cause);
     }

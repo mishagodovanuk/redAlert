@@ -53,5 +53,6 @@ One short page per lasting technical decision: why, what, and what it costs. An 
 | [0047](0047-a-browser-only-hands-a-page-over.md) | A browser only hands a page over | Accepted |
 | [0048](0048-what-is-left-out-of-a-report-never-reaches-the-page.md) | What is left out of a report never reaches the page | Accepted |
 | [0049](0049-installers-are-built-on-github-from-a-tag.md) | Installers are built on GitHub from a tag | Accepted |
+| [0050](0050-the-app-names-a-newer-version-but-never-installs-it.md) | The app names a newer version, but never installs it | Accepted |
 
 To add one, copy [template.md](template.md) to the next number and add a row here. Status is one of: proposed, accepted, rejected, replaced by NNNN.

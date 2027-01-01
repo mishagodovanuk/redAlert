@@ -2,5 +2,9 @@
   "number": 1,
   "made": "2026-12-29",
   "address": null,
+  "releases": {
+    "list": "https://api.github.com/repos/mishagodovanuk/redAlert/releases?per_page=20",
+    "page": "https://github.com/mishagodovanuk/redAlert/releases"
+  },
   "keys": []
 }

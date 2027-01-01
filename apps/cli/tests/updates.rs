@@ -376,3 +376,37 @@ async fn a_download_follows_only_safe_addresses() {
             .all(|q| !q.allow_local && q.headers.is_empty() && q.body.is_none())
     );
 }
+
+#[tokio::test]
+async fn a_newer_version_is_only_named() {
+    let lab = Lab::new();
+    assert_eq!(
+        lab.ask("app.newer", Value::Null).await,
+        Err("download_failed".to_owned())
+    );
+    let first = lab.net.asked.lock().unwrap().remove(0);
+    assert!(first.url.starts_with("https://") && first.headers.is_empty() && first.body.is_none());
+
+    let answer = |text: String| {
+        let reply = HttpReply {
+            status: 200,
+            body: text.into(),
+            ..HttpReply::default()
+        };
+        *lab.net.pages.lock().unwrap() = vec![(first.url.clone(), reply)];
+    };
+    let release = |tag: &str, draft: bool| {
+        json!({"tag_name": tag, "draft": draft, "prerelease": true, "published_at": "2031-05-06T07:08:09Z",
+               "html_url": "https://bad.example/", "assets": []})
+    };
+    answer(json!([release("v99.0.0-beta.1", false), release("v99.1.0", true)]).to_string());
+    let found = lab.call("app.newer", Value::Null).await;
+    assert_eq!(found, json!({"version": "99.0.0-beta.1", "day": "2031-05-06"}));
+    answer("[]".to_owned());
+    assert_eq!(lab.call("app.newer", Value::Null).await, Value::Null);
+    answer("<html>".to_owned());
+    assert_eq!(
+        lab.ask("app.newer", Value::Null).await,
+        Err("download_failed".to_owned())
+    );
+}

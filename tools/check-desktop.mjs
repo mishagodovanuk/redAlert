@@ -2202,6 +2202,18 @@ try {
     await click("#show-notices");
     return (await until('!document.querySelector("#notices")')) || "they stay";
   });
+  await step("a newer version is looked for only on request", async () => {
+    // A dead proxy, so nothing goes out.
+    await api("network.set", { route: { proxy: "socks5://127.0.0.1:9" } });
+    await page(4);
+    if (!await until('!!document.querySelector("#open-releases")')) return "no way to the download page";
+    if (await run('document.querySelector("#newer").innerText')) return "it asked by itself";
+    await click("#check-newer");
+    const said = await says("#toast", label("error.download_failed"));
+    await shot("help-newer");
+    await api("network.set", { route: {} });
+    return !!said || "a failure is not said";
+  });
   await step("the sample case opens in both languages, and is made only once", async () => {
     for (const to of ["uk", "en"]) {
       await look(to, "light");

@@ -60,7 +60,7 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 
 | # | What | When |
 |---|---|---|
-| F1 | "Check for updates" button (needs O3) | publish |
+| F1 | Updates of the default sources have no download address yet. They need the signing key (O3) first. Until then they can only come with a new version of the app | publish |
 | F2 | Installers for Linux and macOS are built ([0049](adr/0049-installers-are-built-on-github-from-a-tag.md)) but were never installed. There is none for Intel Macs | publish, v1 |
 | F80 | The AppImage cannot be connected to a browser, and may pass its own library paths to programs it opens, such as the browser | v1 |
 | F3 | A list of all lookups of a case, also those that found nothing or could not check. The engine has it (`run.list`), the window does not show it | v1 |
