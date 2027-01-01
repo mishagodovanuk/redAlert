@@ -2202,6 +2202,7 @@
   "updates.edited_text": "Only the fields you choose change. The rest stays yours.",
   "updates.file": "From a file",
   "updates.list": "Show them",
+  "updates.looking": "Comparing with your sources…",
   "updates.new": {"one": "{count} new source", "other": "{count} new sources"},
   "updates.new_address": "New address",
   "updates.no_key": "It gets none of your keys unless you allow it.",

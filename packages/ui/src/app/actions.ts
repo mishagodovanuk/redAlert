@@ -67,7 +67,7 @@ export function leave(then: () => unknown): void {
   set({ ask: { is: "confirm", title: "unsaved.title", text: "unsaved.text", yes: "unsaved.discard", no: "unsaved.stay", danger: true, run } });
 }
 /** `editing`: source to open, or an empty string for a new one. */
-export const go = (page: Page, editing: string | null = null) => leave(() => set({ page, editing, menu: null }));
+export const go = (page: Page, editing: string | null = null) => leave(() => set((s) => ({ page, editing, menu: null, ...(s.toast?.bad && { toast: null }) })));
 
 /** Also guards closing the window. Called once at startup. */
 export function guardClosing(): void {

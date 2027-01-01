@@ -129,8 +129,9 @@ export function Toasts() {
   const t = useT();
   const toast = useApp((s) => s.toast);
   useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => useApp.setState((s) => (s.toast?.id === toast.id ? { toast: null } : {})), toast.undo || toast.bad ? 9000 : 5000);
+    // Errors stay until they are closed.
+    if (!toast || toast.bad) return;
+    const timer = setTimeout(() => useApp.setState((s) => (s.toast?.id === toast.id ? { toast: null } : {})), toast.undo ? 9000 : 5000);
     return () => clearTimeout(timer);
   }, [toast]);
   return (
