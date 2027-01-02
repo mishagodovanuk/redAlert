@@ -37,9 +37,8 @@ pub mod fuzzing {
 }
 
 use osint_engine::{
-    Clock, Credential, HandedOut, Library, LibraryError, OnlineMap, Pack, PastRequests, RecipeRow,
+    Clock, Credential, HandedOut, Library, LibraryError, OnlineMap, Pack, PastRequests, Picks, RecipeRow,
     RecipeVersion, Releases, RevisionRow, Route, RuleRow, RuleVersion, SourceEntry, SourceRow, SystemClock,
-    Taken,
 };
 use osint_model::{Recipe, Rule, SourceKind, SourceRecord, fold};
 use osint_sqlite as _;
@@ -54,7 +53,7 @@ use std::{
 };
 
 const SCHEMA: &str = include_str!("schema.sql");
-const VERSION: i64 = 9;
+const VERSION: i64 = 10;
 const DAY: i64 = 24 * 3600 * 1000;
 
 /// Migration to version 2.
@@ -121,6 +120,11 @@ const HISTORY: &str = "
     ) STRICT, WITHOUT ROWID;
     INSERT INTO recipes_history SELECT id, revision, NULL, record FROM recipes;
     INSERT INTO rules_history SELECT id, revision, NULL, record FROM rules;";
+
+/// Migration to version 10. Filled in by [`shelf::mark_all`].
+const SHIPPED: &str = "
+    CREATE TABLE recipes_given(id TEXT PRIMARY KEY, record TEXT NOT NULL) STRICT;
+    CREATE TABLE rules_given(id TEXT PRIMARY KEY, record TEXT NOT NULL) STRICT;";
 
 /// (id, YAML)
 const DEFAULT_RULES: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/rules.rs"));
@@ -309,8 +313,9 @@ impl LibraryFile {
                         return Err(LibraryError::Damaged); // not one of our databases
                     }
                     tx.execute_batch(SCHEMA).map_err(db)?;
-                    shelf::give::<Recipe>(tx, now)?;
-                    shelf::give::<Rule>(tx, now)?;
+                    let own = library.origin.own();
+                    shelf::give::<Recipe>(tx, now, &own.recipes)?;
+                    shelf::give::<Rule>(tx, now, &own.rules)?;
                     tx.pragma_update(None, "user_version", VERSION).map_err(db)
                 }
                 1..VERSION => {
@@ -323,17 +328,21 @@ impl LibraryFile {
                         (6, RULES),
                         (7, SCRIPTS),
                         (8, HISTORY),
+                        (9, SHIPPED),
                     ] {
                         if version <= made {
                             tx.execute_batch(step).map_err(db)?;
                         }
                     }
+                    let own = library.origin.own();
+                    shelf::mark_all::<Recipe>(tx, &own.recipes)?;
+                    shelf::mark_all::<Rule>(tx, &own.rules)?;
                     // Only when the table is created, so that deleted defaults stay deleted.
                     if version <= 4 {
-                        shelf::give::<Recipe>(tx, now)?;
+                        shelf::give::<Recipe>(tx, now, &own.recipes)?;
                     }
                     if version <= 6 {
-                        shelf::give::<Rule>(tx, now)?;
+                        shelf::give::<Rule>(tx, now, &own.rules)?;
                     }
                     tx.pragma_update(None, "user_version", VERSION).map_err(db)
                 }
@@ -643,9 +652,19 @@ impl Library for LibraryFile {
             .collect()
     }
 
-    fn take(&self, all: &[Taken]) -> Result<()> {
+    fn handed_out_recipes(&self) -> Result<Vec<HandedOut<Recipe>>> {
+        shelf::handed_out(&self.lock())
+    }
+
+    fn handed_out_rules(&self) -> Result<Vec<HandedOut<Rule>>> {
+        shelf::handed_out(&self.lock())
+    }
+
+    fn take(&self, all: &Picks) -> Result<()> {
         self.change(|tx, now| {
-            for t in all {
+            shelf::take(tx, &all.recipes, now)?;
+            shelf::take(tx, &all.rules, now)?;
+            for t in &all.sources {
                 let revision = match t.base {
                     None => insert(tx, &t.id, &t.record, t.enabled, now)?,
                     Some(base) => {
@@ -786,7 +805,8 @@ impl Library for LibraryFile {
     }
 
     fn load_default_recipes(&self) -> Result<u32> {
-        self.change(shelf::give::<Recipe>)
+        let pack = self.pack()?;
+        self.change(|tx, now| shelf::give::<Recipe>(tx, now, &pack.recipes))
     }
 
     fn delete_recipe(&self, id: &str, deleted: bool) -> Result<()> {
@@ -840,7 +860,8 @@ impl Library for LibraryFile {
     }
 
     fn load_default_rules(&self) -> Result<u32> {
-        self.change(shelf::give::<Rule>)
+        let pack = self.pack()?;
+        self.change(|tx, now| shelf::give::<Rule>(tx, now, &pack.rules))
     }
 
     fn delete_rule(&self, id: &str, deleted: bool) -> Result<()> {
@@ -971,7 +992,7 @@ mod tests {
         let path = folder.path().join("library.sqlite");
         let library = LibraryFile::open(&path).unwrap();
         let sources = library.list(false).unwrap().len();
-        let old = "ALTER TABLE handed_out DROP COLUMN record; DROP TABLE settings; DROP TABLE requests; DROP TABLE pauses; DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE recipes; DROP TABLE rules; DROP TABLE allowed_scripts; ALTER TABLE sources DROP COLUMN favourite; PRAGMA user_version = 1;";
+        let old = "ALTER TABLE handed_out DROP COLUMN record; DROP TABLE settings; DROP TABLE requests; DROP TABLE pauses; DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE recipes; DROP TABLE rules; DROP TABLE allowed_scripts; ALTER TABLE sources DROP COLUMN favourite; PRAGMA user_version = 1;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
 
@@ -1065,7 +1086,7 @@ mod tests {
         // Deleted recipes stay deleted after a migration.
         let recipe = library.recipes().unwrap().remove(0).id;
         library.delete_recipe(&recipe, true).unwrap();
-        let old = "DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE rules; DROP TABLE allowed_scripts; PRAGMA user_version = 6;";
+        let old = "DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE rules; DROP TABLE allowed_scripts; PRAGMA user_version = 6;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
         let library = LibraryFile::open(&path).unwrap();
@@ -1138,7 +1159,7 @@ mod tests {
 
         // The same for rules, in a library from before the history.
         let rule = library.rules().unwrap().remove(0);
-        let old = "DROP TABLE recipes_history; DROP TABLE rules_history; PRAGMA user_version = 8;";
+        let old = "DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; PRAGMA user_version = 8;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
         let library = open();
@@ -1154,6 +1175,44 @@ mod tests {
         assert_eq!(library.deleted_rules().unwrap()[0].rule, edited);
         library.purge_rule(&rule.id).unwrap();
         assert!(library.deleted_rules().unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_library_of_version_9_knows_what_was_shipped() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("library.sqlite");
+        let library = LibraryFile::open(&path).unwrap();
+        let [edited, deleted, ..] = &library.recipes().unwrap()[..] else {
+            panic!("no default recipes")
+        };
+        let own = Recipe {
+            name: "Mine".to_owned(),
+            ..edited.recipe.clone()
+        };
+        library.update_recipe(&edited.id, 1, &own).unwrap();
+        library.delete_recipe(&deleted.id, true).unwrap();
+        let added = library.add_recipe(&own).unwrap();
+        let old = "DROP TABLE recipes_given; DROP TABLE rules_given; PRAGMA user_version = 9;";
+        library.lock().execute_batch(old).unwrap();
+        drop(library);
+        let library = LibraryFile::open(&path).unwrap();
+        assert!(folder.path().join("library.version-9.sqlite").exists());
+        let all = library.handed_out_recipes().unwrap();
+        let of = |id: &str| all.iter().find(|h| h.id == id);
+        let h = of(&edited.id).unwrap();
+        assert_eq!(
+            (h.given.as_ref(), &h.now),
+            (Some(&edited.recipe), &Some((2, own)))
+        );
+        assert_eq!(of(&deleted.id).unwrap().now, None);
+        assert_eq!(of(&added.id), None, "not a default");
+        let rules = library.handed_out_rules().unwrap();
+        assert_eq!(rules.len(), DEFAULT_RULES.len());
+        assert!(
+            rules
+                .iter()
+                .all(|h| h.now.as_ref().map(|n| &n.1) == h.given.as_ref())
+        );
     }
 
     #[test]

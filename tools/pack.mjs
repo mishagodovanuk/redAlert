@@ -1,4 +1,4 @@
-// Signs the default sources as an update pack.
+// Signs the default sources, recipes and rules as an update pack.
 //
 // node tools/pack.mjs key <new file>               create a password protected signing key
 // node tools/pack.mjs make <key file> <pack file>   build a pack
@@ -23,11 +23,14 @@ export function pack(content, key) {
   const body = JSON.stringify(content);
   return `${sign(null, Buffer.from(CONTEXT + body), key).toString("base64")}\n${body}`;
 }
-/** Default sources by id. */
-export function sources() {
-  const files = readdirSync(path.join(root, "sources"), { recursive: true }).filter((f) => f.endsWith(".yaml")).toSorted();
-  return Object.fromEntries(files.map((f) => [path.basename(f, ".yaml"), readFileSync(path.join(root, "sources", f), "utf8").replaceAll("\r\n", "\n")]));
+/** Default records of a folder by id. */
+function records(folder) {
+  const files = readdirSync(path.join(root, folder), { recursive: true }).filter((f) => f.endsWith(".yaml")).toSorted();
+  return Object.fromEntries(files.map((f) => [path.basename(f, ".yaml"), readFileSync(path.join(root, folder, f), "utf8").replaceAll("\r\n", "\n")]));
 }
+export const sources = () => records("sources");
+export const recipes = () => records("recipes");
+export const rules = () => records("rules");
 
 /** Sources that are added disabled. */
 export const off = () => JSON.parse(readFileSync(path.join(root, "sources/off.json"), "utf8"));
@@ -60,9 +63,10 @@ async function main([what, key, out]) {
     const { number, made, keys } = JSON.parse(readFileSync(about, "utf8"));
     const secret = createPrivateKey({ key: readFileSync(key), passphrase: await password("Password: ") });
     if (!keys.includes(publicPart(secret))) throw new Error("no app trusts this key: it is not in sources/updates.json");
-    const all = sources();
-    writeFileSync(out, pack({ number, made, sources: all, off: off() }, secret), { flag: "wx" });
-    return console.log(`pack ${number} of ${made} with ${Object.keys(all).length} sources: ${out}`);
+    const all = { sources: sources(), recipes: recipes(), rules: rules() };
+    writeFileSync(out, pack({ number, made, ...all, off: off() }, secret), { flag: "wx" });
+    const counts = Object.entries(all).map(([name, of]) => `${Object.keys(of).length} ${name}`);
+    return console.log(`pack ${number} of ${made} with ${counts.join(", ")}: ${out}`);
   }
   throw new Error("usage: pack.mjs key <new file> | pack.mjs make <key file> <pack file>");
 }

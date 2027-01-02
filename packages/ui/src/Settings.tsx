@@ -98,7 +98,7 @@ function Network() {
     setNames(r.dns_over_https ?? "");
   };
   useEffect(() => { void act.attempt(async () => show(await act.call({ op: "network.get" }))); }, []);
-  const changed = saved !== null && ((saved.proxy ?? "") !== proxy.trim() || (saved.dns_over_https ?? "") !== names.trim());
+  const changed = (saved?.proxy ?? "") !== proxy.trim() || (saved?.dns_over_https ?? "") !== names.trim();
   const save = async () => {
     try {
       show(await act.call({ op: "network.set", args: { route: { proxy: proxy.trim() || null, dns_over_https: names.trim() || null } } }));
@@ -109,6 +109,8 @@ function Network() {
       act.failed(e);
     }
   };
+  // Loading would overwrite what was typed before it.
+  if (!saved) return null;
   return (
     <form onSubmit={(e) => { e.preventDefault(); void save(); }}>
       <Field label={t("proxy.address")} hint={t("proxy.hint")} error={bad ? t("proxy.bad") : undefined}>

@@ -63,7 +63,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F1 | Updates of the default sources have no download address yet. They need the signing key (O3) first. Until then they can only come with a new version of the app | publish |
 | F2 | Installers for Linux and macOS are built ([0049](adr/0049-installers-are-built-on-github-from-a-tag.md)) but were never installed. There is none for Intel Macs | publish, v1 |
 | F80 | The AppImage cannot be connected to a browser, and may pass its own library paths to programs it opens, such as the browser | v1 |
-| F4 | Packs do not bring new recipes and rules ([0052](adr/0052-recipes-and-rules-are-kept-and-shared-like-sources.md)) | v1 |
 | F5 | A proxy that needs a password | later |
 | F6 | More than one link type or property in one "Add result" | later |
 | F7 | A link cannot be a verdict, such as "identified as Emotet" | later |

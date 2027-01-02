@@ -15,7 +15,7 @@ public static class Shot {
   public static void Take(IntPtr w, string file) {
     Rect r; GetWindowRect(w, out r);
     // Right after it opened it can still be without a size.
-    for (int i = 0; i < 20 && r.R <= r.L; i++) { System.Threading.Thread.Sleep(100); GetWindowRect(w, out r); }
+    for (int i = 0; i < 20 && (r.R <= r.L || r.B <= r.T); i++) { System.Threading.Thread.Sleep(100); GetWindowRect(w, out r); }
     using (var b = new Bitmap(r.R - r.L, r.B - r.T)) {
       using (var g = Graphics.FromImage(b)) { var dc = g.GetHdc(); PrintWindow(w, dc, 2); g.ReleaseHdc(dc); }
       b.Save(file);
@@ -29,12 +29,15 @@ $scope = [System.Windows.Automation.TreeScope]
 function Test-Is($property, $value) { New-Object System.Windows.Automation.PropertyCondition($property, $value) }
 $mine = Test-Is $ui::ProcessIdProperty $Process
 $named = New-Object System.Windows.Automation.AndCondition($mine, (Test-Is $ui::NameProperty $Title), (Test-Is $ui::ControlTypeProperty ([System.Windows.Automation.ControlType]::Window)))
+$whole = New-Object System.Windows.Automation.AndCondition($named, (Test-Is $ui::IsWindowPatternAvailableProperty $true))
 $question = $null
 for ($i = 0; $i -lt 40 -and -not $question; $i++) {
   Start-Sleep -Milliseconds 200
   foreach ($top in $ui::RootElement.FindAll($scope::Children, $mine)) {
-    $question = $top.FindFirst($scope::Subtree, $named)
-    if ($question) { break }
+    # It is found before its size and buttons are there.
+    $found = $top.FindFirst($scope::Subtree, $whole)
+    if (-not $found -or $found.Current.BoundingRectangle.IsEmpty) { continue }
+    if ($found.FindFirst($scope::Descendants, (Test-Is $ui::ClassNameProperty "CCPushButton"))) { $question = $found; break }
   }
 }
 if (-not $question) { throw "no question" }

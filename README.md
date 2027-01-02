@@ -140,7 +140,7 @@ node tools/check-links.mjs --count           # asks nobody
 node tools/check-links.mjs                   # writes target/links.json
 ```
 
-To offer newer default sources to installed apps ([how it works](docs/adr/0014-signed-packs-compared-field-by-field.md)). Run both in a terminal, they ask for a password:
+To offer newer default sources, recipes and rules to installed apps ([how it works](docs/adr/0014-signed-packs-compared-field-by-field.md)). Run both in a terminal, they ask for a password:
 
 ```sh
 node tools/pack.mjs key ../osint-signing.pem                    # once; keep the file secret and make a copy

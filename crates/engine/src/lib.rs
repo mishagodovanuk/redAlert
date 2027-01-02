@@ -115,7 +115,9 @@ pub use table::{
 use tiles::Tiles;
 pub use tiles::{OnlineMap, TileAt};
 pub use timeline::{Dated, Timeline, timeline};
-pub use updates::{FieldChange, HandedOut, LARGEST_PACK, Offer, OfferKind, Pack, Take, Taken, Updates};
+pub use updates::{
+    FieldChange, HandedOut, LARGEST_PACK, Offer, OfferKind, OfferOf, Pack, Picks, Take, Taken, Updates,
+};
 
 struct Open {
     name: String,

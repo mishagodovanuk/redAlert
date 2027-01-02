@@ -1,9 +1,9 @@
-//! Signed packs of default sources.
+//! Signed packs of default sources, recipes and rules.
 //!
 //! Format: signature in the first line, followed by JSON. Nothing is parsed before the signature has been
 //! verified.
 
-use crate::{DEFAULTS, Result};
+use crate::{DEFAULT_RECIPES, DEFAULT_RULES, DEFAULTS, Result};
 use aws_lc_rs::signature::{ED25519, UnparsedPublicKey};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use osint_engine::{LARGEST_PACK, LibraryError, Pack, Releases};
@@ -32,8 +32,19 @@ struct Body {
     number: u32,
     made: String,
     sources: BTreeMap<String, String>,
+    // Missing in older packs.
+    #[serde(default)]
+    recipes: BTreeMap<String, String>,
+    #[serde(default)]
+    rules: BTreeMap<String, String>,
     #[serde(default)]
     off: HashSet<String>,
+}
+
+fn owned(all: &[(&str, &str)]) -> Vec<(String, String)> {
+    all.iter()
+        .map(|(id, text)| ((*id).to_owned(), (*text).to_owned()))
+        .collect()
 }
 
 /// Origin of the default sources and the keys that may sign them.
@@ -89,10 +100,9 @@ impl Origin {
             number: self.number,
             made: self.made.clone(),
             off: self.off.clone(),
-            sources: DEFAULTS
-                .iter()
-                .map(|(id, text)| ((*id).to_owned(), (*text).to_owned()))
-                .collect(),
+            sources: owned(DEFAULTS),
+            recipes: owned(DEFAULT_RECIPES),
+            rules: owned(DEFAULT_RULES),
         }
     }
 
@@ -118,7 +128,12 @@ impl Origin {
                 && s.bytes()
                     .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
         };
-        if !body.sources.keys().all(id) {
+        let mut ids = body
+            .sources
+            .keys()
+            .chain(body.recipes.keys())
+            .chain(body.rules.keys());
+        if !ids.all(id) {
             return Err(LibraryError::Damaged);
         }
         Ok(Pack {
@@ -126,6 +141,8 @@ impl Origin {
             made: body.made,
             off: body.off,
             sources: body.sources.into_iter().collect(),
+            recipes: body.recipes.into_iter().collect(),
+            rules: body.rules.into_iter().collect(),
         })
     }
 }

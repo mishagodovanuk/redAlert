@@ -150,7 +150,7 @@ async fn only_a_pack_of_the_project_counts() {
     let offers = lab.read(&good).await.unwrap()["offers"].take();
     assert_eq!(offers.as_array().unwrap().len(), 1);
     assert_eq!(
-        (&offers[0]["source"], &offers[0]["kind"]),
+        (&offers[0]["id"], &offers[0]["kind"]),
         (&json!("a-page"), &json!("new"))
     );
     // Downgrades are refused, also after a restart. The same version is fine.
@@ -216,7 +216,7 @@ async fn updates_leave_alone_what_the_user_did() {
     );
     let offer = |id: &str| {
         let all = found["offers"].as_array().unwrap();
-        all.iter().find(|o| o["source"] == id).cloned()
+        all.iter().find(|o| o["id"] == id).cloned()
     };
     assert_eq!(
         found["offers"].as_array().unwrap().len(),
@@ -238,22 +238,28 @@ async fn updates_leave_alone_what_the_user_did() {
 
     let take = |all: Value| lab.ask("update.take", json!({"number": 2, "take": all}));
     let (old, _) = lab.record("dns").await;
-    let page = json!({"source": "a-page"});
+    let page = json!({"of": "source", "id": "a-page"});
     // One invalid choice rejects all.
     for (bad, why) in [
-        (json!({"source": "dns", "base": dns["base"]}), "not_allowed"),
         (
-            json!({"source": "dns", "base": dns["base"], "fields": ["name"]}),
+            json!({"of": "source", "id": "dns", "base": dns["base"]}),
             "not_allowed",
         ),
         (
-            json!({"source": "dns", "base": 1, "fields": ["website"]}),
+            json!({"of": "source", "id": "dns", "base": dns["base"], "fields": ["name"]}),
+            "not_allowed",
+        ),
+        (
+            json!({"of": "source", "id": "dns", "base": 1, "fields": ["website"]}),
             "changed",
         ),
-        (json!({"source": moves}), "changed"),
-        (json!({"source": "rdap", "base": moved["base"]}), "changed"),
-        (json!({"source": "with-a-key"}), "not_found"),
-        (json!({"source": "a-script"}), "not_found"),
+        (json!({"of": "source", "id": moves}), "changed"),
+        (
+            json!({"of": "source", "id": "rdap", "base": moved["base"]}),
+            "changed",
+        ),
+        (json!({"of": "source", "id": "with-a-key"}), "not_found"),
+        (json!({"of": "source", "id": "a-script"}), "not_found"),
         (page.clone(), "not_allowed"),
     ] {
         assert_eq!(take(json!([page, bad])).await, Err(why.to_owned()), "{bad}");
@@ -264,7 +270,7 @@ async fn updates_leave_alone_what_the_user_did() {
         Err("not_found".to_owned())
     );
 
-    let all = json!([page, {"source": moves, "base": moved["base"]}, {"source": "dns", "base": dns["base"], "fields": ["website"]}]);
+    let all = json!([page, {"of": "source", "id": moves, "base": moved["base"]}, {"of": "source", "id": "dns", "base": dns["base"], "fields": ["website"]}]);
     assert_eq!(take(all).await, Ok(json!(3)));
     let (now, _) = lab.record("dns").await;
     assert_eq!((&now["name"], &now["tags"]), (&json!("My DNS"), &json!(["mine"])));
@@ -292,22 +298,139 @@ async fn updates_leave_alone_what_the_user_did() {
     assert_eq!(lab.record("rdap").await.0["name"], "RDAP 2");
 }
 
+/// Takes one updated, one edited, one deleted and one new entry of a kind.
+async fn updates_of(one: &str, list: &str, add: Value, field: &str, values: [Value; 2]) {
+    let lab = Lab::new();
+    let all = lab.call(&format!("{one}.list"), Value::Null).await;
+    let rows: Vec<Value> = all.as_array().unwrap()[..3].to_vec();
+    let id = |i: usize| rows[i]["id"].as_str().unwrap().to_owned();
+    let yaml = async |change: &dyn Fn(&mut Value), record: &Value| {
+        let mut record = record.clone();
+        change(&mut record);
+        let text = lab.call(&format!("{one}.yaml"), json!({one: record})).await;
+        text.as_str().unwrap().to_owned()
+    };
+    let newer = |r: &mut Value| {
+        r[field] = values[0].clone();
+        r["description"] = "Newer".into();
+    };
+    let mut news = serde_json::Map::new();
+    for (i, r) in rows.iter().enumerate() {
+        news.insert(id(i), yaml(&newer, &r[one]).await.into());
+    }
+    news.insert("a-new-one".to_owned(), yaml(&|_| (), &add).await.into());
+    news.insert("from-the-future".to_owned(), "name: Later\nbranches: 1\n".into());
+    news.insert(
+        "empty".to_owned(),
+        "name: ''\ninput: []\nsteps: []\ntypes: []\n".into(),
+    );
+    let body = json!({"number": 2, "made": "2027-01-01", "sources": {}, list: news});
+    let pack = sign(7, &body.to_string());
+
+    let mut mine = rows[1][one].clone();
+    mine[field] = values[1].clone();
+    let args = json!({"id": id(1), "base": 1, one: mine});
+    lab.call(&format!("{one}.update"), args).await;
+    lab.call(&format!("{one}.delete"), json!({"id": id(2)})).await;
+    let found = lab.read(&pack).await.unwrap();
+    assert_eq!(found["skipped"], json!(["empty", "from-the-future"]));
+    let offers = found["offers"].as_array().unwrap();
+    assert!(offers.iter().all(|o| o["of"] == one && o["does"].is_null()));
+    let offer = |id: &str| offers.iter().find(|o| o["id"] == id).unwrap();
+    assert_eq!(offers.len(), 3, "nothing for the deleted one");
+    assert_eq!(offer("a-new-one")["kind"], "new");
+    assert_eq!(offer(&id(0))["kind"], "changed");
+    assert_eq!(offer(&id(1))["kind"], "edited");
+
+    let take = |all: Value| lab.ask("update.take", json!({"number": 2, "take": all}));
+    let new = json!({"of": one, "id": "a-new-one"});
+    for (bad, why) in [
+        (json!({"of": one, "id": id(1), "base": 2}), "not_allowed"),
+        (
+            json!({"of": one, "id": id(1), "base": 2, "fields": ["name"]}),
+            "not_allowed",
+        ),
+        (json!({"of": one, "id": id(0), "base": 9}), "changed"),
+        (json!({"of": one, "id": id(2), "base": 1}), "changed"),
+        (json!({"of": one, "id": "empty"}), "not_found"),
+        (json!({"of": "source", "id": "a-new-one"}), "not_found"),
+        (new.clone(), "not_allowed"),
+    ] {
+        assert_eq!(take(json!([new, bad])).await, Err(why.to_owned()), "{bad}");
+    }
+    let now = async |id: &str| {
+        let all = lab.call(&format!("{one}.list"), Value::Null).await;
+        all.as_array().unwrap().iter().find(|r| r["id"] == id).cloned()
+    };
+    assert_eq!(now("a-new-one").await, None, "all or nothing");
+    let all = json!([new, {"of": one, "id": id(0), "base": 1}, {"of": one, "id": id(1), "base": 2, "fields": ["description"]}]);
+    assert_eq!(take(all).await, Ok(json!(3)));
+    assert_eq!(now(&id(0)).await.unwrap()[one][field], values[0]);
+    let kept = now(&id(1)).await.unwrap();
+    assert_eq!(
+        (&kept[one][field], &kept[one]["description"]),
+        (&values[1], &json!("Newer"))
+    );
+    assert!(now("a-new-one").await.is_some());
+    let history = lab.call(&format!("{one}.history"), json!({"id": id(0)})).await;
+    assert_eq!(
+        history[1][one], rows[0][one],
+        "the version before the update is kept"
+    );
+
+    // What was not taken is offered again. Deleted ones come back only on request.
+    let left = lab.call("update.check", json!({})).await["offers"].take();
+    assert_eq!(left.as_array().unwrap().len(), 1);
+    assert_eq!(left[0]["fields"][0]["field"], field);
+    for gone in [id(2), "a-new-one".to_owned()] {
+        let _ = lab.ask(&format!("{one}.delete"), json!({"id": gone})).await;
+        lab.call(&format!("{one}.purge"), json!({"id": gone})).await;
+    }
+    let left = lab.call("update.check", json!({})).await["offers"].take();
+    assert_eq!(left.as_array().unwrap().len(), 1, "still deleted");
+    let back = lab.api.call(json!({"op": format!("{one}.defaults")})).await;
+    assert_eq!(serde_json::to_value(back.unwrap()).unwrap()["data"], 2);
+    assert_eq!(
+        now(&id(2)).await.unwrap()[one][field],
+        values[0],
+        "in its newest form"
+    );
+}
+
+#[tokio::test]
+async fn packs_carry_recipes() {
+    let add = json!({"name": "New", "input": ["domain"], "steps": [{"sources": ["dns", "not-here"]}]});
+    let step = |id: &str| json!([{"sources": [id], "types": [], "most": 10}]);
+    updates_of(
+        "recipe",
+        "recipes",
+        add.clone(),
+        "steps",
+        [step("dns"), step("rdap")],
+    )
+    .await;
+
+    let lab = Lab::new();
+    let text = lab.call("recipe.yaml", json!({"recipe": add})).await;
+    let body = json!({"number": 2, "made": "2027-01-01", "sources": {}, "recipes": {"a": text}});
+    let found = lab.read(&sign(7, &body.to_string())).await.unwrap();
+    assert_eq!(found["offers"][0]["missing"], json!(["not-here"]));
+}
+
+#[tokio::test]
+async fn packs_carry_rules() {
+    let add = json!({"name": {"en": "New", "uk": "Нове"}, "types": ["domain"], "common": {"types": ["ip"]}, "at_least": 2});
+    updates_of("rule", "rules", add, "at_least", [json!(40), json!(50)]).await;
+}
+
 #[tokio::test]
 async fn some_sources_arrive_switched_off() {
     let lab = Lab::new();
     let body = json!({"number": 2, "made": "2027-01-01", "sources": {"a-page": PAGE, "b-page": PAGE}, "off": ["b-page", "rdap"]});
     let offers = lab.read(&sign(7, &body.to_string())).await.unwrap()["offers"].take();
-    let off = |id: &str| {
-        offers
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|o| o["source"] == id)
-            .unwrap()["off"]
-            .clone()
-    };
+    let off = |id: &str| offers.as_array().unwrap().iter().find(|o| o["id"] == id).unwrap()["off"].clone();
     assert_eq!((off("a-page"), off("b-page")), (json!(false), json!(true)));
-    let take = json!([{"source": "a-page"}, {"source": "b-page"}]);
+    let take = json!([{"of": "source", "id": "a-page"}, {"of": "source", "id": "b-page"}]);
     lab.call("update.take", json!({"number": 2, "take": take})).await;
     let on = async |id: &str| {
         let rows = lab.call("source.list", json!({})).await;
@@ -368,7 +491,7 @@ async fn a_download_follows_only_safe_addresses() {
         None,
         &pack(2, &json!({"a-page": PAGE})),
     );
-    assert_eq!(check().await.unwrap()["offers"][0]["source"], "a-page");
+    assert_eq!(check().await.unwrap()["offers"][0]["id"], "a-page");
     let asked = lab.net.asked.lock().unwrap();
     assert!(
         asked

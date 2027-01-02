@@ -7,6 +7,6 @@ export type Updates = { number: number, made: string,
  */
 can_download: boolean, offers: Array<Offer>, 
 /**
- * Sources this version can't use.
+ * Entries this version can't use.
  */
 skipped: Array<string>, };
