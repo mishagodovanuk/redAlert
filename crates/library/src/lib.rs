@@ -37,8 +37,9 @@ pub mod fuzzing {
 }
 
 use osint_engine::{
-    Clock, Credential, HandedOut, Library, LibraryError, OnlineMap, Pack, PastRequests, Picks, RecipeRow,
-    RecipeVersion, Releases, RevisionRow, Route, RuleRow, RuleVersion, SourceEntry, SourceRow, SystemClock,
+    Clock, Credential, HandedOut, Library, LibraryError, LogOf, OnlineMap, Pack, PastRequests, Picks,
+    RecipeRow, RecipeVersion, Releases, RevisionRow, Route, RuleRow, RuleVersion, SourceEntry, SourceRow,
+    SystemClock,
 };
 use osint_model::{Recipe, Rule, SourceKind, SourceRecord, fold};
 use osint_sqlite as _;
@@ -53,7 +54,7 @@ use std::{
 };
 
 const SCHEMA: &str = include_str!("schema.sql");
-const VERSION: i64 = 10;
+const VERSION: i64 = 11;
 const DAY: i64 = 24 * 3600 * 1000;
 
 /// Migration to version 2.
@@ -125,6 +126,25 @@ const HISTORY: &str = "
 const SHIPPED: &str = "
     CREATE TABLE recipes_given(id TEXT PRIMARY KEY, record TEXT NOT NULL) STRICT;
     CREATE TABLE rules_given(id TEXT PRIMARY KEY, record TEXT NOT NULL) STRICT;";
+
+/// Migration to version 11. Earlier requests count for the key their source uses now.
+const KEY_LOGS: &str = "
+    ALTER TABLE credentials ADD COLUMN together INTEGER NOT NULL DEFAULT 1;
+    CREATE TABLE key_requests(
+        id INTEGER PRIMARY KEY,
+        credential TEXT NOT NULL REFERENCES credentials ON DELETE CASCADE,
+        at INTEGER NOT NULL
+    ) STRICT;
+    CREATE INDEX key_requests_credential ON key_requests(credential, at);
+    CREATE TABLE key_pauses(credential TEXT PRIMARY KEY REFERENCES credentials ON DELETE CASCADE, until INTEGER NOT NULL) STRICT;
+    CREATE TEMP VIEW uses AS SELECT s.id AS source, c.id AS credential FROM sources s
+        JOIN revisions r ON r.revision = s.revision
+        JOIN credentials c ON c.name = r.record ->> '$.auth.credential';
+    INSERT INTO key_requests(credential, at)
+        SELECT u.credential, q.at FROM requests q JOIN uses u ON u.source = q.source ORDER BY q.at;
+    INSERT INTO key_pauses
+        SELECT u.credential, max(p.until) FROM pauses p JOIN uses u ON u.source = p.source GROUP BY u.credential;
+    DROP VIEW uses;";
 
 /// (id, YAML)
 const DEFAULT_RULES: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/rules.rs"));
@@ -329,6 +349,7 @@ impl LibraryFile {
                         (7, SCRIPTS),
                         (8, HISTORY),
                         (9, SHIPPED),
+                        (10, KEY_LOGS),
                     ] {
                         if version <= made {
                             tx.execute_batch(step).map_err(db)?;
@@ -712,59 +733,77 @@ impl Library for LibraryFile {
         })
     }
 
-    fn past_requests(&self, id: &str, now: i64) -> Result<PastRequests> {
+    fn past_requests(&self, of: &LogOf, now: i64) -> Result<PastRequests> {
+        let (requests, pauses, column, id) = match of {
+            LogOf::Source(id) => ("requests", "pauses", "source", id),
+            LogOf::Key(id) => ("key_requests", "key_pauses", "credential", id),
+        };
         self.change(|tx, _| {
             let day = now.saturating_sub(DAY);
-            tx.execute(
-                "DELETE FROM requests WHERE source = ?1 AND at <= ?2",
-                params![id, day],
-            )
-            .map_err(db)?;
-            tx.execute(
-                "UPDATE requests SET at = ?2 WHERE source = ?1 AND at > ?2",
-                params![id, now],
-            )
-            .map_err(db)?;
             let most = now.saturating_add(DAY);
-            tx.execute(
-                "UPDATE pauses SET until = ?2 WHERE source = ?1 AND until > ?2",
-                params![id, most],
-            )
-            .map_err(db)?;
-            let mut q = tx
-                .prepare_cached("SELECT at FROM requests WHERE source = ?1 ORDER BY id")
-                .map_err(db)?;
+            for (sql, at) in [
+                (
+                    format!("DELETE FROM {requests} WHERE {column} = ?1 AND at <= ?2"),
+                    day,
+                ),
+                (
+                    format!("UPDATE {requests} SET at = ?2 WHERE {column} = ?1 AND at > ?2"),
+                    now,
+                ),
+                (
+                    format!("UPDATE {pauses} SET until = ?2 WHERE {column} = ?1 AND until > ?2"),
+                    most,
+                ),
+            ] {
+                tx.execute(&sql, params![id, at]).map_err(db)?;
+            }
+            let times = format!("SELECT at FROM {requests} WHERE {column} = ?1 ORDER BY id");
+            let mut q = tx.prepare_cached(&times).map_err(db)?;
             let times = q.query_map([id], |r| r.get(0)).map_err(db)?;
-            let pause = "SELECT until FROM pauses WHERE source = ?1 AND until > ?2";
+            let pause = format!("SELECT until FROM {pauses} WHERE {column} = ?1 AND until > ?2");
             Ok(PastRequests {
                 times: times.collect::<rusqlite::Result<_>>().map_err(db)?,
                 paused_until: tx
-                    .query_row(pause, params![id, now], |r| r.get(0))
+                    .query_row(&pause, params![id, now], |r| r.get(0))
                     .optional()
                     .map_err(db)?,
             })
         })
     }
 
-    fn save_request(&self, id: &str, now: i64, keep: usize) -> Result<()> {
+    fn save_request(&self, source: &str, key: Option<&str>, now: i64, keep: usize) -> Result<()> {
         let keep = i64::try_from(keep).unwrap_or(i64::MAX);
         self.change(|tx, _| {
-            tx.prepare_cached("INSERT INTO requests(source, at) VALUES(?1, ?2)")
-                .and_then(|mut q| q.execute(params![id, now]))
-                .map_err(db)?;
+            let run = |sql: &str, id: &str, n: i64| {
+                let mut q = tx.prepare_cached(sql).map_err(db)?;
+                q.execute(params![id, n]).map_err(db)
+            };
+            run("INSERT INTO requests(source, at) VALUES(?1, ?2)", source, now)?;
             let old = "DELETE FROM requests WHERE source = ?1 AND id <=
                 (SELECT id FROM requests WHERE source = ?1 ORDER BY id DESC LIMIT 1 OFFSET ?2)";
-            tx.prepare_cached(old)
-                .and_then(|mut q| q.execute(params![id, keep]))
-                .map_err(db)?;
+            run(old, source, keep)?;
+            if let Some(key) = key {
+                run(
+                    "INSERT INTO key_requests(credential, at) VALUES(?1, ?2)",
+                    key,
+                    now,
+                )?;
+                let old = "DELETE FROM key_requests WHERE credential = ?1 AND at <= ?2";
+                run(old, key, now.saturating_sub(DAY))?;
+            }
             Ok(())
         })
     }
 
-    fn save_pause(&self, id: &str, until: i64) -> Result<()> {
-        let sql = "INSERT INTO pauses VALUES(?1, ?2)
-            ON CONFLICT(source) DO UPDATE SET until = max(until, excluded.until)";
-        changed(self.lock().execute(sql, params![id, until]))
+    fn save_pause(&self, source: &str, key: Option<&str>, until: i64) -> Result<()> {
+        self.change(|tx, _| {
+            let sql = "INSERT INTO pauses VALUES(?1, ?2)
+                ON CONFLICT(source) DO UPDATE SET until = max(until, excluded.until)";
+            changed(tx.execute(sql, params![source, until]))?;
+            let sql = "INSERT INTO key_pauses VALUES(?1, ?2)
+                ON CONFLICT(credential) DO UPDATE SET until = max(until, excluded.until)";
+            key.map_or(Ok(()), |k| changed(tx.execute(sql, params![k, until])))
+        })
     }
 
     fn route(&self) -> Result<Route> {
@@ -908,17 +947,22 @@ impl Library for LibraryFile {
 
     fn credentials(&self) -> Result<Vec<Credential>> {
         let c = self.lock();
-        let mut q = c.prepare_cached("SELECT id, name FROM credentials").map_err(db)?;
-        let rows = q.query_map([], |r| Ok((r.get(0)?, r.get(1)?))).map_err(db)?;
-        let mut rows: Vec<(String, String)> = rows.collect::<rusqlite::Result<_>>().map_err(db)?;
-        rows.sort_by_cached_key(|(_, name)| fold(name));
+        let mut q = c
+            .prepare_cached("SELECT id, name, together FROM credentials")
+            .map_err(db)?;
+        let rows = q
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+            .map_err(db)?;
+        let mut rows: Vec<(String, String, bool)> = rows.collect::<rusqlite::Result<_>>().map_err(db)?;
+        rows.sort_by_cached_key(|(_, name, _)| fold(name));
         let hosts = "SELECT address FROM key_addresses WHERE credential = ?1 ORDER BY address";
         rows.into_iter()
-            .map(|(id, name)| {
+            .map(|(id, name, together)| {
                 Ok(Credential {
                     hosts: list_of(&c, hosts, &id)?,
                     id,
                     name,
+                    together,
                 })
             })
             .collect()
@@ -927,7 +971,7 @@ impl Library for LibraryFile {
     fn add_credential(&self, name: &str, hosts: &[String]) -> Result<String> {
         let id = random();
         self.change(|tx, _| {
-            tx.execute("INSERT INTO credentials VALUES(?1, ?2)", [&id, name])
+            tx.execute("INSERT INTO credentials(id, name) VALUES(?1, ?2)", [&id, name])
                 .map_err(unique)?;
             for h in hosts {
                 tx.execute("INSERT OR IGNORE INTO key_addresses VALUES(?1, ?2)", [&id, h])
@@ -938,7 +982,13 @@ impl Library for LibraryFile {
         Ok(id)
     }
 
-    fn update_credential(&self, id: &str, name: Option<&str>, hosts: Option<&[String]>) -> Result<()> {
+    fn update_credential(
+        &self,
+        id: &str,
+        name: Option<&str>,
+        hosts: Option<&[String]>,
+        together: Option<bool>,
+    ) -> Result<()> {
         if let Some(name) = name {
             self.change(|tx, now| {
                 let old = "SELECT name FROM credentials WHERE id = ?1";
@@ -968,13 +1018,9 @@ impl Library for LibraryFile {
                 Ok(())
             })?;
         }
-        match hosts {
-            Some(h) => self.set_list("key_addresses", id, h),
-            None => changed(
-                self.lock()
-                    .execute("UPDATE credentials SET id = id WHERE id = ?1", [id]),
-            ),
-        }
+        let sql = "UPDATE credentials SET together = coalesce(?2, together) WHERE id = ?1";
+        changed(self.lock().execute(sql, params![id, together]))?;
+        hosts.map_or(Ok(()), |h| self.set_list("key_addresses", id, h))
     }
 
     fn delete_credential(&self, id: &str) -> Result<()> {
@@ -992,7 +1038,7 @@ mod tests {
         let path = folder.path().join("library.sqlite");
         let library = LibraryFile::open(&path).unwrap();
         let sources = library.list(false).unwrap().len();
-        let old = "ALTER TABLE handed_out DROP COLUMN record; DROP TABLE settings; DROP TABLE requests; DROP TABLE pauses; DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE recipes; DROP TABLE rules; DROP TABLE allowed_scripts; ALTER TABLE sources DROP COLUMN favourite; PRAGMA user_version = 1;";
+        let old = "DROP TABLE key_requests; DROP TABLE key_pauses; ALTER TABLE credentials DROP COLUMN together; ALTER TABLE handed_out DROP COLUMN record; DROP TABLE settings; DROP TABLE requests; DROP TABLE pauses; DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE recipes; DROP TABLE rules; DROP TABLE allowed_scripts; ALTER TABLE sources DROP COLUMN favourite; PRAGMA user_version = 1;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
 
@@ -1086,7 +1132,7 @@ mod tests {
         // Deleted recipes stay deleted after a migration.
         let recipe = library.recipes().unwrap().remove(0).id;
         library.delete_recipe(&recipe, true).unwrap();
-        let old = "DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE rules; DROP TABLE allowed_scripts; PRAGMA user_version = 6;";
+        let old = "DROP TABLE key_requests; DROP TABLE key_pauses; ALTER TABLE credentials DROP COLUMN together; DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; DROP TABLE rules; DROP TABLE allowed_scripts; PRAGMA user_version = 6;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
         let library = LibraryFile::open(&path).unwrap();
@@ -1159,7 +1205,7 @@ mod tests {
 
         // The same for rules, in a library from before the history.
         let rule = library.rules().unwrap().remove(0);
-        let old = "DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; PRAGMA user_version = 8;";
+        let old = "DROP TABLE key_requests; DROP TABLE key_pauses; ALTER TABLE credentials DROP COLUMN together; DROP TABLE recipes_given; DROP TABLE rules_given; DROP TABLE recipes_history; DROP TABLE rules_history; PRAGMA user_version = 8;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
         let library = open();
@@ -1192,7 +1238,7 @@ mod tests {
         library.update_recipe(&edited.id, 1, &own).unwrap();
         library.delete_recipe(&deleted.id, true).unwrap();
         let added = library.add_recipe(&own).unwrap();
-        let old = "DROP TABLE recipes_given; DROP TABLE rules_given; PRAGMA user_version = 9;";
+        let old = "DROP TABLE key_requests; DROP TABLE key_pauses; ALTER TABLE credentials DROP COLUMN together; DROP TABLE recipes_given; DROP TABLE rules_given; PRAGMA user_version = 9;";
         library.lock().execute_batch(old).unwrap();
         drop(library);
         let library = LibraryFile::open(&path).unwrap();
@@ -1267,29 +1313,37 @@ mod tests {
         let sources = library.list(false).unwrap();
         let (a, b) = (&*sources[0].id, &*sources[1].id);
         for at in [NOW - DAY, NOW - 2, NOW - 1, NOW + 5 * DAY] {
-            library.save_request(a, at, 10).unwrap();
+            library.save_request(a, None, at, 10).unwrap();
         }
-        library.save_pause(a, NOW + 9 * DAY).unwrap();
-        library.save_pause(a, NOW + 1).unwrap();
+        library.save_pause(a, None, NOW + 9 * DAY).unwrap();
+        library.save_pause(a, None, NOW + 1).unwrap();
         drop(library);
 
         let library = LibraryFile::open(&path).unwrap();
-        let past = library.past_requests(a, NOW).unwrap();
+        let past = library.past_requests(&LogOf::Source(a.to_owned()), NOW).unwrap();
         assert_eq!(past.times, [NOW - 2, NOW - 1, NOW], "a wrong clock is corrected");
         assert_eq!(past.paused_until, Some(NOW + DAY));
-        assert_eq!(library.past_requests(b, NOW).unwrap(), PastRequests::default());
+        assert_eq!(
+            library.past_requests(&LogOf::Source(b.to_owned()), NOW).unwrap(),
+            PastRequests::default()
+        );
         // Corrected permanently, so it expires after a day.
-        let past = library.past_requests(a, NOW + DAY).unwrap();
+        let past = library
+            .past_requests(&LogOf::Source(a.to_owned()), NOW + DAY)
+            .unwrap();
         assert_eq!(past, PastRequests::default());
 
         for at in NOW..NOW + 5 {
-            library.save_request(a, at, 2).unwrap();
+            library.save_request(a, None, at, 2).unwrap();
         }
         assert_eq!(
-            library.past_requests(a, NOW + 5).unwrap().times,
+            library
+                .past_requests(&LogOf::Source(a.to_owned()), NOW + 5)
+                .unwrap()
+                .times,
             [NOW + 3, NOW + 4]
         );
-        assert!(library.save_request("none", NOW, 2).is_err());
+        assert!(library.save_request("none", None, NOW, 2).is_err());
         library.trash(a, true).unwrap();
         library.purge(a).unwrap();
         let left = "SELECT (SELECT count(*) FROM requests) + (SELECT count(*) FROM pauses)";
@@ -1300,5 +1354,63 @@ mod tests {
                 .unwrap(),
             0
         );
+    }
+
+    #[test]
+    fn requests_of_a_key_survive_a_migration_and_the_source() {
+        const NOW: i64 = 1_800_000_000_000;
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("library.sqlite");
+        let library = LibraryFile::open(&path).unwrap();
+        let rows = library.list(false).unwrap();
+        // Two sources that share a key, as shipped.
+        let first = rows
+            .iter()
+            .find(|r| {
+                r.credential.is_some() && rows.iter().filter(|o| o.credential == r.credential).count() > 1
+            })
+            .unwrap();
+        let second = rows
+            .iter()
+            .find(|o| o.credential == first.credential && o.id != first.id)
+            .unwrap();
+        let key = library
+            .add_credential(first.credential.as_deref().unwrap(), &[])
+            .unwrap();
+        library.save_request(&first.id, None, NOW - 2, 1).unwrap();
+        library.save_request(&second.id, None, NOW - 3, 1).unwrap();
+        library.save_pause(&second.id, None, NOW + 9).unwrap();
+        library
+            .lock()
+            .execute_batch("DROP TABLE key_requests; DROP TABLE key_pauses; ALTER TABLE credentials DROP COLUMN together; PRAGMA user_version = 10;")
+            .unwrap();
+        drop(library);
+
+        let library = LibraryFile::open(&path).unwrap();
+        let of = LogOf::Key(key.clone());
+        let past = library.past_requests(&of, NOW).unwrap();
+        assert_eq!(
+            (past.times, past.paused_until),
+            (vec![NOW - 3, NOW - 2], Some(NOW + 9))
+        );
+        assert!(library.credentials().unwrap()[0].together);
+        library.update_credential(&key, None, None, Some(false)).unwrap();
+        assert!(!library.credentials().unwrap()[0].together);
+        // The log of a source is trimmed to its own limits, that of the key is not.
+        for at in [NOW, NOW + 1] {
+            library.save_request(&first.id, Some(&key), at, 1).unwrap();
+        }
+        let own = LogOf::Source(first.id.clone());
+        assert_eq!(library.past_requests(&own, NOW + 1).unwrap().times, [NOW + 1]);
+        library.trash(&first.id, true).unwrap();
+        library.purge(&first.id).unwrap();
+        let times = library.past_requests(&of, NOW + 1).unwrap().times;
+        assert_eq!(
+            times,
+            [NOW - 3, NOW - 2, NOW, NOW + 1],
+            "the service counted them too"
+        );
+        library.delete_credential(&key).unwrap();
+        assert_eq!(library.past_requests(&of, NOW).unwrap(), PastRequests::default());
     }
 }

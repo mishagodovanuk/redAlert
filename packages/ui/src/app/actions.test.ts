@@ -207,7 +207,7 @@ test("a small lookup is asked about only if a limit is in the way", async () => 
   act.connect(new Client(mockWith({
     "source.get": () => ({ record: {} as SourceRecord }) as SourceEntry,
     "source.preview": () => ({ requests: 1, hosts: [], credential: null }),
-    "source.quota": ({ args }) => args.sources.map((source) => ({ source, paused_until: null, allowances: [{ span: "day", limit: 5, left }] })),
+    "source.quota": ({ args }) => args.sources.map((source) => ({ source, paused_until: null, key: null, shared_with: [], allowances: [{ span: "day", limit: 5, left }] })),
     "run.start": ({ args }) => { started.push(args.source); return [started.length]; }
   } as Parameters<typeof mockWith>[0])));
   const sources = [row("a", { contact: "passive", shares: [] })];

@@ -35,7 +35,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | S11 | The link check cannot see whether a tool still does its job, only that a page answers. 67 sites refuse programs | later |
 | S12 | Pages can be checked only by developers. An optional check in the app is planned | v1 |
 | S13 | Descriptions of the imported pages are in English only | later |
-| S14 | Sources that share one key are counted separately, so the app can show more left than there is | v1 |
 | S15 | The warning before shared lookups and the "used by many" mark are only as good as the record. Ordinary shared hosting gets a hint, not a mark | v1 |
 | S19 | **Wikidata:** its rules ask for a contact address of the app (F15), and the limits of its new query service are not final. Read both again | publish |
 | S20 | **UK Companies House and SEC EDGAR:** never tried for real, because they need a key or contact details. No page about reusing the data of Companies House was found | publish |
@@ -129,6 +128,7 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F78 | Reports: a case has one report. Notes and tags of entities are not in it | later |
 | F79 | Reports: the Ukrainian words for likelihood were chosen by us. Somebody who writes such reports should check them | v1 |
 | F81 | Without a mouse a node cannot be moved in the graph. The layouts and the table work with the keyboard | later |
+| F82 | On Windows, deleting a case can fail for a moment while another program, such as a virus scanner, holds its file. The app then reports a storage error instead of saying that the file is in use. Seen once in the tests under load | v1 |
 
 ## 5. Known limits we accept for now
 

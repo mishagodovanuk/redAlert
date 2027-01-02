@@ -12,4 +12,12 @@ allowances: Array<Allowance>,
 /**
  * Back-off requested by the source, Unix ms.
  */
-paused_until: number | null, };
+paused_until: number | null, 
+/**
+ * Name of the key whose requests are counted together.
+ */
+key: string | null, 
+/**
+ * Names of the other enabled sources with this key.
+ */
+shared_with: Array<string>, };

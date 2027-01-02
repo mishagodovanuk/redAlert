@@ -1,6 +1,7 @@
 // Tabs of the source editor. Together they cover every field of a record.
 import { type ReactNode, useRef, useState } from "react";
 import type { MappingRule, PagesBy, RequestBody, SaysRule, ServerLookup, SourceKind, SourceRequest } from "@osint/client";
+import * as act from "../app/actions";
 import { useApp } from "../app/state";
 import { useT } from "../app/text";
 import { LOOKS } from "../graph/types";
@@ -9,6 +10,7 @@ import { Changes, Check, Choice, Flaws, JsonText, Languages, Lines, Num, Pairs, 
 import { ListTab } from "./ListTab";
 import { ScriptFields } from "./Script";
 import { asKind, blankPages, blankRequest, blankRule, DNS_TYPES, EXAMPLES, KINDS, type Parked, type Tab, write } from "./record";
+import { useAnswer } from "../work/answer";
 import { HOLDS } from "../work/ownership";
 
 const PLACE = "{{input.value}}";
@@ -503,8 +505,16 @@ function Limits() {
   const editing = useApp((s) => s.editing);
   const { kind } = useForm().record;
   const list = kind === "list";
+  const left = useAnswer(async () => (editing ? act.call({ op: "source.quota", args: { sources: [editing] } }) : []), editing ?? "");
+  const quota = left === "failed" ? undefined : left?.[0];
   return (
     <>
+      {quota?.allowances.length ? (
+        <p id="limits-left">
+          {t("run.left")}: {quota.allowances.map((a) => t(`run.left_${a.span}`, { left: a.left, limit: a.limit })).join(", ")}
+          {quota.shared_with.length ? <span className="small muted block">{t("run.shared_limit", { names: quota.shared_with.join(", ") })}</span> : null}
+        </p>
+      ) : null}
       <p className="note">{t(kind === "script" ? "script.limits_text" : "limits.text")}</p>
       <div className="two">
         {(["per_second", "per_minute", "per_hour", "per_day"] as const).map((k) => <Num key={k} at={`limits.${k}`} label={t(`limits.${k}`)} optional max={1_000_000} />)}

@@ -2726,6 +2726,69 @@ try {
     return true;
   });
 
+  await step("sources that share a key count their requests together", async () => {
+    const record = (name) => ({
+      name, kind: "http", input: { types: ["domain"] }, requests: [{ id: "main", url: `${here}/find` }],
+      auth: { credential: "Joint key", place: "header", name: "X-Key" }, limits: { per_second: 100, per_day: 5, retries: 0 },
+      mapping: [{ each: "$.hosts[0]", value: "$.name", type: "domain", relation: "covers" }]
+    });
+    await api("credential.add", { name: "Joint key", secret: "abcdefgh12345", hosts: [here] });
+    const made = [];
+    for (const name of ["Joint one", "Joint two"]) {
+      const { row } = await api("source.add", { record: record(name) });
+      await api("source.allow_local", { source: row.id, addresses: [here] });
+      await api("source.enable", { source: row.id, on: true });
+      made.push(row.id);
+    }
+    await page(0);
+    await press("case.close");
+    await api("case.create", { name: "Ключі" });
+    const ids = [];
+    for (let i = 0; i < 4; i++) ids.push((await api("entity.add", { type: "domain", value: `joint${i}.example` })).entities[0]);
+    for (const id of ids.slice(0, 3)) await api("job.wait", { job: (await api("run.start", { source: made[0], entity: id }))[0] });
+    await api("case.close");
+    for (const [to, theme] of [["uk", "dark"], ["en", "light"]]) {
+      await look(to, theme);
+      await page(2);
+      await sleep(800);
+      await page(1);
+      await fill("input[name=find-sources]", "Joint two");
+      await until('document.querySelectorAll(".sname button.clip").length === 1');
+      await click(".sname button.clip");
+      await click("#tab-limits");
+      if (!await says("#limits-left", "Joint one") || !/\D2 \S+ 5\D/.test(await run('document.querySelector("#limits-left").innerText'))) return await run('document.querySelector("#limits-left")?.innerText');
+      await shot(`joint-limits-${to}`);
+      await page(1);
+      await fill("input[name=find-sources]", "");
+      await page(0);
+      if (!await run('!!document.querySelector("#work")')) await openCase("Ключі");
+      await click("#views button", 1);
+      await until('document.querySelectorAll(".rows-table .tr").length > 3');
+      await run('[...document.querySelectorAll(".rows-table .tr")].filter(e => e.innerText.includes("joint")).forEach((e, i) => e.dispatchEvent(new MouseEvent("click", { bubbles: true, ctrlKey: i > 0 })))');
+      const row = '[...document.querySelectorAll(".rows-table .tr")].find(e => e.innerText.trim().startsWith("joint0"))';
+      await run(`(() => { const e = ${row}; const r = e.getBoundingClientRect(); e.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + 40, clientY: r.y + 10 })) })()`);
+      await until('!!document.querySelector("#menu")');
+      await run('[...document.querySelectorAll("#menu .mi")].find(e => e.innerText.startsWith("Joint two")).click()');
+      if (!await says("dialog[open] #left", "Joint one") || !await until('!!document.querySelector("dialog[open] .note.warn")')) return "the question does not count the other source";
+      await shot(`joint-question-${to}`);
+      await press("cancel");
+      await page(2);
+      await until('[...document.querySelectorAll("#keys tr")].some(e => e.innerText.includes("Joint key"))');
+      await run('[...document.querySelectorAll("#keys tr")].find(e => e.innerText.includes("Joint key")).querySelectorAll(".btn:not(.danger)")[1].click()');
+      if (!await until('document.querySelector("dialog [name=key-together]")?.checked')) return "counting together is not on";
+      await shot(`joint-key-${to}`);
+      if (to === "uk") { await press("cancel"); continue; }
+      await click("dialog [name=key-together]");
+      await click("dialog button[type=submit]");
+      if (!await says("#keys", label("keys.apart"))) return "it is not turned off";
+    }
+    const left = (await api("source.quota", { sources: made })).map((x) => x.allowances.find((a) => a.span === "day").left);
+    if (q(left) !== "[2,5]") return left;
+    for (const source of made) await api("source.delete", { source });
+    await page(0);
+    return true;
+  });
+
   await step("the map shows the same case without asking anybody", async () => {
     for (const [to, theme] of [["uk", "dark"], ["en", "light"]]) {
       await look(to, theme);

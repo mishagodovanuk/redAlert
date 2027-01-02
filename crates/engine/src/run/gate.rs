@@ -1,5 +1,5 @@
 use super::{Limits, SourceError};
-use crate::{Clock, Library, PastRequests};
+use crate::{Clock, Credential, Library, LogOf, PastRequests};
 use osint_model::Problem;
 use serde::Serialize;
 use std::{
@@ -60,6 +60,10 @@ pub struct Quota {
     /// Back-off requested by the source, Unix ms.
     #[cfg_attr(feature = "ts", ts(type = "number | null"))]
     pub paused_until: Option<i64>,
+    /// Name of the key whose requests are counted together.
+    pub key: Option<String>,
+    /// Names of the other enabled sources with this key.
+    pub shared_with: Vec<String>,
 }
 
 #[derive(Debug, Default)]
@@ -118,10 +122,18 @@ impl Window {
             return Err(at);
         }
         self.times.push_back(now);
-        while self.times.len() > kept(limits) {
+        Ok(())
+    }
+
+    /// Drops what no limit needs. A key has sources with different limits, so its log is only trimmed by age.
+    fn trim(&mut self, keep: Option<usize>, now: Moment) {
+        let old = |w: &Self| match keep {
+            Some(keep) => w.times.len() > keep,
+            None => w.times.front().is_some_and(|t| *t + DAY <= now),
+        };
+        while old(self) {
             self.times.pop_front();
         }
-        Ok(())
     }
 
     /// Quota of the longer windows. Per-second limits are not worth showing.
@@ -152,13 +164,23 @@ pub(super) struct Gate {
     /// Separate from the request limit, otherwise a lookup could deadlock on itself.
     pub lookups: Arc<Semaphore>,
     requests: Arc<Semaphore>,
-    past: Arc<Past>,
+    source: String,
+    own: Arc<Past>,
+    key: Option<KeyLog>,
     all: Arc<Semaphore>,
+}
+
+#[derive(Debug, Clone)]
+struct KeyLog {
+    id: String,
+    name: String,
+    together: bool,
+    past: Arc<Past>,
 }
 
 /// Request log, in memory and in the library.
 struct Past {
-    source: String,
+    of: LogOf,
     window: Mutex<Window>,
     read: OnceCell<()>,
     line: Line,
@@ -167,7 +189,7 @@ struct Past {
 impl std::fmt::Debug for Past {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Past")
-            .field("source", &self.source)
+            .field("of", &self.of)
             .finish_non_exhaustive()
     }
 }
@@ -203,10 +225,10 @@ impl Past {
 
     async fn read(&self) {
         let read = async {
-            let id = self.source.clone();
+            let of = self.of.clone();
             let past = self
                 .line
-                .ask(move |l, now| Some((l.past_requests(&id, now).ok()?, now)))
+                .ask(move |l, now| Some((l.past_requests(&of, now).ok()?, now)))
                 .await;
             if let Some((past, now)) = past.flatten() {
                 *self.window() = Window::from_past(&past, self.line.now(), now);
@@ -228,21 +250,52 @@ async fn permit(s: &Arc<Semaphore>) -> Result<OwnedSemaphorePermit, SourceError>
 }
 
 impl Gate {
+    fn key_id(&self) -> Option<String> {
+        self.key.as_ref().map(|k| k.id.clone())
+    }
+
+    /// Log the limits are checked against, and the other one.
+    fn logs(&self) -> (&Past, Option<&Past>) {
+        match &self.key {
+            Some(k) if k.together => (&k.past, Some(&self.own)),
+            k => (&self.own, k.as_ref().map(|k| &*k.past)),
+        }
+    }
+
+    fn trim(&self, now: Moment) {
+        self.own.window().trim(Some(kept(&self.limits)), now);
+        if let Some(k) = &self.key {
+            k.past.window().trim(None, now);
+        }
+    }
+
+    async fn read(&self) {
+        self.own.read().await;
+        if let Some(k) = &self.key {
+            k.past.read().await;
+        }
+    }
+
     pub async fn enter(&self) -> Result<Pass, SourceError> {
         let own = permit(&self.requests).await?;
-        self.past.read().await;
+        self.read().await;
+        let (counted, other) = self.logs();
+        let line = &self.own.line;
         loop {
             // Register only after acquiring the permits, otherwise queued requests would all fire at once.
             let all = permit(&self.all).await?;
-            let now = self.past.line.now();
-            let taken = self.past.window().take(&self.limits, now);
+            let now = line.now();
+            // One step under the lock of the shared log, so two sources never both get the last request.
+            let taken = counted.window().take(&self.limits, now);
             let Err(at) = taken else {
+                if let Some(other) = other {
+                    other.window().times.push_back(now);
+                }
+                self.trim(now);
                 // Persist before sending, so a crash can't lose it.
-                let (id, keep) = (self.past.source.clone(), kept(&self.limits));
-                if keep > 0 {
-                    self.past
-                        .line
-                        .ask(move |l, now| l.save_request(&id, now, keep).ok())
+                let (id, key, keep) = (self.source.clone(), self.key_id(), kept(&self.limits));
+                if keep > 0 || key.is_some() {
+                    line.ask(move |l, now| l.save_request(&id, key.as_deref(), now, keep).ok())
                         .await;
                 }
                 return Ok(Pass { _own: own, _all: all });
@@ -261,34 +314,42 @@ impl Gate {
 
     /// Peeks without counting.
     pub async fn quota(&self) -> Quota {
-        self.past.read().await;
-        let now = self.past.line.now();
-        let window = self.past.window();
+        self.read().await;
+        let line = &self.own.line;
+        let now = line.now();
+        let window = self.logs().0.window();
         let pause = window.paused_until.and_then(|t| t.checked_sub(now));
         Quota {
-            source: self.past.source.clone(),
+            source: self.source.clone(),
             allowances: window.left(&self.limits, now),
             paused_until: pause
                 .filter(|p| !p.is_zero())
-                .map(|p| self.past.line.clock.now().saturating_add(wall(p))),
+                .map(|p| line.clock.now().saturating_add(wall(p))),
+            key: self.key.as_ref().filter(|k| k.together).map(|k| k.name.clone()),
+            shared_with: Vec::new(),
         }
     }
 
     pub async fn pause(&self, wait: Duration) {
         let wait = wait.min(MAX_PAUSE);
-        {
-            let until = self.past.line.now() + wait;
-            let mut w = self.past.window();
+        let line = &self.own.line;
+        let until = line.now() + wait;
+        let (counted, other) = self.logs();
+        for log in std::iter::once(counted).chain(other) {
+            let mut w = log.window();
             w.paused_until = w.paused_until.max(Some(until));
         }
-        let id = self.past.source.clone();
-        let save = move |l: &dyn Library, now: i64| l.save_pause(&id, now.saturating_add(wall(wait))).ok();
-        self.past.line.ask(save).await;
+        let (id, key) = (self.source.clone(), self.key_id());
+        let until = move |now: i64| now.saturating_add(wall(wait));
+        line.ask(move |l, now| l.save_pause(&id, key.as_deref(), until(now)).ok())
+            .await;
     }
 }
 
 pub(super) struct Gates {
     by_source: Mutex<HashMap<String, Arc<Gate>>>,
+    /// Logs by credential id.
+    by_key: Mutex<HashMap<String, Arc<Past>>>,
     all: Arc<Semaphore>,
     line: Line,
 }
@@ -298,6 +359,7 @@ impl Gates {
     pub fn new(clock: Arc<dyn Clock>, library: Option<Arc<dyn Library>>) -> Self {
         Self {
             by_source: Mutex::default(),
+            by_key: Mutex::default(),
             all: Arc::new(Semaphore::new(REQUESTS)),
             line: Line {
                 start: Instant::now(),
@@ -307,11 +369,15 @@ impl Gates {
         }
     }
 
-    /// Returns the gate of a source. Changing limits keeps the log.
-    pub fn of(&self, source: &str, limits: &Limits) -> Arc<Gate> {
+    /// Returns the gate of a source with the key it sends. Changing limits or the key keeps the logs.
+    pub fn of(&self, source: &str, limits: &Limits, key: Option<&Credential>) -> Arc<Gate> {
+        let same = |g: &Gate| {
+            let of = g.key.as_ref().map(|k| (&k.id, &k.name, k.together));
+            g.limits == *limits && of == key.map(|c| (&c.id, &c.name, c.together))
+        };
         let mut gates = self.by_source.lock().unwrap_or_else(PoisonError::into_inner);
         let old = gates.get(source);
-        if let Some(gate) = old.filter(|g| g.limits == *limits) {
+        if let Some(gate) = old.filter(|g| same(g)) {
             return Arc::clone(gate);
         }
         let parallel = limits.parallel.get().min(64) as usize;
@@ -319,16 +385,34 @@ impl Gates {
             limits: limits.clone(),
             lookups: Arc::new(Semaphore::new(parallel)),
             requests: Arc::new(Semaphore::new(parallel)),
-            past: old.map_or_else(|| self.past(source), |g| Arc::clone(&g.past)),
+            source: source.to_owned(),
+            own: old.map_or_else(
+                || self.past(LogOf::Source(source.to_owned())),
+                |g| Arc::clone(&g.own),
+            ),
+            key: key.map(|c| KeyLog {
+                id: c.id.clone(),
+                name: c.name.clone(),
+                together: c.together,
+                past: self.key_log(&c.id),
+            }),
             all: Arc::clone(&self.all),
         });
         gates.insert(source.to_owned(), Arc::clone(&gate));
         gate
     }
 
-    fn past(&self, source: &str) -> Arc<Past> {
+    fn key_log(&self, id: &str) -> Arc<Past> {
+        let mut logs = self.by_key.lock().unwrap_or_else(PoisonError::into_inner);
+        let log = logs
+            .entry(id.to_owned())
+            .or_insert_with(|| self.past(LogOf::Key(id.to_owned())));
+        Arc::clone(log)
+    }
+
+    fn past(&self, of: LogOf) -> Arc<Past> {
         Arc::new(Past {
-            source: source.to_owned(),
+            of,
             window: Mutex::default(),
             read: OnceCell::new(),
             line: self.line.clone(),

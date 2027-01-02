@@ -265,4 +265,8 @@ hosts: Array<string>, } } | { "op": "credential.update", "args": { credential: s
 /**
  * Renames it in the sources as well.
  */
-name?: string | null, secret?: Secret | null, hosts?: Array<string> | null, } } | { "op": "credential.delete", "args": { credential: string, } } | { "op": "history.undo" } | { "op": "history.redo" };
+name?: string | null, secret?: Secret | null, hosts?: Array<string> | null, 
+/**
+ * Whether requests of all sources with this key are counted together.
+ */
+together?: boolean | null, } } | { "op": "credential.delete", "args": { credential: string, } } | { "op": "history.undo" } | { "op": "history.redo" };

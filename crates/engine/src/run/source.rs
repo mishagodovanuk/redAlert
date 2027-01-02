@@ -17,6 +17,8 @@ pub struct Source {
     pub shares: Vec<EntityType>,
     pub limits: Limits,
     pub fallback: Option<String>,
+    /// Name of the credential, and whether it is optional.
+    pub credential: Option<(String, bool)>,
     pub runner: Arc<dyn Runner>,
 }
 

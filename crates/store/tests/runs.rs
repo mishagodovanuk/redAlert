@@ -138,6 +138,7 @@ impl Library {
             shares: Vec::new(),
             limits,
             fallback: None,
+            credential: None,
             runner: Arc::clone(runner) as Arc<dyn Runner>,
         };
         edit(&mut source);

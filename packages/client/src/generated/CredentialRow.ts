@@ -12,4 +12,8 @@ name: string,
 /**
  * Origins (`https://host:port`) the key may be sent to.
  */
-hosts: Array<string>, };
+hosts: Array<string>, 
+/**
+ * Whether requests of all sources with this key count against their limits together.
+ */
+together: boolean, };
