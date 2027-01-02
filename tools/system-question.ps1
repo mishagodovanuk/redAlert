@@ -11,6 +11,7 @@ public static class Shot {
   [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
   [DllImport("user32.dll")] static extern bool PostMessage(IntPtr w, uint message, IntPtr a, IntPtr b);
   public static void Press(IntPtr button) { PostMessage(button, 0x00F5, IntPtr.Zero, IntPtr.Zero); }
+  public static void Close(IntPtr w) { PostMessage(w, 0x0010, IntPtr.Zero, IntPtr.Zero); }
   struct Rect { public int L, T, R, B; }
   public static void Take(IntPtr w, string file) {
     Rect r; GetWindowRect(w, out r);
@@ -52,7 +53,8 @@ if ($Button) {
   if (-not $found) { throw "no such button" }
   [Shot]::Press([IntPtr]$found.Current.NativeWindowHandle)
 } else {
-  $question.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
+  # Does not wait for the window, which can be gone before the pattern's Close returns.
+  [Shot]::Close([IntPtr]$question.Current.NativeWindowHandle)
 }
 $out = ConvertTo-Json -Compress @{ buttons = $names; text = ($texts -join "`n") }
 [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($out))

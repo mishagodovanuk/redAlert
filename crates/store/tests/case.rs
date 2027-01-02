@@ -58,6 +58,7 @@ fn add(c: &dyn Case, entity: Entity) -> EntityId {
 }
 fn start(source: &str, origin: Option<&str>, input: EntityId) -> RunStart {
     RunStart {
+        asked_with: None,
         source: source.to_owned(),
         source_name: source.to_uppercase(),
         revision: 1,

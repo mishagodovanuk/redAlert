@@ -259,7 +259,10 @@ fn one<'a>(
             None if kind.needs_identity() => nameless.entity(kind, &value),
             None => Entity::new(kind, &value).ok(),
         };
-        let Some(entity) = entity else { continue };
+        let Some(mut entity) = entity else { continue };
+        if vars.is_asked(&entity) {
+            entity = input.clone();
+        }
         if let Some(id) = &r.rule.id {
             made.entry(id).or_default().push(entity.clone());
         }

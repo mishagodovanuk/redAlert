@@ -16,18 +16,19 @@ notes:
     says little. A parent company is one that includes this company in its accounts, as the company itself reports.
     That is not the same as who owns the shares, so there are no percentages, and people who own a company are not listed. If a company reports no
     parent, "No parent company because" says which reason it gave. Only the first 50 names are searched, and
-    subsidiaries are listed up to 200.
+    subsidiaries are listed up to 200. For British companies it also states the number in UK Companies House, which other sources can use.
   uk: >-
     Номер LEI мають переважно компанії, які працюють на фінансових ринках. Багато інших його не мають, тож порожній
     результат мало про що говорить. Материнська компанія — та, що включає цю компанію до своєї звітності, як
     повідомляє сама компанія. Це не те саме, що власник акцій, тому відсотків немає, а людей, які володіють компанією, тут немає. Якщо
     компанія не вказала материнської, поле «Чому немає материнської компанії» показує названу причину. Шукає серед
-    перших 50 назв, дочірніх компаній показує до 200.
+    перших 50 назв, дочірніх компаній показує до 200. Для британських компаній вказує також номер у британському реєстрі, який можуть використати інші джерела.
 contact: passive
 origin: LEI register
 input:
   types: [company]
   change: [trim]
+  numbers: { lei: '^[0-9A-Z]{18}[0-9]{2}$' }
 requests:
   - id: search
     choose: true
@@ -71,6 +72,8 @@ mapping:
   - { request: record, each: $.data.attributes, value: $.entity.legalAddress.country, property: country }
   - { request: record, each: $.data.attributes, value: $.entity.legalAddress.city, property: city }
   - { request: record, each: $.data.attributes, value: $.entity.registeredAs, property: company_number }
+  # Companies House: England and Wales, Northern Ireland, Scotland.
+  - { request: record, each: "$.data[?@.entity.registeredAt.id=='RA000585' || @.entity.registeredAt.id=='RA000586' || @.entity.registeredAt.id=='RA000587']", value: $.entity.registeredAs, change: [{ replace: { find: '^(\d{1,7})$', with: "0000000$1" } }, { extract: '^0*(\w{8})$' }], property: gb_coh }
   - { request: record, each: $.data.attributes, value: $.entity.status, change: [lowercase], property: status }
   - { request: record, each: $.data.attributes, value: $.entity.creationDate, change: [date], property: founded }
   - id: place

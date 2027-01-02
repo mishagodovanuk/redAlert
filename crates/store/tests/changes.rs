@@ -51,6 +51,7 @@ fn case() -> (SqliteCase, EntityId) {
 }
 fn begin(source: &str, revision: i64, input: EntityId) -> RunStart {
     RunStart {
+        asked_with: None,
         source: source.to_owned(),
         source_name: source.to_owned(),
         revision,

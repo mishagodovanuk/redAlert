@@ -115,6 +115,16 @@ pub trait Runner: Send + Sync {
         false
     }
 
+    /// Registers whose numbers this source can look up.
+    fn registers(&self, _: &EntityType) -> Vec<String> {
+        Vec::new()
+    }
+
+    /// Whether a number has the form of its register.
+    fn fits(&self, _register: &str, _number: &str) -> bool {
+        true
+    }
+
     /// State of the downloaded list. `None` if the source has no list, `Some(None)` if it wasn't downloaded
     /// yet.
     fn list(&self) -> Result<Option<Option<ListInfo>>, SourceError> {

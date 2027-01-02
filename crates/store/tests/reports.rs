@@ -9,8 +9,8 @@ use osint_engine::{
     citable,
 };
 use osint_model::{
-    CaptureId, CaptureWay, Confidence as C, Entity, EntityId, EntityType as T, Finding, Found, GraphId,
-    Identity, Language, LinkId, Outcome, Period, Problem, Property, RunId,
+    AskedWith, CaptureId, CaptureWay, Confidence as C, Entity, EntityId, EntityType as T, Finding, Found,
+    GraphId, Identity, Language, LinkId, Outcome, Period, Problem, Property, RunId,
 };
 use osint_store::{CaseFolder, SqliteCase};
 use std::sync::Arc;
@@ -45,6 +45,7 @@ fn link(c: &dyn Case, from: EntityId, to: EntityId, relation: &str) -> LinkId {
 fn look(c: &dyn Case, input: EntityId, name: &str, outcome: Outcome, problem: Option<Problem>) -> RunId {
     let run = c
         .start_run(&RunStart {
+            asked_with: None,
             source: name.to_lowercase(),
             source_name: name.to_owned(),
             revision: 1,
@@ -323,6 +324,52 @@ fn a_single_detail_can_be_left_out() {
         .find(|i| i.property.as_deref() == Some("born"))
         .unwrap();
     assert!(item.hidden && item.personal && item.values == ["1981-02-03"]);
+}
+
+#[test]
+fn a_hidden_number_is_not_told_by_the_lookup_that_used_it() {
+    let c = empty();
+    let firm = Entity::named(T::COMPANY, "Harbour Goods", Identity::Within("test")).unwrap();
+    let firm = add(&c, firm);
+    says(&c, firm, "reg_a", "5299001234");
+    let start = RunStart {
+        asked_with: Some(AskedWith {
+            number: "reg_a:5299001234".to_owned(),
+            by: vec!["Other register".to_owned()],
+            by_user: false,
+            confidence: C::Likely,
+        }),
+        source: "r".to_owned(),
+        source_name: "Register".to_owned(),
+        revision: 1,
+        origin: None,
+        input: firm,
+    };
+    let run = c.start_run(&start).unwrap();
+    c.finish_run(run, Outcome::NothingFound, None).unwrap();
+    let report = Report {
+        conclusions: vec![concludes("Nothing there", &[Cited::Run(run)])],
+        ..Report::default()
+    };
+    assert!(seen(&build(&c, report.clone())).contains("5299001234"));
+    let whole = Report {
+        hidden: vec![firm],
+        ..report.clone()
+    };
+    assert!(!seen(&build(&c, whole)).contains("5299001234"));
+    let hidden = HiddenFact {
+        entity: firm,
+        property: "reg_a".to_owned(),
+    };
+    let report = Report {
+        hidden_facts: vec![hidden],
+        ..report
+    };
+    let text = seen(&build(&c, report));
+    assert!(
+        !text.contains("5299001234") && text.contains("Other register"),
+        "{text}"
+    );
 }
 
 #[test]

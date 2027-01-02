@@ -34,5 +34,5 @@ One test in `apps/cli/tests/sources.rs` covers searching, picking, joining, refu
 
 - The whole reply is evidence, so the names of unpicked companies are in the case file as part of it. They are not entities and are not found by the search.
 - Only the last list can be picked from. Closing the case forgets it.
-- A company joined from two registers is looked up only by the number of the entry that is shown.
+- A company joined from two registers was looked up only by the number of the entry that is shown. Since [0055](0055-a-number-of-a-register-can-be-followed.md) the numbers of all parts are used.
 - Existing sources that used `{{input.number}}` have to name the register. The editor points at the field.

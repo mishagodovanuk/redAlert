@@ -209,7 +209,17 @@ impl Everybody {
                 n.extend(official(&m.value));
             }
         }
-        for s in case.stated(&["name", "other_name", "born", "country", "lei", "*_number"])? {
+        // A property with the name of a register holds one of its numbers.
+        let registers: BTreeSet<String> = made
+            .numbers
+            .values()
+            .flatten()
+            .map(|(r, _)| r.clone())
+            .filter(|r| !r.contains(['*', '?', '[']))
+            .collect();
+        let mut asked = vec!["name", "other_name", "born", "country", "*_number"];
+        asked.extend(registers.iter().map(String::as_str));
+        for s in case.stated(&asked)? {
             match s.property.as_str() {
                 "name" | "other_name" => made.name(s.entity, &s.value),
                 "phone_number" => {}
@@ -227,7 +237,9 @@ impl Everybody {
                 }
                 _ => {
                     if let Some(n) = made.numbers.get_mut(&s.entity) {
-                        n.insert((s.property, s.value.to_uppercase()));
+                        let number: String = s.value.split_whitespace().collect();
+                        let exact = s.property.ends_with("_exact");
+                        n.insert((s.property, if exact { number } else { number.to_uppercase() }));
                     }
                 }
             }

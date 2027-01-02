@@ -8,8 +8,8 @@ use osint_engine::{
     export_table, preview_table, structure, timeline,
 };
 use osint_model::{
-    Confidence as C, Entity, EntityId, EntityType as T, Finding, Found, GraphId, Identity, KnownDate,
-    Outcome, Period, Property, Share, Within, with_derived,
+    AskedWith, Confidence as C, Entity, EntityId, EntityType as T, Finding, Found, GraphId, Identity,
+    KnownDate, Outcome, Period, Property, Share, Within, with_derived,
 };
 use osint_store::{CaseFolder, SqliteCase};
 use serde_json::{Value, json};
@@ -54,7 +54,14 @@ fn add(c: &dyn Case, e: Entity) -> EntityId {
     c.add(&with_derived(vec![is(e)])).unwrap().entities[0]
 }
 fn run(c: &dyn Case, input: EntityId, found: &[Finding], reply: &[u8]) -> osint_model::RunId {
+    let number = AskedWith {
+        number: "reg_a:12".into(),
+        by: vec!["Source C".into()],
+        by_user: true,
+        confidence: C::Likely,
+    };
     let start = RunStart {
+        asked_with: Some(number),
         source: "a".into(),
         source_name: "Source A".into(),
         revision: 3,
@@ -144,6 +151,7 @@ fn full(c: &dyn Case) {
     run(c, a, &[is(domain("bin.example"))], &[0xff, 0, 1]);
     let empty = c
         .start_run(&RunStart {
+            asked_with: None,
             source: "b".into(),
             source_name: "B".into(),
             revision: 1,
@@ -164,6 +172,7 @@ fn full(c: &dyn Case) {
         capture: None,
     };
     let start = RunStart {
+        asked_with: None,
         source: "c".into(),
         source_name: "C".into(),
         revision: 1,
@@ -210,7 +219,7 @@ fn seen(c: &dyn Case) -> Vec<String> {
                         x.confidence,
                         x.period,
                         x.fetched_at,
-                        x.verdict,
+                        (x.verdict, &x.asked_with),
                         x.has_reply.then(|| c.reply(x.id).unwrap())
                     )
                 )
@@ -220,7 +229,17 @@ fn seen(c: &dyn Case) -> Vec<String> {
         let looks: Vec<_> = d
             .looks
             .iter()
-            .map(|l| (&l.source, l.revision, l.started, l.finished, l.outcome, l.problem))
+            .map(|l| {
+                (
+                    &l.source,
+                    l.revision,
+                    l.started,
+                    l.finished,
+                    l.outcome,
+                    l.problem,
+                    &l.asked_with,
+                )
+            })
             .collect();
         let merges: Vec<_> = d.merges.iter().map(|m| (&m.display, &m.reason)).collect();
         let notes: Vec<_> = d.notes.iter().map(|n| (&n.text, n.at)).collect();
@@ -337,6 +356,14 @@ fn what_is_not_sound_is_refused_as_a_whole() {
     };
     let bad = [
         with("/format", json!("other")),
+        with(
+            "/case/runs/0/asked_with",
+            json!({"number": "12", "confidence": "likely"}),
+        ),
+        with(
+            "/case/runs/0/asked_with",
+            json!({"number": "a:\n1", "confidence": "likely"}),
+        ),
         with("/version", json!(0)),
         with("/version", json!(-1)),
         with("/case", json!({"entities": []})),
@@ -423,7 +450,7 @@ fn what_is_not_sound_is_refused_as_a_whole() {
         assert!(matches!(e, CaseError::BadExport), "{e:?}\n{changed}");
     }
     assert!(matches!(
-        read(&with("/version", json!(5))),
+        read(&with("/version", json!(6))),
         Err(CaseError::NewerVersion)
     ));
     for text in ["", "{}", "[]", "null", "a,b", "{\"format\":\"osint-graph-case\"}"] {

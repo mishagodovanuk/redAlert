@@ -6,7 +6,11 @@ import { set, useApp } from "../app/state";
 import { type T, useT } from "../app/text";
 import { OutcomeTag, TypeIcon } from "../parts/parts";
 import { Entity, useAnswer } from "./answer";
+import { numberText } from "./Numbers";
 import { said } from "./said";
+
+/** Lookups with different numbers are about different entries. */
+const asked = (r: RunRow) => `${r.source} ${r.asked_with && (r.asked_with.by_user || r.asked_with.by.length) ? r.asked_with.number : r.input}`;
 
 const answered = (r: RunRow) => r.outcome !== null && r.outcome !== "could_not_check";
 
@@ -15,14 +19,14 @@ export function Changes({ entity: id }: { entity: number }) {
   const entity = useApp((s) => s.entities.get(id));
   const runs = useAnswer(() => act.call({ op: "run.history", args: { entity: id } }), String(id));
   if (!entity || runs === "failed") return <div id="info"><p className="muted">{t("ways.gone")}</p></div>;
-  const sources = Map.groupBy(runs ?? [], (r) => r.source);
+  const sources = Map.groupBy(runs ?? [], asked);
   return (
     <div id="info" className="ways" aria-busy={!runs}>
       <h2>{t("changes.title")}</h2>
       <Entity of={entity} />
       <p className="small muted">{t("changes.text")}</p>
       {runs && !runs.length ? <p className="muted">{t("changes.none_yet")}</p> : null}
-      {[...sources].map(([source, list]) => <OneSource key={source} entity={id} runs={list} />)}
+      {[...sources].map(([key, list]) => <OneSource key={key} entity={id} runs={list} />)}
     </div>
   );
 }
@@ -43,8 +47,9 @@ function OneSource({ entity, runs }: { entity: number; runs: RunRow[] }) {
     <section className="way" data-source={last.source}>
       <header className="row">
         <h3>{last.source_name}</h3><OutcomeTag of={last.outcome} />
-        {readOnly || !known ? null : <button type="button" className="quiet" onClick={() => void act.lookUp([last.source], [entity], true)}>{t("changes.again")}</button>}
+        {readOnly || !known ? null : <button type="button" className="quiet" onClick={() => void act.lookUp([last.source], [entity], true, last.asked_with?.number)}>{t("changes.again")}</button>}
       </header>
+      {last.asked_with ? <p className="small muted">{numberText(t, last.asked_with.number)}</p> : null}
       {last === after ? null : <p className="note warn">{t("changes.last_failed", { time: t.moment(last.started) })}{last.problem ? ` ${t(`problem.${last.problem}`)}` : ""}</p>}
       {!after ? null : !before ? <p className="when">{t("changes.once", { time: t.moment(after.started) })}</p> : (
         <>

@@ -12,8 +12,8 @@ use osint_engine::{
     Context, Http, HttpReply, HttpRequest, Pending, Reply, Runner, Secret, SourceError, origin,
 };
 use osint_model::{
-    Auth, Entity, KeyPlace, LookupBy, Meaning as Says, Pages, PagesBy, Problem, RequestBody, RequestMethod,
-    ResponseRules, ServerLookup, SourceRecord, SourceRequest,
+    Auth, Entity, EntityType, KeyPlace, LookupBy, Meaning as Says, Pages, PagesBy, Problem, RequestBody,
+    RequestMethod, ResponseRules, ServerLookup, SourceRecord, SourceRequest,
 };
 use serde_json::Value;
 use std::{
@@ -44,9 +44,9 @@ pub(crate) struct Filled {
     body: Option<Vec<u8>>,
 }
 
-fn register_of(input: &Entity) -> Option<&str> {
-    let (register, _) = input.value().split_once(':')?;
-    (input.kind().needs_identity() && !register.starts_with('?')).then_some(register)
+fn official(e: &Entity) -> Option<(&str, &str)> {
+    let (register, number) = e.value().split_once(':')?;
+    (e.kind().needs_identity() && !register.starts_with('?')).then_some((register, number))
 }
 
 fn bad_reply(what: &str) -> SourceError {
@@ -70,9 +70,16 @@ impl HttpRunner {
 
     async fn look_up(&self, input: &Entity, context: &Context) -> Result<(), SourceError> {
         let mut vars = Vars::of(&self.record.input, input, context.params())?;
+        let own = official(context.official());
+        if let Some((register, number)) = own {
+            if !context.is_choosing() && !self.fits(register, number) {
+                return Err(SourceError::with(Problem::BadNumber, number));
+            }
+            vars.ask_with(context.official(), number);
+        }
         let local = context.local_addresses().await;
         let mine = |q: &&SourceRequest| q.types.is_empty() || q.types.contains(input.kind());
-        let register = register_of(input);
+        let register = own.map(|(register, _)| register);
         let mut without_server = false;
         let mut open = false;
         let mut unfit = false;
@@ -522,6 +529,28 @@ impl Runner for HttpRunner {
 
     fn finds_candidates(&self) -> bool {
         self.record.requests.iter().any(|r| r.choose)
+    }
+
+    fn registers(&self, kind: &EntityType) -> Vec<String> {
+        let mine = |q: &&SourceRequest| !q.choose && (q.types.is_empty() || q.types.contains(kind));
+        let mut all: Vec<String> = Vec::new();
+        for r in self
+            .record
+            .requests
+            .iter()
+            .filter(mine)
+            .filter_map(|q| q.register.as_ref())
+        {
+            if !all.contains(r) {
+                all.push(r.clone());
+            }
+        }
+        all
+    }
+
+    fn fits(&self, register: &str, number: &str) -> bool {
+        let form = self.record.input.numbers.get(register);
+        form.is_none_or(|p| pattern(p).is_some_and(|p| p.is_match(number)))
     }
 }
 

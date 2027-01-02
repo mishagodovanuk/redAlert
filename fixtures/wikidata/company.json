@@ -248,21 +248,21 @@
    {
     "is": {
      "type": "literal",
-     "value": "uk_number"
+     "value": "gb_coh"
     },
     "text": {
      "type": "literal",
-     "value": "01234567"
+     "value": "1234567"
     }
    },
    {
     "is": {
      "type": "literal",
-     "value": "sec_number"
+     "value": "sec_cik"
     },
     "text": {
      "type": "literal",
-     "value": "0000900001"
+     "value": "900001"
     }
    },
    {

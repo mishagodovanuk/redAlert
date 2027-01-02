@@ -192,10 +192,10 @@ async fn lab() -> Lab {
 
 impl Lab {
     fn start(&self, source: &str) -> JobId {
-        self.start_with(source, RunOptions::default())
+        self.start_with(source, &RunOptions::default())
     }
-    fn start_with(&self, source: &str, options: RunOptions) -> JobId {
-        self.engine.start_run(source, self.input, options).unwrap()
+    fn start_with(&self, source: &str, options: &RunOptions) -> JobId {
+        self.engine.start_run(source, self.input, options).unwrap()[0]
     }
     async fn end(&self, job: JobId) -> JobStatus {
         let mut version = 0;
@@ -216,7 +216,7 @@ impl Lab {
             fresh: true,
             ..RunOptions::default()
         };
-        self.start_with(source, fresh)
+        self.start_with(source, &fresh)
     }
     async fn fresh(&self, source: &str) -> JobStatus {
         self.end(self.fresh_start(source)).await
@@ -616,7 +616,7 @@ async fn too_many_results_are_cut_and_said_so() {
             fresh: false,
             ..RunOptions::default()
         };
-        let job = lab.end(lab.start_with("s", options)).await;
+        let job = lab.end(lab.start_with("s", &options)).await;
         assert_eq!(ended(&job), (O::PartlyDone, Some(P::ResultLimit)));
         assert_eq!((job.results, lab.names()), (got, got as usize + 1));
     }
@@ -659,7 +659,7 @@ async fn a_lookup_that_makes_no_sense_does_not_start() {
             .start_run(
                 source,
                 entity,
-                RunOptions {
+                &RunOptions {
                     limit,
                     ..RunOptions::default()
                 },
@@ -679,7 +679,7 @@ async fn a_lookup_that_makes_no_sense_does_not_start() {
     });
     assert!(other.open_case("a", None).await.unwrap().read_only);
     let e = other
-        .start_run("s", lab.input, RunOptions::default())
+        .start_run("s", lab.input, &RunOptions::default())
         .unwrap_err();
     assert!(matches!(e, CaseError::ReadOnly));
 }

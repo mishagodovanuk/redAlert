@@ -49,6 +49,10 @@ pub enum Problem {
     NotAccepted,
     /// Ambiguous name, the user has to pick a candidate first.
     NeedsChoice,
+    /// Several numbers of the same register are stated, the user has to pick one.
+    NeedsNumber,
+    /// The number doesn't have the form of its register.
+    BadNumber,
     /// Phone number without a country code.
     NeedsCountry,
     /// No server found for this value.

@@ -103,11 +103,22 @@ pub fn compare_runs(case: &dyn Case, before: RunId, after: RunId) -> Result<RunC
     let (first, old) = case.run(before)?;
     let (second, new) = case.run(after)?;
     let known: HashSet<RunId> = run_history(case, first.input)?.iter().map(|r| r.id).collect();
-    if first.source != second.source || !known.contains(&before) || !known.contains(&after) {
+    // Different numbers mean different entries of the register.
+    if first.source != second.source
+        || about(&first) != about(&second)
+        || !known.contains(&before)
+        || !known.contains(&after)
+    {
         return Err(CaseError::NotAllowed);
     }
     let input = case.rows(&[first.input])?.first().map_or(first.input, |e| e.id);
     Ok(compare(input, first, &old, second, &new))
+}
+
+/// What was looked up: a stated number, or an entity.
+fn about(run: &RunRow) -> Result<&str, EntityId> {
+    let stated = run.asked_with.as_ref().filter(|w| w.is_stated());
+    stated.map(|w| w.number.as_str()).ok_or(run.input)
 }
 
 type Statements = BTreeMap<(About, Option<String>), BTreeSet<Said>>;

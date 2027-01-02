@@ -894,7 +894,7 @@ try {
     await api("source.update", { source: id, base: row.revision, record });
     asked.length = 0;
     const added = await api("entity.add", { type: "person", value: "Максим Прикладний" });
-    await api("job.wait", { job: await api("run.start", { source: id, entity: added.entities[0] }) });
+    await api("job.wait", { job: (await api("run.start", { source: id, entity: added.entities[0] }))[0] });
     await page(2);
     await page(0);
     await press("case.close");
@@ -1710,7 +1710,7 @@ try {
     await api("source.allow_local", { source: row.id, addresses: [here] });
     await api("source.enable", { source: row.id, on: true });
     const { entities: [entity] } = await api("entity.add", { type: "domain", value: "moves.example" });
-    const { job } = await api("run.start", { source: row.id, entity }).then((id) => api("job.wait", { job: id }));
+    const { job } = await api("run.start", { source: row.id, entity }).then(([id]) => api("job.wait", { job: id }));
     if (!job) return "the first lookup did not start";
     // Added directly through the engine. The keys page reloads the sources.
     await page(2);
@@ -2629,6 +2629,103 @@ try {
     return true;
   });
 
+  await step("a company is followed by the numbers that are known about it", async () => {
+    const record = {
+      name: "Numbers register", kind: "http", input: { types: ["company"] },
+      requests: [{ id: "one", register: "test_register", url: `${here}/register/{{input.number}}` }],
+      mapping: [
+        { request: "one", each: "$", value: "$.city", property: "city" },
+        { request: "one", each: "$.parent", value: "$.name", relation: "subsidiary_of", type: "company", official: { register: "test_register", number: "$.number" } }
+      ]
+    };
+    const { row } = await api("source.add", { record });
+    await api("source.enable", { source: row.id, on: true });
+    // The form of the number is set in the editor.
+    await page(2);
+    await sleep(800);
+    await page(1);
+    await fill("input[name=find-sources]", "Numbers register");
+    await until('document.querySelectorAll(".sname button.clip").length === 1');
+    await click(".sname button.clip");
+    await click("#tab-input");
+    await press("edit.numbers_add");
+    await fill('[data-field="input.numbers"] .rw input.key', "test_register");
+    await fill('[data-field="input.numbers"] .rw input:not(.key)', "^N[0-9]+$");
+    await shot("numbers-editor");
+    await click("#save");
+    if (!await until('!document.querySelector("#unsaved")')) return "the form of the numbers is not saved";
+    await page(1);
+    await fill("input[name=find-sources]", "");
+
+    await page(0);
+    await press("case.close");
+    await api("case.create", { name: "Номери" });
+    const ids = {};
+    for (const [name, ...numbers] of [["Alpha Works", "N3"], ["Beta Works", "N4", "N5"], ["Gamma Works", "wrong"], ["Delta Works"]]) {
+      ids[name] = (await api("entity.add", { type: "company", value: name })).entities[0];
+      for (const value of numbers) await api("property.add", { entity: ids[name], name: "test_register", value });
+    }
+    const joined = (await api("entity.add", { type: "company", value: "Epsilon One", official: { register: "test_register", number: "N6" } })).entities[0];
+    const part = (await api("entity.add", { type: "company", value: "Epsilon Two", official: { register: "test_register", number: "N7" } })).entities[0];
+    await api("entity.merge", { keep: joined, other: part, reason: "same address" });
+    await api("case.close");
+    const about = async (name) => {
+      await menuOf(name);
+      await until('!!document.querySelector("#menu .mi .with")', 1500);
+      return run('[...document.querySelectorAll("#menu .mi")].find(e => e.innerText.startsWith("Numbers register"))?.innerText ?? ""');
+    };
+    const start = () => run('[...document.querySelectorAll("#menu .mi")].find(e => e.innerText.startsWith("Numbers register")).click()');
+    const to = (number) => asked.filter((u) => u === `/register/${number}`).length;
+    const sent = async (number) => {
+      for (let i = 0; i < 50 && !to(number); i++) await sleep(100);
+      return to(number) === 1;
+    };
+    for (const [language, theme] of [["uk", "dark"], ["en", "light"]]) {
+      await look(language, theme);
+      await page(0);
+      if (!await run('!!document.querySelector("#work")')) await openCase("Номери");
+      if (!await until('!!document.querySelector("#work")')) return "the case does not open";
+      if (!(await about("Beta Works")).includes(label("menu.pick_number"))) return "two numbers look like one";
+      await shot(`numbers-menu-${language}`);
+      await start();
+      if (!await until('document.querySelectorAll("dialog[open] .cands li").length === 2')) return "the two numbers are not listed";
+      if (to("N4") || to("N5")) return "asked before the answer";
+      await shot(`numbers-pick-${language}`);
+      if (language === "uk") await press("cancel");
+    }
+    await click("dialog[open] .cands input", 1);
+    await click("dialog[open] button[type=submit]");
+    // The answer about the local address keeps the picked number.
+    if (!await says("#act", label("outcome.could_not_check"))) return "a new local address is not asked about";
+    await click("#act button");
+    await press("ask.review");
+    await press("local.allow");
+    if (!await sent("N5") || to("N4")) return ["the picked number", asked.slice(-5)];
+    if (!(await about("Alpha Works")).includes("N3")) return "the menu does not name the number";
+    await shot("numbers-one");
+    await start();
+    if (!await sent("N3")) return "the known number is not used";
+    if (!(await about("Epsilon")).includes("2")) return "the numbers of both parts are not offered";
+    await start();
+    if (!await sent("N6") || !await sent("N7")) return ["the joined parts", to("N6"), to("N7")];
+    await sleep(500);
+    const before = asked.length;
+    await about("Gamma Works");
+    await start();
+    if (!await says("#info", label("problem.bad_number"))) return "a wrong number is not explained";
+    await shot("numbers-wrong");
+    if (asked.length !== before) return "a wrong number was sent";
+    await run('document.querySelector("#menu") && document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))');
+    const told = (await api("run.numbers", { sources: [row.id], entities: [ids["Delta Works"]] }));
+    if (told.some((n) => n.numbers.length)) return told;
+    // The evidence says which number was used.
+    const info = (await api("entity.list", { after: null, limit: 100 })).find((e) => e.display === "Alpha Works");
+    const claim = (await api("entity.get", { entity: info.id })).claims.find((c) => c.property === "city");
+    if (claim?.asked_with?.number !== "test_register:N3" || !claim.asked_with.by_user) return claim;
+    await api("source.delete", { source: row.id });
+    return true;
+  });
+
   await step("the map shows the same case without asking anybody", async () => {
     for (const [to, theme] of [["uk", "dark"], ["en", "light"]]) {
       await look(to, theme);
@@ -2985,7 +3082,7 @@ try {
     await press("case.close");
     await api("case.create", { name: "Large" });
     const start = await api("entity.add", { type: "domain", value: "example.com" });
-    const job = await api("run.start", { source: id, entity: start.entities[0], limit: 10000 });
+    const [job] = await api("run.start", { source: id, entity: start.entities[0], limit: 10000 });
     const end = Date.now();
     let state;
     do { await sleep(300); state = (await api("job.list", {})).jobs.find((j) => j.job === job); } while (state?.state !== "done" && Date.now() - end < 120000);

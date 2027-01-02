@@ -140,6 +140,7 @@ impl Engine {
             source_name: source.row.name,
             revision: source.row.revision,
             origin: source.record.origin,
+            asked_with: None,
             input: entity,
         };
         let findings = with_derived(findings);

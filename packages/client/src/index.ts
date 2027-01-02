@@ -6,7 +6,10 @@ import type { Sample } from "./generated/Sample";
 import type { SourcePage } from "./generated/SourcePage";
 
 export type { ApiError } from "./generated/ApiError";
+export type { AskedWith } from "./generated/AskedWith";
+export type { KnownNumber } from "./generated/KnownNumber";
 export type { Offer } from "./generated/Offer";
+export type { SourceNumbers } from "./generated/SourceNumbers";
 export type { Updates } from "./generated/Updates";
 export type { Sample } from "./generated/Sample";
 export type { AppInfo } from "./generated/AppInfo";

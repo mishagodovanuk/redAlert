@@ -111,7 +111,7 @@ async fn a_match_says_why_and_is_never_more_than_possible() {
     }
     let args = json!({"source": LIST.0, "entity": entity});
     let job = lab.call("run.start", args).await;
-    let end = lab.call("job.wait", json!({"job": job})).await;
+    let end = lab.call("job.wait", json!({"job": job[0]})).await;
     assert_eq!(end["outcome"], "found", "{end}");
     let facts = lab.properties(LISTED).await;
     for fact in [

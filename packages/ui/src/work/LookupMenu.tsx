@@ -1,5 +1,7 @@
 import { type KeyboardEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as act from "../app/actions";
+import { useAnswer } from "./answer";
+import { numberText } from "./Numbers";
 import { ALL_SOURCES, get, isShared, MAIN, set, useApp } from "../app/state";
 import { useT } from "../app/text";
 import { Icon, Star } from "../parts/parts";
@@ -34,6 +36,17 @@ function Menu({ x, y, ids }: { x: number; y: number; ids: number[] }) {
 
   const fitting = useMemo(() => act.sourcesFor(ids), [ids, sources]);
   const fittingRecipes = useMemo(() => (readOnly ? [] : act.recipesFor(ids)), [ids, allRecipes, readOnly]);
+  // Which number a source uses for a single entity.
+  const one = ids.length === 1;
+  const known = useAnswer(async () => (one && !readOnly ? act.numbersFor(fitting.filter((s) => s.kind !== "link").map((s) => s.id), ids) : []), ids.join());
+  const numbers = new Map((known === "failed" ? [] : known ?? []).map((n) => [n.source, n]));
+  const withNumber = (id: string) => {
+    const n = numbers.get(id);
+    const [first] = n?.numbers ?? [];
+    if (!n || !first) return null;
+    const text = n.pick ? t("menu.pick_number") : n.numbers.length > 1 ? t("menu.numbers", { count: n.numbers.length }) : numberText(t, first.with.number);
+    return <span className="muted small clip with" title={n.numbers.map((x) => numberText(t, x.with.number)).join("\n")}>{text}</span>;
+  };
   const wanted = find.trim().toLowerCase();
   const list = fitting.filter((s) => s.name.toLowerCase().includes(wanted));
   const recipes = fittingRecipes.filter((r) => r.recipe.name.toLowerCase().includes(wanted));
@@ -108,6 +121,7 @@ function Menu({ x, y, ids }: { x: number; y: number; ids: number[] }) {
     <div className="mrow" key={s.id} data-source={s.id}>
     <button type="button" className="mi" onClick={() => run(s.id, s.kind)}>
       <span className="grow clip">{s.name}</span>
+      {withNumber(s.id)}
       {s.kind === "link" && !s.fills_in ? <span className="muted small">{t("menu.paste")}</span> : null}
       {isShared(s, types) && !locked.has(s.id) ? <span className="tag warn" title={t("source.shared_hint")}>{t("source.shared")}</span> : null}
       {locked.has(s.id) ? <span className="tag" title={t("menu.needs_key_hint")}>{t("menu.needs_key")}</span> : null}

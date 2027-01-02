@@ -33,7 +33,7 @@ export function whole(r: SourceRecord): SourceRecord {
     contact: r.contact ?? "passive",
     shares: r.shares ?? [],
     non_commercial: r.non_commercial ?? false,
-    input: fill({ types: [], change: [], params: {} }, input),
+    input: fill({ types: [], change: [], numbers: {}, params: {} }, input),
     requests: (requests ?? []).map((q) => ({ ...fill(blankRequest(q.id), q), ...(q.pages && { pages: fill({ start: 1, step: 1, most: 5, by: "number" }, q.pages) }) })),
     response: fill({ format: "json", columns: [], nothing_found: [], bad_key: [401, 403], rate_limited: [429], says: [] }, response),
     mapping: (mapping ?? []).map((m) => ({ ...fill({ change: [], verdict: false, reverse: false, confidence: "likely" }, m), ...(m.official && { official: fill({ change: [] }, m.official) }), ...(m.percent && { percent: fill({ change: [] }, m.percent) }) })),

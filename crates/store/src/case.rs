@@ -601,6 +601,10 @@ impl Case for SqliteCase {
         self.read(|c| read::details(c, id))
     }
 
+    fn parts(&self, id: EntityId) -> Result<Vec<(EntityId, Entity)>> {
+        self.read(|c| read::parts(c, id))
+    }
+
     fn link_claims(&self, id: LinkId) -> Result<Vec<ClaimRow>> {
         self.read(|c| read::link_claims(c, id))
     }
@@ -1076,8 +1080,17 @@ impl Case for SqliteCase {
         read::visible(&act.tx, run.input)?;
         act.tx
             .execute(
-                "INSERT INTO runs(source, source_name, revision, origin, input, started, whole) VALUES(?1, ?2, ?3, ?4, ?5, ?6, 1)",
-                params![run.source, run.source_name, run.revision, run.origin, run.input.0, act.now],
+                "INSERT INTO runs(source, source_name, revision, origin, input, started, whole, asked_with)
+                 VALUES(?1, ?2, ?3, ?4, ?5, ?6, 1, ?7)",
+                params![
+                    run.source,
+                    run.source_name,
+                    run.revision,
+                    run.origin,
+                    run.input.0,
+                    act.now,
+                    read::with_text(run.asked_with.as_ref())?
+                ],
             )
             .map_err(db)?;
         let id = act.tx.last_insert_rowid();
@@ -1139,6 +1152,7 @@ impl Case for SqliteCase {
             let input = EntityId(entity_record(act, &kept.file, true, &mut saver)?);
             // Each file is its own source and origin.
             let run = RunStart {
+                asked_with: None,
                 source: format!("file:{}", kept.file.value()),
                 source_name: kept.name.clone(),
                 revision: 0,
@@ -1165,6 +1179,7 @@ impl Case for SqliteCase {
             let mut saver = Saver::default();
             let input = EntityId(entity_record(act, &kept.file, true, &mut saver)?);
             let run = RunStart {
+                asked_with: None,
                 source: format!("{GRAPH_SOURCE}{}", kept.file.value()),
                 source_name: kept.name.clone(),
                 revision: 0,

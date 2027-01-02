@@ -81,6 +81,7 @@ function Input() {
       {record.kind === "list" || phone ? <Flaws at="shares" /> : <Types at="shares" label={t("edit.shares")} hint={t("edit.shares_hint")} among={record.input.types} />}
       <Text at="input.pattern" label={t("edit.pattern")} hint={t("edit.pattern_hint", { group: "(?P<host>.+)", place: "{{input.host}}" })} optional mono />
       <Changes at="input.change" label={t("edit.clean")} hint={t("edit.clean_hint")} />
+      {record.kind === "http" ? <Pairs at="input.numbers" label={t("edit.numbers")} hint={t("edit.numbers_hint", { place: "{{input.number}}" })} add={t("edit.numbers_add")} name={t("edit.register")} value={t("edit.numbers_form")} /> : <Flaws at="input.numbers" />}
       <Pairs at="input.params" label={t("edit.params")} hint={t("edit.params_hint", { example: "{{param.name}}" })} add={t("edit.params_add")} name={t("edit.key")} value={t("edit.default")} />
     </>
   );
@@ -458,7 +459,7 @@ function Rule({ at, rule, index, reorder }: { at: string; rule: MappingRule; ind
             <Text at={`${at}.type`} label={t("table.type")} list="known-types" mono />
             <Text at={`${at}.relation`} label={t("edit.link_says")} list="known-relations" mono />
           </>
-        ) : <Text at={`${at}.property`} label={t("edit.fact_name")} mono />}
+        ) : <Text at={`${at}.property`} label={t("edit.fact_name")} hint={t("edit.fact_name_hint")} mono />}
         <Choice at={`${at}.confidence`} label={t("details.confidence")} options={(["confirmed", "likely", "possible"] as const).map((c) => [c, t(`confidence.${c}`)])} />
         <Choice at={`${at}.from`} label={t("edit.starts_at")} none={t("edit.the_input")} options={earlier} />
       </div>

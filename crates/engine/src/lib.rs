@@ -96,9 +96,9 @@ pub use report::{
 };
 use run::Runs;
 pub use run::{
-    Allowance, CacheKey, Context, JobId, JobList, JobState, JobStatus, Limits, ListEntry, ListInfo,
-    ListStore, Pending, Quota, RecipeRunId, RecipeStatus, Reply, ReplyCache, RunOptions, Runner, Source,
-    SourceError, Sources, Span, TakeEntry, TestFinding, TestReply, TestReport,
+    Allowance, CacheKey, Context, JobId, JobList, JobState, JobStatus, KnownNumber, Limits, ListEntry,
+    ListInfo, ListStore, Pending, Quota, RecipeRunId, RecipeStatus, Reply, ReplyCache, RunOptions, Runner,
+    Source, SourceError, SourceNumbers, Sources, Span, TakeEntry, TestFinding, TestReply, TestReport,
 };
 pub use same::{Apart, Merged, SamePair, SamePairs, same_pairs};
 pub use scripts::{Consent, ScriptEnd, ScriptFacts, ScriptHost, ScriptJob, ScriptLook, ScriptTrouble};
@@ -386,13 +386,40 @@ impl Engine {
         files.delete(name)
     }
 
-    /// Queues a lookup and returns immediately. Progress comes through [`Engine::jobs`].
-    pub fn start_run(&self, source: &str, entity: EntityId, options: RunOptions) -> Result<JobId, CaseError> {
+    /// Queues a lookup and returns immediately, with one job per number it uses. Progress comes through
+    /// [`Engine::jobs`].
+    pub fn start_run(
+        &self,
+        source: &str,
+        entity: EntityId,
+        options: &RunOptions,
+    ) -> Result<Vec<JobId>, CaseError> {
         // Held until the job is registered, so closing the case can't miss it.
         let current = self.current();
         let open = current.as_ref().ok_or(CaseError::NoneOpen)?;
         self.runs
             .start((open.number, Arc::clone(&open.case)), source, entity, options)
+    }
+
+    /// Register numbers these sources would use. Skips sources and entities for which numbers don't matter.
+    pub fn source_numbers(
+        &self,
+        sources: &[String],
+        entities: &[EntityId],
+    ) -> Result<Vec<SourceNumbers>, CaseError> {
+        let case = self.case()?;
+        let mut rows = case.rows(entities)?;
+        rows.retain(|e| e.kind.needs_identity());
+        let mut all = Vec::new();
+        for source in sources.iter().filter(|_| !rows.is_empty()) {
+            for e in &rows {
+                match self.runs.numbers(&*case, source, e.id)? {
+                    Some(n) => all.push(n),
+                    None => break,
+                }
+            }
+        }
+        Ok(all)
     }
 
     /// Saved results are kept.

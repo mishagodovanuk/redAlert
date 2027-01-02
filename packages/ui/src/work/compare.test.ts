@@ -4,7 +4,7 @@ import { compare, isSame } from "./compare";
 
 let id = 0;
 const claim = (source: string, property: string, value: string): ClaimRow => ({
-  id: ++id, property, value, maker: "source", source, origin: null, run: 1, confidence: "confirmed", period: {}, fetched_at: 0, has_reply: false, capture: null, imported: false, verdict: false, page: null
+  id: ++id, property, value, maker: "source", source, origin: null, run: 1, confidence: "confirmed", period: {}, fetched_at: 0, has_reply: false, capture: null, imported: false, verdict: false, page: null, asked_with: null
 });
 const row = (n: number, value: string, display: string, type = "company"): EntityRow => ({
   id: n, type, value, display, support: { confidence: "likely", sources: 1, origins: 1 }, notes: 0, tags: 0, shared: false

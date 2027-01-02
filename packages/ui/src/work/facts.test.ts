@@ -4,7 +4,7 @@ import { facts, namesAt, verdicts } from "./facts";
 
 let id = 0;
 const claim = (source: string, property: string | null, value: string | null): ClaimRow => ({
-  id: ++id, property, value, maker: "source", source, origin: null, run: 1, confidence: "confirmed", period: {}, fetched_at: 0, has_reply: false, capture: null, imported: false, verdict: false, page: null
+  id: ++id, property, value, maker: "source", source, origin: null, run: 1, confidence: "confirmed", period: {}, fetched_at: 0, has_reply: false, capture: null, imported: false, verdict: false, page: null, asked_with: null
 });
 
 test("sources that name different single values disagree", () => {
