@@ -1,7 +1,7 @@
 //! Connection finder: paths between two entities, components and cut vertices.
 
 use crate::{Case, CaseError};
-use osint_model::{Confidence, EntityId, EntityRow, LinkId, LinkRow, Period};
+use osint_model::{Confidence, EntityId, EntityRow, KnownDate, LinkId, LinkRow, Period, Within};
 use serde::{Deserialize, Serialize};
 use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet, VecDeque};
@@ -38,8 +38,10 @@ pub struct Way {
     /// Confidence of the weakest step.
     pub weakest: Confidence,
     pub dated: u32,
-    /// Earliest time at which all dated steps overlap, Unix ms.
-    pub since: Option<i64>,
+    /// Earliest time at which all dated steps may overlap.
+    pub since: Option<KnownDate>,
+    /// Months and years leave open whether the steps overlap at all.
+    pub unsure: bool,
     /// The dated steps never overlap.
     pub apart: bool,
 }
@@ -138,7 +140,8 @@ pub fn connections(
             }
         }
         way.dated = count(dated.len());
-        way.since = together(&dated).flatten();
+        way.since = together(&dated).flatten().map(|at| rounded(at, &dated));
+        way.unsure = way.since.is_some() && !surely(&dated);
         // An undated statement could hold at any time.
         way.apart = together(&limits).is_none();
     }
@@ -175,6 +178,45 @@ fn together(steps: &[&[Period]]) -> Option<Option<i64>> {
         .collect();
     starts.sort_unstable();
     starts.into_iter().find(|&at| holds(at)).map(Some)
+}
+
+/// Coarsest precision among the periods that may start the overlap.
+fn rounded(at: i64, steps: &[&[Period]]) -> KnownDate {
+    // Per step the surest period counts. Starts later than `at` decide how exactly it is known.
+    let latest = steps.iter().filter_map(|periods| {
+        let holds = |p: &&Period| p.from.is_none_or(|f| f <= at) && p.to.is_none_or(|t| at <= t);
+        let starts = periods
+            .iter()
+            .filter(holds)
+            .map(|p| p.latest_from().unwrap_or(at));
+        starts.min()
+    });
+    let latest = latest.max().unwrap_or(at);
+    let within = [Within::Month, Within::Year]
+        .into_iter()
+        .filter(|_| latest > at)
+        .find_map(|w| {
+            let (first, last) = w.around(at)?;
+            (latest <= last).then_some((first, w))
+        });
+    within.map_or(KnownDate::exact(at), |(at, w)| KnownDate { at, within: Some(w) })
+}
+
+/// Whether the steps overlap whatever the unknown days are.
+fn surely(steps: &[&[Period]]) -> bool {
+    let least: Vec<Vec<Period>> = steps
+        .iter()
+        .map(|periods| {
+            let least = periods.iter().map(|p| Period {
+                from: p.latest_from(),
+                to: p.earliest_to(),
+                ..Period::default()
+            });
+            least.filter(Period::is_valid).collect()
+        })
+        .collect();
+    let least: Vec<&[Period]> = least.iter().map(Vec::as_slice).collect();
+    together(&least).is_some()
 }
 
 struct Pair {
@@ -382,6 +424,7 @@ impl Net {
             weakest,
             dated: 0,
             since: None,
+            unsure: false,
             apart: false,
         }
     }
@@ -705,7 +748,11 @@ mod tests {
 
     #[test]
     fn dates_say_since_when_or_that_they_never_met() {
-        let p = |from, to| Period { from, to };
+        let p = |from, to| Period {
+            from,
+            to,
+            ..Period::default()
+        };
         let (early, late, open) = ([p(Some(1), Some(5))], [p(Some(4), None)], [p(None, Some(9))]);
         assert_eq!(together(&[]), Some(None));
         assert_eq!(together(&[&open]), Some(None));
@@ -716,5 +763,30 @@ mod tests {
             together(&[&[p(Some(1), Some(2)), p(Some(8), None)], &late]),
             Some(Some(8))
         );
+    }
+
+    #[test]
+    fn months_and_years_leave_the_start_open() {
+        let d = |text| crate::date::read(text).ok();
+        let p = |from, to| [Period::new(from, to)];
+        let (year, march) = (p(d("2019"), None), p(d("2019-03"), None));
+        let day = p(d("2019-03-12"), None);
+        let since = |steps: &[&[Period]]| {
+            let at = together(steps).flatten().unwrap();
+            (crate::date::written(rounded(at, steps)).unwrap(), surely(steps))
+        };
+        let is = |text: &str, sure| (text.to_owned(), sure);
+        assert_eq!(since(&[&march]), is("2019-03", true));
+        assert_eq!(since(&[&march, &day]), is("2019-03", true));
+        // The first may have begun as late as December.
+        assert_eq!(since(&[&year, &march]), is("2019", true));
+        // An exact start after the whole month is known exactly.
+        assert_eq!(
+            since(&[&march, &p(d("2019-04-02"), None)]),
+            is("2019-04-02", true)
+        );
+        // Ended some time in 2019, which may have been before March.
+        assert_eq!(since(&[&p(d("2018"), d("2019")), &march]), is("2019-03", false));
+        assert_eq!(together(&[&p(None, d("2018")), &march]), None);
     }
 }

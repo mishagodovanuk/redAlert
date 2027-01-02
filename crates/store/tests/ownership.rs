@@ -16,7 +16,12 @@ impl Clock for Fixed {
     }
 }
 const NOW: i64 = 1_000;
-const ALWAYS: Period = Period { from: None, to: None };
+const ALWAYS: Period = Period {
+    from: None,
+    to: None,
+    from_within: None,
+    to_within: None,
+};
 
 fn case() -> SqliteCase {
     SqliteCase::in_memory(Arc::new(Fixed)).unwrap()
@@ -107,6 +112,7 @@ fn what_is_over_is_shown_only_when_asked() {
     let until = |to| Period {
         from: Some(1),
         to: Some(to),
+        ..Period::default()
     };
     owns(&c, old, about, "100", until(500));
     owns(
@@ -117,6 +123,7 @@ fn what_is_over_is_shown_only_when_asked() {
         Period {
             from: Some(500),
             to: None,
+            ..Period::default()
         },
     );
     owns(&c, before, old, "100", ALWAYS);
@@ -134,6 +141,7 @@ fn what_is_over_is_shown_only_when_asked() {
         Period {
             from: Some(700),
             to: None,
+            ..Period::default()
         },
     );
     let o = show(&c, about, false);
@@ -150,7 +158,11 @@ fn a_director_who_left_and_returned_shows_both_periods() {
         .add(&[Finding::new(Found::Entity(who), C::Confirmed)])
         .unwrap()
         .entities[0];
-    let periods = [(Some(10), Some(20)), (Some(30), None)].map(|(from, to)| Period { from, to });
+    let periods = [(Some(10), Some(20)), (Some(30), None)].map(|(from, to)| Period {
+        from,
+        to,
+        ..Period::default()
+    });
     for p in periods {
         c.add_link(who, firm, "director_of", None, C::Confirmed, p)
             .unwrap();
@@ -243,7 +255,7 @@ proptest! {
         let ids: Vec<_> = (0..8).map(|n| company(&c, &n.to_string())).collect();
         for (a, b, kind, ended) in links {
             let relation = ["owned_by", "controlled_by", "subsidiary_of", "ultimate_parent"][usize::from(kind)];
-            let period = Period { from: None, to: ended.then_some(5) };
+            let period = Period { from: None, to: ended.then_some(5), ..Period::default() };
             c.add_link(ids[a], ids[b], relation, None, C::Likely, period).unwrap();
         }
         for about in &ids {

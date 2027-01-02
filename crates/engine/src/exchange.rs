@@ -1,12 +1,14 @@
 //! JSON export and import of a whole case (ADR 0020).
 
 use crate::{CaseDetails, CaseError, Position, Report};
-use osint_model::{CaptureWay, Confidence, EntityId, EntityType, LinkId, Maker, Outcome, Problem, RunId};
+use osint_model::{
+    CaptureWay, Confidence, EntityId, EntityType, LinkId, Maker, Outcome, Period, Problem, RunId, Within,
+};
 use serde::{Deserialize, Serialize};
 
 const FORMAT: &str = "osint-graph-case";
 /// Bump when older versions can't read the format any more.
-const VERSION: u32 = 3;
+const VERSION: u32 = 4;
 /// Limit for reading and writing.
 const LARGEST: usize = 128 << 20;
 /// Limit for raw replies in an export.
@@ -102,11 +104,27 @@ pub struct ClaimData {
     pub from: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub to: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub from_within: Option<Within>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub to_within: Option<Within>,
     pub fetched_at: i64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reply: Option<i64>,
     #[serde(default, skip_serializing_if = "no")]
     pub verdict: bool,
+}
+
+impl ClaimData {
+    #[must_use]
+    pub const fn period(&self) -> Period {
+        Period {
+            from: self.from,
+            to: self.to,
+            from_within: self.from_within,
+            to_within: self.to_within,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

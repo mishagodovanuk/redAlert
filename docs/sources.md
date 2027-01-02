@@ -101,7 +101,7 @@ The pages to get a key open from the Keys screen. Those of abuse.ch and urlscan.
 [Licence](https://www.wikidata.org/wiki/Wikidata:Licensing), read on 30 December 2026: the data is under CC0. Anybody can edit it, so it is a hint and no register.
 - **Two services:** the search of the site, and the [query service](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service). The record uses the new address of the second one (`query-next`), because the old one is switched off on 30 June 2027. Its limits are not final yet.
 - **Not met yet:** their rules ask programs to give a contact address, and say that others may be blocked without notice. We send only the name of the app (F15 in [gaps.md](gaps.md)).
-- **Dates:** many are known only to the month or year. A period then runs from the first to the last day of it. When something was founded or somebody was born is shown only as exactly as it is known.
+- **Dates:** many are known only to the month or year. Every date is taken only as exactly as it is known, also the ends of a period. One known only to the decade is left out of a period.
 - One lookup is one request and gives at most 1,000 rows.
 - Tried once for real, only on the entry of the Wikimedia Foundation, which runs it.
 

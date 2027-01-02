@@ -13,7 +13,7 @@ The timeline lets the user look at a part of time. Most statements in a case hav
 - The period a source or the user stated for a link or property.
 - Otherwise a property value that is a whole date, such as the day of a registration, which most sources give as a value and not as a period. It means "since then". For "expires", "last seen" and "last reported" it means "until then".
 - The day we looked something up is never a date of the thing itself.
-- A number that merely looks like a year is no date: it can be a port. Months and years alone are not read yet (gap F11).
+- A number that merely looks like a year is no date: it can be a port. Months and years alone are read since [0054](0054-a-date-is-only-as-exact-as-it-is-known.md).
 
 **What a chosen time shows**
 - A link shows if any of its periods touches the time, and it brings both its ends along.

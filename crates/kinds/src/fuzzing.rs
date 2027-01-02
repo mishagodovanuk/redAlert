@@ -75,6 +75,12 @@ pub fn pieces(text: &str, sample: &Value) {
     if let Some(d) = date::day(text) {
         assert_eq!(date::day(&d).as_deref(), Some(d.as_str()));
     }
+    if let Some(d) = date::stated(text)
+        && let Some(short) = date::written(d)
+    {
+        assert_eq!(date::stated(&short).and_then(date::written), Some(short));
+        assert!(osint_model::Period::new(Some(d), Some(d)).is_valid());
+    }
     let _ = (template::parts(text), template::host(text));
     if let Ok(e) = Entity::new(EntityType::PHONE, text) {
         for home in [None, Some("UA"), Some("US"), Some("AR")] {

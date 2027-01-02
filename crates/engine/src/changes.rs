@@ -39,9 +39,7 @@ pub enum About {
 pub struct Said {
     /// `None` for the existence of the entity.
     pub value: Option<String>,
-    /// Unix ms.
-    pub from: Option<i64>,
-    pub to: Option<i64>,
+    pub period: Period,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -121,8 +119,7 @@ fn statements(claims: &[RunClaim]) -> Statements {
             .or_default()
             .insert(Said {
                 value: c.value.clone(),
-                from: c.period.from,
-                to: c.period.to,
+                period: c.period,
             });
     }
     out

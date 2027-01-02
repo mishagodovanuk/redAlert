@@ -103,11 +103,8 @@ impl<'a> Ready<'a> {
     }
 
     fn period(&self, row: &Value) -> Period {
-        let first = |p: &Option<JsonPath>| texts(p.as_ref()?, row).iter().find_map(|t| date::moment(t));
-        let period = Period {
-            from: first(&self.from),
-            to: first(&self.to),
-        };
+        let first = |p: &Option<JsonPath>| texts(p.as_ref()?, row).iter().find_map(|t| date::stated(t));
+        let period = Period::new(first(&self.from), first(&self.to));
         // Ignore periods that end before they start.
         if period.is_valid() {
             period

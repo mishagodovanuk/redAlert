@@ -1,16 +1,20 @@
+import type { LinkRow, Period } from "@osint/client";
 import { type PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import * as act from "../app/actions";
 import { inGraph, linksIn, sightOf, useApp } from "../app/state";
 import { type T, useT } from "../app/text";
 import { Icon } from "../parts/parts";
 import { fromField, toField } from "./CaseAsks";
-import { counts, dayOf, EARLIEST, endOfDay, LATEST, moments, type Range, span, steps } from "./time";
+import { certain, counts, dayOf, EARLIEST, endOfDay, LATEST, moments, type Range, span, steps } from "./time";
 
 const HEIGHT = 46;
 /** Minimum bar width including the gap, as a click target. */
 const STEP = 9;
 /** Space per date label. */
 const LABEL = 84;
+/** Height and number of the bars for what is selected. */
+const LANE = 7;
+const LANES = 6;
 
 /** Timeline with a range filter for all views. */
 export function Timeline() {
@@ -25,6 +29,14 @@ export function Timeline() {
   const view = zoom ?? whole;
   const near = (r: Range | null) => (r && whole ? { from: Math.max(EARLIEST, r.from ?? whole.from), to: Math.min(LATEST, r.to ?? whole.to) } : null);
   const closer = near(range);
+  const selected = useApp((s) => s.selected);
+  const line = useApp((s) => s.line);
+  const periods = useMemo(() => {
+    const [one] = !line && selected.size === 1 ? selected : [];
+    const touches = (l: LinkRow | undefined) => l !== undefined && (l.from === one || l.to === one);
+    const of = (dates ?? []).filter((d) => (d.link === null ? one !== undefined && d.entity === one : line ? line.includes(d.link) : touches(links.get(d.link))));
+    return [...new Map(of.map((d) => [JSON.stringify(d.period), d.period])).values()].slice(0, LANES);
+  }, [dates, line, links, selected]);
   const canZoom = closer !== null && closer.to > closer.from && (closer.from !== view?.from || closer.to !== view?.to);
   const missing = sight && (sight.undated.size || sight.undatedLinks.size)
     ? t(range ? "time.undated_faded" : "time.undated", { entities: t("many.entities", { count: sight.undated.size }), links: t("many.links", { count: sight.undatedLinks.size }) })
@@ -50,7 +62,7 @@ export function Timeline() {
           <button type="button" className="quiet" aria-label={t("time.close")} title={t("time.close")} onClick={() => void act.showTimeline(false)}><Icon name="close" /></button>
         </span>
       </div>
-      {!dates ? <p className="muted">{t("time.reading")}</p> : view ? <Chart t={t} list={list} view={view} range={range} /> : <p className="muted">{t("time.nothing")}</p>}
+      {!dates ? <p className="muted">{t("time.reading")}</p> : view ? <Chart t={t} list={list} view={view} range={range} periods={periods} /> : <p className="muted">{t("time.nothing")}</p>}
       {missing ? <p className="small muted" id="undated">{missing}</p> : null}
     </section>
   );
@@ -77,9 +89,24 @@ function DayField({ name, label, value, set }: { name: string; label: string; va
   );
 }
 
+const told = (t: T, of: { sure: number; perhaps: number } | undefined) =>
+  [of?.sure || !of?.perhaps ? t("time.things", { count: of?.sure ?? 0 }) : null, of?.perhaps ? t("time.perhaps", { count: of.perhaps }) : null].filter(Boolean).join(", ");
+
 const between = (t: T, from: number, to: number) => act.periodText(t, { from, to: dayOf(to) }) ?? "";
 
-function Chart({ t, list, view, range }: { t: T; list: ReturnType<typeof moments>; view: { from: number; to: number }; range: Range | null }) {
+/** One period. Ends known only to the month or year fade out. */
+function Lane({ of, y, x, width }: { of: Period; y: number; x: (ms: number) => number; width: number }) {
+  const inner = certain(of);
+  const at = (ms: number | null | undefined, open: number) => (ms == null ? open : Math.max(0, Math.min(width, x(ms))));
+  const [first, last] = [at(of.from, 0), at(of.to, width)];
+  const [from, to] = [at(inner.from, 0), at(inner.to, width)];
+  const bar = (left: number, right: number, name: string, least = 0) => (right - left + least > 0 ? <rect className={name} x={left} width={Math.max(least, right - left)} y={y} height={LANE - 3} /> : null);
+  // Start and end in the same month or year: nothing is certain in between.
+  if (from > to) return <g className="lane">{bar(first, last, "soft", 3)}</g>;
+  return <g className="lane">{bar(first, from, "starts")}{bar(from, to, "firm", 3)}{bar(to, last, "stops")}</g>;
+}
+
+function Chart({ t, list, view, range, periods }: { periods: readonly Period[]; t: T; list: ReturnType<typeof moments>; view: { from: number; to: number }; range: Range | null }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [over, setOver] = useState<number | null>(null);
@@ -101,7 +128,7 @@ function Chart({ t, list, view, range }: { t: T; list: ReturnType<typeof moments
   const end = edges.at(-1) as number;
   const x = (ms: number) => ((ms - start) / (end - start)) * width;
   const at = (i: number) => edges[i] as number;
-  const highest = Math.max(1, ...bins);
+  const highest = Math.max(1, ...bins.map((b) => b.sure + b.perhaps));
 
   const binAt = (e: PointerEvent) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -137,19 +164,24 @@ function Chart({ t, list, view, range }: { t: T; list: ReturnType<typeof moments
         onPointerUp={release} onPointerCancel={() => setDrag(null)} onPointerLeave={() => setOver(null)}>
         {shown ? <rect className="chosen" x={Math.max(0, x(shown.from ?? start))} width={Math.max(0, Math.min(width, x((shown.to ?? end) + 1)) - Math.max(0, x(shown.from ?? start)))} y={0} height={HEIGHT} /> : null}
         {over !== null ? <rect className="over-bin" x={x(at(over))} width={Math.max(1, x(at(over + 1)) - x(at(over)))} y={0} height={HEIGHT} /> : null}
-        {bins.map((n, i) => {
-          if (!n) return null;
-          const h = Math.max(4, (n / highest) * (HEIGHT - 4));
+        {bins.map(({ sure, perhaps }, i) => {
+          if (!sure && !perhaps) return null;
+          const tall = (n: number) => (n ? Math.max(4, (n / highest) * (HEIGHT - 4)) : 0);
+          const [h, soft] = [tall(sure), perhaps ? Math.max(tall(sure) + 4, tall(sure + perhaps)) : 0];
           const room = x(at(i + 1)) - x(at(i));
           const w = Math.max(2, Math.min(24, room - 2));
-          return <rect key={at(i)} className={lit(i) ? "bar" : "bar off"} x={x(at(i)) + (room - w) / 2} width={w} y={HEIGHT - h} height={h} rx={1.5} />;
+          const place = { x: x(at(i)) + (room - w) / 2, width: w, rx: 1.5 };
+          const off = lit(i) ? "" : " off";
+          return <g key={at(i)}>{soft ? <rect className={`bar perhaps${off}`} {...place} y={HEIGHT - soft} height={soft} /> : null}{h ? <rect className={`bar${off}`} {...place} y={HEIGHT - h} height={h} /> : null}</g>;
         })}
+        {periods.length ? <defs>{["in", "out"].map((way) => <linearGradient key={way} id={`fade-${way}`} x1={way === "in" ? 0 : 1} x2={way === "in" ? 1 : 0}><stop offset="0" stopOpacity={0.1} /><stop offset="1" /></linearGradient>)}</defs> : null}
+        {periods.map((p, i) => <Lane key={JSON.stringify(p)} of={p} y={2 + i * LANE} x={x} width={width} />)}
         <line x1={0} x2={width} y1={HEIGHT + 0.5} y2={HEIGHT + 0.5} />
         {marks.map((ms, i) => <g key={ms}><line x1={x(ms)} x2={x(ms)} y1={HEIGHT} y2={HEIGHT + 4} /><text x={x(ms) + 3} y={HEIGHT + 15}>{name(ms, i)}</text></g>)}
       </svg>
       {point !== null && bins[point] !== undefined || drag ? (
         <p className="tip" style={x(at(drag ? drag[1] : point ?? 0)) > width / 2 ? { right: width - x(at(drag ? drag[1] : point ?? 0)) + 6 } : { left: x(at((drag ? drag[1] : point ?? 0) + 1)) + 6 }}>
-          {drag ? between(t, chosen(...drag).from as number, chosen(...drag).to as number) : `${between(t, at(point as number), at((point as number) + 1) - 1)}: ${t("time.things", { count: bins[point as number] ?? 0 })}`}
+          {drag ? between(t, chosen(...drag).from as number, chosen(...drag).to as number) : `${between(t, at(point as number), at((point as number) + 1) - 1)}: ${told(t, bins[point as number])}`}
         </p>
       ) : null}
     </div>

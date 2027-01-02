@@ -173,7 +173,7 @@ function Between({ value, onChange }: { value: Separator; onChange: (s: Separato
   );
 }
 
-const ROLES = ["skip", "value", "type", "official", "to_value", "to_type", "to_official", "relation", "share", "confidence", "tags", "note", "property"] as const satisfies Column["is"][];
+const ROLES = ["skip", "value", "type", "official", "to_value", "to_type", "to_official", "relation", "share", "true_from", "true_to", "confidence", "tags", "note", "property", "fact", "says"] as const satisfies Column["is"][];
 
 /** Each role except "property" is unique, so take it from the other column. */
 export function withRole(columns: Column[], at: number, is: Column["is"], name: string): Column[] {

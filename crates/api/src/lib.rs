@@ -18,6 +18,7 @@ use osint_engine::{
     RuleVersion, RunChanges, RunOptions, SamePairs, Saved, ScriptLook, Secret, Separator, SourceEntry,
     SourceRow, Structure, Table, TablePlan, TablePreview, TableSaved, Take, TestReport, TileAt, Timeline,
     Updates, WaitingContent, WaitingId, WaitingPage,
+    date::DateRead,
     names::{CommonName, common},
     preview_table,
 };
@@ -199,6 +200,9 @@ pub enum Request {
         /// Count links through shared infrastructure. Default: false.
         through_shared: Option<bool>,
     },
+    /// Explains how a text is read as a date. `property` is set for the value of a property.
+    #[serde(rename = "date.read")]
+    DateRead { text: String, property: Option<String> },
     /// Dated claims for the timeline.
     #[serde(rename = "case.timeline")]
     CaseTimeline {
@@ -791,6 +795,8 @@ pub enum Response {
     PathFind(Connections),
     #[serde(rename = "case.structure")]
     CaseStructure(Structure),
+    #[serde(rename = "date.read")]
+    DateRead(DateRead),
     #[serde(rename = "case.timeline")]
     CaseTimeline(Timeline),
     #[serde(rename = "case.labels")]
@@ -1353,6 +1359,9 @@ impl Api {
             )?),
             Q::CaseLabels { by } => A::CaseLabels(engine.case()?.labels(by)?),
             Q::CasePlaces => A::CasePlaces(osint_engine::places(&*engine.case()?)?),
+            Q::DateRead { text, property } => {
+                A::DateRead(osint_engine::date::look(&text, property.as_deref()))
+            }
             Q::CaseTimeline { after, limit } => {
                 A::CaseTimeline(osint_engine::timeline(&*engine.case()?, after, page(limit))?)
             }

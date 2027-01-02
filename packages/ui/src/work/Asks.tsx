@@ -1,13 +1,13 @@
 // Dialogs of the workspace.
 import { useEffect, useState } from "react";
-import type { Confidence, GraphRow } from "@osint/client";
+import type { Confidence, DateRead, GraphRow, Period } from "@osint/client";
 import { Choose } from "./Choose";
 import { CommonNames } from "./Common";
-import { CaseDialog, DeleteCase, fromField, Password, Protect } from "./CaseAsks";
+import { CaseDialog, DeleteCase, Password, Protect } from "./CaseAsks";
 import { ExportCase, ImportCase, ImportTable } from "./Exchange";
 import * as act from "../app/actions";
 import { type Ask, isShared, MAIN, type RunPlan, set, useApp } from "../app/state";
-import { useT } from "../app/text";
+import { type T, useT } from "../app/text";
 import { ReadFiles } from "./Files";
 import { PastedFields, RelationFields, usePasted, useRelation } from "./fields";
 import { AddResult, OpenPage } from "./Pages";
@@ -218,6 +218,38 @@ function Key({ source, name, address, again }: Extract<Ask, { is: "key" }>) {
   );
 }
 
+/** Reads a date while it is typed. */
+function useDate(text: string, property?: string): DateRead | null {
+  const [read, setRead] = useState<DateRead | null>(null);
+  useEffect(() => {
+    let late = false;
+    void act.attempt(async () => {
+      const is = await act.readDate(text, property);
+      if (!late) setRead(is);
+    });
+    return () => { late = true; };
+  }, [text, property]);
+  return read;
+}
+
+const understood = (t: T, d: DateRead | null) => (d?.is === "date" ? t(d.within ? `date.${d.within}` : "date.day", { day: t.date(d.at, d.within) }) : undefined);
+
+function DateField({ name, label, value, set: put, read }: { name: string; label: string; value: string; set: (text: string) => void; read: DateRead | null }) {
+  const t = useT();
+  const flaw = read?.is === "flaw" ? read.flaw : null;
+  return (
+    <Field label={label} error={flaw ? t(`date.${flaw}`) : undefined} hint={<span aria-live="polite">{flaw ? null : understood(t, read) ?? t("date.hint")}</span>}>
+      <input type="text" name={name} autoComplete="off" maxLength={40} aria-invalid={flaw !== null} value={value} onChange={(e) => put(e.target.value)} />
+    </Field>
+  );
+}
+
+/** `null` if an end is not a date, or the period ends before it starts. */
+function periodOf(from: DateRead | null, to: DateRead | null): Period | null {
+  if ((from && from.is !== "date") || (to && to.is !== "date") || (from && to && from.at > to.last)) return null;
+  return { from: from?.at ?? null, to: to?.last ?? null, from_within: from?.within ?? null, to_within: to?.within ?? null };
+}
+
 function Relate({ ids }: { ids: [number, number] }) {
   const t = useT();
   const entities = useApp((s) => s.entities);
@@ -227,15 +259,24 @@ function Relate({ ids }: { ids: [number, number] }) {
   const [since, setSince] = useState("");
   const [until, setUntil] = useState("");
   const [share, setShare] = useState("");
+  const [start, end] = [useDate(since), useDate(until)];
+  const turnedAround = start?.is === "date" && end?.is === "date" && start.at > end.last;
   const [from, to] = turned ? [ids[1], ids[0]] : ids;
   const { said } = relation;
   const held = HOLDS.includes(said);
+  const save = async () => {
+    // What is shown can be older than what is typed.
+    await act.attempt(async () => {
+      const period = periodOf(await act.readDate(since), await act.readDate(until));
+      if (said && period && await act.relate(from, to, said, sure, period, held ? share.trim() : "")) close();
+    });
+  };
   return (
-    <Dialog title={t("relate.title")} onClose={close} onSubmit={() => { if (said) void act.relate(from, to, said, sure, { from: fromField(since), to: fromField(until) }, held ? share.trim() : "").then((ok) => ok && close()); }}
+    <Dialog title={t("relate.title")} onClose={close} onSubmit={() => void save()}
       actions={
         <>
           <button type="button" className="btn" onClick={close}>{t("cancel")}</button>
-          <button type="submit" className="btn main" disabled={!said}>{t("relate.save")}</button>
+          <button type="submit" className="btn main" disabled={!said || periodOf(start, end) === null}>{t("relate.save")}</button>
         </>
       }>
       <p><b>{entities.get(from)?.display}</b> {said ? t.named("relation", said) : "…"} <b>{entities.get(to)?.display}</b> <button type="button" className="quiet" onClick={() => setTurned(!turned)}>{t("relate.turn")}</button></p>
@@ -243,9 +284,10 @@ function Relate({ ids }: { ids: [number, number] }) {
       {held ? <Field label={t("relate.share")} hint={t("relate.share_hint")}><input type="text" name="share" autoComplete="off" value={share} onChange={(e) => setShare(e.target.value)} /></Field> : null}
       <Field label={t("details.confidence")}><ConfidenceSelect value={sure} onChange={setSure} /></Field>
       <div className="two">
-        <Field label={t("relate.since")}><input type="date" name="since" value={since} max={until || undefined} onChange={(e) => setSince(e.target.value)} /></Field>
-        <Field label={t("relate.until")}><input type="date" name="until" value={until} min={since || undefined} onChange={(e) => setUntil(e.target.value)} /></Field>
+        <DateField name="since" label={t("relate.since")} value={since} set={setSince} read={start} />
+        <DateField name="until" label={t("relate.until")} value={until} set={setUntil} read={end} />
       </div>
+      {turnedAround ? <p className="err" role="alert">{t("date.turned")}</p> : null}
     </Dialog>
   );
 }
@@ -256,7 +298,9 @@ function Fact({ id }: { id: number }) {
   const [property, setProperty] = useState("");
   const [value, setValue] = useState("");
   const [sure, setSure] = useState<Confidence>("confirmed");
-  const ready = property.trim() && value.trim();
+  const date = useDate(value, property.trim());
+  const flaw = date?.is === "flaw" ? date.flaw : null;
+  const ready = property.trim() && value.trim() && (!flaw || flaw === "unreadable");
   return (
     <Dialog title={t("fact.title", { name: name ?? "" })} onClose={close} onSubmit={() => { if (ready) void act.addFact(id, property.trim(), value.trim(), sure).then((ok) => ok && close()); }}
       actions={
@@ -266,7 +310,7 @@ function Fact({ id }: { id: number }) {
         </>
       }>
       <Field label={t("fact.name")}><input type="text" name="property" autoFocus autoComplete="off" value={property} onChange={(e) => setProperty(e.target.value)} /></Field>
-      <Field label={t("fact.value")}><input type="text" name="value" autoComplete="off" value={value} onChange={(e) => setValue(e.target.value)} /></Field>
+      <Field label={t("fact.value")} error={flaw && flaw !== "unreadable" ? t(`date.${flaw}`) : undefined} hint={flaw === "unreadable" ? t("fact.no_date") : understood(t, date)}><input type="text" name="value" autoComplete="off" value={value} onChange={(e) => setValue(e.target.value)} /></Field>
       <Field label={t("details.confidence")}><ConfidenceSelect value={sure} onChange={setSure} /></Field>
     </Dialog>
   );

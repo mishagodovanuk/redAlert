@@ -131,7 +131,7 @@ function Names({ of, count, kind, sure }: { of: Named[]; count: number; kind: "n
 function values(t: T, property: string | null, of: Said[]): string {
   return of.map((s) => [
     property && s.value !== null ? said(t, property, s.value) : null,
-    act.periodText(t, { from: s.from, to: s.to })
+    act.periodText(t, s.period)
   ].filter(Boolean).join(", ") || t("changes.stated")).join("; ");
 }
 

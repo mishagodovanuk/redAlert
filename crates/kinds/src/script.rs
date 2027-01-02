@@ -57,11 +57,8 @@ struct When {
 
 impl When {
     fn period(&self) -> Period {
-        let at = |t: &Option<Text>| t.as_ref().and_then(|t| date::moment(&t.0));
-        let period = Period {
-            from: at(&self.valid_from),
-            to: at(&self.valid_to),
-        };
+        let at = |t: &Option<Text>| t.as_ref().and_then(|t| date::stated(&t.0));
+        let period = Period::new(at(&self.valid_from), at(&self.valid_to));
         if period.is_valid() {
             period
         } else {

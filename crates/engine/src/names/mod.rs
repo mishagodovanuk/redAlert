@@ -7,6 +7,7 @@ mod pairs;
 mod spelling;
 mod usernames;
 
+use crate::date;
 use osint_model::{EntityType, NameMeans};
 pub use pairs::Twins;
 use serde::{Deserialize, Serialize};
@@ -107,7 +108,7 @@ struct Name {
 
 struct Facts {
     kind: Option<EntityType>,
-    born: Vec<RangeInclusive<i32>>,
+    born: Vec<Born>,
     countries: HashSet<&'static str>,
 }
 
@@ -171,10 +172,41 @@ fn years(text: &str) -> Option<RangeInclusive<i32>> {
     Some(*years.iter().min()?..=*years.iter().max()?)
 }
 
+struct Born {
+    years: RangeInclusive<i32>,
+    /// Possible moments, if the text is a single date.
+    within: Option<RangeInclusive<i64>>,
+}
+
+impl Born {
+    fn fits(&self, other: &Self) -> bool {
+        match (&self.within, &other.within) {
+            (Some(a), Some(b)) => a.start() <= b.end() && b.start() <= a.end(),
+            _ => self.near(other, 0),
+        }
+    }
+
+    fn near(&self, other: &Self, slack: i32) -> bool {
+        let (x, y) = (&self.years, &other.years);
+        *x.start() - slack <= *y.end() && *y.start() - slack <= *x.end()
+    }
+}
+
+fn birth(text: &str) -> Option<Born> {
+    // Without the time, which some sources add.
+    let date = date::read(text)
+        .ok()
+        .and_then(|d| date::read(&date::written(d)?).ok());
+    Some(Born {
+        years: years(text)?,
+        within: date.map(|d| d.at..=d.last()),
+    })
+}
+
 fn facts(k: &Known) -> Facts {
     Facts {
         kind: k.kind.clone(),
-        born: k.born.iter().filter_map(|b| years(b)).collect(),
+        born: k.born.iter().filter_map(|b| birth(b)).collect(),
         countries: k.countries.iter().filter_map(|c| country(c)).collect(),
     }
 }
@@ -421,17 +453,14 @@ fn weigh(name: f64, why: &mut Vec<Why>, me: &Facts, other: &Facts) -> f64 {
     let mut score = name;
     let mut confirmed = false;
     if !me.born.is_empty() && !other.born.is_empty() {
-        let apart = |slack: i32| {
-            let near = |x: &RangeInclusive<i32>, y: &RangeInclusive<i32>| {
-                *x.start() - slack <= *y.end() && *y.start() - slack <= *x.end()
-            };
-            !me.born.iter().any(|x| other.born.iter().any(|y| near(x, y)))
+        let any = |same: &dyn Fn(&Born, &Born) -> bool| {
+            me.born.iter().any(|x| other.born.iter().any(|y| same(x, y)))
         };
-        if !apart(0) {
+        if any(&Born::fits) {
             why.push(Why::BornSame);
             confirmed = true;
             score += 6.0;
-        } else if apart(1) {
+        } else if !any(&|x, y| x.near(y, 1)) {
             why.push(Why::BornDiffers);
             score -= 15.0;
         }

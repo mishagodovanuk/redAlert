@@ -49,12 +49,12 @@ requests:
             VALUES (?p ?v ?is) { (p:P749 ps:P749 "parent") (p:P127 ps:P127 "owner") (p:P355 ps:P355 "subsidiary") (p:P169 ps:P169 "ceo") (p:P488 ps:P488 "chair") (p:P3320 ps:P3320 "board") (p:P112 ps:P112 "founder") (p:P17 ps:P17 "country") (p:P159 ps:P159 "seat") }
             wd:{{input.number}} ?p ?s . ?s ?v ?what .
             MINUS { ?s wikibase:rank wikibase:DeprecatedRank }
-            OPTIONAL { ?s pqv:P580 [ wikibase:timeValue ?a ] }
-            OPTIONAL { ?s pqv:P582 [ wikibase:timeValue ?b ; wikibase:timePrecision ?bp ] }
+            OPTIONAL { ?s pqv:P580 [ wikibase:timeValue ?a ; wikibase:timePrecision ?ap ] FILTER(?ap >= 9) }
+            OPTIONAL { ?s pqv:P582 [ wikibase:timeValue ?b ; wikibase:timePrecision ?bp ] FILTER(?bp >= 9) }
             OPTIONAL { ?s pq:P1107 ?part }
             BIND(STR(100 * ?part) AS ?share)
-            BIND(SUBSTR(STR(?a), 1, 10) AS ?from)
-            BIND(IF(?bp >= 11, SUBSTR(STR(?b), 1, 10), IF(?bp = 10, CONCAT(SUBSTR(STR(?b), 1, 8), IF(MONTH(?b) = 2, "28", IF(MONTH(?b) IN (4, 6, 9, 11), "30", "31"))), CONCAT(SUBSTR(STR(?b), 1, 4), "-12-31"))) AS ?to)
+            BIND(SUBSTR(STR(?a), 1, IF(?ap >= 11, 10, IF(?ap = 10, 7, 4))) AS ?from)
+            BIND(SUBSTR(STR(?b), 1, IF(?bp >= 11, 10, IF(?bp = 10, 7, 4))) AS ?to)
             FILTER(STRSTARTS(STR(?what), "http://www.wikidata.org/entity/Q"))
             OPTIONAL { ?what wdt:P31 ?human . FILTER(?human = wd:Q5) }
           } UNION {
@@ -80,12 +80,12 @@ requests:
             VALUES (?p ?v ?is) { (p:P169 ps:P169 "ceo") (p:P488 ps:P488 "chair") (p:P3320 ps:P3320 "board") (p:P112 ps:P112 "founder") (p:P127 ps:P127 "owner") }
             ?what ?p ?s . ?s ?v wd:{{input.number}} .
             MINUS { ?s wikibase:rank wikibase:DeprecatedRank }
-            OPTIONAL { ?s pqv:P580 [ wikibase:timeValue ?a ] }
-            OPTIONAL { ?s pqv:P582 [ wikibase:timeValue ?b ; wikibase:timePrecision ?bp ] }
+            OPTIONAL { ?s pqv:P580 [ wikibase:timeValue ?a ; wikibase:timePrecision ?ap ] FILTER(?ap >= 9) }
+            OPTIONAL { ?s pqv:P582 [ wikibase:timeValue ?b ; wikibase:timePrecision ?bp ] FILTER(?bp >= 9) }
             OPTIONAL { ?s pq:P1107 ?part }
             BIND(STR(100 * ?part) AS ?share)
-            BIND(SUBSTR(STR(?a), 1, 10) AS ?from)
-            BIND(IF(?bp >= 11, SUBSTR(STR(?b), 1, 10), IF(?bp = 10, CONCAT(SUBSTR(STR(?b), 1, 8), IF(MONTH(?b) = 2, "28", IF(MONTH(?b) IN (4, 6, 9, 11), "30", "31"))), CONCAT(SUBSTR(STR(?b), 1, 4), "-12-31"))) AS ?to)
+            BIND(SUBSTR(STR(?a), 1, IF(?ap >= 11, 10, IF(?ap = 10, 7, 4))) AS ?from)
+            BIND(SUBSTR(STR(?b), 1, IF(?bp >= 11, 10, IF(?bp = 10, 7, 4))) AS ?to)
             FILTER(STRSTARTS(STR(?what), "http://www.wikidata.org/entity/Q"))
             OPTIONAL { ?what wdt:P31 ?human . FILTER(?human = wd:Q5) }
           } UNION {

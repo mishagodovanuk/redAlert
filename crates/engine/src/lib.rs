@@ -490,7 +490,8 @@ impl Engine {
         confidence: Confidence,
         period: Period,
     ) -> Result<(), CaseError> {
-        let property = Property::new(name, value).ok_or(InvalidValue)?;
+        let tidied = date::tidied(name, value);
+        let property = Property::new(name, tidied.as_deref().unwrap_or(value)).ok_or(InvalidValue)?;
         self.case()?.add_property(of, &property, confidence, period)
     }
 }

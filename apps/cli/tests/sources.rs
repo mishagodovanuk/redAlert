@@ -207,7 +207,7 @@ impl Lab {
     }
 
     /// (relation, start, end) of dated links.
-    async fn periods(&self) -> Vec<(String, Option<i64>, Option<i64>)> {
+    async fn periods(&self) -> Vec<String> {
         let mut all = Vec::new();
         let links = self.call("link.list", json!({})).await;
         for l in links.as_array().unwrap() {
@@ -215,8 +215,10 @@ impl Lab {
             for c in claims.as_array().unwrap() {
                 let p = &c["period"];
                 if !(p["from"].is_null() && p["to"].is_null()) {
-                    let relation = l["relation"].as_str().unwrap().to_owned();
-                    all.push((relation, p["from"].as_i64(), p["to"].as_i64()));
+                    let relation = l["relation"].as_str().unwrap();
+                    let (from, to) = (&p["from"], &p["to"]);
+                    let (start, end) = (&p["from_within"], &p["to_within"]);
+                    all.push(format!("{relation} {from} {start} {to} {end}"));
                 }
             }
         }
@@ -683,12 +685,17 @@ async fn check_cases(cases: &[Value]) {
         assert_eq!(json!(lab.links().await), expected("links"), "{about}");
         assert_eq!(json!(lab.shares().await), expected("shares"), "{about}");
         if let Some(periods) = case.get("periods") {
-            // E.g. `director_of 2010-05-01 ?`.
+            // E.g. `director_of 2010-05 ?`.
             let read = |line: &Value| {
                 let mut parts = line.as_str().unwrap().split(' ');
-                let relation = parts.next().unwrap().to_owned();
-                let mut day = || osint_engine::date::moment(parts.next().unwrap());
-                (relation, day(), day())
+                let relation = parts.next().unwrap();
+                let mut date = || osint_engine::date::stated(parts.next().unwrap());
+                let (from, to) = (date(), date());
+                let (start, end) = (from.and_then(|d| d.within), to.and_then(|d| d.within));
+                let (from, to) = (from.map(|d| d.at), to.map(|d| d.last()));
+                let (from, to) = (json!(from), json!(to));
+                let (start, end) = (json!(start), json!(end));
+                format!("{relation} {from} {start} {to} {end}")
             };
             let mut expected: Vec<_> = periods.as_array().unwrap().iter().map(read).collect();
             expected.sort();

@@ -14,8 +14,8 @@ mod text;
 mod value;
 
 pub use claim::{
-    Confidence, Finding, Found, Maker, NOT_USED_BY_MANY, Outcome, Period, Problem, Property, USED_BY_MANY,
-    with_derived,
+    Confidence, Finding, Found, KnownDate, Maker, NOT_USED_BY_MANY, Outcome, Period, Problem, Property,
+    USED_BY_MANY, Within, with_derived,
 };
 pub use detect::detect;
 pub use entity::{Entity, EntityType, Identity, InvalidValue};

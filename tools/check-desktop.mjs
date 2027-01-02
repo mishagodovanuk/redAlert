@@ -2540,6 +2540,95 @@ try {
     return true;
   });
 
+  await step("a month or year is never shown as a day, and every refused date says why", async () => {
+    await page(0);
+    await press("case.close");
+    await api("case.create", { name: "Дати" });
+    const add = async (type, value) => (await api("entity.add", { type, value })).entities[0];
+    await add("person", "Ada Sample");
+    await add("domain", "first.example");
+    await add("domain", "second.example");
+    await api("case.close");
+    const pick = async (name, ctrlKey = false) => {
+      const row = `[...document.querySelectorAll(".rows-table .tr")].find(e => e.innerText.trim().startsWith(${q(name)}))`;
+      if (!await until(`!!${row}`)) throw new Error(`${name} is not in the table`);
+      await run(`${row}.dispatchEvent(new MouseEvent("click", { bubbles: true, ctrlKey: ${ctrlKey} }))`);
+      await sleep(300);
+    };
+    const blocked = () => run('document.querySelector("dialog button[type=submit]").disabled');
+    const closed = () => until('!document.querySelector("dialog[open]")');
+    for (const [to, theme] of [["uk", "dark"], ["en", "light"]]) {
+      await look(to, theme);
+      await page(0);
+      if (!await run('!!document.querySelector("#work")')) await openCase("Дати");
+      if (!await until('!!document.querySelector("#work")')) return "the case does not open";
+      await click("#views button", 1);
+      if (to === "uk") {
+        await pick("Ada Sample");
+        for (const [name, value, understood] of [["born", "1971-03", "date.month"], ["port", "1971", null]]) {
+          await press("details.add_fact");
+          await fill("dialog [name=property]", name);
+          await fill("dialog [name=value]", value);
+          if (understood ? !await says("dialog[open]", label(understood)) : await run(`document.querySelector("dialog[open]").innerText.includes(${q(label("date.year"))})`)) return ["read as", name, value];
+          await click("dialog button[type=submit]");
+          if (!await closed()) return "the fact is not saved";
+        }
+        if (!await says("#info", "1971-03")) return "the month of birth is shown differently";
+        await pick("first.example");
+        await pick("second.example", true);
+        await press("many.link");
+        await fill("dialog [name=relation-kind]", "related_to");
+        for (const [text, why] of [["2019-13", "date.no_such_date"], ["2019-02-30", "date.no_such_date"], ["03/04/2019", "date.two_ways"], ["soon", "date.unreadable"]]) {
+          await fill("dialog [name=since]", text);
+          if (!await says("dialog[open] .err", label(why)) || !await blocked()) return ["taken", text];
+          if (text.includes("/")) await shot("dates-refused");
+        }
+        await fill("dialog [name=since]", "2022");
+        await fill("dialog [name=until]", "2021");
+        if (!await says('dialog [role="alert"]', label("date.turned")) || !await blocked()) return "an end before the start is taken";
+        await fill("dialog [name=since]", "03/2019");
+        if (!await until('!document.querySelector("dialog button[type=submit]").disabled')) return "a month is refused";
+        await shot("dates-entered");
+        await click("dialog button[type=submit]");
+        if (!await closed()) return "the link is not saved";
+        const [item, ...more] = (await api("case.timeline", {})).items.filter((i) => i.link !== null);
+        const want = { from: Date.UTC(2019, 2), to: Date.UTC(2022, 0) - 1, from_within: "month", to_within: "year" };
+        if (more.length || Object.entries(want).some(([k, v]) => item.period[k] !== v)) return item;
+      }
+      await pick("first.example");
+      await pick("second.example", true);
+      await click("#time-button");
+      // Bars of a year hold all of a month. Closer up, the day is open.
+      await fill("input[name=time-from]", "2019-01-01");
+      await fill("input[name=time-to]", "2019-12-31");
+      await press("time.zoom");
+      if (!await until('document.querySelectorAll(".chart .bar.perhaps").length > 1 && !document.querySelector(".chart .bar:not(.perhaps)")')) return "an unknown day looks like a known one";
+      await shot(`dates-perhaps-${to}`);
+      await press("time.zoom_out");
+      const visible = async (from, till, n) => {
+        await fill("input[name=time-from]", from);
+        await fill("input[name=time-to]", till);
+        return until(`document.querySelectorAll(".rows-table .tr").length === ${n}`, 3000);
+      };
+      // The person is there since 1971. The link decides about the two domains.
+      await press("view.table");
+      for (const [from, till, n] of [["2019-06-01", "2019-06-30", 3], ["2019-02-01", "2019-02-28", 1], ["2021-12-01", "2021-12-31", 3]]) {
+        if (!await visible(from, till, n)) return [from, await run('[...document.querySelectorAll(".rows-table .tr")].map(e => e.innerText)')];
+      }
+      await press("time.all");
+      await press("time.list");
+      const words = await until('document.querySelectorAll(".events li").length === 2') && await run('document.querySelector(".events").innerText');
+      if (!words || !words.includes("2021") || !/2019/.test(words) || /\b(1|31)\b/.test(words.replace(/1971-03/g, ""))) return words;
+      await shot(`dates-list-${to}`);
+      await pick("first.example");
+      await shot(`dates-timeline-${to}`);
+      if (await run('document.querySelectorAll(".chart .lane").length') !== 1) return "the period of the link is not drawn";
+      if (!await run('!!document.querySelector(".chart .starts") && !!document.querySelector(".chart .stops")')) return "its ends look exact";
+      await click("#time-button");
+    }
+    return true;
+  });
+
   await step("the map shows the same case without asking anybody", async () => {
     for (const [to, theme] of [["uk", "dark"], ["en", "light"]]) {
       await look(to, theme);
