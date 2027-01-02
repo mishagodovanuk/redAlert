@@ -2937,6 +2937,7 @@ version = "0.1.0-alpha.1"
 dependencies = [
  "aws-lc-rs",
  "base64 0.22.1",
+ "flate2",
  "osint-api",
  "osint-engine",
  "osint-files",

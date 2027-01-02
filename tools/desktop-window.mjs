@@ -99,7 +99,7 @@ export async function openDesktop() {
       if (r.status !== 0) throw new Error(`the folder could not be picked: ${r.stderr.slice(0, 600)}`);
     };
     const isOpen = () => app.exitCode === null && app.signalCode === null;
-    return { send, run, picture, logs, close, askToClose, answer, pickFolder, isOpen, fromBrowser };
+    return { send, run, picture, logs, close, askToClose, answer, pickFolder, data, isOpen, fromBrowser };
   } catch (e) {
     await close();
     throw e;

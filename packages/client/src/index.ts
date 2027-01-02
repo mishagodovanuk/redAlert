@@ -59,6 +59,7 @@ export type { CaptureRow } from "./generated/CaptureRow";
 export type { NewCapture } from "./generated/NewCapture";
 export type { ClaimRow } from "./generated/ClaimRow";
 export type { Confidence } from "./generated/Confidence";
+export type { MapTile } from "./generated/MapTile";
 export type { CredentialList } from "./generated/CredentialList";
 export type { CredentialRow } from "./generated/CredentialRow";
 export type { EntityDetails } from "./generated/EntityDetails";

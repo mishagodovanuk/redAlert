@@ -1,4 +1,4 @@
-//! Small parsers: dates, JSONPath, regexes, templates, `Retry-After`.
+//! Small parsers: dates, JSONPath, regexes, templates, HTTP headers.
 #![no_main]
 
 use libfuzzer_sys::{Corpus, fuzz_target};
@@ -13,6 +13,6 @@ fuzz_target!(init: osint_fuzz::keep_crashes(), |data: &[u8]| -> Corpus {
         return Corpus::Reject;
     };
     osint_kinds::fuzzing::pieces(text, &SAMPLE);
-    let _ = osint_platform::fuzz_retry_after(text);
+    osint_platform::fuzz_headers(text);
     Corpus::Keep
 });

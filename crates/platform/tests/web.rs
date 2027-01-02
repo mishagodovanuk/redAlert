@@ -112,6 +112,49 @@ async fn redirects_are_reported_and_not_followed() {
 }
 
 #[tokio::test]
+async fn how_long_a_reply_is_valid_is_read() {
+    let fresh = async |headers: &str| {
+        let head = format!("200 OK\r\n{headers}");
+        ask(answer(&head, b"x")).await.unwrap().fresh_for
+    };
+    let seconds = |s| Some(Duration::from_secs(s));
+    let sent = "Date: Wed, 21 Oct 2026 07:00:00 GMT\r\n";
+    for (headers, expected) in [
+        ("Cache-Control: public, max-age=600", seconds(600)),
+        ("Cache-Control: max-age=600\r\nAge: 200", seconds(400)),
+        ("Cache-Control: max-age=600\r\nAge: 900", seconds(0)),
+        ("Cache-Control: max-age=600, no-cache", seconds(0)),
+        ("Cache-Control: no-store", seconds(0)),
+        ("Cache-Control: max-age=-5", None),
+        ("Cache-Control: max-age=99999999999999999999999", None),
+        (
+            &format!("{sent}Expires: Wed, 21 Oct 2026 08:00:00 GMT"),
+            seconds(3600),
+        ),
+        (
+            &format!("{sent}Expires: Wed, 21 Oct 2026 08:00:00 GMT\r\nCache-Control: max-age=5"),
+            seconds(5),
+        ),
+        ("Expires: 0", None),
+        ("X: y", None),
+    ] {
+        assert_eq!(fresh(headers).await, expected, "{headers}");
+    }
+    let head = "304 Not Modified\r\nETag: W/\"a\"\r\nLast-Modified: Wed, 21 Oct 2026 07:28:00 GMT";
+    let reply = ask(answer(head, b"")).await.unwrap();
+    assert_eq!(
+        (
+            reply.status,
+            reply.etag.as_deref(),
+            reply.last_modified.as_deref()
+        ),
+        (304, Some("W/\"a\""), Some("Wed, 21 Oct 2026 07:28:00 GMT"))
+    );
+    let reply = ask(answer("200 OK\r\nLast-Modified: you-7", b"x")).await.unwrap();
+    assert_eq!(reply.last_modified, None);
+}
+
+#[tokio::test]
 async fn waiting_times_are_read() {
     let wait = async |text: &str| {
         let head = format!("429 Too Many\r\nRetry-After: {text}");

@@ -116,7 +116,7 @@ pub use table::{
     preview_table,
 };
 use tiles::Tiles;
-pub use tiles::{OnlineMap, TileAt};
+pub use tiles::{OnlineMap, Tile, TileAt};
 pub use timeline::{Dated, Timeline, timeline};
 pub use updates::{
     FieldChange, HandedOut, LARGEST_PACK, Offer, OfferKind, OfferOf, Pack, Picks, Take, Taken, Updates,

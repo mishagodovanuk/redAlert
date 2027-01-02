@@ -690,6 +690,9 @@ pub enum Request {
     /// Map tile as Base64. Fails while online tiles are off.
     #[serde(rename = "map.tile")]
     MapTile(TileAt),
+    /// Asks whether a tile marked as old has changed.
+    #[serde(rename = "map.renew")]
+    MapRenew(TileAt),
     /// Without the keys.
     #[serde(rename = "credential.list")]
     CredentialList,
@@ -1053,7 +1056,10 @@ pub enum Response {
     #[serde(rename = "inbox.delete")]
     InboxDelete(()),
     #[serde(rename = "map.tile")]
-    MapTile(String),
+    MapTile(MapTile),
+    /// Whether there is a new one. Get it with `map.tile`.
+    #[serde(rename = "map.renew")]
+    MapRenew(bool),
     #[serde(rename = "credential.list")]
     CredentialList(CredentialList),
     #[serde(rename = "credential.add")]
@@ -1087,6 +1093,15 @@ impl ReplyText {
             cut: shown.len() < body.len(),
         }
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[ts(export)]
+pub struct MapTile {
+    /// Base64.
+    pub picture: String,
+    /// Due for `map.renew`.
+    pub old: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -1693,7 +1708,14 @@ impl Api {
             Q::NetworkSet { route } => A::NetworkSet(engine.set_route(&route)?),
             Q::MapGet => A::MapGet(engine.online_map()?),
             Q::MapSet { map } => A::MapSet(engine.set_online_map(&map).await?),
-            Q::MapTile(at) => A::MapTile(STANDARD.encode(engine.tile(at).await?)),
+            Q::MapTile(at) => {
+                let tile = engine.tile(at).await?;
+                A::MapTile(MapTile {
+                    picture: STANDARD.encode(tile.body),
+                    old: tile.old,
+                })
+            }
+            Q::MapRenew(at) => A::MapRenew(engine.renew_tile(at).await?),
             Q::CredentialList => A::CredentialList(CredentialList {
                 lasting: engine.keys_last()?,
                 credentials: engine
