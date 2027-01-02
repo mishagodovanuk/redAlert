@@ -8,7 +8,7 @@ use osint_engine::{
 use osint_model::{
     CaptureId, CaptureRow, CaptureWay, ClaimId, ClaimRow, Confidence, EntityDetails, EntityId, EntityRow,
     EntityType, GraphId, GraphRow, LinkId, LinkRow, Maker, MergeId, MergeRow, NOT_USED_BY_MANY, NoteId,
-    NoteRow, Outcome, Period, RunId, RunRow, Support, USED_BY_MANY, fold,
+    NoteRow, Outcome, Period, RunId, RunRow, Support, USED_BY_MANY, Within, fold,
 };
 use rusqlite::{Connection, OptionalExtension, Params, Row, params};
 use sha2::{Digest, Sha256};
@@ -156,19 +156,35 @@ pub(crate) fn links(c: &Connection, after: Option<LinkId>, limit: u32) -> Result
     )
 }
 
-/// Claims with a period or a date-like value.
+/// Period from four columns starting at `at`.
+pub(crate) fn period(r: &Row<'_>, at: usize) -> rusqlite::Result<Period> {
+    let within = |n: i64| match n {
+        1 => Some(Within::Month),
+        2 => Some(Within::Year),
+        _ => None,
+    };
+    Ok(Period {
+        from: r.get(at)?,
+        to: r.get(at + 1)?,
+        from_within: within(r.get(at + 2)?),
+        to_within: within(r.get(at + 3)?),
+    })
+}
+
+/// Claims with a period or a value that may be a date.
 pub(crate) fn dated(c: &Connection, after: Option<ClaimId>, limit: u32) -> Result<Vec<Dated>> {
     let sql = format!(
         "{TOP} SELECT c.id, CASE WHEN c.entity IS NOT NULL THEN ifnull(t.root, c.entity) END, c.link,
                 CASE WHEN c.link IS NULL THEN c.property END, CASE WHEN c.link IS NULL THEN c.value END,
-                c.valid_from, c.valid_to
+                c.valid_from, c.valid_to, c.from_within, c.to_within
             FROM claims c LEFT JOIN runs r ON r.id = c.run
             LEFT JOIN entities e ON e.id = c.entity LEFT JOIN top t ON t.id = c.entity
             LEFT JOIN links l ON l.id = c.link
             LEFT JOIN entities x ON x.id = l.from_id LEFT JOIN entities y ON y.id = l.to_id
             LEFT JOIN top a ON a.id = l.from_id LEFT JOIN top b ON b.id = l.to_id
             WHERE c.id > ?1 AND c.confidence > 0 AND {ACTIVE}
-                AND (c.valid_from IS NOT NULL OR c.valid_to IS NOT NULL OR trim(c.value) GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-*')
+                AND (c.valid_from IS NOT NULL OR c.valid_to IS NOT NULL OR trim(c.value) GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-*'
+                    OR (length(c.value) <= 40 AND c.value GLOB '*[0-9][0-9][0-9][0-9]*'))
                 AND (e.deleted = 0 OR (l.deleted = 0 AND x.deleted = 0 AND y.deleted = 0
                     AND (ifnull(a.root, l.from_id) <> ifnull(b.root, l.to_id) OR l.from_id = l.to_id)))
             ORDER BY c.id LIMIT ?2"
@@ -180,10 +196,7 @@ pub(crate) fn dated(c: &Connection, after: Option<ClaimId>, limit: u32) -> Resul
             link: r.get::<_, Option<i64>>(2)?.map(LinkId),
             property: r.get(3)?,
             value: r.get(4)?,
-            period: Period {
-                from: r.get(5)?,
-                to: r.get(6)?,
-            },
+            period: period(r, 5)?,
         })
     })
 }
@@ -356,7 +369,7 @@ fn id_list(ids: &[i64]) -> String {
 
 fn claims(c: &Connection, column: &str, ids: &str) -> Result<Vec<ClaimRow>> {
     let sql = format!(
-        "SELECT c.id, c.property, c.value, c.maker, r.source_name, r.origin, c.run, c.confidence, c.valid_from, c.valid_to,
+        "SELECT c.id, c.property, c.value, c.maker, r.source_name, r.origin, c.run, c.confidence, c.valid_from, c.valid_to, c.from_within, c.to_within,
             c.fetched, c.reply IS NOT NULL, c.verdict, r.page,
             c.reply IS NULL AND COALESCE(substr(r.source, 1, {}) = '{GRAPH_SOURCE}', 0),
             (SELECT max(id) FROM captures WHERE run = c.run)
@@ -379,16 +392,13 @@ fn claims(c: &Connection, column: &str, ids: &str) -> Result<Vec<ClaimRow>> {
             origin: r.get(5)?,
             run: r.get::<_, Option<i64>>(6)?.map(RunId),
             confidence: confidence(r.get(7)?),
-            period: Period {
-                from: r.get(8)?,
-                to: r.get(9)?,
-            },
-            fetched_at: r.get(10)?,
-            has_reply: r.get(11)?,
-            verdict: r.get(12)?,
-            page: r.get(13)?,
-            imported: r.get(14)?,
-            capture: r.get::<_, Option<i64>>(15)?.map(CaptureId),
+            period: period(r, 8)?,
+            fetched_at: r.get(12)?,
+            has_reply: r.get(13)?,
+            verdict: r.get(14)?,
+            page: r.get(15)?,
+            imported: r.get(16)?,
+            capture: r.get::<_, Option<i64>>(17)?.map(CaptureId),
         })
     })
 }
@@ -640,7 +650,7 @@ pub(crate) fn run(c: &Connection, id: RunId) -> Result<(RunRow, Vec<RunClaim>)> 
     // Links between merged entities are hidden.
     let sql = format!(
         "{TOP} SELECT ifnull(t.root, c.entity), c.link, ifnull(a.root, l.from_id), ifnull(b.root, l.to_id), l.relation,
-                c.property, c.value, c.valid_from, c.valid_to, c.fetched
+                c.property, c.value, c.valid_from, c.valid_to, c.from_within, c.to_within, c.fetched
             FROM claims c
             LEFT JOIN entities e ON e.id = c.entity LEFT JOIN top t ON t.id = c.entity
             LEFT JOIN links l ON l.id = c.link
@@ -665,11 +675,8 @@ pub(crate) fn run(c: &Connection, id: RunId) -> Result<(RunRow, Vec<RunClaim>)> 
             about,
             property: r.get(5)?,
             value: r.get(6)?,
-            period: Period {
-                from: r.get(7)?,
-                to: r.get(8)?,
-            },
-            fetched_at: r.get(9)?,
+            period: period(r, 7)?,
+            fetched_at: r.get(11)?,
         })
     })?;
     Ok((row, claims))

@@ -1,5 +1,5 @@
 // All UI actions. Components call these instead of the client.
-import { type Answer, ApiFailure, type CaseDetails, type ClaimRow, type Client, type Confidence, type Dated, type ErrorCode, type FileFacts, type GraphFacts, type GraphSaved, type Insight, type JobStatus, type OnlineMap, type Op, type NewCapture, type PageResult, type Period, type Position, type Precision, type Request, type Sample, type SourcePage, type SourceRequest, type TablePlan, type Way } from "@osint/client";
+import { type Answer, ApiFailure, type CaseDetails, type ClaimRow, type Client, type Confidence, type Dated, type DateRead, type ErrorCode, type FileFacts, type GraphFacts, type GraphSaved, type Insight, type JobStatus, type OnlineMap, type Op, type NewCapture, type PageResult, type Period, type Position, type Precision, type Request, type Sample, type SourcePage, type SourceRequest, type TablePlan, type Way } from "@osint/client";
 import service from "../map/online.json";
 import type { ColourBy } from "../graph/views";
 import type { T } from "./text";
@@ -512,12 +512,16 @@ export async function visitAll(ids: number[]): Promise<void> {
 }
 
 /** Formatted period, or `undefined` if unknown. */
-export function periodText(t: T, { from, to }: Period): string | null {
+export function periodText(t: T, { from, to, from_within, to_within }: Period): string | null {
   if (from == null && to == null) return null;
-  const v = { from: from == null ? "" : t.date(from), to: to == null ? "" : t.date(to) };
-  if (v.from === v.to) return t("period.on", { day: v.from });
+  const v = { from: from == null ? "" : t.date(from, from_within), to: to == null ? "" : t.date(to, to_within) };
+  if (v.from === v.to) return t(from_within ? "period.in" : "period.on", { day: v.from });
   return t(from == null ? "period.until" : to == null ? "period.since" : "period.between", v);
 }
+
+/** How the engine reads a date. `null` for an empty text. */
+export const readDate = async (text: string, property?: string): Promise<DateRead | null> =>
+  text.trim() ? call({ op: "date.read", args: { text, ...(property !== undefined && { property }) } }) : null;
 
 // ---- The timeline
 

@@ -1,7 +1,7 @@
-import type { Dated, EntityRow, LinkRow } from "@osint/client";
+import type { Dated, EntityRow, LinkRow, Period } from "@osint/client";
 import { expect, test } from "vitest";
 import { picture } from "../graph/collapse";
-import { counts, DAY, endOfDay, fits, moments, narrow, sight, span, steps } from "./time";
+import { begin, certain, counts, DAY, endOfDay, fits, moments, narrow, sight, span, steps } from "./time";
 
 const day = (text: string) => Date.parse(text);
 const entity = (id: number, type = "domain") => ({ id, type, value: `v${id}`, display: `v${id}`, support: { confidence: "likely", sources: 1, origins: 1 }, notes: 0, tags: 0, shared: false }) as EntityRow;
@@ -78,6 +78,38 @@ test("every moment is counted in one step, and dates that mean never do not stre
   // Single days get padding.
   expect([view.to - view.from + 1 >= 14 * DAY, view.to - view.from + 1 < 18 * DAY]).toEqual([true, true]);
   const { edges } = steps(view.from, view.to, 100);
-  expect(counts(list, edges).filter(Boolean)).toEqual([2, 1]);
+  expect(counts(list, edges).filter((n) => n.sure || n.perhaps)).toEqual([{ sure: 2, perhaps: 0 }, { sure: 1, perhaps: 0 }]);
   expect(span([])).toBeNull();
+});
+
+const known = (from: string | null, to: string | null, from_within: Period["from_within"] = null, to_within: Period["to_within"] = null): Period =>
+  ({ from: from && day(from), to: to && endOfDay(day(to)), from_within, to_within }) as Period;
+
+test("a month or year counts as every day in it", () => {
+  const period = known("2019-03-01", "2021-12-31", "month", "year");
+  const month = (text: string) => ({ from: day(`${text}-01`), to: endOfDay(day(`${text}-28`)) });
+  expect(["2019-02", "2019-03", "2019-06", "2021-12", "2022-01"].map((m) => fits(period, month(m), false))).toEqual([false, true, true, true, false]);
+  expect(["2019-02", "2019-03", "2019-06"].map((m) => fits(period, month(m), true))).toEqual([false, true, false]);
+  expect(certain(period)).toEqual({ from: endOfDay(day("2019-03-31")), to: day("2021-01-01") });
+  // Only the end is known: it happened at some time in that year.
+  expect(begin(known(null, "2021-12-31", null, "year"))).toEqual({ first: day("2021-01-01"), last: endOfDay(day("2021-12-31")) });
+  // It cannot start after it ended.
+  expect(begin(known("2019-01-01", "2019-05-04", "year"))).toEqual({ first: day("2019-01-01"), last: endOfDay(day("2019-05-04")) });
+  expect(begin(known("0050-02-01", null, "month"))).toEqual({ first: day("0050-02-01"), last: endOfDay(day("0050-02-28")) });
+  expect(begin({})).toBeNull();
+});
+
+test("an event of an unknown day is no certain event of any bar, unless the bar holds all of it", () => {
+  const entities = map([entity(1), entity(2)]);
+  const dated = (id: number, of: number, period: Period) => ({ ...about(id, { entity: of }, null), period });
+  const list = moments(entities, new Set(), [dated(1, 1, known("2019-01-01", "2019-12-31", "year", "year")), dated(2, 2, known("2019-02-03", "2019-02-03"))]);
+  const months = Array.from({ length: 14 }, (_, i) => Date.UTC(2018, 11 + i));
+  const bars = counts(list, months);
+  expect(bars.map((b) => b.perhaps)).toEqual([0, ...Array(12).fill(1)]);
+  expect(bars.map((b) => b.sure)).toEqual([0, 0, 1, ...Array(10).fill(0)]);
+  expect(counts(list, [Date.UTC(2019, 0), Date.UTC(2020, 0)])).toEqual([{ sure: 2, perhaps: 0 }]);
+  expect(span(list)).toEqual({ from: day("2019-01-01"), to: endOfDay(day("2019-12-31")) });
+  // An end is part of the time once it is over.
+  const ends = moments(entities, new Set(), [dated(1, 1, known("2019-01-01", "2021-12-31"))]);
+  expect([day("2023-01-01"), day("2020-01-01")].map((now) => span(ends, now)?.to)).toEqual([endOfDay(day("2021-12-31")), endOfDay(day("2019-01-08"))]);
 });

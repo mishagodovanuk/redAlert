@@ -57,5 +57,6 @@ One short page per lasting technical decision: why, what, and what it costs. An 
 | [0051](0051-an-address-from-a-source-opens-after-a-look.md) | An address from a source opens after a look | Accepted |
 | [0052](0052-recipes-and-rules-are-kept-and-shared-like-sources.md) | Recipes and rules are kept and shared like sources | Accepted |
 | [0053](0053-packs-also-carry-recipes-and-rules.md) | Packs also carry recipes and rules | Accepted |
+| [0054](0054-a-date-is-only-as-exact-as-it-is-known.md) | A date is only as exact as it is known | Accepted |
 
 To add one, copy [template.md](template.md) to the next number and add a row here. Status is one of: proposed, accepted, rejected, replaced by NNNN.

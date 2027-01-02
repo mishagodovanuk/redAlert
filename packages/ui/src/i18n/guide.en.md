@@ -10,7 +10,7 @@ To see how two things are connected, click one, hold `Ctrl`, click the other, an
 
 "View" on the graph gives nodes a colour for their tag, source or confidence, and a size for their number of links. A large node is one that much was collected about, not one that matters more. Click a line of the legend to select what belongs to it. "Layout" sorts the graph, and "More…" selects what leads to something or follows from it.
 
-"Timeline" above the graph shows when things happened. Drag over it to see only what was true in that time. What has no date stays, but faded.
+"Timeline" above the graph shows when things happened. Drag over it to see only what was true in that time. What has no date stays, but faded. If you know only the month or year of something, enter just that, such as `2019-03` or `2019`: no day is made up, and the timeline draws it pale.
 
 "Map" beside "Graph" shows where things are. A dashed pin with a shaded area is only a rough place: the location of an IP address says where its block is mostly used, not where somebody lives. Add a location with coordinates such as `50.4501, 30.5234`, link things to it, and say on the right how exact it is.
 

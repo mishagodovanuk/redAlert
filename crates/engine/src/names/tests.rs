@@ -178,6 +178,14 @@ fn birth_and_country_move_a_match_but_do_not_hide_it() {
     assert!(same > alone && why == Some(Why::BornSame), "{same} {alone}");
     let (near, _) = score("1972");
     assert_eq!(near, alone, "a year apart says nothing");
+    for fits in ["1971", "1971-03", "March 1971"] {
+        assert_eq!(score(fits), (same, Some(Why::BornSame)), "{fits}");
+    }
+    assert_eq!(
+        score("1971-04").0,
+        alone,
+        "another month of the same year says nothing"
+    );
     let (other, why) = score("1995");
     assert!(other < alone && why == Some(Why::BornDiffers));
 

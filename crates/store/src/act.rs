@@ -2,7 +2,7 @@
 
 use crate::{Result, db};
 use osint_engine::{CaseError, ChangeKind};
-use osint_model::EntityId;
+use osint_model::{EntityId, Period, Within};
 use rusqlite::{Connection, OptionalExtension, Transaction, params, params_from_iter, types::Value as Sql};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -41,6 +41,8 @@ impl Table {
                     "fetched",
                     "reply",
                     "verdict",
+                    "from_within",
+                    "to_within",
                 ],
             ),
             Self::Merges => ("merges", &["kept", "merged", "reason", "at"]),
@@ -123,9 +125,9 @@ fn insert(tx: &Connection, table: Table, id: Option<i64>, row: &[Value], or: &st
     for v in row {
         values.push(to_sql(v)?);
     }
-    // Steps from schema versions before 3 lack this column.
-    if table == Table::Claims && row.len() + 1 == columns.len() {
-        values.push(Sql::Integer(0));
+    // Steps from older schema versions lack the last columns: one before 3, two more before 8.
+    if table == Table::Claims && [columns.len() - 3, columns.len() - 2].contains(&row.len()) {
+        values.resize(columns.len() + 1, Sql::Integer(0));
     }
     if values.len() != columns.len() + 1 {
         return Err(CaseError::Damaged);
@@ -353,13 +355,21 @@ impl<'c> Act<'c> {
                 "user",
                 None,
                 0,
-                (None, None),
+                Period::default(),
                 now,
                 None,
                 false,
             ),
         )?;
         Ok(())
+    }
+}
+
+const fn within_number(w: Option<Within>) -> i64 {
+    match w {
+        None => 0,
+        Some(Within::Month) => 1,
+        Some(Within::Year) => 2,
     }
 }
 
@@ -372,7 +382,7 @@ pub(crate) fn claim(
     maker: &str,
     run: Option<i64>,
     confidence: i64,
-    period: (Option<i64>, Option<i64>),
+    period: Period,
     fetched: i64,
     reply: Option<i64>,
     verdict: bool,
@@ -385,11 +395,13 @@ pub(crate) fn claim(
         maker.into(),
         run.into(),
         confidence.into(),
-        period.0.into(),
-        period.1.into(),
+        period.from.into(),
+        period.to.into(),
         fetched.into(),
         reply.into(),
         i64::from(verdict).into(),
+        within_number(period.from_within).into(),
+        within_number(period.to_within).into(),
     ]
 }
 

@@ -1,3 +1,4 @@
+import type { Within } from "@osint/client";
 import { useMemo } from "react";
 import en from "../i18n/en.json";
 import { type Key, type Lang, translate, type Values } from "../i18n";
@@ -17,8 +18,11 @@ export function speak(lang: Lang) {
     return isKey(key) ? translate(lang, key) : id.replaceAll("_", " ");
   };
   const day = (ms: number) => new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(ms);
-  /** Calendar date in UTC, independent of the user's time zone. */
-  const date = (ms: number) => new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" }).format(ms);
+  // Ukrainian has the full month name in the wrong case after a preposition.
+  const month = lang === "uk" ? "short" : "long";
+  /** Calendar date in UTC, independent of the user's time zone. Only as exact as it is known. */
+  const date = (ms: number, within?: Within | null) =>
+    new Intl.DateTimeFormat(lang, { ...(!within ? { dateStyle: "medium" } : within === "month" ? { month, year: "numeric" } : { year: "numeric" }), timeZone: "UTC" }).format(ms);
   const moment = (ms: number) => new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(ms);
   const number = (n: number) => new Intl.NumberFormat(lang).format(n);
   return Object.assign(say, { named, day, date, moment, number, lang });

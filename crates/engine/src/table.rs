@@ -1,10 +1,10 @@
 //! CSV import and export.
 
-use crate::{Case, CaseData, CaseError, ClaimData, EntityData, RunData, Saved};
+use crate::{Case, CaseData, CaseError, ClaimData, EntityData, RunData, Saved, date};
 use csv::{QuoteStyle, ReaderBuilder, WriterBuilder};
 use osint_model::{
-    Confidence, Entity, EntityId, EntityRow, EntityType, Finding, Found, Identity, Maker, Property, RunId,
-    SHARE, Share, detect, tidy, with_derived,
+    Confidence, Entity, EntityId, EntityRow, EntityType, Finding, Found, Identity, KnownDate, Maker, Period,
+    Property, RunId, SHARE, Share, Within, detect, tidy, with_derived,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -68,9 +68,15 @@ pub enum Column {
     Relation,
     /// Percent: a number, a range, or several separated by semicolons.
     Share,
+    /// When the row was true: a day, month or year.
+    TrueFrom,
+    TrueTo,
     Confidence,
     Tags,
     Note,
+    /// Name and value of a property, as in our own table of facts.
+    Fact,
+    Says,
     Property {
         name: String,
     },
@@ -107,6 +113,8 @@ pub enum RowFlaw {
     BadConfidence,
     /// Not a percentage or range.
     BadShare,
+    /// Unreadable, ambiguous or the end is before the start.
+    BadDate,
     SameEnds,
     TooLong,
 }
@@ -246,10 +254,14 @@ fn by_name(name: &str) -> Option<Column> {
             "to_official" => Column::ToOfficial,
             "relation" | "relationship" => Column::Relation,
             "share" => Column::Share,
+            "true_from" | "valid_from" => Column::TrueFrom,
+            "true_to" | "valid_to" => Column::TrueTo,
+            "property" => Column::Fact,
+            "says" => Column::Says,
             "confidence" => Column::Confidence,
             "tags" | "tag" => Column::Tags,
             "notes" | "note" => Column::Note,
-            "name" | "sources" => Column::Skip,
+            "name" | "sources" | "source_name" | "origin" | "learned_at" | "verdict" | "page" => Column::Skip,
             _ => return None,
         },
     )
@@ -310,6 +322,16 @@ fn guess(rows: &[Row], separator: Separator) -> TablePlan {
             && columns[..i].contains(&columns[i]);
         if twice {
             columns[i] = Column::Skip;
+        }
+    }
+    // Name and value of a property only work together.
+    for (one, other) in [(Column::Fact, Column::Says), (Column::Says, Column::Fact)] {
+        if !columns.contains(&other)
+            && let Some(i) = columns.iter().position(|c| *c == one)
+        {
+            columns[i] = Column::Property {
+                name: first.get(i).map(|n| tidy(n)).unwrap_or_default(),
+            };
         }
     }
     // A share needs a second entity.
@@ -443,6 +465,14 @@ impl Places<'_> {
                 _ => return Err((RowFlaw::BadConfidence, word)),
             },
         };
+        let end = |what: &Column| match self.cell(row, what) {
+            "" => Ok(None),
+            cell => date::stated(cell).map(Some).ok_or((RowFlaw::BadDate, cell)),
+        };
+        let period = Period::new(end(&Column::TrueFrom)?, end(&Column::TrueTo)?);
+        if !period.is_valid() {
+            return Err((RowFlaw::BadDate, self.cell(row, &Column::TrueTo)));
+        }
         let first = self.entity(&End {
             value,
             kind: self.cell(row, &Column::Type),
@@ -450,15 +480,29 @@ impl Places<'_> {
             usual: self.plan.kind.as_ref(),
         })?;
         let mut findings = vec![Finding::new(Found::Entity(first.clone()), confidence)];
-        for (column, cell) in self.plan.columns.iter().zip(&row.cells) {
-            let Column::Property { name } = column else {
-                continue;
-            };
-            if long(cell) {
-                return Err((RowFlaw::TooLong, cell));
+        let named = self
+            .plan
+            .columns
+            .iter()
+            .zip(&row.cells)
+            .filter_map(|(c, cell)| match c {
+                Column::Property { name } => Some((name.as_str(), cell.as_str(), Period::default())),
+                _ => None,
+            });
+        let fact = (
+            self.cell(row, &Column::Fact),
+            self.cell(row, &Column::Says),
+            period,
+        );
+        for (name, cell, period) in named.chain([fact]) {
+            if long(name) || long(cell) {
+                return Err((RowFlaw::TooLong, if long(cell) { cell } else { name }));
             }
             if let Some(p) = Property::new(name, cell) {
-                findings.push(Finding::new(Found::Property(first.clone(), p), confidence));
+                findings.push(Finding {
+                    period,
+                    ..Finding::new(Found::Property(first.clone(), p), confidence)
+                });
             }
         }
         let to = self.cell(row, &Column::ToValue);
@@ -496,7 +540,10 @@ impl Places<'_> {
                     relation: relation.clone(),
                     share,
                 };
-                Finding::new(link, confidence)
+                Finding {
+                    period,
+                    ..Finding::new(link, confidence)
+                }
             }));
         }
         let tags = self.cell(row, &Column::Tags);
@@ -679,6 +726,17 @@ pub(crate) fn import_table(
 
 // ---- Export
 
+/// Start and end as cells, no more precise than they are known.
+fn ends(c: &ClaimData) -> [String; 2] {
+    let p = c.period();
+    let cell = |at: Option<i64>, within: Option<Within>| match (at, within) {
+        (None, _) => String::new(),
+        (Some(at), None) => moment(at),
+        (Some(at), within) => date::written(KnownDate { at, within }).unwrap_or_default(),
+    };
+    [cell(p.from, p.from_within), cell(p.to, p.to_within)]
+}
+
 /// Timestamp in UTC.
 fn moment(ms: i64) -> String {
     let Ok(t) = time::OffsetDateTime::from_unix_timestamp(ms.div_euclid(1000)) else {
@@ -827,25 +885,36 @@ pub fn export_table(case: &dyn Case, table: Table, separator: Separator) -> Resu
                 "share",
                 "confidence",
                 "sources",
+                "true_from",
+                "true_to",
             ])?;
             for l in case.links(None, u32::MAX)? {
                 let Some((from, to)) = by_id.get(&l.from).zip(by_id.get(&l.to)) else {
                     continue;
                 };
                 let ((a, a_official), (b, b_official)) = (told(from), told(to));
-                let said = claims.get(&l.id).into_iter().copied().flatten();
-                line(&[
-                    from.kind.as_str(),
-                    a,
-                    a_official,
-                    &l.relation,
-                    to.kind.as_str(),
-                    b,
-                    b_official,
-                    &shares_of(said),
-                    confidence_word(l.support.confidence),
-                    &names(&mut claims.get(&l.id).into_iter().copied().flatten()),
-                ])?;
+                // One row per period.
+                let mut said: BTreeMap<Period, Vec<&ClaimData>> = BTreeMap::new();
+                for c in claims.get(&l.id).into_iter().copied().flatten() {
+                    said.entry(c.period()).or_default().push(c);
+                }
+                for claims in said.values() {
+                    let [since, until] = claims.first().map(|c| ends(c)).unwrap_or_default();
+                    line(&[
+                        from.kind.as_str(),
+                        a,
+                        a_official,
+                        &l.relation,
+                        to.kind.as_str(),
+                        b,
+                        b_official,
+                        &shares_of(claims.iter().copied()),
+                        confidence_word(l.support.confidence),
+                        &names(&mut claims.iter().copied()),
+                        &since,
+                        &until,
+                    ])?;
+                }
             }
         }
         Table::Facts => {
@@ -872,6 +941,7 @@ pub fn export_table(case: &dyn Case, table: Table, separator: Separator) -> Resu
                         continue;
                     };
                     let run = c.run.and_then(|r| sources.get(&r));
+                    let [since, until] = ends(c);
                     line(&[
                         e.kind.as_str(),
                         value,
@@ -886,8 +956,8 @@ pub fn export_table(case: &dyn Case, table: Table, separator: Separator) -> Resu
                         },
                         run.and_then(|r| r.origin.as_deref()).unwrap_or_default(),
                         &moment(c.fetched_at),
-                        &c.from.map(moment).unwrap_or_default(),
-                        &c.to.map(moment).unwrap_or_default(),
+                        &since,
+                        &until,
                         if c.verdict { "yes" } else { "" },
                         run.and_then(|r| r.page.as_deref()).unwrap_or_default(),
                     ])?;

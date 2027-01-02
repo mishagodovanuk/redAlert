@@ -118,8 +118,8 @@ function Dated({ of, rule: { dates } }: { of: Thing | undefined; rule: Rule }) {
   const { first, second } = of;
   return (
     <p className="small muted">
-      {t("insights.dates", { what: sentence(whenText(t, dates.first)), day: t.date(first) })}
-      {dates.second && second !== null ? <><br />{t("insights.dates", { what: sentence(whenText(t, dates.second)), day: t.date(second) })}</> : null}
+      {t("insights.dates", { what: sentence(whenText(t, dates.first)), day: t.date(first.at, first.within) })}
+      {dates.second && second !== null ? <><br />{t("insights.dates", { what: sentence(whenText(t, dates.second)), day: t.date(second.at, second.within) })}</> : null}
     </p>
   );
 }

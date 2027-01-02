@@ -295,7 +295,11 @@ fn one_link_can_have_two_periods() {
     let c = case();
     let id = add(&c, domain("example.com"));
     let during = |from, to| Finding {
-        period: Period { from: Some(from), to },
+        period: Period {
+            from: Some(from),
+            to,
+            ..Period::default()
+        },
         ..link(domain("example.com"), e(T::IP, "192.0.2.1"), "resolves_to")
     };
     run(
@@ -318,6 +322,7 @@ fn one_link_can_have_two_periods() {
         period: Period {
             from: Some(9),
             to: Some(1),
+            ..Period::default()
         },
         ..is(domain("bad.example"))
     };

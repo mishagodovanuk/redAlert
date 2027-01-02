@@ -4,8 +4,8 @@
 
 use osint_engine::{Case, CaseError, ChangeKind, ExportOptions, Insight, RuleRow, SystemClock, insights};
 use osint_model::{
-    Common, Confidence as C, Dates, Entity, EntityId, EntityType as T, Finding, Found, Period, Property,
-    Rule, When,
+    Common, Confidence as C, Dates, Entity, EntityId, EntityType as T, Finding, Found, KnownDate, Period,
+    Property, Rule, When, Within,
 };
 use osint_store::SqliteCase;
 use std::sync::Arc;
@@ -27,8 +27,19 @@ fn domain(c: &dyn Case, name: &str) -> EntityId {
 }
 fn link(c: &dyn Case, a: EntityId, b: EntityId, says: &str, sure: C, day: Option<i64>) {
     let from = day.map(|d| d * DAY);
-    c.add_link(a, b, says, None, sure, Period { from, to: None })
-        .unwrap();
+    c.add_link(
+        a,
+        b,
+        says,
+        None,
+        sure,
+        Period {
+            from,
+            to: None,
+            ..Period::default()
+        },
+    )
+    .unwrap();
 }
 fn say(c: &dyn Case, e: EntityId, name: &str, value: &str) {
     c.add_property(
@@ -138,7 +149,7 @@ fn dates_have_to_be_close() {
     assert_eq!(things(&found(&c, &together(2))[0]), made[..2]);
     let three = found(&c, &together(4)).remove(0);
     assert_eq!((things(&three), three.count), (made[..3].to_vec(), 3));
-    assert_eq!(three.things[1].first, Some(11 * DAY));
+    assert_eq!(three.things[1].first, Some(KnownDate::exact(11 * DAY)));
 
     let ip = add(&c, T::IP, "192.0.2.1");
     link(&c, made[0], ip, "resolves_to", C::Likely, Some(40));
@@ -157,7 +168,7 @@ fn dates_have_to_be_close() {
     assert_eq!((early.about, things(&early)), (made[1], vec![ip]));
     assert_eq!(
         (early.things[0].first, early.things[0].second),
-        (Some(9 * DAY), Some(11 * DAY))
+        (Some(KnownDate::exact(9 * DAY)), Some(KnownDate::exact(11 * DAY)))
     );
 
     // Two dates of the same entity need no neighbour.
@@ -171,6 +182,31 @@ fn dates_have_to_be_close() {
     assert_eq!(
         (short.about, things(&short), short.weakest),
         (made[3], vec![made[3]], None)
+    );
+}
+
+#[test]
+fn an_unknown_day_proves_no_closeness() {
+    let c = case();
+    let ns = domain(&c, "ns.example");
+    for (name, day) in [("a.example", "2019"), ("b.example", "2019-03-12")] {
+        let e = domain(&c, name);
+        say(&c, e, "registered", day);
+        link(&c, e, ns, "name_server", C::Confirmed, None);
+    }
+    let within = |days| {
+        let dates = Dates {
+            first: thing("registered"),
+            second: None,
+            days,
+        };
+        rule(&[T::DOMAIN], &[T::DOMAIN], &["name_server"], 2, Some(dates))
+    };
+    assert_eq!(found(&c, &within(2)), []);
+    let year = found(&c, &within(365)).remove(0);
+    assert_eq!(
+        (year.count, year.things[0].first.unwrap().within),
+        (2, Some(Within::Year))
     );
 }
 

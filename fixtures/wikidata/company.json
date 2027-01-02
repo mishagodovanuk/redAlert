@@ -46,7 +46,7 @@
     },
     "from": {
      "type": "literal",
-     "value": "2015-01-01"
+     "value": "2015"
     }
    },
    {
@@ -100,11 +100,11 @@
     },
     "from": {
      "type": "literal",
-     "value": "2010-05-01"
+     "value": "2010-05"
     },
     "to": {
      "type": "literal",
-     "value": "2013-12-31"
+     "value": "2013"
     }
    },
    {

@@ -4,12 +4,12 @@
 
 use osint_engine::{
     Case, CaseData, CaseDetails, CaseError, CaseFiles, ChangeKind, Clock, Engine, ExportOptions, PageRead,
-    PathScope, Ports, Position, RunStart, Secret, Separator, Table, connections, export_graph, export_table,
-    preview_table, structure, timeline,
+    PathScope, Ports, Position, RowFlaw, RunStart, Secret, Separator, Table, connections, date, export_graph,
+    export_table, preview_table, structure, timeline,
 };
 use osint_model::{
-    Confidence as C, Entity, EntityId, EntityType as T, Finding, Found, GraphId, Identity, Outcome, Period,
-    Property, Share, with_derived,
+    Confidence as C, Entity, EntityId, EntityType as T, Finding, Found, GraphId, Identity, KnownDate,
+    Outcome, Period, Property, Share, Within, with_derived,
 };
 use osint_store::{CaseFolder, SqliteCase};
 use serde_json::{Value, json};
@@ -97,6 +97,7 @@ fn full(c: &dyn Case) {
         Period {
             from: Some(-5),
             to: Some(9),
+            ..Period::default()
         },
     )
     .unwrap();
@@ -422,7 +423,7 @@ fn what_is_not_sound_is_refused_as_a_whole() {
         assert!(matches!(e, CaseError::BadExport), "{e:?}\n{changed}");
     }
     assert!(matches!(
-        read(&with("/version", json!(4))),
+        read(&with("/version", json!(5))),
         Err(CaseError::NewerVersion)
     ));
     for text in ["", "{}", "[]", "null", "a,b", "{\"format\":\"osint-graph-case\"}"] {
@@ -574,7 +575,7 @@ async fn the_sample_cases_come_in() {
             over,
             [
                 (contact, C::Confirmed, 0, None),
-                (address, C::Likely, 2, Some(day))
+                (address, C::Likely, 2, Some(KnownDate::exact(day)))
             ]
         );
         // The real shop is only connected through the CDN, which doesn't count.
@@ -602,7 +603,11 @@ fn dates_of_a_connection_come_from_all_its_statements() {
                 .entities[0],
         );
     }
-    let period = |from, to| Period { from, to };
+    let period = |from, to| Period {
+        from,
+        to,
+        ..Period::default()
+    };
     let say = |a: usize, b: usize, p| c.add_link(ids[a], ids[b], "x", None, C::Likely, p).unwrap();
     let scope = PathScope {
         through_shared: false,
@@ -621,7 +626,7 @@ fn dates_of_a_connection_come_from_all_its_statements() {
     // A second period of the same link closes the gap.
     c.add_link(ids[0], ids[1], "x", None, C::Likely, period(Some(40), None))
         .unwrap();
-    assert_eq!((way().since, way().apart), (Some(40), false));
+    assert_eq!((way().since, way().apart), (Some(KnownDate::exact(40)), false));
     assert_eq!(way().steps[0].periods.len(), 2);
     let refused = |to| connections(&c, ids[0], to, scope).unwrap_err();
     assert!(matches!(refused(ids[0]), CaseError::NotAllowed));
@@ -658,6 +663,79 @@ fn our_own_tables_can_be_read_back() {
     );
 }
 
+#[tokio::test]
+async fn a_month_or_year_stays_what_it_is() {
+    let c = SqliteCase::in_memory(clock()).unwrap();
+    let [a, b] = ["a.example", "b.example"].map(|n| add(&c, domain(n)));
+    let period = |from, to| Period::new(date::read(from).ok(), date::read(to).ok());
+    let first = period("2019-03", "2021");
+    c.add_link(a, b, "x", None, C::Likely, first).unwrap();
+    // Starts at the same moment, but says something else.
+    let exact = period("2019-03-01", "");
+    c.add_link(a, b, "x", None, C::Likely, exact).unwrap();
+    let born = Property::new("born", "1971-03").unwrap();
+    c.add_property(a, &born, C::Likely, Period::default()).unwrap();
+    let made_up = Period {
+        from: first.from.map(|m| m + 1),
+        ..first
+    };
+    let refused = c.add_link(a, b, "y", None, C::Likely, made_up);
+    assert!(matches!(refused, Err(CaseError::NotAllowed)));
+
+    let of_links = |c: &dyn Case| -> Vec<Period> {
+        let dated = timeline(c, None, 100).unwrap().items;
+        let mut all: Vec<_> = dated
+            .iter()
+            .filter(|d| d.link.is_some())
+            .map(|d| d.period)
+            .collect();
+        all.sort_unstable();
+        all
+    };
+    let mut both = vec![first, exact];
+    both.sort_unstable();
+    assert_eq!(of_links(&c), both);
+    c.undo().unwrap();
+    c.undo().unwrap();
+    assert_eq!(of_links(&c), [first]);
+    c.redo().unwrap();
+    c.redo().unwrap();
+    assert_eq!(of_links(&c), both);
+
+    let text = c.export(ALL).unwrap().write().unwrap();
+    let data = CaseData::read(&text).unwrap();
+    let again = SqliteCase::from_data(clock(), &data).unwrap();
+    assert_eq!(of_links(&again), both);
+    let mut bad = data;
+    bad.links[0].claims[0].from_within = Some(Within::Year);
+    assert!(SqliteCase::from_data(clock(), &bad).is_err());
+
+    let folder = tempfile::tempdir().unwrap();
+    let app = engine(folder.path());
+    app.create_case("New", None).await.unwrap();
+    let links = export_table(&c, Table::Links, Separator::Comma).unwrap();
+    assert!(links.contains(r#""2019-03","2021""#), "{links}");
+    let facts = export_table(&c, Table::Facts, Separator::Comma).unwrap();
+    let p = preview_table(None, &facts, None, None).unwrap();
+    assert_eq!((p.bad, p.total), (0, 1), "{p:?}");
+    for table in [&links, &facts] {
+        let plan = preview_table(None, table, None, None).unwrap().plan;
+        app.import_table(table, plan).unwrap();
+    }
+    let new = app.case().unwrap();
+    assert_eq!(of_links(&*new), both);
+    let said = new.stated(&["born"]).unwrap();
+    assert_eq!(said.iter().map(|s| &*s.value).collect::<Vec<_>>(), ["1971-03"]);
+
+    let wrong =
+        "value,to,true_from,true_to\na.example,b.example,03/04/2019,\na.example,c.example,2020,2019\n";
+    let p = preview_table(None, wrong, None, None).unwrap();
+    assert_eq!(
+        p.bad_rows.iter().map(|r| r.flaw).collect::<Vec<_>>(),
+        [RowFlaw::BadDate; 2]
+    );
+}
+
 #[test]
 fn the_timeline_has_what_can_be_seen_and_nothing_else() {
     let c = SqliteCase::in_memory(clock()).unwrap();
@@ -667,6 +745,7 @@ fn the_timeline_has_what_can_be_seen_and_nothing_else() {
     let on = |n: i64| Period {
         from: Some(n * day),
         to: None,
+        ..Period::default()
     };
     let say = |e, name: &str, value: &str, p| {
         c.add_property(e, &Property::new(name, value).unwrap(), C::Likely, p)

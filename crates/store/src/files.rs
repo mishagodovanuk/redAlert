@@ -584,4 +584,39 @@ mod tests {
         let said: Vec<_> = claims.iter().map(|c| (c.value.as_deref(), c.verdict)).collect();
         assert_eq!(said, [(None, false), (Some("One"), false)]);
     }
+
+    #[test]
+    fn dates_of_an_older_case_stay_exact() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("Old.osint-case");
+        File::create_new(&path).unwrap();
+        let mut old = sound::writer(&path, None).unwrap();
+        sound::version_before(&mut old, 8).unwrap();
+        old.execute_batch(
+            r#"INSERT INTO entities(id, type, value, display) VALUES(1, 'domain', 'example.com', 'example.com');
+            INSERT INTO claims(entity, property, value, maker, confidence, valid_from, valid_to, fetched)
+                VALUES(1, 'registrar', 'One', 'user', 3, 1546300800000, 1577750400000, 5);
+            INSERT INTO changes(kind, at, undone, steps) VALUES('add', 6, 1,
+                '[{"do":"insert","table":"claims","id":9,"row":[1,null,"registrar","Two","user",null,2,86400000,null,6,null,0]}]');"#,
+        )
+        .unwrap();
+        drop(old);
+        let case = CaseFolder::new(folder.path().to_owned())
+            .open("Old", None)
+            .unwrap();
+        case.redo().unwrap();
+        let claims = case.entity(osint_model::EntityId(1)).unwrap().claims;
+        let exact = |from, to| osint_model::Period {
+            from,
+            to,
+            ..Default::default()
+        };
+        assert_eq!(
+            claims.iter().map(|c| c.period).collect::<Vec<_>>(),
+            [
+                exact(Some(1_546_300_800_000), Some(1_577_750_400_000)),
+                exact(Some(86_400_000), None)
+            ]
+        );
+    }
 }

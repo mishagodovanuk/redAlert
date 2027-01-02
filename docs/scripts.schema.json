@@ -162,7 +162,7 @@
     "filled": { "type": "string", "pattern": "\\S" },
     "name": { "description": "The id of an entity, or input for what was looked up.", "type": ["string", "number"], "minLength": 1 },
     "confidence": { "description": "It is likely if this is left out.", "enum": ["possible", "likely", "confirmed"] },
-    "moment": { "description": "When it was true, such as 2026-01-31 or 2026-01-31T10:00:00Z. One that cannot be read is left out.", "$ref": "#/$defs/text" },
+    "moment": { "description": "When it was true, such as 2026-01-31 or 2026-01-31T10:00:00Z. If only the month or year is known: 2026-01 or 2026. One that cannot be read is left out.", "$ref": "#/$defs/text" },
     "share": { "description": "How much is owned, in percent, such as 75 or 25-50.", "type": ["string", "number"] }
   }
 }

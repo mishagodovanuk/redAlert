@@ -73,7 +73,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F15 | The app names itself to services, but no contact address or page. OpenStreetMap suggests one. | publish |
 | F12 | No source turns an address into coordinates. The public OpenStreetMap service (Nominatim) wants every app to decide on it with care and allows one request a second for all users of an app together, so the project owner has to choose | v1 |
 | F13 | Borders on the map cannot be changed, and Kosovo has no shape of its own | later |
-| F11 | Dates known only to the month or year are not read, and cannot be entered. They should be shown as a range ([0024](adr/0024-a-chosen-time-hides-only-what-is-dated-elsewhere.md)) | v1 |
 | F16 | Colours for tag, source and confidence are only in the graph, not on the map or in the table, and are not remembered ([0028](adr/0028-colours-and-sizes-say-one-thing-each.md)) | later |
 | F17 | The hierarchical layout gets very wide when many nodes each have their own descendants | later |
 | F20 | Words that a source uses for a state, such as `active` or `no_known_person`, are shown as they come, also in Ukrainian | later |

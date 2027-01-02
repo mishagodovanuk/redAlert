@@ -105,7 +105,7 @@ least?: Confidence | null, } } | { "op": "case.structure", "args": {
 /**
  * Count links through shared infrastructure. Default: false.
  */
-through_shared?: boolean | null, } } | { "op": "case.timeline", "args": { after?: ClaimId | null, 
+through_shared?: boolean | null, } } | { "op": "date.read", "args": { text: string, property?: string | null, } } | { "op": "case.timeline", "args": { after?: ClaimId | null, 
 /**
  * Up to 1,000.
  */

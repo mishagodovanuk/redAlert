@@ -505,7 +505,7 @@ test("a connection is lit as a whole, and looking at something else puts it away
   act.connectSelected();
   expect(get().finding).toMatchObject({ is: "ways", from: 1, to: 20 });
   const step = (to: number, id: number) => ({ to, neighbours: 2, confidence: "likely" as const, periods: [], links: [{ id, relation: "x", forward: true, confidence: "likely" as const }] });
-  const keys = await act.showWay(1, { steps: [step(5, 5), step(20, 105)], weakest: "likely", dated: 0, since: null, apart: false }, true);
+  const keys = await act.showWay(1, { steps: [step(5, 5), step(20, 105)], weakest: "likely", dated: 0, since: null, unsure: false, apart: false }, true);
   expect([...keys]).toEqual(["1", "5", "20"]);
   // The middle one is no longer collapsed, so there is something to highlight.
   expect(shownOf(get()).keyOf.get(5)).toBe("5");

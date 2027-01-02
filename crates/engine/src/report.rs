@@ -569,8 +569,7 @@ impl Parts<'_> {
                 c.value.clone(),
                 c.source.clone(),
                 c.page.clone(),
-                c.period.from,
-                c.period.to,
+                c.period,
             );
             if last.get(&key).is_none_or(|l| l.fetched_at <= c.fetched_at) {
                 last.insert(key, c);

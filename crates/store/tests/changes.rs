@@ -176,7 +176,11 @@ fn the_end_of_a_link_is_a_change() {
     let (c, id) = case();
     let s = begin("a", 1, id);
     let ends = |to| Finding {
-        period: Period { from: Some(5), to },
+        period: Period {
+            from: Some(5),
+            to,
+            ..Period::default()
+        },
         ..link("firm.example", "director_of")
     };
     let a = look(&c, &s, 1, &[ends(None)], O::Found);
@@ -184,7 +188,7 @@ fn the_end_of_a_link_is_a_change() {
     let r = compare_runs(&c, a, b).unwrap();
     assert_eq!((r.new_count, r.gone_count, r.changed_count), (0, 0, 1));
     assert_eq!(
-        (r.changed[0].before[0].to, r.changed[0].after[0].to),
+        (r.changed[0].before[0].period.to, r.changed[0].after[0].period.to),
         (None, Some(9))
     );
 }

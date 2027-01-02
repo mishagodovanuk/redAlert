@@ -530,6 +530,13 @@ fieldset.opts legend { padding: 0 0 6px; }
 .chart svg { display: block; cursor: crosshair; touch-action: none; user-select: none; }
 .chart .bar { fill: var(--action); }
 .chart .bar.off { fill: var(--edge); }
+.chart .bar.perhaps { opacity: .4; }
+.chart .lane { pointer-events: none; }
+.chart .lane rect { fill: var(--thread); stroke: var(--panel); stroke-width: 1; paint-order: stroke; }
+.chart .lane .starts { fill: url(#fade-in); stroke: none; }
+.chart .lane .stops { fill: url(#fade-out); stroke: none; }
+.chart .lane .soft { fill-opacity: .4; }
+.chart stop { stop-color: var(--thread); }
 .chart .chosen { fill: var(--soft); }
 .chart .over-bin { fill: var(--line); opacity: .5; }
 .chart line { stroke: var(--edge); }

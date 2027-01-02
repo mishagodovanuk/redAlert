@@ -63,7 +63,10 @@ fn one(change: &Change, values: Vec<String>) -> Vec<String> {
             each(&|v| p.replace_all(v, with.as_str()).into_owned())
         }
         Change::Sha256 => each(&|v| sha256(v)),
-        Change::Date => values.iter().filter_map(|v| date::day(v)).collect(),
+        Change::Date => {
+            let dates = values.iter().filter_map(|v| date::stated(v));
+            dates.filter_map(date::written).collect()
+        }
         Change::Default(d) if values.iter().all(String::is_empty) => vec![d.clone()],
         Change::Default(_) => values,
     }
@@ -96,7 +99,11 @@ mod tests {
                 &["baab"],
                 &["b-b"],
             ),
-            (Change::Date, &["2026-12-29T10:00:00Z", "soon"], &["2026-12-29"]),
+            (
+                Change::Date,
+                &["2026-12-29T10:00:00Z", "soon", "2026", "12/2026", "03/04/2026"],
+                &["2026-12-29", "2026", "2026-12"],
+            ),
             (
                 Change::Sha256,
                 &["", "abc"],

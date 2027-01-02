@@ -13,8 +13,8 @@ use osint_engine::{
     RunData, page_address,
 };
 use osint_model::{
-    CaptureId, CaptureWay, Entity, EntityId, EntityType, GraphId, LinkId, Maker, Period, Property, RunId,
-    SHARE, Share, tidy,
+    CaptureId, CaptureWay, Entity, EntityId, EntityType, GraphId, LinkId, Maker, Property, RunId, SHARE,
+    Share, tidy,
 };
 use rusqlite::{Connection, Row, params};
 use std::collections::{BTreeSet, HashMap, HashSet};
@@ -57,13 +57,14 @@ impl Numbers {
 /// Active claims by subject. Keep the order: the user's latest entry wins.
 fn claims(c: &Connection, column: &str, about: &HashMap<i64, i64>) -> Result<HashMap<i64, Vec<Said>>> {
     let sql = format!(
-        "SELECT c.{column}, c.property, c.value, c.maker, c.run, c.confidence, c.valid_from, c.valid_to, c.fetched,
-            c.reply, c.verdict
+        "SELECT c.{column}, c.property, c.value, c.maker, c.run, c.confidence, c.valid_from, c.valid_to, c.from_within,
+            c.to_within, c.fetched, c.reply, c.verdict
          FROM claims c LEFT JOIN runs r ON r.id = c.run
          WHERE c.{column} IS NOT NULL AND ifnull(r.withdrawn, 0) = 0 ORDER BY c.fetched, c.id"
     );
     let all = collect(c, &sql, |r| {
         let number: i64 = r.get(5)?;
+        let period = read::period(r, 6)?;
         let claim = ClaimData {
             property: r.get(1)?,
             value: r.get(2)?,
@@ -74,13 +75,15 @@ fn claims(c: &Connection, column: &str, about: &HashMap<i64, i64>) -> Result<Has
             },
             run: None,
             confidence: (number > 0).then(|| confidence(number)),
-            from: r.get(6)?,
-            to: r.get(7)?,
-            fetched_at: r.get(8)?,
+            from: period.from,
+            to: period.to,
+            from_within: period.from_within,
+            to_within: period.to_within,
+            fetched_at: r.get(10)?,
             reply: None,
-            verdict: r.get(10)?,
+            verdict: r.get(12)?,
         };
-        Ok((r.get::<_, i64>(0)?, (claim, r.get(4)?, r.get(9)?)))
+        Ok((r.get::<_, i64>(0)?, (claim, r.get(4)?, r.get(11)?)))
     })?;
     let mut found: HashMap<_, Vec<_>> = HashMap::new();
     for (id, claim) in all {
@@ -679,10 +682,7 @@ fn insert_claim(
         &word(said.maker)?,
         said.run.map(|r| r.0),
         said.confidence.map_or(0, confidence_number),
-        period(Period {
-            from: said.from,
-            to: said.to,
-        })?,
+        period(said.period())?,
         moment(said.fetched_at)?,
         reply,
         said.verdict,

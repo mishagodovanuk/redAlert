@@ -1,5 +1,6 @@
 use crate::{Entity, Share, tidy};
 use serde::{Deserialize, Serialize};
+use time::{Date, Month, Time, UtcDateTime};
 
 /// Ordered from weakest to strongest. A link uses its best claim, a path its weakest link.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -73,8 +74,62 @@ pub enum Problem {
     NotSaved,
 }
 
+/// Precision of a date whose day is unknown.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub enum Within {
+    Month,
+    Year,
+}
+
+impl Within {
+    /// First and last millisecond of the month or year around `at`.
+    #[must_use]
+    pub fn around(self, at: i64) -> Option<(i64, i64)> {
+        let t = UtcDateTime::from_unix_timestamp(at.div_euclid(1000)).ok()?;
+        let (from, to) = match self {
+            Self::Month => (t.month(), t.month()),
+            Self::Year => (Month::January, Month::December),
+        };
+        let start = |year, month| {
+            let first = Date::from_calendar_date(year, month, 1).ok()?;
+            Some(UtcDateTime::new(first, Time::MIDNIGHT).unix_timestamp() * 1000)
+        };
+        let last = Date::from_calendar_date(t.year(), to, to.length(t.year())).ok()?;
+        let last = UtcDateTime::new(last, Time::MIDNIGHT).unix_timestamp() * 1000 + 86_399_999;
+        Some((start(t.year(), from)?, last))
+    }
+}
+
+/// Date with its precision. `at` is the first moment of the month or year.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub struct KnownDate {
+    pub at: i64,
+    /// `None` if the day is known.
+    pub within: Option<Within>,
+}
+
+impl KnownDate {
+    #[must_use]
+    pub const fn exact(at: i64) -> Self {
+        Self { at, within: None }
+    }
+
+    /// Last possible moment.
+    #[must_use]
+    pub fn last(self) -> i64 {
+        let whole = self.within.and_then(|w| w.around(self.at));
+        whole.map_or(self.at, |(_, last)| last)
+    }
+}
+
 /// Validity period in Unix ms, as opposed to the time of the lookup.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+///
+/// Ends known only to the month or year are stored as the widest possible range: `from` is the first
+/// moment of the unit, `to` the last.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export, optional_fields = nullable))]
 pub struct Period {
@@ -82,13 +137,53 @@ pub struct Period {
     pub from: Option<i64>,
     #[serde(default)]
     pub to: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub from_within: Option<Within>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub to_within: Option<Within>,
 }
 
 impl Period {
-    /// False if the period ends before it starts.
+    #[must_use]
+    pub fn new(from: Option<KnownDate>, to: Option<KnownDate>) -> Self {
+        Self {
+            from: from.map(|d| d.at),
+            to: to.map(KnownDate::last),
+            from_within: from.and_then(|d| d.within),
+            to_within: to.and_then(|d| d.within),
+        }
+    }
+
+    /// False if the period certainly ends before it starts, or an end doesn't match its precision.
     #[must_use]
     pub fn is_valid(&self) -> bool {
-        self.from.zip(self.to).is_none_or(|(a, b)| a <= b)
+        let fits = |at: Option<i64>, within: Option<Within>, pick: fn((i64, i64)) -> i64| match within {
+            None => true,
+            Some(w) => at.is_some_and(|at| w.around(at).map(pick) == Some(at)),
+        };
+        fits(self.from, self.from_within, |r| r.0)
+            && fits(self.to, self.to_within, |r| r.1)
+            && self.from.zip(self.to).is_none_or(|(a, b)| a <= b)
+    }
+
+    /// Latest possible start.
+    #[must_use]
+    pub fn latest_from(&self) -> Option<i64> {
+        self.from.map(|at| {
+            KnownDate {
+                at,
+                within: self.from_within,
+            }
+            .last()
+        })
+    }
+
+    /// Earliest possible end.
+    #[must_use]
+    pub fn earliest_to(&self) -> Option<i64> {
+        let to = self.to?;
+        let whole = self.to_within.and_then(|w| w.around(to));
+        Some(whole.map_or(to, |(first, _)| first))
     }
 }
 
@@ -136,7 +231,12 @@ impl Finding {
         Self {
             found,
             confidence,
-            period: Period { from: None, to: None },
+            period: Period {
+                from: None,
+                to: None,
+                from_within: None,
+                to_within: None,
+            },
             derived: false,
             verdict: false,
         }

@@ -113,7 +113,7 @@ yield osint.Property(query, "title", "Example Domain")
 | | |
 |---|---|
 | `confidence` | `"possible"`, `"likely"` or `"confirmed"`. Without it, the app takes `likely`. Use `confirmed` only if the source itself is the authority |
-| `valid_from`, `valid_to` | When it was true: a `date`, a `datetime`, or a text such as `"2026-01-31"`. One that cannot be read, such as a year alone, is left out by the app |
+| `valid_from`, `valid_to` | When it was true: a `date`, a `datetime`, or a text such as `"2026-01-31"`. If only the month or year is known, say just that: `"2026-01"` or `"2026"`. One that cannot be read, such as `"03/04/2026"`, is left out by the app |
 | `share` | For entities with a relation, and for links: how much is owned, in percent, such as `75` or `"25-50"` |
 
 Relations and properties that the app knows are shown in the language of the user, such as `resolves_to`, `owned_by`, `registrant`, `redirects_to`, `title`, `country` and `status`. All others are shown as you write them, with a space for every `_`.

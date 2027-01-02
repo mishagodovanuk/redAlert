@@ -1,5 +1,5 @@
 // Timeline calculations, all in UTC like the sources.
-import type { Dated, EntityRow, LinkRow, Period } from "@osint/client";
+import type { Dated, EntityRow, LinkRow, Period, Within } from "@osint/client";
 import { type Picture, strongest } from "../graph/collapse";
 
 export const DAY = 86_400_000;
@@ -10,9 +10,32 @@ const ALWAYS: Range = { from: null, to: null };
 export const dayOf = (ms: number) => Math.floor(ms / DAY) * DAY;
 export const endOfDay = (ms: number) => dayOf(ms) + DAY - 1;
 
-/** Valid at any time in the range or, with `began`, started in it. */
+/** First and last moment of the month or year around `at`. */
+function around(at: number, within: Within | null | undefined): { first: number; last: number } {
+  if (!within) return { first: at, last: at };
+  const d = new Date(at);
+  const [year, month] = [d.getUTCFullYear(), d.getUTCMonth()];
+  // Date.UTC takes years below 100 for 19xx.
+  const start = (months: number) => new Date(0).setUTCFullYear(year, months, 1);
+  return within === "month" ? { first: start(month), last: start(month + 1) - 1 } : { first: start(0), last: start(12) - 1 };
+}
+
+/** First and last possible start, or end if the start is not known. */
+export function begin({ from, to, from_within, to_within }: Period): { first: number; last: number } | null {
+  if (from != null) return { first: from, last: Math.min(around(from, from_within).last, to ?? Infinity) };
+  return to == null ? null : { first: around(to, to_within).first, last: to };
+}
+
+/** Last possible start and first possible end. In between, the period is certain. */
+export const certain = ({ from, to, from_within, to_within }: Period) => ({
+  from: from == null ? null : around(from, from_within).last,
+  to: to == null ? null : around(to, to_within).first
+});
+
+/** May be valid at any time in the range or, with `began`, may have started in it. */
 export function fits(p: Period, r: Range, began: boolean): boolean {
-  const [from, to] = began ? [p.from ?? p.to, p.from ?? p.to] : [p.from, p.to];
+  const start = began ? begin(p) : null;
+  const [from, to] = start ? [start.first, start.last] : [p.from, p.to];
   return (from == null || r.to == null || from <= r.to) && (to == null || r.from == null || to >= r.from);
 }
 
@@ -70,20 +93,20 @@ export function narrow(p: Picture, { out, outLinks }: Sight, links: ReadonlyMap<
   return { nodes, lines, keyOf: p.keyOf };
 }
 
-/** Event with its claims. `at` is the start, or the end if there is no start. */
-export type Moment = { at: number; of: Dated };
+/** Event with its claims, somewhere from `at` to `last`. It is the start, or the end if there is no start. */
+export type Moment = { at: number; last: number; of: Dated };
 
 /** Events in chronological order. */
 export function moments(entities: ReadonlyMap<number, unknown>, links: ReadonlySet<number>, dates: readonly Dated[]): Moment[] {
   const seen = new Set<string>();
   const list: Moment[] = [];
   for (const d of dates) {
-    const at = d.period.from ?? d.period.to;
-    if (at == null || (d.link === null ? !entities.has(d.entity ?? -1) : !links.has(d.link))) continue;
-    const key = JSON.stringify([d.entity, d.link, d.property, d.value, d.period.from, d.period.to]);
+    const start = begin(d.period);
+    if (!start || (d.link === null ? !entities.has(d.entity ?? -1) : !links.has(d.link))) continue;
+    const key = JSON.stringify([d.entity, d.link, d.property, d.value, d.period.from, d.period.to, d.period.from_within, d.period.to_within]);
     if (seen.has(key)) continue;
     seen.add(key);
-    list.push({ at, of: d });
+    list.push({ at: start.first, last: start.last, of: d });
   }
   return list.toSorted((a, b) => a.at - b.at || a.of.id - b.of.id);
 }
@@ -123,24 +146,32 @@ export function steps(from: number, to: number, most: number): { edges: number[]
   return { edges: [from, to + 1], unit: "day" };
 }
 
-/** Range of all events, padded if it is short. */
-export function span(list: readonly Moment[]): { from: number; to: number } | null {
-  const known = list.filter((m) => m.at >= EARLIEST && m.at <= LATEST);
-  const [first, last] = [known[0], known.at(-1)];
-  if (!first || !last) return null;
-  const air = Math.max(0, Math.ceil((14 * DAY - (last.at - first.at)) / DAY / 2)) * DAY;
-  return { from: dayOf(first.at) - air, to: endOfDay(last.at) + air };
+/** Range of all events, padded if it is short. Ends of periods count once they are over. */
+export function span(list: readonly Moment[], now = Date.now()): { from: number; to: number } | null {
+  const known = list.filter((m) => m.at >= EARLIEST && m.last <= LATEST);
+  const first = known[0]?.at;
+  if (first === undefined) return null;
+  const last = known.reduce((most, { last: start, of }) => {
+    const end = of.period.to ?? start;
+    return Math.max(most, start, end <= now ? end : start);
+  }, first);
+  const air = Math.max(0, Math.ceil((14 * DAY - (last - first)) / DAY / 2)) * DAY;
+  return { from: dayOf(first) - air, to: endOfDay(last) + air };
 }
 
-/** Distinct entities per bar. */
-export function counts(list: readonly Moment[], edges: readonly number[]): number[] {
-  const bins = edges.slice(1).map(() => new Set<string>());
+/** Distinct entities per bar. `perhaps`: the event may also belong to another bar. */
+export function counts(list: readonly Moment[], edges: readonly number[]): { sure: number; perhaps: number }[] {
+  const bins = edges.slice(1).map(() => ({ sure: new Set<string>(), perhaps: new Set<string>() }));
+  const edge = (i: number) => edges[i] as number;
   let i = 0;
-  for (const { at, of } of list) {
-    if (at < (edges[0] as number)) continue;
-    while (i < bins.length && at >= (edges[i + 1] as number)) i++;
+  for (const { at, last, of } of list) {
+    if (last < edge(0)) continue;
+    while (i < bins.length && at >= edge(i + 1)) i++;
     if (i === bins.length) break;
-    bins[i]?.add(of.link === null ? `e${of.entity}` : `l${of.link}`);
+    const id = of.link === null ? `e${of.entity}` : `l${of.link}`;
+    const sure = at >= edge(0) && last < edge(i + 1);
+    if (sure) bins[i]?.sure.add(id);
+    else for (let n = i; n < bins.length && last >= edge(n); n++) bins[n]?.perhaps.add(id);
   }
-  return bins.map((b) => b.size);
+  return bins.map(({ sure, perhaps }) => ({ sure: sure.size, perhaps: [...perhaps].filter((id) => !sure.has(id)).length }));
 }

@@ -199,9 +199,9 @@ pub(crate) fn text(s: &str) -> Result<String> {
     }
 }
 
-pub(crate) fn period(p: Period) -> Result<(Option<i64>, Option<i64>)> {
+pub(crate) fn period(p: Period) -> Result<Period> {
     if p.is_valid() {
-        Ok((p.from, p.to))
+        Ok(p)
     } else {
         Err(CaseError::NotAllowed)
     }

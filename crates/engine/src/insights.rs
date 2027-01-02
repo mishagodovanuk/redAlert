@@ -1,7 +1,9 @@
 //! Evaluates the insight rules on a case.
 
 use crate::{Case, CaseError, Dated, Engine, LibraryError, timeline};
-use osint_model::{Confidence, EntityId, EntityRow, EntityType, LinkId, LinkRow, Rule, When};
+use osint_model::{
+    Confidence, EntityId, EntityRow, EntityType, KnownDate, LinkId, LinkRow, Rule, When, Within,
+};
 use serde::Serialize;
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -64,9 +66,9 @@ pub struct Insight {
 pub struct Thing {
     pub entity: EntityId,
     pub links: Vec<LinkId>,
-    /// Date compared by the rule, Unix ms.
-    pub first: Option<i64>,
-    pub second: Option<i64>,
+    /// Date compared by the rule.
+    pub first: Option<KnownDate>,
+    pub second: Option<KnownDate>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
@@ -146,8 +148,8 @@ struct View<'a> {
     near: HashMap<EntityId, Near<'a>>,
     top: HashMap<EntityId, EntityId>,
     /// Sorted dates by entity and property.
-    said: HashMap<(EntityId, &'a str), Vec<i64>>,
-    began: HashMap<LinkId, Vec<i64>>,
+    said: HashMap<(EntityId, &'a str), Vec<KnownDate>>,
+    began: HashMap<LinkId, Vec<KnownDate>>,
 }
 
 impl<'a> View<'a> {
@@ -175,14 +177,21 @@ impl<'a> View<'a> {
                 (id, above.copied().unwrap_or(id))
             })
             .collect();
-        let mut said: HashMap<_, Vec<i64>> = HashMap::new();
-        let mut began: HashMap<_, Vec<i64>> = HashMap::new();
+        let mut said: HashMap<_, Vec<KnownDate>> = HashMap::new();
+        let mut began: HashMap<_, Vec<KnownDate>> = HashMap::new();
         for d in dates {
-            if let (Some(link), Some(at)) = (d.link, d.period.from) {
+            let p = d.period;
+            let from = p.from.map(|at| KnownDate {
+                at,
+                within: p.from_within,
+            });
+            let to = p.earliest_to().map(|at| KnownDate {
+                at,
+                within: p.to_within,
+            });
+            if let (Some(link), Some(at)) = (d.link, from) {
                 began.entry(link).or_default().push(at);
-            } else if let (Some(entity), Some(name), Some(at)) =
-                (d.entity, &d.property, d.period.from.or(d.period.to))
-            {
+            } else if let (Some(entity), Some(name), Some(at)) = (d.entity, &d.property, from.or(to)) {
                 said.entry((entity, name.as_str())).or_default().push(at);
             }
         }
@@ -280,14 +289,14 @@ impl<'a> View<'a> {
             return things.iter().map(|(e, l)| thing(*e, l, None, None)).collect();
         };
         let days = i64::from(dates.days) * DAY;
-        let on = |when: &When, e: EntityId, links: &[&LinkRow]| -> Vec<i64> {
+        let on = |when: &When, e: EntityId, links: &[&LinkRow]| -> Vec<KnownDate> {
             let said = |of, name: &String| self.said.get(&(of, name.as_str())).cloned().unwrap_or_default();
             match when {
                 When::Thing(name) => said(e, name),
                 When::Common(name) => said(hub, name),
                 When::Link => {
                     let starts = links.iter().filter_map(|l| self.began.get(&l.id));
-                    let mut all: Vec<i64> = starts.flatten().copied().collect();
+                    let mut all: Vec<KnownDate> = starts.flatten().copied().collect();
                     all.sort_unstable();
                     all
                 }
@@ -298,11 +307,11 @@ impl<'a> View<'a> {
                 .iter()
                 .filter_map(|(e, links)| {
                     let (a, b) = closest(&on(&dates.first, *e, links), &on(second, *e, links))?;
-                    (distance(a, b) <= days).then(|| thing(*e, links, Some(a), Some(b)))
+                    (stretch(a, b) <= days).then(|| thing(*e, links, Some(a), Some(b)))
                 })
                 .collect();
         }
-        let mut all: Vec<(i64, usize, EntityId)> = Vec::new();
+        let mut all: Vec<(KnownDate, usize, EntityId)> = Vec::new();
         for (i, (e, links)) in things.iter().enumerate() {
             all.extend(
                 on(&dates.first, *e, links)
@@ -324,47 +333,65 @@ fn number(n: usize) -> u32 {
     u32::try_from(n).unwrap_or(u32::MAX)
 }
 
-/// Dates are untrusted, so avoid overflow.
-const fn distance(a: i64, b: i64) -> i64 {
-    a.saturating_sub(b).saturating_abs()
+/// Longest possible time between two dates: a month or year counts with its whole range, so a rule only
+/// matches if it does for every possible day. Dates are untrusted, so avoid overflow.
+fn stretch(a: KnownDate, b: KnownDate) -> i64 {
+    a.last().max(b.last()).saturating_sub(a.at.min(b.at))
 }
 
 /// Closest pair of two sorted lists.
-fn closest(a: &[i64], b: &[i64]) -> Option<(i64, i64)> {
-    let (mut i, mut j) = (0, 0);
-    let mut best: Option<(i64, i64)> = None;
-    while let (Some(&x), Some(&y)) = (a.get(i), b.get(j)) {
-        if best.is_none_or(|(p, q)| distance(x, y) < distance(p, q)) {
-            best = Some((x, y));
+fn closest(a: &[KnownDate], b: &[KnownDate]) -> Option<(KnownDate, KnownDate)> {
+    let mut best: Option<(KnownDate, KnownDate)> = None;
+    // Per precision the order of the starts is also the order of the ends.
+    let split = |all: &[KnownDate]| {
+        [None, Some(Within::Month), Some(Within::Year)]
+            .map(|w| all.iter().filter(|d| d.within == w).copied().collect::<Vec<_>>())
+    };
+    let (a, b) = (split(a), split(b));
+    for (a, b) in a.iter().flat_map(|a| b.iter().map(move |b| (a, b))) {
+        let (mut i, mut j) = (0, 0);
+        while let (Some(&x), Some(&y)) = (a.get(i), b.get(j)) {
+            if best.is_none_or(|(p, q)| stretch(x, y) < stretch(p, q)) {
+                best = Some((x, y));
+            }
+            // Once the earlier one ends first, later partners are only further away.
+            if x.last() < y.last() { i += 1 } else { j += 1 }
         }
-        if x < y { i += 1 } else { j += 1 }
     }
     best
 }
 
-/// First window of at most `days` with the most distinct names.
-fn fullest(all: &[(i64, usize, EntityId)], days: i64) -> &[(i64, usize, EntityId)] {
+type At = (KnownDate, usize, EntityId);
+
+/// First window of at most `days` with the most distinct names. Expects sorted dates.
+fn fullest(all: &[At], days: i64) -> Vec<At> {
+    // Dates that are less precise than the window can't be placed in it.
+    let all: Vec<&At> = all.iter().filter(|(at, ..)| stretch(*at, *at) <= days).collect();
+    let mut by_end = all.clone();
+    by_end.sort_by_key(|(at, ..)| at.last());
     let mut inside: HashMap<EntityId, usize> = HashMap::new();
-    let (mut start, mut best, mut most) = (0, 0..0, 0);
-    for (end, (at, _, name)) in all.iter().enumerate() {
-        *inside.entry(*name).or_default() += 1;
-        while let Some((first, _, gone)) = all.get(start).filter(|(first, ..)| distance(*at, *first) > days) {
-            debug_assert!(first <= at, "the dates are sorted");
-            if let Some(n) = inside.get_mut(gone) {
-                *n -= 1;
-                if *n == 0 {
-                    inside.remove(gone);
-                }
-            }
-            start += 1;
+    let (mut next, mut most, mut best) = (0, 0, 0);
+    let end = |start: i64| start.saturating_add(days);
+    for (first, _, gone) in &all {
+        while let Some((_, _, name)) = by_end.get(next).filter(|(at, ..)| at.last() <= end(first.at)) {
+            *inside.entry(*name).or_default() += 1;
+            next += 1;
         }
-        // Extend the window while the set of names stays complete.
-        if inside.len() > most || (inside.len() == most && best.start == start) {
-            most = inside.len();
-            best = start..end + 1;
+        if inside.len() > most {
+            (most, best) = (inside.len(), first.at);
+        }
+        if let Some(n) = inside.get_mut(gone) {
+            *n -= 1;
+            if *n == 0 {
+                inside.remove(gone);
+            }
         }
     }
-    all.get(best).unwrap_or_default()
+    let fits = |at: &KnownDate| at.at >= best && at.last() <= end(best);
+    all.into_iter()
+        .filter(|(at, ..)| most > 0 && fits(at))
+        .copied()
+        .collect()
 }
 
 #[cfg(test)]
@@ -372,43 +399,71 @@ mod tests {
     use super::*;
     use proptest::prelude::*;
 
+    /// Days around 2019, months and years.
+    fn dates(most: usize) -> impl Strategy<Value = Vec<KnownDate>> {
+        let one = (-400_i64..400, 0_usize..6).prop_map(|(day, how)| {
+            let at = 1_546_300_800_000 + day * DAY;
+            let all: [Option<Within>; 6] = [None, None, None, None, Some(Within::Month), Some(Within::Year)];
+            let within = all[how];
+            let at = within.and_then(|w| w.around(at)).map_or(at, |r| r.0);
+            KnownDate { at, within }
+        });
+        proptest::collection::vec(one, 0..most)
+    }
+
     proptest! {
         #[test]
-        fn the_closest_dates_are_the_closest(mut a in proptest::collection::vec(-50_i64..50, 0..12), mut b in proptest::collection::vec(-50_i64..50, 0..12)) {
+        fn the_closest_dates_are_the_closest(mut a in dates(12), mut b in dates(12)) {
             a.sort_unstable();
             b.sort_unstable();
-            let slow = a.iter().flat_map(|x| b.iter().map(move |y| distance(*x, *y))).min();
-            prop_assert_eq!(closest(&a, &b).map(|(x, y)| distance(x, y)), slow);
+            let slow = a.iter().flat_map(|x| b.iter().map(move |y| stretch(*x, *y))).min();
+            prop_assert_eq!(closest(&a, &b).map(|(x, y)| stretch(x, y)), slow);
         }
 
         #[test]
-        fn the_fullest_stretch_has_the_most_names(raw in proptest::collection::vec((-40_i64..40, 0_i64..6), 0..20), days in 0_i64..30) {
-            let mut all: Vec<_> = raw.iter().enumerate().map(|(i, (at, name))| (*at, i, EntityId(*name))).collect();
+        fn the_fullest_stretch_has_the_most_names(raw in dates(20), names in proptest::collection::vec(0_i64..6, 20), days in 0_i64..500) {
+            let days = days * DAY;
+            let mut all: Vec<At> = raw.iter().zip(names).enumerate().map(|(i, (at, name))| (*at, i, EntityId(name))).collect();
             all.sort_unstable();
-            let names = |of: &[(i64, usize, EntityId)]| of.iter().map(|x| x.2).collect::<HashSet<_>>().len();
+            let names = |of: &[At]| of.iter().map(|x| x.2).collect::<HashSet<_>>().len();
             let slow = all
                 .iter()
                 .map(|(from, ..)| {
-                    let inside: Vec<_> = all.iter().filter(|x| (*from..=from + days).contains(&x.0)).copied().collect();
+                    let inside: Vec<_> = all.iter().filter(|x| x.0.at >= from.at && x.0.last() <= from.at + days).copied().collect();
                     names(&inside)
                 })
                 .max()
                 .unwrap_or(0);
             let found = fullest(&all, days);
-            prop_assert_eq!(names(found), slow);
-            if let (Some(first), Some(last)) = (found.first(), found.last()) {
-                prop_assert!(last.0 - first.0 <= days);
+            prop_assert_eq!(names(&found), slow);
+            let (first, last) = (found.iter().map(|x| x.0.at).min(), found.iter().map(|x| x.0.last()).max());
+            if let (Some(first), Some(last)) = (first, last) {
+                prop_assert!(last - first <= days);
             }
         }
     }
 
     #[test]
+    fn a_rule_counts_the_whole_month_or_year() {
+        let d = |text| crate::date::read(text).unwrap();
+        assert!(stretch(d("2019"), d("2019-03-12")) > 364 * DAY);
+        assert_eq!(stretch(d("2019-03-12"), d("2019-03-10")), 2 * DAY);
+        let all = [(d("2019"), 0, EntityId(1)), (d("2019-03-12"), 1, EntityId(2))];
+        assert_eq!(fullest(&all, 10 * DAY), &all[1..]);
+        assert_eq!(fullest(&all, 366 * DAY), all);
+    }
+
+    #[test]
     fn dates_from_strangers_do_no_harm() {
-        assert_eq!(distance(i64::MIN, i64::MAX), i64::MAX);
-        assert_eq!(closest(&[i64::MIN, 5], &[i64::MAX]), Some((5, i64::MAX)));
-        assert_eq!(closest(&[], &[1]), None);
-        let far = [(i64::MIN, 0, EntityId(1)), (i64::MAX, 1, EntityId(2))];
+        let at = KnownDate::exact;
+        assert_eq!(stretch(at(i64::MIN), at(i64::MAX)), i64::MAX);
+        assert_eq!(
+            closest(&[at(i64::MIN), at(5)], &[at(i64::MAX)]),
+            Some((at(5), at(i64::MAX)))
+        );
+        assert_eq!(closest(&[], &[at(1)]), None);
+        let far = [(at(i64::MIN), 0, EntityId(1)), (at(i64::MAX), 1, EntityId(2))];
         assert_eq!(fullest(&far, DAY), &far[..1]);
-        assert_eq!(fullest(&[], DAY), &[]);
+        assert_eq!(fullest(&[], DAY), []);
     }
 }

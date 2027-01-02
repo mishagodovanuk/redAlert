@@ -78,8 +78,8 @@ function since(t: T, w: Way): string {
   const missing = w.steps.length - w.dated;
   if (!w.dated) return t("ways.undated");
   if (w.since === null) return t("ways.since_unknown");
-  const day = t.date(w.since);
-  return missing ? `${t("ways.since", { day })} ${t("ways.missing", { count: missing })}` : t("ways.since", { day });
+  const since = t(w.unsure ? "ways.since_unsure" : "ways.since", { day: t.date(w.since.at, w.since.within) });
+  return missing ? `${since} ${t("ways.missing", { count: missing })}` : since;
 }
 
 function OneWay({ from, way, entities, shown }: { from: EntityRow; way: Way; entities: ReadonlyMap<number, EntityRow>; shown: boolean }) {
