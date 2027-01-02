@@ -11,7 +11,7 @@ import { type T, useT } from "../app/text";
 import { ReadFiles } from "./Files";
 import { PastedFields, RelationFields, usePasted, useRelation } from "./fields";
 import { AddResult, OpenPage } from "./Pages";
-import { minutes, tooFew } from "./quota";
+import { joined, minutes, tooFew } from "./quota";
 import { AddCapture, ShowCapture } from "./Captures";
 import { SavePage } from "./Inbox";
 import { PickNumber } from "./Numbers";
@@ -103,7 +103,7 @@ function Run({ plan }: { plan: RunPlan }) {
   const usernames = [...plan.entities].flatMap((id) => { const e = entities.get(id); return e?.type === "username" ? [e.display] : []; });
   const shared = plan.sources.filter((s) => isShared(s, typesAt(s.id)));
   const limited = plan.shares.filter((s) => s.quota?.allowances.length);
-  const wait = minutes(plan.shares);
+  const wait = minutes(joined(plan.shares));
   // Irreversible, so the button doesn't get the initial focus.
   const careful = active || shared.length > 0;
   return (
@@ -136,7 +136,7 @@ function Run({ plan }: { plan: RunPlan }) {
               <>
                 <dt>{t("run.left")}</dt>
                 <dd id="left">
-                  {limited.map((s) => <div key={s.source}>{limited.length > 1 ? `${s.name}: ` : ""}{s.quota?.allowances.map((a) => t(`run.left_${a.span}`, { left: a.left, limit: a.limit })).join(", ")}</div>)}
+                  {limited.map((s) => <div key={s.source}>{limited.length > 1 ? `${s.name}: ` : ""}{s.quota?.allowances.map((a) => t(`run.left_${a.span}`, { left: a.left, limit: a.limit })).join(", ")}{s.quota?.shared_with.length ? <div className="small muted">{t("run.shared_limit", { names: s.quota.shared_with.join(", ") })}</div> : null}</div>)}
                   <div className="small muted">{t("run.left_note")}</div>
                 </dd>
               </>
@@ -148,7 +148,7 @@ function Run({ plan }: { plan: RunPlan }) {
           </>
         ) : null}
       </dl>
-      {plan.shares.map((s) => {
+      {joined(plan.shares).map((s) => {
         const few = tooFew(s);
         const until = s.quota?.paused_until;
         return few === null && until == null ? null : (

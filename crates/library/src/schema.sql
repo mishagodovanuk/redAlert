@@ -25,7 +25,12 @@ CREATE TABLE local_addresses(
     PRIMARY KEY(source, address)
 ) STRICT;
 -- Secrets are in the OS keychain, by id.
-CREATE TABLE credentials(id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE) STRICT;
+CREATE TABLE credentials(
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    -- requests of all sources with this key are counted together
+    together INTEGER NOT NULL DEFAULT 1
+) STRICT;
 CREATE TABLE key_addresses(
     credential TEXT NOT NULL REFERENCES credentials ON DELETE CASCADE,
     address TEXT NOT NULL,
@@ -39,6 +44,14 @@ CREATE TABLE requests(
 ) STRICT;
 CREATE INDEX requests_source ON requests(source, id);
 CREATE TABLE pauses(source TEXT PRIMARY KEY REFERENCES sources ON DELETE CASCADE, until INTEGER NOT NULL) STRICT;
+-- The same by key, for sources that share one.
+CREATE TABLE key_requests(
+    id INTEGER PRIMARY KEY,
+    credential TEXT NOT NULL REFERENCES credentials ON DELETE CASCADE,
+    at INTEGER NOT NULL
+) STRICT;
+CREATE INDEX key_requests_credential ON key_requests(credential, at);
+CREATE TABLE key_pauses(credential TEXT PRIMARY KEY REFERENCES credentials ON DELETE CASCADE, until INTEGER NOT NULL) STRICT;
 -- Engine settings.
 CREATE TABLE settings(name TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;
 -- Recipes, soft-deleted.

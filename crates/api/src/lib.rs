@@ -704,6 +704,8 @@ pub enum Request {
         name: Option<String>,
         secret: Option<Secret>,
         hosts: Option<Vec<String>>,
+        /// Whether requests of all sources with this key are counted together.
+        together: Option<bool>,
     },
     #[serde(rename = "credential.delete")]
     CredentialDelete { credential: String },
@@ -1697,11 +1699,13 @@ impl Api {
                 name,
                 secret,
                 hosts,
+                together,
             } => A::CredentialUpdate(engine.update_credential(
                 &credential,
                 name.as_deref(),
                 secret.as_ref(),
                 hosts.as_deref(),
+                together,
             )?),
             Q::CredentialDelete { credential } => A::CredentialDelete(engine.delete_credential(&credential)?),
             // Everything else is handled by `run`.

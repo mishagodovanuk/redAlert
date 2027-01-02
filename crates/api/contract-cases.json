@@ -221,7 +221,7 @@
   {"name": "there are no credentials at first", "request": {"op": "credential.list"}, "ok": {"data": {"credentials": []}}},
   {"name": "a key is saved and only its name comes back", "request": {"op": "credential.add", "args": {"name": "Mine", "secret": "contract-case-key", "hosts": ["https://example.com"]}}, "ok": {}},
   {"name": "a key never goes over a plain connection", "request": {"op": "credential.add", "args": {"name": "Plain", "secret": "contract-case-key", "hosts": ["http://example.com"]}}, "error": {"code": "invalid_value"}},
-  {"name": "the list shows whether there is a key", "request": {"op": "credential.list"}, "ok": {"data": {"credentials": [{"name": "Mine", "hosts": ["https://example.com"], "has_key": true}]}}},
+  {"name": "the list shows whether there is a key", "request": {"op": "credential.list"}, "ok": {"data": {"credentials": [{"name": "Mine", "hosts": ["https://example.com"], "has_key": true, "together": true}]}}},
 
   {"name": "recipes come with the app", "request": {"op": "recipe.list"}, "ok": {"data": [{"id": "domain-overview", "revision": 1, "recipe": {"name": "Domain overview"}}, {"id": "ip-overview"}, {"id": "threat-check"}]}},
   {"name": "a recipe says what it would do at most", "request": {"op": "recipe.preview", "args": {"id": "domain-overview", "entities": [5]}}, "ok": {"data": {"name": "Domain overview", "steps": [{"types": ["domain"], "most": 1}, {"types": ["ip"], "most": 10, "sources": [{"source": "ripestat"}, {"source": "internetdb", "requests": 10}]}, {"types": ["asn"], "most": 5}], "credentials": [], "left_out": [{"source": "dns", "name": "DNS", "because": "off"}]}}},

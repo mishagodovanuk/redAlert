@@ -103,9 +103,19 @@ pub struct Credential {
     pub name: String,
     /// Origins (`https://host:port`) the key may be sent to.
     pub hosts: Vec<String>,
+    /// Whether requests of all sources with this key count against their limits together.
+    pub together: bool,
 }
 
-/// Recent requests of a source, without what was looked up.
+/// What a request log belongs to.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum LogOf {
+    Source(String),
+    /// Credential by id.
+    Key(String),
+}
+
+/// Recent requests of a source or key, without what was looked up.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct PastRequests {
     /// Unix ms.
@@ -154,11 +164,17 @@ pub trait Library: Send + Sync {
 
     /// Requests of the last 24 hours. Times after `now` are corrected permanently, otherwise a wrong clock
     /// could block the source forever.
-    fn past_requests(&self, id: &str, now: i64) -> Result<PastRequests, LibraryError>;
-    /// Logs a request and trims the log to `keep` entries.
-    fn save_request(&self, id: &str, now: i64, keep: usize) -> Result<(), LibraryError>;
+    fn past_requests(&self, of: &LogOf, now: i64) -> Result<PastRequests, LibraryError>;
+    /// Logs a request. Trims the log of the source to `keep` entries, and that of the key to 24 hours.
+    fn save_request(
+        &self,
+        source: &str,
+        key: Option<&str>,
+        now: i64,
+        keep: usize,
+    ) -> Result<(), LibraryError>;
     /// Saves a back-off. Never shortens an existing one.
-    fn save_pause(&self, id: &str, until: i64) -> Result<(), LibraryError>;
+    fn save_pause(&self, source: &str, key: Option<&str>, until: i64) -> Result<(), LibraryError>;
 
     fn recipes(&self) -> Result<Vec<RecipeRow>, LibraryError>;
     fn recipe(&self, id: &str) -> Result<RecipeRow, LibraryError>;
@@ -208,6 +224,7 @@ pub trait Library: Send + Sync {
         id: &str,
         name: Option<&str>,
         hosts: Option<&[String]>,
+        together: Option<bool>,
     ) -> Result<(), LibraryError>;
     fn delete_credential(&self, id: &str) -> Result<(), LibraryError>;
 }
@@ -313,6 +330,16 @@ impl Access {
         Ok(AllowedScript { facts, key })
     }
 
+    /// Credential a source sends, `None` if it runs without a key.
+    pub fn sent(&self, source: &Source) -> Option<Credential> {
+        let (name, optional) = source.credential.as_ref()?;
+        let all = self.library.as_ref()?.credentials().ok()?;
+        let found = all.into_iter().find(|c| c.name == *name)?;
+        // Without an optional key the service counts by address.
+        let missing = *optional && !matches!(self.secrets.as_ref()?.get(&found.id), Ok(Some(_)));
+        (!missing).then_some(found)
+    }
+
     /// Key for a script. Not bound to an origin: the user approved the script together with the key.
     fn any_key(&self, credential: &str) -> Result<Secret, SourceError> {
         let missing = || SourceError::with(Problem::NeedsKey, credential);
@@ -389,6 +416,7 @@ pub(crate) fn ready(kinds: &dyn Kinds, id: &str, revision: i64, record: SourceRe
         shares: record.shares.clone(),
         limits: Limits::from(&record.limits),
         fallback: record.fallback.clone(),
+        credential: record.auth.as_ref().map(|a| (a.credential.clone(), a.optional)),
         runner: kinds.runner(record)?,
     })
 }

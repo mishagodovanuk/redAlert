@@ -59,5 +59,6 @@ One short page per lasting technical decision: why, what, and what it costs. An 
 | [0053](0053-packs-also-carry-recipes-and-rules.md) | Packs also carry recipes and rules | Accepted |
 | [0054](0054-a-date-is-only-as-exact-as-it-is-known.md) | A date is only as exact as it is known | Accepted |
 | [0055](0055-a-number-of-a-register-can-be-followed.md) | A number of a register can be followed | Accepted |
+| [0056](0056-requests-are-also-counted-for-the-key.md) | Requests are also counted for the key | Accepted |
 
 To add one, copy [template.md](template.md) to the next number and add a row here. Status is one of: proposed, accepted, rejected, replaced by NNNN.

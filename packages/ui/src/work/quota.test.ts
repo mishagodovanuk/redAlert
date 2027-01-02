@@ -1,10 +1,10 @@
 import type { Quota } from "@osint/client";
 import { expect, test } from "vitest";
-import { isTight, minutes, type Share, tooFew } from "./quota";
+import { isTight, joined, minutes, type Share, tooFew } from "./quota";
 
 const share = (requests: number, left: Partial<Record<"minute" | "hour" | "day", [number, number]>>, paused_until: number | null = null): Share => ({
   source: "a", name: "A", requests,
-  quota: { source: "a", paused_until, allowances: (["minute", "hour", "day"] as const).flatMap((span) => left[span] ? [{ span, left: left[span][0], limit: left[span][1] }] : []) } satisfies Quota
+  quota: { source: "a", paused_until, key: null, shared_with: [], allowances: (["minute", "hour", "day"] as const).flatMap((span) => left[span] ? [{ span, left: left[span][0], limit: left[span][1] }] : []) } satisfies Quota
 });
 
 test("only a limit that lasts too long to wait for cuts a lookup short", () => {
@@ -24,4 +24,18 @@ test("a limit per minute says how long it takes, counting only what is let throu
 test("a source that asked for a pause is worth a question", () => {
   expect(isTight(share(1, { day: [5, 5] }))).toBe(false);
   expect(isTight(share(1, { day: [5, 5] }, 1))).toBe(true);
+});
+
+test("sources with one key need the sum, and the strictest limit decides", () => {
+  const keyed = (name: string, requests: number, left: [number, number]): Share => {
+    const s = share(requests, { day: left });
+    return { ...s, source: name, name, quota: s.quota && { ...s.quota, source: name, key: "K" } };
+  };
+  const shares = [keyed("A", 3, [5, 9]), keyed("B", 3, [4, 8]), share(1, { day: [1, 1] })];
+  const [both, alone, ...more] = joined(shares);
+  expect(more).toEqual([]);
+  expect(shares.some(isTight)).toBe(false);
+  expect(both).toMatchObject({ name: "A, B", requests: 6, quota: { allowances: [{ span: "day", left: 4, limit: 8 }] } });
+  expect(both && tooFew(both)).toBe(4);
+  expect(alone).toBe(shares[2]);
 });

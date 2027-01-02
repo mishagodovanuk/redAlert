@@ -274,6 +274,7 @@ impl Engine {
         name: Option<&str>,
         secret: Option<&Secret>,
         hosts: Option<&[String]>,
+        together: Option<bool>,
     ) -> Result<(), LibraryError> {
         let (library, secrets) = (self.library()?, self.secrets()?);
         let name = name.map(label).transpose()?;
@@ -281,12 +282,12 @@ impl Engine {
         secret.map(checked_key).transpose()?;
         let before = library.credentials()?.into_iter().find(|c| c.id == id);
         let before = before.ok_or(LibraryError::NotFound)?;
-        library.update_credential(id, name.as_deref(), hosts.as_deref())?;
+        library.update_credential(id, name.as_deref(), hosts.as_deref(), together)?;
         let Some(Err(e)) = secret.map(|s| secrets.set(id, s)) else {
             return Ok(());
         };
         // The old key was not meant for the new addresses.
-        library.update_credential(id, Some(&before.name), Some(&before.hosts))?;
+        library.update_credential(id, Some(&before.name), Some(&before.hosts), Some(before.together))?;
         Err(e)
     }
 

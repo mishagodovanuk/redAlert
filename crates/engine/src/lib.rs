@@ -67,8 +67,8 @@ pub use inbox::{
 pub use insights::{Dismissal, Insight, Insights, RuleRow, RuleVersion, Thing, insights};
 pub use labels::{Label, LabelBy};
 pub use library::{
-    AllowedScript, Credential, Draft, Kinds, Library, LibraryError, PastRequests, Preview, RevisionRow,
-    SecretStore, SourceEntry, SourceRow, origin, origin_for_key,
+    AllowedScript, Credential, Draft, Kinds, Library, LibraryError, LogOf, PastRequests, Preview,
+    RevisionRow, SecretStore, SourceEntry, SourceRow, origin, origin_for_key,
 };
 pub use lists::ListState;
 pub use network::{Dns, DnsAnswer, Http, HttpReply, HttpRequest, Network, Route, is_local_name, is_public};

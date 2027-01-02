@@ -71,7 +71,7 @@ export function Keys() {
                 <tr key={c.id}>
                   <td><b>{c.name}</b></td>
                   <td className="mono">{c.hosts.map((h) => <div key={h}>{h}</div>)}</td>
-                  <td>{usersOf(c.name).map((u) => u.record.name).join(", ") || "–"}</td>
+                  <td>{usersOf(c.name).map((u) => u.record.name).join(", ") || "–"}{c.together || usersOf(c.name).length < 2 ? null : <small className="block muted">{t("keys.apart")}</small>}</td>
                   <td><span className={c.has_key ? "tag ok" : "tag warn"}>{t(c.has_key ? "keys.there" : "keys.missing")}</span><div aria-live="polite">{said(c)}</div></td>
                   <td><div className="row end-row">{c.has_key && usersOf(c.name).length ? <button type="button" className="btn" disabled={tests.get(c.id) === "running"} aria-label={`${t("keys.test")}: ${c.name}`} onClick={() => void test(c)}>{t("keys.test")}</button> : null}<button type="button" className="btn" aria-label={`${t("library.edit")}: ${c.name}`} onClick={() => setEditing({ row: c, name: c.name })}>{t("library.edit")}</button><button type="button" className="btn danger" aria-label={`${t("delete")}: ${c.name}`} onClick={() => remove(c)}>{t("delete")}</button></div></td>
                 </tr>
@@ -105,12 +105,16 @@ export function Keys() {
   );
 }
 
+/** Same rule as in the engine: plain HTTP only to this computer. */
+const SAFE = /^(https:\/\/[^/]+|http:\/\/(127(\.\d{1,3}){3}|\[::1\])(:\d+)?)\/?$/i;
+
 function KeyDialog({ row, name: given, close, saved }: Editing & { close: () => void; saved: (id: string | null) => Promise<unknown> }) {
   const t = useT();
   const sources = useApp((s) => s.sources);
   const [name, setName] = useState(given);
   const [secret, setSecret] = useState("");
   const [hosts, setHosts] = useState(row?.hosts.join("\n") ?? "");
+  const [together, setTogether] = useState(row?.together ?? true);
   const [busy, setBusy] = useState(false);
   // Hosts of the source that needs this key.
   useEffect(() => {
@@ -123,14 +127,14 @@ function KeyDialog({ row, name: given, close, saved }: Editing & { close: () => 
     });
   }, [row, given]);
   const list = hosts.split(/[\s,]+/).filter(Boolean);
-  const plain = list.some((h) => !/^https:\/\/[^/]+\/?$/i.test(h));
+  const plain = list.some((h) => !SAFE.test(h));
   const short = secret !== "" && secret.length < 8;
   const ready = name.trim() !== "" && list.length > 0 && !plain && !short && (row?.has_key || secret !== "");
   const save = async () => {
     if (!ready || busy) return;
     setBusy(true);
     const ok = await act.attempt(() => row
-      ? act.call({ op: "credential.update", args: { credential: row.id, name: name.trim(), hosts: list, secret: secret || null } })
+      ? act.call({ op: "credential.update", args: { credential: row.id, name: name.trim(), hosts: list, secret: secret || null, together } })
       : act.call({ op: "credential.add", args: { name: name.trim(), secret, hosts: list } }));
     setBusy(false);
     if (!ok) return;
@@ -151,6 +155,12 @@ function KeyDialog({ row, name: given, close, saved }: Editing & { close: () => 
       <Field label={t("keys.hosts")} hint={t("keys.hosts_hint")} error={plain ? t("keys.bad_host") : undefined}>
         <textarea className="mono" name="key-hosts" rows={3} spellCheck={false} placeholder="https://api.example.com" value={hosts} onChange={(e) => setHosts(e.target.value)} />
       </Field>
+      {row ? (
+        <>
+          <label className="chk"><input type="checkbox" name="key-together" checked={together} onChange={(e) => setTogether(e.target.checked)} /> {t("keys.together")}</label>
+          <p className="small muted">{t("keys.together_hint")}</p>
+        </>
+      ) : null}
     </Dialog>
   );
 }

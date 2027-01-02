@@ -78,6 +78,7 @@ The pages to get a key open from the Keys screen. Those of abuse.ch and urlscan.
 - **URLhaus, not confirmed:** its documentation was not reachable (errors 502 and 503). Addresses, parameters and the words `ok` and `no_results` come from its [own example scripts](https://github.com/abusech/URLhaus), the main fields from the [module of MISP](https://github.com/MISP/misp-modules). The fields for dates, status, threat, tags, file type and malware name still have to be compared with the documentation.
 - **Not confirmed either:** the word for a wrong key, and the word ThreatFox uses when it finds nothing. A word that the record does not know shows as "could not check", never as "nothing found".
 - The app only asks for hashes and indicators. It never sends or downloads a file.
+- All three use one key. The app counts their requests together ([0056](adr/0056-requests-are-also-counted-for-the-key.md)). Whether the provider does is not stated, and it can be turned off at the key.
 
 ## VirusTotal
 [Limits](https://docs.virustotal.com/reference/public-vs-premium-api): 500 requests a day and 4 a minute; not in commercial products or services. **Not read:** its terms of service, because the page came without text. Read them before the first release.

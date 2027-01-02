@@ -21,6 +21,8 @@ use std::{
     time::Duration,
 };
 
+#[path = "sources/keys.rs"]
+mod keys;
 #[path = "sources/lists.rs"]
 mod lists;
 #[path = "sources/scripts.rs"]
@@ -337,7 +339,7 @@ fn an_old_key_is_not_paired_with_new_addresses() {
     let new = ["https://new.example".to_owned()];
     assert!(
         engine
-            .update_credential(&id, Some("Other"), Some(&secret("second-key")), Some(&new))
+            .update_credential(&id, Some("Other"), Some(&secret("second-key")), Some(&new), None)
             .is_err()
     );
     let (now, _) = engine.credentials().unwrap().remove(0);
@@ -1542,7 +1544,7 @@ async fn a_key_goes_only_where_the_user_allowed() {
     let list = lab.call("credential.list", Value::Null).await;
     assert_eq!(
         list["credentials"],
-        json!([{"id": credential, "name": "Renamed", "hosts": ["https://api.example"], "has_key": true}])
+        json!([{"id": credential, "name": "Renamed", "hosts": ["https://api.example"], "has_key": true, "together": true}])
     );
     lab.call("credential.delete", json!({"credential": credential}))
         .await;

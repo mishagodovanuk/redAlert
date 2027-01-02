@@ -8,7 +8,7 @@ import { storeLanguage } from "../i18n";
 import { GAP, type Point, placeNew } from "../graph/place";
 import { content } from "../work/content";
 import { USED_BY_MANY, isNot } from "../work/facts";
-import { isTight } from "../work/quota";
+import { isTight, joined } from "../work/quota";
 import type { Range } from "../work/time";
 import { type App, type Ask, drawnOf, type Finding, get, inGraph, inPanel, inSight, isShared, linksIn, MAIN, NO_CASE, type Page, type Panels, type RunPlan, set, shownOf, sightOf, type Theme, type Toast, useApp, type Visit } from "./state";
 
@@ -859,7 +859,7 @@ export async function lookUp(sourceIds: string[], entityIds: number[], fresh = f
       hosts: [...new Set(previews.flatMap((p) => p.hosts))].toSorted(),
       keys: [...new Set(previews.flatMap((p) => (p.credential ? [p.credential] : [])))]
     };
-    if (plan.requests > MANY || shares.some(isTight) || sources.some((s) => s.contact === "active" || isShared(s, typesOf(entityIds)))) set({ ask: { is: "run", plan } });
+    if (plan.requests > MANY || joined(shares).some(isTight) || sources.some((s) => s.contact === "active" || isShared(s, typesOf(entityIds)))) set({ ask: { is: "run", plan } });
     else await start(plan);
   });
 }

@@ -57,6 +57,7 @@ impl Sources for Library {
                 ..Limits::default()
             },
             fallback: None,
+            credential: None,
             runner: Arc::clone(&self.0) as Arc<dyn Runner>,
         })
     }

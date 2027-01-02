@@ -1,7 +1,7 @@
 use super::{
     CacheKey, Context, Reply, ReplyCache, Source, SourceError, Sources,
     context::{Progress, lock},
-    gate::{Gates, Quota},
+    gate::{Gate, Gates, Quota},
     numbers::{self, Lookup, SourceNumbers},
     recipe::{RecipeRunId, RecipeStatus, RecipeWork, Step},
     sink::{Kept, RunSink, Sink, TestReport, TestSink},
@@ -203,6 +203,11 @@ impl Runs {
             sleep(Duration::from_millis(10)).await;
         }
         cache.clear()
+    }
+
+    fn gate(&self, source: &Source) -> Arc<Gate> {
+        let key = self.access.sent(source);
+        self.gates.of(&source.id, &source.limits, key.as_ref())
     }
 
     fn source(&self, id: &str) -> Option<Source> {
@@ -488,7 +493,7 @@ impl Runs {
         quiet: bool,
     ) -> TestReport {
         source.limits.retries = 0; // the user is watching and can press the button again
-        let gate = self.gates.of(&source.id, &source.limits);
+        let gate = self.gate(&source);
         let sink = Arc::new(TestSink::default());
         let limit = options.limit.unwrap_or(u32::MAX).min(source.limits.results.get());
         let progress = Arc::new(Mutex::new(Progress::default()));
@@ -554,7 +559,7 @@ impl Runs {
         let limit = options.limit.unwrap_or(u32::MAX).min(source.limits.results.get());
         let runner = Arc::clone(&source.runner);
         let context = Context {
-            gate: self.gates.of(&source.id, &source.limits),
+            gate: self.gate(&source),
             source: Arc::new(source),
             cache: self.cache_for(quiet),
             clock: Arc::clone(&self.clock),
@@ -588,7 +593,7 @@ impl Runs {
             .map_err(|_| Problem::NotAccepted)?;
         let runner = Arc::clone(&source.runner);
         let context = Context {
-            gate: self.gates.of(&source.id, &source.limits),
+            gate: self.gate(&source),
             source: Arc::new(source),
             cache: self.cache_for(quiet),
             clock: Arc::clone(&self.clock),
@@ -615,8 +620,20 @@ impl Runs {
 
     pub async fn quotas(&self, sources: &[String]) -> Vec<Quota> {
         let mut quotas = Vec::with_capacity(sources.len());
+        let listed = self.access.library.as_ref().and_then(|l| l.list(false).ok());
+        let all = listed.unwrap_or_default();
         for source in sources.iter().filter_map(|id| self.source(id)) {
-            quotas.push(self.gates.of(&source.id, &source.limits).quota().await);
+            let mut quota = self.gate(&source).quota().await;
+            quota.shared_with = quota
+                .key
+                .as_ref()
+                .map(|key| {
+                    let others = all.iter().filter(|s| s.enabled && s.id != source.id);
+                    let others = others.filter(|s| s.credential.as_ref() == Some(key));
+                    others.map(|s| s.name.clone()).collect()
+                })
+                .unwrap_or_default();
+            quotas.push(quota);
         }
         quotas
     }
@@ -713,7 +730,7 @@ impl Work {
 
     /// One attempt with one source, up to its recorded result.
     async fn attempt(&self, source: Arc<Source>) -> End {
-        let gate = self.runs.gates.of(&source.id, &source.limits);
+        let gate = self.runs.gate(&source);
         let turn = self
             .stop
             .run_until_cancelled(Arc::clone(&gate.lookups).acquire_owned())
