@@ -96,6 +96,11 @@ const GIVEN: &[&str] = &[
     "suleiman sulayman soleiman suleyman",
     "abdurrahman abdulrahman abdelrahman abdalrahman",
     "jamal gamal djamal",
+    "georgios giorgos yorgos",
+    "ioannis giannis yiannis yannis",
+    "dimitrios dimitris",
+    "konstantinos kostas costas",
+    "nikolaos nikos",
 ];
 
 /// Legal forms and related words, transliterated.
@@ -106,7 +111,8 @@ const LEGAL: &str = "ltd limited llc llp lp plc inc incorporated corp corporatio
     liability joint stock public private open closed \
     tovarystvo obmezhenoiu vidpovidalnistiu aktsionerne aktsionernoe obshchestvo obshchestva ohranychennoi ogranichennoi \
     otvetstvennostiu publichne publychnoe pryvatne zakryte zakrytoe vidkryte otkrytoe nepublychnoe pidpryiemstvo \
-    predpryiatye";
+    predpryiatye \
+    ae epe ike shps spy pby bby";
 
 /// Particles that are often omitted.
 const LITTLE: &str = "al el ul bin ibn ben bint bat abu van von der den de di da la le the of and ta";
@@ -119,7 +125,8 @@ fn has(list: &'static str, cell: &'static OnceLock<HashSet<String>>, word: &str)
     cell.get_or_init(|| sounds(list).collect()).contains(word)
 }
 
-/// Cyrillic to Latin, based on the Ukrainian passport rules.
+/// Letters that read the same wherever they stand. Cyrillic follows the Ukrainian passport rules, Georgian
+/// its national system.
 const fn latin(c: char) -> Option<&'static str> {
     Some(match c {
         'а' => "a",
@@ -166,8 +173,168 @@ const fn latin(c: char) -> Option<&'static str> {
         'æ' => "ae",
         'œ' => "oe",
         'ı' => "i",
+        'ə' | 'ә' => "a",
+        'ħ' | 'һ' | 'ҳ' => "h",
+        'ŧ' => "t",
+        'ŋ' | 'ң' => "n",
+        'ғ' => "g",
+        'қ' => "k",
+        'ө' => "o",
+        'ұ' | 'ү' => "u",
+        'җ' | 'ҷ' => "j",
+        'ѣ' => "e",
+        'ѳ' => "f",
+        'ა' => "a",
+        'ბ' => "b",
+        'გ' => "g",
+        'დ' => "d",
+        'ე' => "e",
+        'ვ' => "v",
+        'ზ' => "z",
+        'თ' | 'ტ' => "t",
+        'ი' => "i",
+        'კ' | 'ქ' => "k",
+        'ლ' => "l",
+        'მ' => "m",
+        'ნ' => "n",
+        'ო' => "o",
+        'პ' | 'ფ' => "p",
+        'ჟ' => "zh",
+        'რ' => "r",
+        'ს' => "s",
+        'უ' => "u",
+        'ღ' => "gh",
+        'ყ' => "q",
+        'შ' => "sh",
+        'ჩ' | 'ჭ' => "ch",
+        'ც' | 'წ' => "ts",
+        'ძ' => "dz",
+        'ხ' => "kh",
+        'ჯ' => "j",
+        'ჰ' => "h",
         _ => return None,
     })
+}
+
+/// Greek letter without its accent, and whether it stands for itself beside another vowel.
+fn bare(c: char) -> (char, bool) {
+    let mut parts = std::iter::once(c).nfd();
+    let base = parts.next().unwrap_or(c);
+    (base, parts.any(|m| m == '\u{0308}'))
+}
+
+/// Greek by ELOT 743. Some letters depend on their neighbours.
+fn greek(before: bool, rest: &[char]) -> Option<(&'static str, usize)> {
+    let c = *rest.first()?;
+    let (base, _) = bare(c);
+    let next = rest.get(1).map(|n| bare(*n));
+    // An accent on the first vowel keeps two vowels apart.
+    let joined = next.filter(|(_, apart)| !apart && base == c).map(|(n, _)| n);
+    let pair = match (base, joined) {
+        ('ο', Some('υ')) => Some("ou"),
+        ('α' | 'ε' | 'η', Some('υ')) => {
+            let after = rest.get(2).map(|n| bare(*n).0);
+            let hard = after.is_none_or(|a| !a.is_alphabetic() || "θκξπσςτφχψ".contains(a));
+            Some(match (base, hard) {
+                ('α', false) => "av",
+                ('α', true) => "af",
+                ('ε', false) => "ev",
+                ('ε', true) => "ef",
+                (_, false) => "iv",
+                (_, true) => "if",
+            })
+        }
+        ('γ', Some('γ')) => Some("ng"),
+        ('γ', Some('ξ')) => Some("nx"),
+        ('γ', Some('χ')) => Some("nch"),
+        ('μ', Some('π')) if !before => Some("b"),
+        _ => None,
+    };
+    if let Some(pair) = pair {
+        return Some((pair, 2));
+    }
+    let one = match base {
+        'α' => "a",
+        'β' => "v",
+        'γ' => "g",
+        'δ' => "d",
+        'ε' => "e",
+        'ζ' => "z",
+        'η' | 'ι' => "i",
+        'θ' => "th",
+        'κ' => "k",
+        'λ' => "l",
+        'μ' => "m",
+        'ν' => "n",
+        'ξ' => "x",
+        'ο' | 'ω' => "o",
+        'π' => "p",
+        'ρ' => "r",
+        'σ' | 'ς' => "s",
+        'τ' => "t",
+        'υ' => "y",
+        'φ' => "f",
+        'χ' => "ch",
+        'ψ' => "ps",
+        _ => return None,
+    };
+    Some((one, 1))
+}
+
+/// Eastern Armenian as in passports. Some letters depend on their neighbours.
+fn armenian(before: bool, rest: &[char]) -> Option<(&'static str, usize)> {
+    let pair = match rest {
+        ['ո', 'ւ', ..] => Some("u"),
+        ['ե', 'ւ', ..] => Some(if before { "ev" } else { "yev" }),
+        _ => None,
+    };
+    if let Some(pair) = pair {
+        return Some((pair, 2));
+    }
+    let one = match rest.first()? {
+        'ա' => "a",
+        'բ' => "b",
+        'գ' => "g",
+        'դ' => "d",
+        'ե' if !before => "ye",
+        'ե' | 'է' => "e",
+        'զ' => "z",
+        'ը' | 'յ' => "y",
+        'թ' | 'տ' => "t",
+        'ժ' => "zh",
+        'ի' => "i",
+        'լ' => "l",
+        'խ' => "kh",
+        'ծ' | 'ց' => "ts",
+        'կ' | 'ք' => "k",
+        'հ' => "h",
+        'ձ' => "dz",
+        'ղ' => "gh",
+        'ճ' | 'չ' => "ch",
+        'մ' => "m",
+        'ն' => "n",
+        'շ' => "sh",
+        'ո' if !before && rest.get(1) != Some(&'վ') => "vo",
+        'ո' | 'օ' => "o",
+        'պ' | 'փ' => "p",
+        'ջ' => "j",
+        'ռ' | 'ր' => "r",
+        'ս' => "s",
+        'վ' | 'ւ' => "v",
+        'ֆ' => "f",
+        _ => return None,
+    };
+    Some((one, 1))
+}
+
+/// Marks that are not seen, such as joiners and writing directions.
+const fn unseen(c: char) -> bool {
+    matches!(c, '\u{00AD}' | '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}' | '\u{2060}'..='\u{2069}' | '\u{FEFF}')
+}
+
+/// Whether every letter of the name could be turned into Latin. Others are only compared as they are.
+pub(super) fn readable(name: &str) -> bool {
+    split(name).iter().all(|w| w.is_ascii())
 }
 
 /// Splits a name into words. Keeps "L.L.C." and "O'Hara" together.
@@ -176,11 +343,24 @@ fn split(name: &str) -> Vec<String> {
     let mut now = String::new();
     let mut letters = 0; // since the last dot, before Latin letters replace them
     let small: String = name.nfkc().flat_map(char::to_lowercase).nfc().collect();
-    for c in small.chars() {
+    let small: Vec<char> = small.chars().filter(|c| !unseen(*c)).collect();
+    let mut at = 0;
+    while let Some(c) = small.get(at).copied() {
+        let rest = small.get(at..).unwrap_or_default();
+        at += 1;
         if c.is_alphanumeric() {
             letters += 1;
-            match latin(c) {
-                Some(l) => now.push_str(l),
+            let before = letters > 1;
+            let some = latin(c).map(|l| (l, 1));
+            match some
+                .or_else(|| greek(before, rest))
+                .or_else(|| armenian(before, rest))
+            {
+                Some((l, used)) => {
+                    now.push_str(l);
+                    letters += used - 1;
+                    at += used - 1;
+                }
                 None => now.extend(
                     c.nfkd()
                         .filter(|c| !is_combining_mark(*c))
@@ -219,6 +399,13 @@ fn sound(plain: &str) -> String {
         return plain.to_owned();
     }
     let mut s = plain.to_owned();
+    // Greek has no letters for these sounds and writes two.
+    for (from, to) in [("nt", "d"), ("gk", "g"), ("mp", "b")] {
+        if let Some(rest) = s.strip_prefix(from) {
+            s = format!("{to}{rest}");
+            break;
+        }
+    }
     // Order matters. Upper case letters mark digraphs, so later steps skip them.
     for (from, to) in [
         ("shch", "S"),

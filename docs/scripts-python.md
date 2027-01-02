@@ -8,13 +8,15 @@ With one small file, a Python function becomes a source of the app. You need Pyt
 
 ## Your first script in five steps
 
-1. **Copy the folder** [`scripts/python/template`](../scripts/python/template) to a place of your own, such as `C:\scripts\lookalikes`. It holds:
+1. **Make a source from the template.** In the app: **Sources**, **New source**, **Run a program of your own**. In the tab **Request**, press **Start from a template…**, choose **Empty template** and an empty folder of your own, such as `C:\scripts\lookalikes`. The app saves these files there and fills in the fields of the source:
 
    | File | |
    |---|---|
    | `main.py` | Your script. This is the one you change |
    | `osint_script.py` | The helper. Leave it as it is |
-   | `source.yaml` | The source for the app, ready to import |
+   | `source.yaml` | The same source as a file, to share it with others |
+
+   Files that are already there are never overwritten. If the app says that Python was not found, install it from python.org and start the app again. Press **Save source**.
 
 2. **Write what it does.** Replace `main.py` with this. It lists domains that are easily taken for another one, because two letters are swapped:
 
@@ -46,11 +48,16 @@ With one small file, a Python function becomes a source of the app. You need Pyt
    Done. Results: 6
    ```
 
-4. **Add it to the app.** Under **Sources**, choose **Import**, then **From files**, and pick `source.yaml`. Open the new source, change its name, and in the tab **Request** enter the complete path of your folder. On Linux and macOS, the program is usually `python3`. Save.
+4. **Allow it.** Back in the app, press **Allow…** and answer the question of your system. Enter a sample value and run a test.
 
-5. **Allow it and switch it on.** Press **Allow…** and answer the question of your system. Run a test with a sample value, then switch the source on. It is now in the menu of every domain in your graph.
+5. **Use it.** The source is now in the menu of every domain in your graph.
 
 When you change any file in the folder, the app asks again. So write and try the script in the terminal first.
+
+### Without the button
+
+- **The command line** does the same: `osint-cli --cases ./cases --folder C:\scripts\lookalikes '{"op":"script.template","args":{"template":"empty","language":"en"}}'`. The other templates are `own_table` and `page_title`. The answer holds the source, ready for `source.add`.
+- **By hand:** copy the folder [`scripts/python/template`](../scripts/python/template). Under **Sources**, choose **Import**, then **From files**, and pick `source.yaml`. Enter the complete path of your folder in the tab **Request**, and switch the source on.
 
 ## What your function gets
 

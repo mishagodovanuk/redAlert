@@ -16,7 +16,7 @@ use serde_json::{Value, json};
 use std::{
     fs,
     net::IpAddr,
-    path::Path,
+    path::{Path, PathBuf},
     sync::{Arc, Mutex},
     time::Duration,
 };
@@ -71,6 +71,7 @@ struct Net {
     broken: Mutex<Vec<&'static str>>,
     questions: Mutex<Vec<ScriptLook>>,
     says_yes: Mutex<bool>,
+    picks: Mutex<Option<PathBuf>>,
 }
 
 impl Net {
@@ -104,6 +105,11 @@ impl Consent for Wire {
             tokio::time::sleep(Duration::from_millis(50)).await;
             yes
         })
+    }
+
+    fn folder(&self, _: Language) -> Pending<'_, Option<PathBuf>> {
+        let picked = self.0.picks.lock().unwrap().clone();
+        Box::pin(async move { picked })
     }
 }
 

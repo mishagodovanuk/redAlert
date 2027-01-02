@@ -3,4 +3,4 @@
 /**
  * Reasons for and against a match.
  */
-export type Why = "same_name" | "other_spelling" | "word_order" | "part_missing" | "initial" | "alias" | "weak_alias" | "one_word" | "common_name" | "born_same" | "born_differs" | "country_same" | "country_differs" | "same_value" | "same_number" | "like_number" | "other_number" | "same_neighbour";
+export type Why = "same_name" | "other_spelling" | "word_order" | "part_missing" | "initial" | "alias" | "weak_alias" | "other_name" | "unsure_name" | "one_word" | "common_name" | "born_same" | "born_differs" | "country_same" | "country_differs" | "same_value" | "same_number" | "like_number" | "other_number" | "same_neighbour";

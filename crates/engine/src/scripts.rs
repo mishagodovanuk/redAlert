@@ -5,8 +5,12 @@
 
 use crate::{Engine, Library, LibraryError, Pending, Secret, SourceError};
 use osint_model::{Language, SourceKind, SourceRecord};
-use serde::Serialize;
-use std::{path::PathBuf, sync::Arc, time::Duration};
+use serde::{Deserialize, Serialize};
+use std::{
+    path::{Path, PathBuf},
+    sync::Arc,
+    time::Duration,
+};
 use tokio::task::spawn_blocking;
 
 const NAMES: usize = 100;
@@ -35,6 +39,54 @@ pub struct ScriptFacts {
     pub mark: String,
 }
 
+/// Script folders that ship with the app.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub enum ScriptTemplate {
+    Empty,
+    OwnTable,
+    PageTitle,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WrittenTemplate {
+    pub files: Vec<String>,
+    /// The source record as YAML, without the folder.
+    pub source: String,
+    /// Name of an interpreter in `PATH`.
+    pub program: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum TemplateTrouble {
+    /// These files exist already. Nothing was written.
+    Taken(Vec<String>),
+    Unwritable,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(tag = "outcome", rename_all = "snake_case")]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub enum TemplateAnswer {
+    /// No folder was chosen.
+    Cancelled,
+    Taken {
+        folder: String,
+        files: Vec<String>,
+    },
+    Unwritable {
+        folder: String,
+    },
+    Saved {
+        folder: String,
+        files: Vec<String>,
+        /// Not in the library yet.
+        record: Box<SourceRecord>,
+        interpreter_found: bool,
+    },
+}
+
 #[derive(Debug)]
 pub struct ScriptJob {
     pub program: PathBuf,
@@ -61,11 +113,19 @@ pub trait ScriptHost: Send + Sync {
     fn look(&self, rules: &osint_model::ScriptRules) -> Result<ScriptFacts, ScriptTrouble>;
     /// Runs a script. Dropping the future kills the whole process tree.
     fn run(&self, job: ScriptJob) -> Pending<'_, ScriptEnd>;
+    /// Writes all files of a template or none. Never overwrites.
+    fn write_template(
+        &self,
+        which: ScriptTemplate,
+        folder: &Path,
+    ) -> Result<WrittenTemplate, TemplateTrouble>;
 }
 
 /// Native prompt. Nothing rendered in the webview can answer it.
 pub trait Consent: Send + Sync {
     fn script<'a>(&'a self, look: &'a ScriptLook, language: Language) -> Pending<'a, bool>;
+    /// Folder for a new script, `None` if the user cancelled.
+    fn folder(&self, language: Language) -> Pending<'_, Option<PathBuf>>;
 }
 
 /// Script details for the approval prompt.
@@ -169,6 +229,48 @@ impl Engine {
         // If the script changed while the prompt was open, the fingerprint no longer matches.
         self.library()?.allow_script(id, Some(mark))?;
         self.look_at_script(id).await
+    }
+
+    /// Writes a template to a folder the user picks in a native dialog. Adds and approves nothing.
+    pub async fn start_script(
+        &self,
+        which: ScriptTemplate,
+        language: Language,
+    ) -> Result<TemplateAnswer, LibraryError> {
+        let consent = self.consent.as_ref().ok_or(LibraryError::NotAllowed)?;
+        let host = Arc::clone(self.scripts.as_ref().ok_or(LibraryError::NotAllowed)?);
+        let library = self.library_shared()?;
+        let _asking = self.asking.try_lock().map_err(|_| LibraryError::NotAllowed)?;
+        let Some(path) = consent.folder(language).await else {
+            return Ok(TemplateAnswer::Cancelled);
+        };
+        // The record can only hold paths that are valid Unicode.
+        let Some(folder) = path.to_str().map(str::to_owned) else {
+            let folder = path.to_string_lossy().into_owned();
+            return Ok(TemplateAnswer::Unwritable { folder });
+        };
+        let done = spawn_blocking(move || {
+            let written = match host.write_template(which, &path) {
+                Ok(w) => w,
+                Err(TemplateTrouble::Taken(files)) => return Ok(TemplateAnswer::Taken { folder, files }),
+                Err(TemplateTrouble::Unwritable) => return Ok(TemplateAnswer::Unwritable { folder }),
+            };
+            let mut record = library.read_yaml(&written.source)?;
+            let interpreter_found = written.program.is_some();
+            if let Some(rules) = record.script.as_mut() {
+                rules.folder = Some(folder.clone());
+                if let Some(program) = written.program {
+                    rules.program = program;
+                }
+            }
+            Ok(TemplateAnswer::Saved {
+                folder,
+                files: written.files,
+                record: Box::new(record),
+                interpreter_found,
+            })
+        });
+        done.await.map_err(|e| LibraryError::Storage(Box::new(e)))?
     }
 
     pub async fn forbid_script(&self, id: &str) -> Result<ScriptLook, LibraryError> {

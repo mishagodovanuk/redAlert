@@ -9,9 +9,11 @@ use crate::{
 };
 use osint_engine::{
     Context, Http, ListEntry, ListInfo, ListStore, Pending, Reply, Runner, SourceError,
-    names::{Alike, Known, Names, Why, country},
+    names::{Alike, Known, Names, Why, country, readable},
 };
-use osint_model::{Entity, ListCompare, ListRules, NameMeans, NameRule, Problem, ReplyFormat, SourceRecord};
+use osint_model::{
+    Confidence, Entity, ListCompare, ListRules, NameMeans, NameRule, Problem, ReplyFormat, SourceRecord,
+};
 use serde_json::{Value, json};
 use serde_json_path::JsonPath;
 use sha2::{Digest, Sha256};
@@ -211,9 +213,28 @@ fn plain(record: &SourceRecord, value: &str) -> Vec<String> {
 }
 
 /// Match explanation, translated by the UI: percent, reasons, both names.
-fn reason(searched: &str, m: &Alike) -> String {
+fn reason(m: &Alike) -> String {
     let why: Vec<&str> = m.why.iter().map(|w| w.code()).collect();
-    format!("{} | {} | {searched} = {}", m.score, why.join(", "), m.name)
+    format!("{} | {} | {} = {}", m.score, why.join(", "), m.searched, m.name)
+}
+
+/// The searched name first, then the others the case has for it, the surest ones first.
+fn names_of(searched: &str, context: &Context) -> Vec<(NameMeans, String)> {
+    let mut others = context.said_surely("name");
+    others.extend(context.said_surely("other_name"));
+    others.sort_by_key(|(_, sure)| std::cmp::Reverse(*sure));
+    let mut all = vec![(NameMeans::Name, searched.to_owned())];
+    for (name, sure) in others {
+        if !all.iter().any(|(_, n)| *n == name) {
+            let means = if sure == Confidence::Possible {
+                NameMeans::WeakAlias
+            } else {
+                NameMeans::Alias
+            };
+            all.push((means, name));
+        }
+    }
+    all
 }
 
 fn day(moment: i64) -> String {
@@ -390,6 +411,17 @@ impl ListRunner {
         let findings = mapping::read(&self.record.mapping, id, &reply, input, &vars, source);
         let read = findings.ok_or_else(|| broken("mapping"))?;
         context.found(read.found, Some(&kept)).await?;
+        let by_name = self
+            .record
+            .list
+            .as_ref()
+            .is_some_and(|l| l.compare == ListCompare::Name);
+        let names = names_of(vars.value(), context);
+        // A name that is only possible is no replacement.
+        let sure = names.iter().filter(|(m, _)| *m != NameMeans::WeakAlias);
+        if by_name && !sure.into_iter().any(|(_, n)| readable(n)) {
+            return Err(Problem::NameNotRead.into());
+        }
         old.map_or(Ok(()), |_| {
             Err(SourceError::with(Problem::OldList, day(info.fetched_at)))
         })
@@ -405,7 +437,7 @@ impl ListRunner {
         let list = self.searchable().await?;
         let who = Known {
             kind: Some(input.kind().clone()),
-            names: vec![(NameMeans::Name, vars.value().to_owned())],
+            names: names_of(vars.value(), context),
             born: context.said("born"),
             countries: context.said("country"),
         };
@@ -417,6 +449,7 @@ impl ListRunner {
         let work = move || {
             let rules = record.list.as_ref().ok_or(Problem::NotAccepted)?;
             let name = who.names.first().map_or("", |(_, n)| n.as_str());
+            let others: Vec<&str> = who.names.iter().skip(1).map(|(_, n)| n.as_str()).collect();
             let mut found = match rules.compare {
                 ListCompare::Name => list.names.search(&who, rules.least),
                 ListCompare::Value => {
@@ -430,6 +463,7 @@ impl ListRunner {
                     at.dedup();
                     let same = |at| Alike {
                         at,
+                        searched: name.to_owned(),
                         name: name.to_owned(),
                         means: NameMeans::Name,
                         score: 100,
@@ -458,11 +492,12 @@ impl ListRunner {
                     "born": known.born,
                     "countries": countries,
                     "match": {
+                        "searched": m.searched,
                         "name": m.name,
                         "means": means(m.means),
                         "score": m.score,
                         "why": m.why,
-                        "text": reason(name, m),
+                        "text": reason(m),
                     },
                     "entry": entry,
                 }));
@@ -473,7 +508,7 @@ impl ListRunner {
                     "downloaded": day(list.info.fetched_at),
                     "entries": list.info.entries,
                 },
-                "searched": { "name": name, "born": who.born, "countries": who.countries },
+                "searched": { "name": name, "names": others, "born": who.born, "countries": who.countries },
                 "entries": entries,
             });
             Ok((reply, list.info.clone()))

@@ -5,9 +5,14 @@
 
 mod look;
 mod run;
+mod template;
 
-use osint_engine::{Pending, ScriptEnd, ScriptFacts, ScriptHost, ScriptJob, ScriptTrouble};
+use osint_engine::{
+    Pending, ScriptEnd, ScriptFacts, ScriptHost, ScriptJob, ScriptTemplate, ScriptTrouble, TemplateTrouble,
+    WrittenTemplate,
+};
 use osint_model::ScriptRules;
+use std::path::Path;
 
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Scripts;
@@ -19,5 +24,13 @@ impl ScriptHost for Scripts {
 
     fn run(&self, job: ScriptJob) -> Pending<'_, ScriptEnd> {
         Box::pin(run::run(job))
+    }
+
+    fn write_template(
+        &self,
+        which: ScriptTemplate,
+        folder: &Path,
+    ) -> Result<WrittenTemplate, TemplateTrouble> {
+        template::write(which, folder)
     }
 }

@@ -45,7 +45,11 @@ if (-not $question) { throw "no question" }
 Start-Sleep -Milliseconds 300
 if ($Picture) { [Shot]::Take([IntPtr]$question.Current.NativeWindowHandle, $Picture) }
 # Buttons are exposed as panes, so check the class name.
-$buttons = $question.FindAll($scope::Descendants, (Test-Is $ui::ClassNameProperty "CCPushButton"))
+for ($i = 0; $i -lt 20; $i++) {
+  $buttons = $question.FindAll($scope::Descendants, (Test-Is $ui::ClassNameProperty "CCPushButton"))
+  if (-not $Button -or ($buttons | Where-Object { $_.Current.Name -eq $Button })) { break }
+  Start-Sleep -Milliseconds 200
+}
 $names = @($buttons | ForEach-Object { $_.Current.Name })
 $texts = @($question.FindAll($scope::Descendants, (Test-Is $ui::ControlTypeProperty ([System.Windows.Automation.ControlType]::Text))) | ForEach-Object { $_.Current.Name })
 if ($Button) {

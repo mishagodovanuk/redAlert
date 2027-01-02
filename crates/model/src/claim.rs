@@ -72,6 +72,8 @@ pub enum Problem {
     ScriptFailed,
     /// The list could not be updated. An older copy was searched.
     OldList,
+    /// The name has letters that can't be compared, such as Arabic or Chinese ones.
+    NameNotRead,
     ResultLimit,
     Cancelled,
     Interrupted,

@@ -101,7 +101,10 @@ pub use run::{
     Source, SourceError, SourceNumbers, Sources, Span, TakeEntry, TestFinding, TestReply, TestReport,
 };
 pub use same::{Apart, Merged, SamePair, SamePairs, same_pairs};
-pub use scripts::{Consent, ScriptEnd, ScriptFacts, ScriptHost, ScriptJob, ScriptLook, ScriptTrouble};
+pub use scripts::{
+    Consent, ScriptEnd, ScriptFacts, ScriptHost, ScriptJob, ScriptLook, ScriptTemplate, ScriptTrouble,
+    TemplateAnswer, TemplateTrouble, WrittenTemplate,
+};
 pub use secret::Secret;
 use std::sync::{
     Arc, Mutex, MutexGuard, PoisonError,

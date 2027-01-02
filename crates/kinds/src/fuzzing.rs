@@ -119,7 +119,10 @@ pub fn list(record: &SourceRecord, name: &str, body: &[u8]) {
     let first = entries.first().and_then(|e| e.known.names.first());
     for wanted in [Some(name), first.map(|(_, n)| n.as_str())].into_iter().flatten() {
         let who = Known {
-            names: vec![(NameMeans::Name, wanted.to_owned())],
+            names: vec![
+                (NameMeans::Name, wanted.to_owned()),
+                (NameMeans::WeakAlias, name.chars().rev().collect()),
+            ],
             born: vec![name.to_owned()],
             countries: vec![name.to_owned()],
             ..Known::default()

@@ -6,6 +6,7 @@
 //! ```
 //!
 //! The case folder can also be set with `OSINT_CASES`. The source library is stored next to the cases.
+//! `--folder <path>` is where `script.template` writes its files.
 //! `OSINT_KEYS=session` keeps keys in memory instead of the keychain.
 
 use osint_api::Api;
@@ -23,22 +24,31 @@ use std::{
     env,
     ffi::OsString,
     io::{self, Write},
-    path::{Path, PathBuf},
+    path::{self, Path, PathBuf},
     process::ExitCode,
     sync::Arc,
 };
 
 /// Anyone who can run the CLI can run programs anyway, so no extra prompt.
-struct Asked;
+struct Asked {
+    folder: Option<PathBuf>,
+}
 
 impl Consent for Asked {
     fn script<'a>(&'a self, _: &'a ScriptLook, _: Language) -> Pending<'a, bool> {
         Box::pin(async { true })
     }
+
+    fn folder(&self, _: Language) -> Pending<'_, Option<PathBuf>> {
+        if self.folder.is_none() {
+            let _ = writeln!(io::stderr(), "choose a folder with --folder");
+        }
+        Box::pin(async { self.folder.clone() })
+    }
 }
 
 /// Wires up the adapters, all in one folder.
-fn ports(folder: &Path) -> io::Result<Ports> {
+fn ports(folder: &Path, asked: Asked) -> io::Result<Ports> {
     // The cache is optional.
     let cache = ReplyFile::open(&folder.join(".cache").join("replies.sqlite"));
     let map_cache = ReplyFile::open(&folder.join(".cache").join("map.sqlite"));
@@ -62,7 +72,7 @@ fn ports(folder: &Path) -> io::Result<Ports> {
             .ok()
             .map(|r| Arc::new(r) as Arc<dyn FileReader>),
         scripts: Some(Arc::new(Scripts) as Arc<dyn ScriptHost>),
-        consent: Some(Arc::new(Asked) as Arc<dyn Consent>),
+        consent: Some(Arc::new(asked) as Arc<dyn Consent>),
         ..Ports::default()
     })
 }
@@ -81,18 +91,25 @@ async fn answer(api: &Api, text: &str) -> io::Result<bool> {
     Ok(ok)
 }
 
+/// Removes an option and its value from the start of the arguments.
+fn option(args: &mut Vec<OsString>, name: &str) -> io::Result<Option<OsString>> {
+    if args.first().is_none_or(|a| a != name) {
+        return Ok(None);
+    }
+    if args.len() < 2 {
+        return Err(io::Error::other(format!("{name} needs a folder")));
+    }
+    Ok(args.drain(..2).next_back())
+}
+
 fn run() -> io::Result<bool> {
     let mut args: Vec<OsString> = env::args_os().skip(1).collect();
-    let folder = if args.first().is_some_and(|a| a == "--cases") {
-        if args.len() < 2 {
-            return Err(io::Error::other("--cases needs a folder"));
-        }
-        args.drain(..2).next_back()
-    } else {
-        env::var_os("OSINT_CASES")
+    let folder = option(&mut args, "--cases")?.or_else(|| env::var_os("OSINT_CASES"));
+    let asked = Asked {
+        folder: option(&mut args, "--folder")?.map(path::absolute).transpose()?,
     };
     let api = match folder {
-        Some(f) if !f.is_empty() => Api::new(Engine::new(ports(&PathBuf::from(f))?)),
+        Some(f) if !f.is_empty() => Api::new(Engine::new(ports(&PathBuf::from(f), asked)?)),
         _ => Api::default(),
     };
     // Multi-threaded, so jobs continue while we wait for input.

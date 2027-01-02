@@ -293,6 +293,52 @@ async fn shipped(lab: &Lab, name: &str) -> String {
 }
 
 #[tokio::test]
+async fn a_template_becomes_a_source_without_leaving_the_app() {
+    let lab = Lab::new().await;
+    let start = async |template: &str| {
+        let args = json!({"template": template, "language": "uk"});
+        lab.call("script.template", args).await
+    };
+    assert_eq!(start("empty").await["outcome"], "cancelled");
+
+    let folder = lab.folder.path().join("Мої скрипти 1");
+    fs::create_dir(&folder).unwrap();
+    *lab.net.picks.lock().unwrap() = Some(folder.clone());
+    let saved = start("own_table").await;
+    assert_eq!(
+        (&saved["outcome"], &saved["interpreter_found"]),
+        (&json!("saved"), &json!(true)),
+        "{saved}"
+    );
+    assert_eq!(
+        saved["files"],
+        json!(["main.py", "osint_script.py", "source.yaml", "table.csv"])
+    );
+    assert_eq!(saved["record"]["script"]["folder"], json!(folder));
+    assert!(lab.net.questions.lock().unwrap().is_empty());
+
+    // It's an ordinary record: added by the user, and not approved.
+    let id = lab.add(saved["record"].clone()).await;
+    assert!(refused(&lab.run(&id, "domain", "harbour.example").await));
+    lab.allow(&id, true).await;
+    let end = lab.run(&id, "domain", "harbour.example").await;
+    assert_eq!(end["outcome"], "found", "{end}");
+    fs::write(folder.join("main.py"), "# mine").unwrap();
+    assert!(refused(&lab.run(&id, "domain", "harbour.example").await));
+
+    let taken = start("empty").await;
+    assert_eq!(taken["outcome"], "taken", "{taken}");
+    assert_eq!(
+        taken["files"],
+        json!(["main.py", "osint_script.py", "source.yaml"])
+    );
+    assert_eq!(fs::read_to_string(folder.join("main.py")).unwrap(), "# mine");
+
+    *lab.net.picks.lock().unwrap() = Some(folder.join("missing"));
+    assert_eq!(start("page_title").await["outcome"], "unwritable");
+}
+
+#[tokio::test]
 async fn the_python_template_and_examples_work_as_they_are() {
     let lab = Lab::new().await;
     let id = shipped(&lab, "template").await;

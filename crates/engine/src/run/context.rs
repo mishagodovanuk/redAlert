@@ -44,7 +44,7 @@ pub struct Context {
     /// Number used in place of the one of the input, and how sure it is.
     pub(super) asked: Option<(Entity, Confidence)>,
     pub(super) params: BTreeMap<String, String>,
-    pub(super) said: Vec<(String, String)>,
+    pub(super) said: Vec<(String, String, Confidence)>,
     /// Bypass the cache.
     pub(super) fresh: bool,
     pub(super) limit: usize,
@@ -257,8 +257,14 @@ impl Context {
     /// All values of a property the case has for the input, from any source.
     #[must_use]
     pub fn said(&self, property: &str) -> Vec<String> {
-        let mine = self.said.iter().filter(|(p, _)| p == property);
-        mine.map(|(_, v)| v.clone()).collect()
+        self.said_surely(property).into_iter().map(|(v, _)| v).collect()
+    }
+
+    /// The same with the confidence of each statement.
+    #[must_use]
+    pub fn said_surely(&self, property: &str) -> Vec<(String, Confidence)> {
+        let mine = self.said.iter().filter(|(p, ..)| p == property);
+        mine.map(|(_, v, sure)| (v.clone(), *sure)).collect()
     }
 
     #[must_use]
