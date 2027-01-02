@@ -4,7 +4,7 @@ use super::{
     sink::{Sink, TestSink},
 };
 use crate::{AllowedScript, Clock, ScriptEnd, ScriptJob, Secret, library::Access};
-use osint_model::{Entity, EntityType, Finding, Found, Problem, SourceRecord, with_derived};
+use osint_model::{Confidence, Entity, EntityType, Finding, Found, Problem, SourceRecord, with_derived};
 use std::{
     collections::{BTreeMap, HashSet},
     fmt,
@@ -41,6 +41,8 @@ pub struct Context {
     pub(super) test: Option<Arc<TestSink>>,
     pub(super) choosing: bool,
     pub(super) input: Entity,
+    /// Number used in place of the one of the input, and how sure it is.
+    pub(super) asked: Option<(Entity, Confidence)>,
     pub(super) params: BTreeMap<String, String>,
     pub(super) said: Vec<(String, String)>,
     /// Bypass the cache.
@@ -88,7 +90,7 @@ impl Context {
             source: self.source.id.clone(),
             revision: self.source.revision,
             kind: self.input.kind().clone(),
-            value: self.input.value().to_owned(),
+            value: self.official().value().to_owned(),
             request: key.to_owned(),
         };
         self.ask(key, keep, self.fresh, request).await
@@ -189,6 +191,11 @@ impl Context {
 
     /// Saves findings with their reply. Derived findings are added here.
     pub async fn found(&self, mut findings: Vec<Finding>, reply: Option<&Reply>) -> Result<(), SourceError> {
+        if let Some((_, most)) = &self.asked {
+            for f in &mut findings {
+                f.confidence = f.confidence.min(*most);
+            }
+        }
         let stated = findings.len();
         findings.truncate(self.within_limit(&findings));
         let cut = findings.len() < stated;
@@ -215,6 +222,12 @@ impl Context {
             return Err(Problem::ResultLimit.into());
         }
         Ok(())
+    }
+
+    /// The entity whose number is looked up. Results are about the input.
+    #[must_use]
+    pub fn official(&self) -> &Entity {
+        self.asked.as_ref().map_or(&self.input, |(e, _)| e)
     }
 
     /// Name search: return candidates instead of saving.

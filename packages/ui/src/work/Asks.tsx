@@ -14,6 +14,7 @@ import { AddResult, OpenPage } from "./Pages";
 import { minutes, tooFew } from "./quota";
 import { AddCapture, ShowCapture } from "./Captures";
 import { SavePage } from "./Inbox";
+import { PickNumber } from "./Numbers";
 import { Merge } from "./Same";
 import { ConfidenceSelect, Dialog, Field } from "../parts/parts";
 import { HOLDS } from "./ownership";
@@ -29,6 +30,7 @@ export function Asks() {
     case "local": return <Local {...ask} />;
     case "key": return <Key {...ask} />;
     case "choose": return <Choose ask={ask} />;
+    case "number": return <PickNumber ask={ask} />;
     case "merge": return <Merge ids={ask.ids} why={ask.why ?? []} />;
     case "relate": return <Relate ids={ask.ids} />;
     case "fact": return <Fact id={ask.id} />;

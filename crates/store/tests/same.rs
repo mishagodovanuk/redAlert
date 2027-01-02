@@ -93,10 +93,15 @@ fn numbers_say_more_than_names() {
     );
 
     // Same number, unknown register, with and without leading zeros.
-    let d = company(&c, "Third Name GmbH", "wiki:Q9");
+    let d = company(&c, "Third Name GmbH", "wiki:Q900009");
     say(&c, d, "sec_number", "12345");
     let two = found(&c).remove(1);
     assert_eq!((two.one, two.other, two.why[0]), (b, d, Why::LikeNumber));
+    // A fact with the name of any register counts as its number.
+    let e = company(&c, "Fourth Name AB", "other:1");
+    say(&c, e, "wiki", "q900009");
+    assert!(ids(&c).contains(&(d, e)));
+    c.delete_entities(&[e]).unwrap();
     // National numbers are only unique per country.
     say(&c, b, "country", "Ukraine");
     say(&c, d, "country", "DE");

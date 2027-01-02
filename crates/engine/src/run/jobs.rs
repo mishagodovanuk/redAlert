@@ -2,11 +2,12 @@ use super::{
     CacheKey, Context, Reply, ReplyCache, Source, SourceError, Sources,
     context::{Progress, lock},
     gate::{Gates, Quota},
+    numbers::{self, Lookup, SourceNumbers},
     recipe::{RecipeRunId, RecipeStatus, RecipeWork, Step},
     sink::{Kept, RunSink, Sink, TestReport, TestSink},
 };
 use crate::{Batch, Case, CaseError, Clock, RunStart, library::Access};
-use osint_model::{Entity, EntityId, Outcome, Problem, RunId};
+use osint_model::{AskedWith, Confidence, Entity, EntityId, Outcome, Problem, RunId};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
@@ -48,6 +49,8 @@ pub struct JobStatus {
     pub entity: EntityId,
     pub source: String,
     pub source_name: String,
+    /// Number it uses, if it isn't the one of the entity.
+    pub number: Option<String>,
     pub instead_of: Option<String>,
     pub state: JobState,
     pub run: Option<RunId>,
@@ -77,6 +80,8 @@ pub struct RunOptions {
     /// Bypass the cache.
     pub fresh: bool,
     pub params: BTreeMap<String, String>,
+    /// Only this number, with its register. By default every one that fits.
+    pub number: Option<String>,
 }
 
 struct Job {
@@ -133,8 +138,12 @@ struct Work {
     runs: Arc<Runs>,
     job: JobId,
     case: Arc<dyn Case>,
+    /// The entity itself, or the one merged into it that has the number.
     id: EntityId,
     input: Entity,
+    with: Option<AskedWith>,
+    /// Known before anybody is asked.
+    problem: Option<Problem>,
     options: RunOptions,
     stop: CancellationToken,
 }
@@ -200,7 +209,7 @@ impl Runs {
         self.sources.as_ref()?.source(id)
     }
 
-    /// Queues a lookup. `case` is the serial of the open case, used to stop its jobs.
+    /// Queues a lookup, one job per number. `case` is the serial of the open case, used to stop its jobs.
     ///
     /// Must be called within a Tokio runtime.
     pub fn start(
@@ -208,8 +217,8 @@ impl Runs {
         case: (u64, Arc<dyn Case>),
         source: &str,
         entity: EntityId,
-        options: RunOptions,
-    ) -> Result<JobId, CaseError> {
+        options: &RunOptions,
+    ) -> Result<Vec<JobId>, CaseError> {
         self.queue(case, source, entity, options, None)
     }
 
@@ -219,9 +228,9 @@ impl Runs {
         case: (u64, Arc<dyn Case>),
         source: &str,
         entity: EntityId,
-        options: RunOptions,
+        options: &RunOptions,
         part: Option<(RecipeRunId, &CancellationToken)>,
-    ) -> Result<JobId, CaseError> {
+    ) -> Result<Vec<JobId>, CaseError> {
         let source = self.source(source).ok_or(CaseError::NotFound)?;
         let (case_number, case) = case;
         if case.is_read_only() {
@@ -231,7 +240,23 @@ impl Runs {
         if !source.inputs.contains(&row.kind) || options.limit == Some(0) {
             return Err(CaseError::NotAllowed);
         }
-        let input = Entity::stored(row.kind, &row.value, &row.display).map_err(|_| CaseError::Damaged)?;
+        let lookups = numbers::lookups(&*case, &*source.runner, &row, options.number.as_deref())?;
+        let case = (case_number, case);
+        let each = lookups
+            .into_iter()
+            .map(|l| self.queue_one(&case, &source, row.id, l, options, part));
+        Ok(each.collect())
+    }
+
+    fn queue_one(
+        self: &Arc<Self>,
+        (case_number, case): &(u64, Arc<dyn Case>),
+        source: &Source,
+        entity: EntityId,
+        lookup: Lookup,
+        options: &RunOptions,
+        part: Option<(RecipeRunId, &CancellationToken)>,
+    ) -> JobId {
         let stop = part.map_or_else(CancellationToken::new, |p| p.1.child_token());
         let job = {
             let mut jobs = self.jobs();
@@ -240,9 +265,10 @@ impl Runs {
             let status = JobStatus {
                 job,
                 recipe: part.map(|p| p.0),
-                entity: row.id,
+                entity,
                 source: source.id.clone(),
                 source_name: source.name.clone(),
+                number: lookup.with.as_ref().map(|w| w.number.clone()),
                 instead_of: None,
                 state: JobState::Waiting,
                 run: None,
@@ -255,7 +281,7 @@ impl Runs {
             let entry = Job {
                 status,
                 version: 0,
-                case: case_number,
+                case: *case_number,
                 stop: stop.clone(),
             };
             jobs.all.insert(job, entry);
@@ -265,14 +291,33 @@ impl Runs {
         let work = Work {
             runs: Arc::clone(self),
             job,
-            case,
-            id: row.id,
-            input,
-            options,
+            case: Arc::clone(case),
+            id: lookup.input,
+            input: lookup.entity,
+            with: lookup.with,
+            problem: lookup.problem,
+            options: options.clone(),
             stop,
         };
-        tokio::spawn(work.go(source));
-        Ok(job)
+        tokio::spawn(work.go(source.clone()));
+        job
+    }
+
+    /// Numbers a source would use for an entity. `None` if numbers make no difference.
+    pub fn numbers(
+        &self,
+        case: &dyn Case,
+        source: &str,
+        entity: EntityId,
+    ) -> Result<Option<SourceNumbers>, CaseError> {
+        let Some(source) = self.source(source) else {
+            return Ok(None);
+        };
+        let row = case.entity(entity)?.entity;
+        if !source.inputs.contains(&row.kind) {
+            return Ok(None);
+        }
+        numbers::numbers(case, &source, &row)
     }
 
     fn update(&self, job: JobId, change: impl FnOnce(&mut JobStatus)) {
@@ -458,6 +503,7 @@ impl Runs {
             test: Some(Arc::clone(&sink)),
             choosing: false,
             input: input.clone(),
+            asked: None,
             params: options.params,
             said: Vec::new(),
             fresh: true,
@@ -502,6 +548,7 @@ impl Runs {
             revision: source.revision,
             origin: source.origin.clone(),
             input: id,
+            asked_with: None,
         };
         let sink = Arc::new(Kept::default());
         let limit = options.limit.unwrap_or(u32::MAX).min(source.limits.results.get());
@@ -516,6 +563,7 @@ impl Runs {
             test: None,
             choosing: true,
             input: input.clone(),
+            asked: None,
             params: options.params,
             said: Vec::new(),
             fresh: options.fresh,
@@ -549,6 +597,7 @@ impl Runs {
             test: None,
             choosing: false,
             input: about,
+            asked: None,
             params: BTreeMap::new(),
             said: Vec::new(),
             fresh: true,
@@ -656,6 +705,12 @@ impl Work {
         });
     }
 
+    fn asked(&self) -> Option<(Entity, Confidence)> {
+        let with = self.with.as_ref().filter(|w| w.is_stated())?;
+        let entity = numbers::official(self.input.kind(), self.input.display(), &with.number)?;
+        Some((entity, with.confidence))
+    }
+
     /// One attempt with one source, up to its recorded result.
     async fn attempt(&self, source: Arc<Source>) -> End {
         let gate = self.runs.gates.of(&source.id, &source.limits);
@@ -672,6 +727,7 @@ impl Work {
             revision: source.revision,
             origin: source.origin.clone(),
             input: self.id,
+            asked_with: self.with.clone(),
         };
         let case = Arc::clone(&self.case);
         // Parameters are optional.
@@ -705,6 +761,7 @@ impl Work {
             test: None,
             choosing: false,
             input: self.input.clone(),
+            asked: self.asked(),
             params: self.options.params.clone(),
             said,
             fresh: self.options.fresh,
@@ -717,6 +774,9 @@ impl Work {
                 });
             }),
         };
+        if let Some(p) = self.problem {
+            return self.close(run, &progress, Err(p.into())).await;
+        }
         let (input, stop) = (self.input.clone(), self.stop.clone());
         // Own task, so a parser panic only fails this run.
         let task =

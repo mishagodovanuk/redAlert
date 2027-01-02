@@ -10,7 +10,11 @@ import type { RunId } from "./RunId";
 /**
  * State of a lookup. Always complete, not a delta, so missed updates are harmless.
  */
-export type JobStatus = { job: JobId, recipe: RecipeRunId | null, entity: EntityId, source: string, source_name: string, instead_of: string | null, state: JobState, run: RunId | null, results: number, new_claims: number, outcome: Outcome | null, problem: Problem | null, 
+export type JobStatus = { job: JobId, recipe: RecipeRunId | null, entity: EntityId, source: string, source_name: string, 
+/**
+ * Number it uses, if it isn't the one of the entity.
+ */
+number: string | null, instead_of: string | null, state: JobState, run: RunId | null, results: number, new_claims: number, outcome: Outcome | null, problem: Problem | null, 
 /**
  * Context of the problem, e.g. a host or status code.
  */

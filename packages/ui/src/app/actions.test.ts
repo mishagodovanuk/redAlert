@@ -125,9 +125,9 @@ test("results go to the graph their lookup was started from, also if another is 
   const kept = new Map<number, Position[]>([[1, [1, 2, 3].map((i) => place(i)[1])], [2, [1, 2].map((i) => place(i)[1])]]);
   let polls = 0;
   let running = true;
-  const job = { job: 7, recipe: null, entity: 2, source: "a", source_name: "a", instead_of: null, run: 5, results: 1, new_claims: 1, problem: null, detail: null };
+  const job = { job: 7, recipe: null, entity: 2, source: "a", source_name: "a", number: null, instead_of: null, run: 5, results: 1, new_claims: 1, problem: null, detail: null };
   act.connect(new Client(mockWith({
-    "run.start": () => 7,
+    "run.start": () => [7],
     "run.entities": () => [2, 3],
     "case.info": () => ({ name: "Case", protected: false, details: { purpose: "", out_of_scope: "", review: null }, read_only: false, entities: 3, links: 2, undo: null, redo: null }),
     "graph.list": () => [{ id: 1, name: "" }, { id: 2, name: "Mail" }],
@@ -208,7 +208,7 @@ test("a small lookup is asked about only if a limit is in the way", async () => 
     "source.get": () => ({ record: {} as SourceRecord }) as SourceEntry,
     "source.preview": () => ({ requests: 1, hosts: [], credential: null }),
     "source.quota": ({ args }) => args.sources.map((source) => ({ source, paused_until: null, allowances: [{ span: "day", limit: 5, left }] })),
-    "run.start": ({ args }) => { started.push(args.source); return started.length; }
+    "run.start": ({ args }) => { started.push(args.source); return [started.length]; }
   } as Parameters<typeof mockWith>[0])));
   const sources = [row("a", { contact: "passive", shares: [] })];
   set({ ...NO_CASE, sources, ask: null, entities: new Map([entity(1), entity(2)]) });
@@ -236,7 +236,7 @@ test("the user's word about shared use is kept only where the sources say someth
 });
 
 const lookup = (job: number, state: string, recipe: number | null = null) =>
-  ({ job, recipe, state, entity: 2, source: "a", source_name: "a", instead_of: null, run: state === "done" ? job : null, results: 0, new_claims: 0, outcome: null, problem: null, detail: null }) as JobStatus;
+  ({ job, recipe, state, entity: 2, source: "a", source_name: "a", number: null, instead_of: null, run: state === "done" ? job : null, results: 0, new_claims: 0, outcome: null, problem: null, detail: null }) as JobStatus;
 
 test("lookups that did not change stay in the list", async () => {
   inSecond();
@@ -428,7 +428,8 @@ test("the picked one takes the place of the name and is looked up", async () => 
     "entity.get": ({ args }: { args: { entity: number } }) => ({ entity: { ...named, id: args.entity, value: args.entity === 8 ? "lei:2" : "Quay 1" } }),
     "graph.place": ({ args }: { args: unknown }) => { sent.push(args); return null; },
     "graph.positions": () => [],
-    "run.start": ({ args }: { args: unknown }) => { sent.push(args); return 1; }
+    "run.numbers": () => [],
+    "run.start": ({ args }: { args: unknown }) => { sent.push(args); return [1]; }
   };
   act.connect(new Client(mockWith(answers as unknown as Parameters<typeof mockWith>[0])));
   const start = () => set({ ...NO_CASE, info, ask: null, sources: [row("a", { contact: "passive", shares: [] })], entities: new Map([[1, named]]), places: new Map([[1, { entity: 1, x: 3, y: 4, pinned: false }]]) });
@@ -449,6 +450,38 @@ test("the picked one takes the place of the name and is looked up", async () => 
   await act.pickWho(ask, [], false);
   expect(sent).toEqual([{ list: 4, picked: [], same: false }]);
   expect(get().toast).toMatchObject({ key: "say.none_of_them", undo: true });
+});
+
+test("a known number is used, several are for the user to pick, and each counts as a request", async () => {
+  const sent: unknown[] = [];
+  const number = (n: string) => ({ with: { number: n, by: ["b"], by_user: false, confidence: "likely" }, stated: true });
+  let numbers = { numbers: [number("lei:1")], pick: false, lookups: 1 };
+  const answers = {
+    "source.get": () => ({ record: { requests: [{ choose: true }, { register: "lei" }] } as unknown as SourceRecord }) as SourceEntry,
+    "source.preview": () => ({ requests: 8, hosts: [], credential: null }),
+    "source.quota": () => [],
+    "run.numbers": () => [{ source: "a", entity: 1, ...numbers }],
+    "run.start": ({ args }: { args: unknown }) => { sent.push(args); return [1]; }
+  };
+  act.connect(new Client(mockWith(answers as unknown as Parameters<typeof mockWith>[0])));
+  const named = { ...entity(1)[1], type: "company", value: "wikidata:Q1", display: "Harbour" };
+  set({ ...NO_CASE, info, ask: null, sources: [row("a", { contact: "passive", shares: [] })], entities: new Map([[1, named]]) });
+  await act.lookUp(["a"], [1]);
+  expect(get().ask).toBeNull();
+  expect(sent).toEqual([expect.objectContaining({ source: "a", entity: 1, number: null })]);
+
+  numbers = { numbers: [number("lei:1"), number("lei:2")], pick: true, lookups: 1 };
+  await act.lookUp(["a"], [1]);
+  const ask = get().ask;
+  if (ask?.is !== "number") throw new Error("not asked");
+  expect(sent).toHaveLength(1);
+  await act.runWith(ask, "lei:2");
+  expect(sent[1]).toMatchObject({ source: "a", entity: 1, number: "lei:2" });
+
+  set({ ask: null });
+  numbers = { numbers: [number("lei:1"), number("gb:2"), number("us:3")], pick: false, lookups: 3 };
+  await act.lookUp(["a"], [1]);
+  expect(get().ask).toMatchObject({ is: "run", plan: { requests: 24 } });
 });
 
 test("only the address of a web page is taken as one", () => {

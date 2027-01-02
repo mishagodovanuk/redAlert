@@ -70,6 +70,8 @@ pub(crate) fn host(template: &str) -> String {
 pub(crate) struct Vars {
     texts: BTreeMap<String, String>,
     made: BTreeMap<String, Vec<Entity>>,
+    /// Entry of the register that is looked up. In replies it means the input.
+    asked: Option<Entity>,
 }
 
 /// Reserved names.
@@ -125,11 +127,23 @@ impl Vars {
         Ok(Self {
             texts: vars,
             made: BTreeMap::new(),
+            asked: None,
         })
     }
 
     pub fn set(&mut self, name: String, value: String) {
         self.texts.insert(name, value);
+    }
+
+    pub fn ask_with(&mut self, entry: &Entity, number: &str) {
+        self.set("input.number".to_owned(), number.to_owned());
+        self.asked = Some(entry.clone());
+    }
+
+    pub fn is_asked(&self, e: &Entity) -> bool {
+        self.asked
+            .as_ref()
+            .is_some_and(|a| a.kind() == e.kind() && a.value() == e.value())
     }
 
     /// Same lookup with another input. Drops everything derived from the first one.
@@ -142,6 +156,7 @@ impl Vars {
         Self {
             texts,
             made: BTreeMap::new(),
+            asked: None,
         }
     }
 
@@ -242,6 +257,7 @@ mod tests {
             types: vec![osint_model::EntityType::USERNAME],
             pattern: Some("^(?P<name>[a-z]+)(?:@(?P<host>[a-z.]+))?$".to_owned()),
             change: Vec::new(),
+            numbers: BTreeMap::new(),
             params: BTreeMap::new(),
         };
         let of = |text: &str| {

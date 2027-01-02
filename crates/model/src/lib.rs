@@ -22,8 +22,8 @@ pub use entity::{Entity, EntityType, Identity, InvalidValue};
 pub use language::Language;
 pub use recipe::{MOST_ENTITIES, MOST_SOURCES, MOST_STEPS, Recipe, RecipeStep};
 pub use records::{
-    CaptureId, CaptureRow, CaptureWay, ClaimId, ClaimRow, EntityDetails, EntityId, EntityRow, GraphId,
-    GraphRow, LinkId, LinkRow, MergeId, MergeRow, NoteId, NoteRow, RunId, RunRow, Support,
+    AskedWith, CaptureId, CaptureRow, CaptureWay, ClaimId, ClaimRow, EntityDetails, EntityId, EntityRow,
+    GraphId, GraphRow, LinkId, LinkRow, MergeId, MergeRow, NoteId, NoteRow, RunId, RunRow, Support,
 };
 pub use rule::{Common, Dates, MOST_DAYS, MOST_THINGS, Rule, When};
 pub use secret::{find_secrets, holds_key};

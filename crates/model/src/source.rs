@@ -184,6 +184,9 @@ record! {
         pattern: Option<String>,
         #[serde(default, skip_serializing_if = "is_default")]
         change: Vec<Change>,
+        /// Regex for the numbers of a register. Others are never sent.
+        #[serde(default, skip_serializing_if = "is_default")]
+        numbers: BTreeMap<String, String>,
         /// User parameters with defaults, available as `{{param.name}}`.
         #[serde(default, skip_serializing_if = "is_default")]
         params: BTreeMap<String, String>,

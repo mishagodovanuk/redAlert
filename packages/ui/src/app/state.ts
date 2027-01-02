@@ -1,6 +1,6 @@
 import type { Share } from "../work/quota";
 import { type ColourBy, type Colouring, colouring, type SizeBy } from "../graph/views";
-import type { Candidates, CaseInfo, CaseSummary, Dated, EntityRow, GraphRow, JobStatus, Label, LinkRow, OnlineMap, PathScope, Position, RecipePlan, RecipeRow, RecipeStatus, RuleRow, Sample, SourceKind, SourcePage, SourceRow, WaitingPage, Why } from "@osint/client";
+import type { Candidates, CaseInfo, CaseSummary, Dated, EntityRow, GraphRow, JobStatus, KnownNumber, Label, LinkRow, OnlineMap, PathScope, Position, RecipePlan, RecipeRow, RecipeStatus, RuleRow, Sample, SourceKind, SourcePage, SourceRow, WaitingPage, Why } from "@osint/client";
 import { create } from "zustand";
 import { narrow, type Range, type Sight, sight } from "../work/time";
 import { type Picture, picture } from "../graph/collapse";
@@ -20,6 +20,8 @@ export type Ask =
   | { is: "key"; source: string; name: string; address: string; again: () => unknown }
   /** Candidates. No list while loading. */
   | { is: "choose"; source: string; name: string; entity: number; graph: number; list: Candidates | null }
+  /** Several numbers of one register. */
+  | { is: "number"; source: string; name: string; entity: number; graph: number; fresh: boolean; numbers: KnownNumber[] }
   | { is: "merge"; ids: [number, number]; why?: Why[] }
   | { is: "relate"; ids: [number, number] }
   | { is: "fact"; id: number }
@@ -50,8 +52,11 @@ export type Visit = { source: string; name: string; entity: number; page: string
 /** The looked-up value becomes visible to others. */
 export const isShared = (s: { shares: string[] }, types: Iterable<string>) => [...types].some((t) => s.shares.includes(t));
 
-/** Lookup preview. For recipes, `requests` is an upper bound. `choose`: pick a candidate first. */
-export type RunPlan = { sources: SourceRow[]; entities: number[]; requests: number; shares: Share[]; hosts: string[]; keys: string[]; fresh: boolean; choose?: boolean; recipe?: RecipePlan & { id: string } };
+/**
+ * Lookup preview. For recipes, `requests` is an upper bound. `choose`: pick a candidate first. `pick`: pick one of
+ * these numbers first. `number`: use only this one.
+ */
+export type RunPlan = { sources: SourceRow[]; entities: number[]; requests: number; shares: Share[]; hosts: string[]; keys: string[]; fresh: boolean; choose?: boolean; pick?: KnownNumber[]; number?: string | null; recipe?: RecipePlan & { id: string } };
 
 export type SourceStatus = "tested" | "untested" | "failing" | "needs_key" | "off";
 /** Filters of the source list. Kept while a source is open. */

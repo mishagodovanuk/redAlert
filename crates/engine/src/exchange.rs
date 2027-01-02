@@ -2,13 +2,14 @@
 
 use crate::{CaseDetails, CaseError, Position, Report};
 use osint_model::{
-    CaptureWay, Confidence, EntityId, EntityType, LinkId, Maker, Outcome, Period, Problem, RunId, Within,
+    AskedWith, CaptureWay, Confidence, EntityId, EntityType, LinkId, Maker, Outcome, Period, Problem, RunId,
+    Within,
 };
 use serde::{Deserialize, Serialize};
 
 const FORMAT: &str = "osint-graph-case";
 /// Bump when older versions can't read the format any more.
-const VERSION: u32 = 4;
+const VERSION: u32 = 5;
 /// Limit for reading and writing.
 const LARGEST: usize = 128 << 20;
 /// Limit for raw replies in an export.
@@ -145,6 +146,8 @@ pub struct RunData {
     pub origin: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input: Option<EntityId>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub asked_with: Option<AskedWith>,
     /// Set if the user read a page instead of running the source.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,

@@ -3,6 +3,7 @@ import { useState } from "react";
 import * as act from "../app/actions";
 import { drawnOf, inSight, set, sightOf, useApp } from "../app/state";
 import { useT } from "../app/text";
+import { numberText } from "./Numbers";
 import { Icon, OutcomeTag, TypeIcon } from "../parts/parts";
 
 export function StatusBar() {
@@ -82,9 +83,11 @@ function Job({ j }: { j: JobStatus }) {
         <span className="muted num">{t("jobs.results", { count: j.results })}</span>
         {j.state !== "done" ? <button type="button" className="quiet" onClick={() => void act.cancel(j.job)}>{t("cancel")}</button>
           : problem === "needs_choice" && !readOnly ? <button type="button" className="quiet" onClick={() => void act.chooseFor(j)}>{t("choose.open")}</button>
+          : problem === "needs_number" && !readOnly ? <button type="button" className="quiet" onClick={() => void act.numberFor(j)}>{t("choose.open")}</button>
           : problem && !readOnly ? <button type="button" className="quiet" onClick={() => void act.retry(j)}>{t("jobs.retry")}</button>
           : entity && !problem ? <button type="button" className="quiet" onClick={() => act.work({ is: "changes", entity: entity.id })}>{t("changes.title")}</button> : null}
       </div>
+      {j.number ? <p className="small muted">{numberText(t, j.number)}</p> : null}
       {j.instead_of ? <p className="small muted">{t("jobs.instead", { name: j.instead_of })}</p> : null}
       {problem ? (
         <p className="small">

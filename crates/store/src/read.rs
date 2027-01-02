@@ -6,9 +6,9 @@ use osint_engine::{
     LabelBy, Merged, Part, Position, Report, RunClaim, Stated, capture_proof, picture_to_show,
 };
 use osint_model::{
-    CaptureId, CaptureRow, CaptureWay, ClaimId, ClaimRow, Confidence, EntityDetails, EntityId, EntityRow,
-    EntityType, GraphId, GraphRow, LinkId, LinkRow, Maker, MergeId, MergeRow, NOT_USED_BY_MANY, NoteId,
-    NoteRow, Outcome, Period, RunId, RunRow, Support, USED_BY_MANY, Within, fold,
+    AskedWith, CaptureId, CaptureRow, CaptureWay, ClaimId, ClaimRow, Confidence, Entity, EntityDetails,
+    EntityId, EntityRow, EntityType, GraphId, GraphRow, LinkId, LinkRow, Maker, MergeId, MergeRow,
+    NOT_USED_BY_MANY, NoteId, NoteRow, Outcome, Period, RunId, RunRow, Support, USED_BY_MANY, Within, fold,
 };
 use rusqlite::{Connection, OptionalExtension, Params, Row, params};
 use sha2::{Digest, Sha256};
@@ -307,6 +307,39 @@ pub(crate) fn members(c: &Connection, root: EntityId) -> Result<Vec<i64>> {
     )
 }
 
+/// A root and everything merged into it, the root first.
+pub(crate) fn parts(c: &Connection, id: EntityId) -> Result<Vec<(EntityId, Entity)>> {
+    let root = visible(c, id)?.id;
+    let rows = collect(
+        c,
+        "SELECT id, type, value, display FROM entities WHERE id IN (SELECT value FROM json_each(?1))
+         ORDER BY id <> ?2, id",
+        params![id_list(&members(c, root)?), root.0],
+        |r| {
+            let row: (i64, String, String, String) = (r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?);
+            Ok(row)
+        },
+    )?;
+    rows.into_iter()
+        .map(|(id, kind, value, display)| {
+            let kind = kind.try_into().map_err(|_| CaseError::Damaged)?;
+            let entity = Entity::stored(kind, &value, &display).map_err(|_| CaseError::Damaged)?;
+            Ok((EntityId(id), entity))
+        })
+        .collect()
+}
+
+pub(crate) fn with_text(with: Option<&AskedWith>) -> Result<Option<String>> {
+    with.map(|w| serde_json::to_string(w).map_err(|_| CaseError::Damaged))
+        .transpose()
+}
+
+pub(crate) fn with(r: &Row<'_>, at: usize) -> rusqlite::Result<Option<AskedWith>> {
+    let text: Option<String> = r.get(at)?;
+    // Unreadable ones are left out, so a damaged note doesn't hide the evidence.
+    Ok(text.and_then(|t| serde_json::from_str(&t).ok()))
+}
+
 /// Newest first, which also decides between two dismissals after a merge.
 pub(crate) fn dismissals(c: &Connection) -> Result<Vec<Dismissal>> {
     let sql = format!(
@@ -372,7 +405,7 @@ fn claims(c: &Connection, column: &str, ids: &str) -> Result<Vec<ClaimRow>> {
         "SELECT c.id, c.property, c.value, c.maker, r.source_name, r.origin, c.run, c.confidence, c.valid_from, c.valid_to, c.from_within, c.to_within,
             c.fetched, c.reply IS NOT NULL, c.verdict, r.page,
             c.reply IS NULL AND COALESCE(substr(r.source, 1, {}) = '{GRAPH_SOURCE}', 0),
-            (SELECT max(id) FROM captures WHERE run = c.run)
+            (SELECT max(id) FROM captures WHERE run = c.run), r.asked_with
          FROM claims c LEFT JOIN runs r ON r.id = c.run
          WHERE c.{column} IN (SELECT value FROM json_each(?1)) AND c.confidence > 0 AND {ACTIVE}
          ORDER BY c.confidence DESC, c.id",
@@ -399,6 +432,7 @@ fn claims(c: &Connection, column: &str, ids: &str) -> Result<Vec<ClaimRow>> {
             page: r.get(15)?,
             imported: r.get(16)?,
             capture: r.get::<_, Option<i64>>(17)?.map(CaptureId),
+            asked_with: with(r, 18)?,
         })
     })
 }
@@ -589,7 +623,7 @@ pub(crate) fn details(c: &Connection, id: EntityId) -> Result<EntityDetails> {
             c,
             // Run ids are chronological.
             "WHERE id IN (SELECT max(id) FROM runs WHERE input IN (SELECT value FROM json_each(?1))
-                AND finished IS NOT NULL AND withdrawn = 0 GROUP BY source)
+                AND finished IS NOT NULL AND withdrawn = 0 GROUP BY source, asked_with)
              ORDER BY id DESC",
             [&ids],
         )?,
@@ -788,7 +822,8 @@ pub(crate) fn runs(
 
 fn run_rows<P: Params>(c: &Connection, filter: &str, args: P) -> Result<Vec<RunRow>> {
     let sql = format!(
-        "SELECT id, source, source_name, revision, input, started, finished, withdrawn, outcome, problem, page, whole
+        "{TOP} SELECT id, source, source_name, revision, input, started, finished, withdrawn, outcome, problem, page,
+            whole, asked_with, ifnull((SELECT root FROM top WHERE top.id = runs.input), input)
          FROM runs {filter}"
     );
     let raw = collect(c, &sql, args, |r| {
@@ -805,6 +840,8 @@ fn run_rows<P: Params>(c: &Connection, filter: &str, args: P) -> Result<Vec<RunR
             problem: None,
             page: r.get(10)?,
             whole: r.get(11)?,
+            asked_with: with(r, 12)?,
+            entity: EntityId(r.get(13)?),
         };
         Ok((
             row,

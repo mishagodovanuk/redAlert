@@ -6,6 +6,7 @@ import { useApp } from "../app/state";
 import { useT } from "../app/text";
 import { OutcomeTag, TypeIcon } from "../parts/parts";
 import { useAnswer } from "./answer";
+import { askedWith } from "./Numbers";
 
 const PAGE = 50;
 const OUTCOMES: Outcome[] = ["found", "nothing_found", "partly_done", "could_not_check"];
@@ -51,7 +52,7 @@ export function Lookups() {
 
 function Lookup({ r }: { r: RunRow }) {
   const t = useT();
-  const entity = useApp((s) => s.entities.get(r.input));
+  const entity = useApp((s) => s.entities.get(r.entity));
   const readOnly = useApp((s) => s.info?.read_only ?? true);
   const known = useApp((s) => s.sources.some((x) => x.id === r.source && x.enabled));
   const unchecked = r.outcome === null || r.outcome === "could_not_check";
@@ -60,11 +61,12 @@ function Lookup({ r }: { r: RunRow }) {
       <div className="row">
         {r.outcome ? <OutcomeTag of={r.outcome} /> : <span className="tag warn">{t("lookups.unfinished")}</span>}
         <b className="grow clip">{r.source_name}</b>
-        {entity && known && unchecked && !readOnly ? <button type="button" className="quiet" onClick={() => void act.lookUp([r.source], [entity.id], true)}>{t("jobs.retry")}</button> : null}
+        {entity && known && unchecked && !readOnly ? <button type="button" className="quiet" onClick={() => void act.lookUp([r.source], [entity.id], true, r.asked_with?.number)}>{t("jobs.retry")}</button> : null}
       </div>
       {entity ? <button type="button" className="lrow" onClick={() => void act.visit(entity.id)}><TypeIcon type={entity.type} /><span className="clip">{entity.display}</span></button>
         : <p className="small muted">{t("lookups.gone")}</p>}
       <p className="small muted">{t.moment(r.started)}{r.withdrawn ? `, ${t("lookups.withdrawn")}` : ""}</p>
+      {r.asked_with ? <p className="small muted wrap">{askedWith(t, r.asked_with)}</p> : null}
       {r.problem ? <p className="small">{t(`problem.${r.problem}`)}</p> : null}
     </li>
   );

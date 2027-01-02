@@ -8,6 +8,10 @@ export type SourceInput = { types: Array<EntityType>,
  */
 pattern?: string | null, change: Array<Change>, 
 /**
+ * Regex for the numbers of a register. Others are never sent.
+ */
+numbers: { [key in string]: string }, 
+/**
  * User parameters with defaults, available as `{{param.name}}`.
  */
 params: { [key in string]: string }, };

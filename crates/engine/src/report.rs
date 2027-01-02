@@ -7,8 +7,8 @@ use crate::{
     CapturePicture, Case, CaseError, Point, Precision, RunData, blackout::Blackout, places, table::told,
 };
 use osint_model::{
-    CaptureId, CaptureRow, CaptureWay, ClaimId, ClaimRow, Confidence, EntityId, EntityRow, EntityType,
-    GraphId, Language, LinkId, LinkRow, Maker, Outcome, Period, Problem, RunId, clean_text, tidy,
+    AskedWith, CaptureId, CaptureRow, CaptureWay, ClaimId, ClaimRow, Confidence, EntityId, EntityRow,
+    EntityType, GraphId, Language, LinkId, LinkRow, Maker, Outcome, Period, Problem, RunId, clean_text, tidy,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, hash_map::Entry};
@@ -214,6 +214,8 @@ pub struct ShownClaim {
     pub period: Period,
     pub at: i64,
     pub imported: bool,
+    /// Number of a register the source was asked with.
+    pub asked_with: Option<AskedWith>,
     /// SHA-256 of the raw reply.
     pub reply: Option<String>,
 }
@@ -241,6 +243,7 @@ pub struct ShownRun {
     pub outcome: Option<Outcome>,
     pub problem: Option<Problem>,
     pub page: Option<String>,
+    pub asked_with: Option<AskedWith>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -544,6 +547,7 @@ impl Parts<'_> {
             outcome: r.outcome,
             problem: r.problem,
             page: r.page,
+            asked_with: r.asked_with,
         })
     }
 
@@ -569,6 +573,7 @@ impl Parts<'_> {
                 c.value.clone(),
                 c.source.clone(),
                 c.page.clone(),
+                c.asked_with.as_ref().map(|w| w.number.clone()),
                 c.period,
             );
             if last.get(&key).is_none_or(|l| l.fetched_at <= c.fetched_at) {
@@ -592,6 +597,7 @@ impl Parts<'_> {
             period: c.period,
             at: c.fetched_at,
             imported: c.imported,
+            asked_with: c.asked_with,
         });
         Ok((said.collect(), count(more), count(left_out.len())))
     }
@@ -829,10 +835,27 @@ fn blackout(case: &dyn Case, m: &Parts<'_>) -> Result<Blackout, CaseError> {
     }
     // Hidden values are redacted everywhere, except very short ones.
     for (id, property) in &m.hidden_facts {
-        for value in m.facts.get(&(*id, property.clone())).into_iter().flatten() {
-            if value.chars().count() > 2 {
-                black.text(value);
-            }
+        let cited = m.facts.get(&(*id, property.clone())).into_iter().flatten();
+        let mut values: BTreeSet<String> = cited.cloned().collect();
+        // A lookup can name a number that no cited entity shows.
+        if m.entities.contains_key(id) {
+            let claims = case.entity(*id)?.claims;
+            let mine = claims
+                .into_iter()
+                .filter(|c| c.property.as_ref() == Some(property));
+            values.extend(mine.filter_map(|c| c.value));
+        }
+        for value in values.iter().filter(|v| v.chars().count() > 2) {
+            black.text(value);
+            black.text(&value.split_whitespace().collect::<String>());
+        }
+    }
+    for r in m.runs.values() {
+        let hidden = r
+            .input
+            .is_some_and(|i| m.numbers.contains_key(&top(&m.merges, i)));
+        if let Some(with) = r.asked_with.as_ref().filter(|_| hidden) {
+            black.text(with.number.split_once(':').map_or(&*with.number, |(_, n)| n));
         }
     }
     Ok(black)
@@ -1027,6 +1050,12 @@ fn strike_all<'t>(texts: impl IntoIterator<Item = &'t mut String>, black: &Black
     any
 }
 
+fn strike_names(with: Option<&mut AskedWith>, black: &Blackout) {
+    if let Some(with) = with {
+        strike_all(&mut with.by, black);
+    }
+}
+
 fn strike_run(run: &mut ShownRun, black: &Blackout) {
     let ShownRun {
         source,
@@ -1035,8 +1064,11 @@ fn strike_run(run: &mut ShownRun, black: &Blackout) {
         outcome: _,
         problem: _,
         page,
+        asked_with,
     } = run;
-    strike_all([source].into_iter().chain(page), black);
+    let number = asked_with.as_mut().map(|w| &mut w.number);
+    strike_all([source].into_iter().chain(page).chain(number), black);
+    strike_names(asked_with.as_mut(), black);
     if let Some(name) = about {
         strike_name(name, black);
     }
@@ -1085,8 +1117,13 @@ fn strike_evidence(e: &mut ShownEvidence, black: &Blackout) {
             period: _,
             at: _,
             imported: _,
+            asked_with,
             reply: _,
         } = c;
+        if let Some(with) = asked_with {
+            black.strike(&mut with.number);
+        }
+        strike_names(asked_with.as_mut(), black);
         strike_all([property, value, source, page].into_iter().flatten(), black);
     }
 }

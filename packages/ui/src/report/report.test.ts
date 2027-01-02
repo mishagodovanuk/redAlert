@@ -9,10 +9,10 @@ const { speak } = await import("../app/text");
 
 const EVIL = `"><script>alert(1)</script><img src=x onerror='alert(2)'>\u202Eabc`;
 const AT = Date.UTC(2026, 0, 2, 3, 4);
-const claim = (more: Partial<ShownClaim> = {}): ShownClaim => ({ property: "registrar", value: "One", maker: "source", source: "Register", page: null, confidence: "likely", period: { from: null, to: null }, at: AT, imported: false, reply: "ab12", ...more });
+const claim = (more: Partial<ShownClaim> = {}): ShownClaim => ({ property: "registrar", value: "One", maker: "source", source: "Register", page: null, confidence: "likely", period: { from: null, to: null }, at: AT, imported: false, asked_with: null, reply: "ab12", ...more });
 const view = (text: string, more: Partial<ReportView> = {}): ReportView => {
   const name = { type: text, text, number: null };
-  const run = { source: text, about: name, at: AT, outcome: "could_not_check" as const, problem: "timed_out" as const, page: text };
+  const run = { source: text, about: name, at: AT, outcome: "could_not_check" as const, problem: "timed_out" as const, page: text, asked_with: { number: `reg:${text}`, by: [text], by_user: true, confidence: "likely" as const } };
   const capture = { page: text, title: text, at: AT, way: "hand" as const, hash: text, unchanged: false, picture: null };
   const piece = { confidence: null, said: [claim({ property: text, value: text, source: text, page: text, reply: text })], more: 1, left_out: 1 };
   return {

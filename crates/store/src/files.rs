@@ -586,6 +586,26 @@ mod tests {
     }
 
     #[test]
+    fn lookups_of_an_older_case_name_no_number() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("Old.osint-case");
+        File::create_new(&path).unwrap();
+        let mut old = sound::writer(&path, None).unwrap();
+        sound::version_before(&mut old, 9).unwrap();
+        old.execute_batch(
+            "INSERT INTO entities(id, type, value, display) VALUES(1, 'domain', 'example.com', 'example.com');
+            INSERT INTO runs(source, source_name, revision, input, started, whole) VALUES('s', 'S', 1, 1, 5, 1);",
+        )
+        .unwrap();
+        drop(old);
+        let case = CaseFolder::new(folder.path().to_owned())
+            .open("Old", None)
+            .unwrap();
+        let runs = case.runs(None, 9, None).unwrap();
+        assert_eq!((runs.len(), runs[0].asked_with.as_ref()), (1, None));
+    }
+
+    #[test]
     fn dates_of_an_older_case_stay_exact() {
         let folder = tempfile::tempdir().unwrap();
         let path = folder.path().join("Old.osint-case");

@@ -141,7 +141,11 @@ fresh?: boolean | null,
 /**
  * Parameters that override the defaults of the source.
  */
-params?: { [key in string]: string } | null, } } | { "op": "page.add", "args": { source: string, entity: EntityId, result: PageResult, } } | { "op": "file.read", "args": { name: string, 
+params?: { [key in string]: string } | null, 
+/**
+ * Only this number, with its register. Default: every one that fits.
+ */
+number?: string | null, } } | { "op": "run.numbers", "args": { sources: Array<string>, entities: Array<EntityId>, } } | { "op": "page.add", "args": { source: string, entity: EntityId, result: PageResult, } } | { "op": "file.read", "args": { name: string, 
 /**
  * Base64.
  */

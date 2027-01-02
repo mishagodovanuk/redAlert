@@ -28,6 +28,7 @@ origin: UK company register
 input:
   types: [company, person]
   change: [trim]
+  numbers: { gb_coh: '^[0-9A-Z]{8}$' }
 requests:
   - id: search_company
     types: [company]

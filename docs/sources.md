@@ -95,7 +95,8 @@ The pages to get a key open from the Keys screen. Those of abuse.ch and urlscan.
 - **Not confirmed:** the limit of the service. Its [documentation](https://www.gleif.org/en/lei-data/gleif-api) is a page that programs cannot read. Others report 60 requests a minute, so the record stays at half of that.
 - **Parent means accounts, not shares.** A parent company is one that includes the other in its accounts, as the company itself reports. The register names no shareholders and no people. A company without a parent usually says why.
 - One lookup takes up to ten requests: the entry, the parents, since when each of them is one, the reason for having none, and up to 200 subsidiaries.
-- Tried once for real, only on GLEIF's own entry.
+- **Numbers:** takes the LEI, gives the LEI of parents and subsidiaries, and the number in UK Companies House for British companies.
+- Tried once for real, only on GLEIF's own entry. The British number was tested only with a made-up reply.
 
 ## Wikidata
 [Licence](https://www.wikidata.org/wiki/Wikidata:Licensing), read on 30 December 2026: the data is under CC0. Anybody can edit it, so it is a hint and no register.
@@ -103,12 +104,14 @@ The pages to get a key open from the Keys screen. Those of abuse.ch and urlscan.
 - **Not met yet:** their rules ask programs to give a contact address, and say that others may be blocked without notice. We send only the name of the app (F15 in [gaps.md](gaps.md)).
 - **Dates:** many are known only to the month or year. Every date is taken only as exactly as it is known, also the ends of a period. One known only to the decade is left out of a period.
 - One lookup is one request and gives at most 1,000 rows.
+- **Numbers:** takes its own, gives the LEI and the numbers in UK Companies House and at the SEC. Anybody can edit them, so check the name of what the register returns.
 - Tried once for real, only on the entry of the Wikimedia Foundation, which runs it.
 
 ## SEC EDGAR
 [Rules](https://www.sec.gov/os/accessing-edgar-data), read on 30 December 2026: public information, free, at most 10 requests a second for each user. A request that does not name a person or company with an email address is refused.
 - **Your contact details are kept like a key** ([0030](adr/0030-contact-details-are-kept-like-a-key.md)): in the keychain, sent only to `www.sec.gov` and `data.sec.gov`, left out of exports. We ship none.
 - **The search** loads the list of listed companies and looks through it on this computer. The name is not sent. Companies that are not on a stock exchange are not found.
+- **Numbers:** takes its own (CIK), gives the LEI if the company stated one.
 - **Only the head of the record is read:** the date of the last filing and a link to the list, not each filing. Directors and owners are only inside the filings.
 - **Not confirmed:** it was never asked for real, because that needs contact details. The made-up replies follow its documentation.
 
@@ -117,6 +120,7 @@ The pages to get a key open from the Keys screen. Those of abuse.ch and urlscan.
 - **Personal data:** the record leaves out addresses and nationalities of people. The month and year of birth is kept, because without it people with the same name cannot be told apart.
 - **Not checked by the register:** it holds what companies report.
 - **An owner has no number,** so an owner and a director with the same name stay two entries. A person can also have several entries as a director.
+- **Numbers:** takes its own, gives its own for company owners. It names no other register.
 - **Company owners** are recognised by number only if they are said to be registered at Companies House.
 - One lookup of a company takes five requests or more, one for each further 25 officers or owners.
 - **Not confirmed:** it was never tried with a real key. The made-up replies follow its documentation.

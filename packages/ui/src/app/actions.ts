@@ -1,5 +1,5 @@
 // All UI actions. Components call these instead of the client.
-import { type Answer, ApiFailure, type CaseDetails, type ClaimRow, type Client, type Confidence, type Dated, type DateRead, type ErrorCode, type FileFacts, type GraphFacts, type GraphSaved, type Insight, type JobStatus, type OnlineMap, type Op, type NewCapture, type PageResult, type Period, type Position, type Precision, type Request, type Sample, type SourcePage, type SourceRequest, type TablePlan, type Way } from "@osint/client";
+import { type Answer, ApiFailure, type CaseDetails, type ClaimRow, type Client, type Confidence, type Dated, type DateRead, type ErrorCode, type FileFacts, type GraphFacts, type GraphSaved, type Insight, type JobStatus, type OnlineMap, type Op, type NewCapture, type PageResult, type Period, type Position, type Precision, type Request, type Sample, type SourcePage, type SourceNumbers, type SourceRequest, type TablePlan, type Way } from "@osint/client";
 import service from "../map/online.json";
 import type { ColourBy } from "../graph/views";
 import type { T } from "./text";
@@ -782,6 +782,12 @@ export function asksWho(requests: readonly Pick<SourceRequest, "choose" | "regis
   return !requests.some((r) => r.register && value.startsWith(`${r.register}:`));
 }
 
+/** Register numbers these sources would use. Only people and companies have any. */
+export async function numbersFor(sources: string[], entities: number[]): Promise<SourceNumbers[]> {
+  const ids = entities.filter((id) => ["company", "person"].includes(get().entities.get(id)?.type ?? ""));
+  return ids.length ? call({ op: "run.numbers", args: { sources, entities: ids } }) : [];
+}
+
 /** Name search. Nothing is saved before the user picks. */
 export async function askWho(source: string, name: string, entity: number, fresh = false, graph = get().graph): Promise<void> {
   const ask: Extract<Ask, { is: "choose" }> = { is: "choose", source, name, entity, graph, list: null };
@@ -823,24 +829,31 @@ export async function pickWho({ source, name, entity, graph, list }: Extract<Ask
   select(next !== undefined ? [next] : ids.length ? ids : [entity]);
   if (next !== undefined && chosen?.id) {
     say("say.chosen", { name: chosen.name });
-    await attempt(() => begin(graph, call({ op: "run.start", args: { source, entity: next as number, limit: get().results, fresh: false } })));
+    await attempt(() => begin(graph, run(source, next as number, false)));
   } else say(picked.length ? "say.candidates_added" : "say.none_of_them", { count: picked.length, name }, { undo: true });
 }
 
 /** Previews a lookup, and asks first if it is large, limited, active or public. */
-export async function lookUp(sourceIds: string[], entityIds: number[], fresh = false): Promise<void> {
+export async function lookUp(sourceIds: string[], entityIds: number[], fresh = false, number: string | null = null): Promise<void> {
   await attempt(async () => {
     const sources = get().sources.filter((s) => sourceIds.includes(s.id));
     const quotas = call({ op: "source.quota", args: { sources: sourceIds } });
+    const known = number === null ? numbersFor(sourceIds, entityIds) : Promise.resolve([]);
     const records = await Promise.all(sources.map(async (s) => (await call({ op: "source.get", args: { source: s.id } })).record));
     const previews = await Promise.all(records.map((record) => call({ op: "source.preview", args: { record } })));
     const left = new Map((await quotas).map((q) => [q.source, q]));
-    const shares = sources.map((s, i) => ({ source: s.id, name: s.name, requests: (previews[i]?.requests ?? 0) * entityIds.length, quota: left.get(s.id) ?? null }));
+    const numbers = await known;
+    // One lookup per number.
+    const lookups = (source: string) => numbers.reduce((n, x) => n + (x.source === source ? x.lookups - 1 : 0), entityIds.length);
+    const only = sourceIds.length === 1 && entityIds.length === 1 ? numbers[0] : undefined;
+    const shares = sources.map((s, i) => ({ source: s.id, name: s.name, requests: (previews[i]?.requests ?? 0) * lookups(s.id), quota: left.get(s.id) ?? null }));
     const plan: RunPlan = {
       sources,
       entities: entityIds,
       fresh,
-      choose: records.length === 1 && entityIds.length === 1 && asksWho(records[0]?.requests, get().entities.get(entityIds[0] ?? 0)?.value),
+      number,
+      ...(only?.pick && { pick: only.numbers }),
+      choose: number === null && records.length === 1 && entityIds.length === 1 && !only?.numbers.length && asksWho(records[0]?.requests, get().entities.get(entityIds[0] ?? 0)?.value),
       shares,
       requests: shares.reduce((n, s) => n + s.requests, 0),
       hosts: [...new Set(previews.flatMap((p) => p.hosts))].toSorted(),
@@ -890,12 +903,15 @@ export async function askRecipe(id: string, entityIds: number[], fresh = false):
  */
 const startedIn = new Map<number, number>();
 const starting = new Set<Promise<unknown>>();
-async function begin(graph: number, job: Promise<number>): Promise<void> {
+async function begin(graph: number, job: Promise<number | number[]>): Promise<void> {
   // Results may arrive before this response.
-  const noted = job.then((id) => startedIn.set(id, graph)).catch(() => {}).finally(() => starting.delete(noted));
+  const noted = job.then((ids) => { for (const id of [ids].flat()) startedIn.set(id, graph); }).catch(() => {}).finally(() => starting.delete(noted));
   starting.add(noted);
   await job;
 }
+
+const run = (source: string, entity: number, fresh: boolean, number: string | null = null) =>
+  call({ op: "run.start", args: { source, entity, limit: get().results, fresh, number } });
 
 const homeOf = (j: JobStatus) => startedIn.get(j.recipe ?? j.job);
 
@@ -913,17 +929,25 @@ export async function start(plan: RunPlan): Promise<void> {
   const { results: limit, graph } = get();
   const { recipe, entities, fresh } = plan;
   const [first] = plan.sources;
+  if (plan.pick && first && entities[0] !== undefined) return set({ ask: { is: "number", source: first.id, name: first.name, entity: entities[0], graph, fresh, numbers: plan.pick } });
   if (plan.choose && first && entities[0] !== undefined) return askWho(first.id, first.name, entities[0], fresh, graph);
   await attempt(async () => {
     if (recipe) return begin(graph, call({ op: "recipe.start", args: { id: recipe.id, entities, limit, fresh } }));
     for (const s of plan.sources) {
-      for (const entity of entities) await begin(graph, call({ op: "run.start", args: { source: s.id, entity, limit, fresh } }));
+      for (const entity of entities) await begin(graph, run(s.id, entity, fresh, plan.number));
     }
   });
 }
-export const retry = (j: JobStatus) => attempt(() => begin(homeOf(j) ?? get().graph, call({ op: "run.start", args: { source: j.source, entity: j.entity, limit: get().results, fresh: true } })));
+export const retry = (j: JobStatus) => attempt(() => begin(homeOf(j) ?? get().graph, run(j.source, j.entity, true, j.number)));
 /** Opens the candidate dialog for a lookup that stopped with `needs_choice`. */
 export const chooseFor = (j: JobStatus) => askWho(j.source, j.source_name, j.entity, false, homeOf(j) ?? get().graph);
+/** Looks up with the picked number. */
+export const runWith = ({ source, entity, graph, fresh }: Extract<Ask, { is: "number" }>, number: string) => attempt(() => begin(graph, run(source, entity, fresh, number)));
+/** Opens the number dialog for a lookup that stopped with `needs_number`. */
+export const numberFor = (j: JobStatus) => attempt(async () => {
+  const [found] = await numbersFor([j.source], [j.entity]);
+  set({ ask: { is: "number", source: j.source, name: j.source_name, entity: j.entity, graph: homeOf(j) ?? get().graph, fresh: false, numbers: found?.numbers ?? [] } });
+});
 export const cancelRecipe = (run: number) => attempt(() => call({ op: "recipe.cancel", args: { run } }));
 export const cancel = (job: number) => attempt(() => call({ op: "job.cancel", args: { job } }));
 

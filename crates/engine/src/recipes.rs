@@ -107,8 +107,14 @@ impl Engine {
         }
     }
 
-    /// Plans a recipe for entities of these types (one item per entity).
-    pub fn plan_recipe(&self, id: &str, start: &[EntityType]) -> Result<RecipePlan, LibraryError> {
+    /// Plans a recipe for these entities, given with their types.
+    pub fn plan_recipe(
+        &self,
+        id: &str,
+        entities: &[(EntityId, EntityType)],
+    ) -> Result<RecipePlan, LibraryError> {
+        let start: Vec<EntityType> = entities.iter().map(|e| e.1.clone()).collect();
+        let ids: Vec<EntityId> = entities.iter().map(|e| e.0).collect();
         let recipe = self.library()?.recipe(id)?.recipe;
         // The library file may have been edited by hand.
         let flaws = recipe.check();
@@ -148,7 +154,11 @@ impl Engine {
                 let (name, looked) = self.look_at(source, &types, &keys)?;
                 let because = match looked {
                     Ok(preview) => {
-                        let entities = if i == 0 { preview.fitting } else { most };
+                        let entities = if i == 0 {
+                            preview.fitting.saturating_add(self.more_lookups(source, &ids))
+                        } else {
+                            most
+                        };
                         sources.push(StepSource {
                             source: source.clone(),
                             requests: preview.requests.saturating_mul(entities),
@@ -182,6 +192,13 @@ impl Engine {
         plan.hosts = hosts.into_iter().collect();
         plan.credentials = credentials.into_iter().collect();
         Ok(plan)
+    }
+
+    /// Lookups beyond one per entity, because an entity has several numbers.
+    fn more_lookups(&self, source: &str, entities: &[EntityId]) -> u32 {
+        let all = self.source_numbers(&[source.to_owned()], entities);
+        let more = all.unwrap_or_default().into_iter().map(|n| n.lookups - 1);
+        more.fold(0, u32::saturating_add)
     }
 
     fn look_at(

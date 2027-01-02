@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "goldenCopy": {
+   "publishDate": "2026-12-30T08:00:00Z"
+  }
+ },
+ "data": {
+  "type": "lei-records",
+  "id": "529900HARBOURHOLD001",
+  "attributes": {
+   "lei": "529900HARBOURHOLD001",
+   "entity": {
+    "legalName": {
+     "name": "Harbour Holding PLC",
+     "language": "en"
+    },
+    "otherNames": [],
+    "transliteratedOtherNames": [],
+    "legalAddress": {
+     "language": "en",
+     "addressLines": [
+      "1 Sample Street"
+     ],
+     "addressNumber": null,
+     "mailRouting": null,
+     "city": "London",
+     "region": null,
+     "country": "GB",
+     "postalCode": "X1 1XX"
+    },
+    "headquartersAddress": {
+     "language": "en",
+     "addressLines": [
+      "1 Sample Street"
+     ],
+     "addressNumber": null,
+     "mailRouting": null,
+     "city": "London",
+     "region": null,
+     "country": "GB",
+     "postalCode": "X1 1XX"
+    },
+    "registeredAt": {
+     "id": "RA000585",
+     "other": null
+    },
+    "registeredAs": "1234567",
+    "jurisdiction": "GB",
+    "category": "GENERAL",
+    "status": "ACTIVE",
+    "creationDate": "2015-03-02T00:00:00Z"
+   },
+   "registration": {
+    "initialRegistrationDate": "2018-03-16T00:00:00Z",
+    "status": "ISSUED"
+   },
+   "bic": null
+  }
+ }
+}

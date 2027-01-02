@@ -10,6 +10,7 @@ import { CommonNames } from "./Common";
 import { Findings } from "./Findings";
 import { MaybeSame } from "./Same";
 import { facts, isNot, MANY_NAMES, namesAt, USED_BY_MANY, verdicts } from "./facts";
+import { askedWith } from "./Numbers";
 import { isOwning } from "./ownership";
 import { isWebPage } from "./Pages";
 import { PRECISIONS, said } from "./said";
@@ -268,6 +269,7 @@ function Evidence({ claims, readOnly, extra }: { claims: ClaimRow[]; readOnly: b
             {c.origin ? `, ${t("evidence.origin", { origin: c.origin })}` : ""}
             {period(t, c) ? `, ${period(t, c)}` : ""}
           </div>
+          {c.asked_with ? <div className="small muted wrap">{askedWith(t, c.asked_with)}</div> : null}
           {c.imported ? <div><span className="tag warn">{t("evidence.imported")}</span></div> : null}
           {c.page ? <div className="small muted wrap">{t("evidence.page", { page: c.page })}</div> : null}
           <div className="row">

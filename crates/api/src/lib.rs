@@ -16,8 +16,8 @@ use osint_engine::{
     NewCapture, OnlineMap, Ownership, PageResult, PathScope, Places, Position, Preview, Quota, RecipePlan,
     RecipeRow, RecipeRunId, RecipeVersion, Release, Report, ReportBuilt, RevisionRow, Route, RuleRow,
     RuleVersion, RunChanges, RunOptions, SamePairs, Saved, ScriptLook, Secret, Separator, SourceEntry,
-    SourceRow, Structure, Table, TablePlan, TablePreview, TableSaved, Take, TestReport, TileAt, Timeline,
-    Updates, WaitingContent, WaitingId, WaitingPage,
+    SourceNumbers, SourceRow, Structure, Table, TablePlan, TablePreview, TableSaved, Take, TestReport,
+    TileAt, Timeline, Updates, WaitingContent, WaitingId, WaitingPage,
     date::DateRead,
     names::{CommonName, common},
     preview_table,
@@ -284,7 +284,7 @@ pub enum Request {
         /// Automatic layout: not undoable, and skips pinned entities.
         automatic: Option<bool>,
     },
-    /// Starts a lookup and returns a job. Poll `job.list` for progress.
+    /// Starts a lookup and returns its jobs, one per number it uses. Poll `job.list` for progress.
     #[serde(rename = "run.start")]
     RunStart {
         source: String,
@@ -295,6 +295,14 @@ pub enum Request {
         fresh: Option<bool>,
         /// Parameters that override the defaults of the source.
         params: Option<BTreeMap<String, String>>,
+        /// Only this number, with its register. Default: every one that fits.
+        number: Option<String>,
+    },
+    /// Register numbers these sources would use. Leaves out pairs for which numbers don't matter.
+    #[serde(rename = "run.numbers")]
+    RunNumbers {
+        sources: Vec<String>,
+        entities: Vec<EntityId>,
     },
     /// Saves findings from a page as one undoable step. No findings means "looked, found nothing". No network
     /// access.
@@ -848,7 +856,9 @@ pub enum Response {
     #[serde(rename = "graph.place")]
     GraphPlace(()),
     #[serde(rename = "run.start")]
-    RunStart(JobId),
+    RunStart(Vec<JobId>),
+    #[serde(rename = "run.numbers")]
+    RunNumbers(Vec<SourceNumbers>),
     #[serde(rename = "page.add")]
     PageAdd(Saved),
     #[serde(rename = "file.read")]
@@ -1452,14 +1462,17 @@ impl Api {
                 limit,
                 fresh,
                 params,
+                number,
             } => {
                 let options = RunOptions {
                     limit,
                     fresh: fresh.unwrap_or(false),
                     params: params.unwrap_or_default(),
+                    number,
                 };
-                A::RunStart(engine.start_run(&source, entity, options)?)
+                A::RunStart(engine.start_run(&source, entity, &options)?)
             }
+            Q::RunNumbers { sources, entities } => A::RunNumbers(engine.source_numbers(&sources, &entities)?),
             Q::RunList {
                 before,
                 limit,
@@ -1531,10 +1544,10 @@ impl Api {
     }
 
     /// Types of these entities. Fails for unknown or duplicate ids.
-    fn kinds_of(&self, entities: &[EntityId]) -> Result<Vec<EntityType>, ApiError> {
+    fn kinds_of(&self, entities: &[EntityId]) -> Result<Vec<(EntityId, EntityType)>, ApiError> {
         let rows = self.engine.case()?.rows(entities)?;
         if rows.len() == entities.len() {
-            Ok(rows.into_iter().map(|r| r.kind).collect())
+            Ok(rows.into_iter().map(|r| (r.id, r.kind)).collect())
         } else {
             Err(ErrorCode::NotFound.into())
         }

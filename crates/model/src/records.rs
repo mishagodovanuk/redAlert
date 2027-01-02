@@ -28,6 +28,30 @@ impl GraphId {
     pub const MAIN: Self = Self(1);
 }
 
+/// Number a lookup used in place of the one of its entity.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
+pub struct AskedWith {
+    /// With its register, e.g. `lei:529900`.
+    pub number: String,
+    /// Names of the sources that stated it.
+    #[serde(default)]
+    pub by: Vec<String>,
+    #[serde(default)]
+    pub by_user: bool,
+    /// Results are never surer than this.
+    pub confidence: Confidence,
+}
+
+impl AskedWith {
+    /// Stated about the entity. Otherwise it identifies an entity merged into it.
+    #[must_use]
+    pub fn is_stated(&self) -> bool {
+        self.by_user || !self.by.is_empty()
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
 pub struct Support {
@@ -94,6 +118,7 @@ pub struct ClaimRow {
     pub imported: bool,
     /// Assessment by the source, e.g. a score.
     pub verdict: bool,
+    pub asked_with: Option<AskedWith>,
 }
 
 /// Lookup. Kept without results too, so a report can list what was checked.
@@ -105,6 +130,8 @@ pub struct RunRow {
     pub source_name: String,
     pub revision: i64,
     pub input: EntityId,
+    /// Visible entity that stands for the input now.
+    pub entity: EntityId,
     /// Set if the user read a page instead of running the source.
     pub page: Option<String>,
     /// The full answer, not just what the user picked or typed.
@@ -116,6 +143,7 @@ pub struct RunRow {
     pub outcome: Option<Outcome>,
     pub problem: Option<Problem>,
     pub withdrawn: bool,
+    pub asked_with: Option<AskedWith>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

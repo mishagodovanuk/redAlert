@@ -5,9 +5,9 @@ use crate::{
     GraphKept, GraphSaved, Label, LabelBy, Merged, PageRead, Report, RunClaim, Secret, Stated,
 };
 use osint_model::{
-    CaptureId, CaptureRow, ClaimId, ClaimRow, Confidence, EntityDetails, EntityId, EntityRow, Finding,
-    GraphId, GraphRow, InvalidValue, LinkId, LinkRow, MergeId, NoteId, Outcome, Period, Problem, Property,
-    RunId, RunRow, Share,
+    AskedWith, CaptureId, CaptureRow, ClaimId, ClaimRow, Confidence, Entity, EntityDetails, EntityId,
+    EntityRow, Finding, GraphId, GraphRow, InvalidValue, LinkId, LinkRow, MergeId, NoteId, Outcome, Period,
+    Problem, Property, RunId, RunRow, Share,
 };
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -161,6 +161,7 @@ pub struct RunStart {
     pub revision: i64,
     pub origin: Option<String>,
     pub input: EntityId,
+    pub asked_with: Option<AskedWith>,
 }
 
 /// An open case. Every change is one transaction, and user actions can be undone. Reads don't block on
@@ -174,6 +175,8 @@ pub trait Case: Send + Sync {
     fn entities(&self, after: Option<EntityId>, limit: u32) -> Result<Vec<EntityRow>, CaseError>;
     fn links(&self, after: Option<LinkId>, limit: u32) -> Result<Vec<LinkRow>, CaseError>;
     fn entity(&self, id: EntityId) -> Result<EntityDetails, CaseError>;
+    /// The entity and everything merged into it, the entity first.
+    fn parts(&self, id: EntityId) -> Result<Vec<(EntityId, Entity)>, CaseError>;
     fn link_claims(&self, id: LinkId) -> Result<Vec<ClaimRow>, CaseError>;
     /// Claims of several links. Hidden links are skipped.
     fn claims_of_links(&self, ids: &[LinkId]) -> Result<Vec<(LinkId, ClaimRow)>, CaseError>;

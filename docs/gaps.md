@@ -76,9 +76,7 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F16 | Colours for tag, source and confidence are only in the graph, not on the map or in the table, and are not remembered ([0028](adr/0028-colours-and-sizes-say-one-thing-each.md)) | later |
 | F17 | The hierarchical layout gets very wide when many nodes each have their own descendants | later |
 | F20 | Words that a source uses for a state, such as `active` or `no_known_person`, are shown as they come, also in Ukrainian | later |
-| F21 | A company joined from two registers is looked up only by the number of the entry that is shown ([0029](adr/0029-the-user-says-who-is-meant.md)) | v1 |
 | F22 | SEC EDGAR: no list of filings on the graph, only the date of the last one and a link. Directors and owners stand only inside the filings | later |
-| F24 | A number from one register that is known to another, such as the British company number in Wikidata, is shown but cannot be followed with one click | v1 |
 | F25 | Name matching: names in Arabic, Chinese and other scripts are not turned into Latin letters. Only the main name of the looked-up entity is compared, not its other names ([0032](adr/0032-a-name-on-a-list-is-only-a-possible-match.md)) | v1 |
 | F27 | UN list: a range of birth years is compared only by its first and last year | later |
 | F28 | Lists show their age in the editor of the source and in the lookup that used an old one, not in one place for all lists | later |

@@ -158,6 +158,13 @@ pub(crate) fn check(r: &SourceRecord) -> Vec<Flaw> {
         f.when(wrong, "input.pattern", F::BadPattern);
         known.insert(format!("input.{name}"));
     }
+    for (register, form) in &r.input.numbers {
+        let at = format!("input.numbers.{register}");
+        let asked = |q: &SourceRequest| q.register.as_ref() == Some(register);
+        f.when(r.kind != SourceKind::Http, &at, F::NotForThisKind);
+        f.when(!r.requests.iter().any(asked), &at, F::BadValue);
+        f.pattern(&at, form);
+    }
     for name in r.input.params.keys() {
         f.when(!is_name(name), &format!("input.params.{name}"), F::BadValue);
         known.insert(format!("param.{name}"));

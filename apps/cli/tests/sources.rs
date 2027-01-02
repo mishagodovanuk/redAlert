@@ -166,18 +166,22 @@ impl Lab {
         self.try_call(op, args).await.unwrap_err()
     }
 
-    /// Adds an entity, runs the source and returns the result.
-    async fn run(&self, source: &str, kind: &str, value: &str) -> Value {
+    async fn add_entity(&self, kind: &str, value: &str) -> Value {
         let mut entity = json!({"type": kind, "value": value});
         // People and companies need a number: `lei:...`.
         let numbered = matches!(kind, "company" | "person");
         if let Some((register, number)) = value.split_once(':').filter(|_| numbered) {
             entity["official"] = json!({"register": register, "number": number});
         }
-        let saved = self.call("entity.add", entity).await;
-        let args = json!({"source": source, "entity": saved["entities"][0]});
+        self.call("entity.add", entity).await["entities"][0].clone()
+    }
+
+    /// Adds an entity, runs the source and returns the result.
+    async fn run(&self, source: &str, kind: &str, value: &str) -> Value {
+        let entity = self.add_entity(kind, value).await;
+        let args = json!({"source": source, "entity": entity});
         let job = self.call("run.start", args).await;
-        self.call("job.wait", json!({"job": job})).await
+        self.call("job.wait", json!({"job": job[0]})).await
     }
 
     /// `from relation to`
@@ -665,6 +669,13 @@ async fn check_cases(cases: &[Value]) {
         }
         let text = |name: &str| case[name].as_str().unwrap();
         lab.give_key(text("source")).await;
+        if let Some(stated) = case.get("stated").and_then(Value::as_object) {
+            let entity = lab.add_entity(text("type"), text("value")).await;
+            for (name, value) in stated {
+                let args = json!({"entity": entity, "name": name, "value": value});
+                lab.call("property.add", args).await;
+            }
+        }
         let end = lab.run(text("source"), text("type"), text("value")).await;
         let requests = lab.net.asked();
         let sent: Vec<_> = requests
@@ -1060,7 +1071,7 @@ async fn registries_are_found_and_read() {
             json!({"source": "rdap", "entity": entity, "fresh": true}),
         )
         .await;
-    lab.call("job.wait", json!({"job": job})).await;
+    lab.call("job.wait", json!({"job": job[0]})).await;
     let after = lab.call("entity.list", json!({})).await;
     assert_eq!(after.as_array().unwrap().len(), before.as_array().unwrap().len());
 

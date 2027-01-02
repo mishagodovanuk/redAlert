@@ -134,7 +134,7 @@ pub(crate) fn dump(c: &Connection, options: ExportOptions, numbers: Numbers) -> 
         .collect();
     let mut runs = collect(
         c,
-        "SELECT id, source, source_name, revision, origin, input, started, finished, outcome, problem, page, whole
+        "SELECT id, source, source_name, revision, origin, input, started, finished, outcome, problem, page, whole, asked_with
          FROM runs WHERE withdrawn = 0 ORDER BY id",
         |r| {
             let words: (Option<String>, Option<String>) = (r.get(8)?, r.get(9)?);
@@ -147,6 +147,7 @@ pub(crate) fn dump(c: &Connection, options: ExportOptions, numbers: Numbers) -> 
                 input: None,
                 page: r.get(10)?,
                 whole: Some(r.get(11)?),
+                asked_with: read::with(r, 12)?,
                 started: r.get(6)?,
                 finished: r.get(7)?,
                 outcome: None,
@@ -482,16 +483,24 @@ fn fill_in(c: &Connection, data: &CaseData) -> Result<()> {
             .whole
             .unwrap_or(r.page.is_none() && r.finished != Some(r.started));
         sound(!whole || r.page.is_none())?;
+        let known = |s: &String| tidy(s) == *s && !s.is_empty() && s.len() <= 4096;
+        sound(
+            r.asked_with
+                .iter()
+                .all(|w| known(&w.number) && w.number.contains(':') && w.by.iter().all(known)),
+        )?;
+        let with = read::with_text(r.asked_with.as_ref())?;
         let origin = r.origin.as_deref().map(tidy).filter(|o| !o.is_empty());
         let (source, name) = (text(&r.source)?, text(&r.source_name)?);
         let (outcome, problem) = (r.outcome.map(word).transpose()?, r.problem.map(word).transpose()?);
         c.prepare_cached(
-            "INSERT INTO runs(id, source, source_name, revision, origin, input, started, finished, outcome, problem, page, whole)
-             VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
+            "INSERT INTO runs(id, source, source_name, revision, origin, input, started, finished, outcome, problem, page, whole,
+                asked_with)
+             VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
         )
         .and_then(|mut s| {
             s.execute(params![
-                r.id.0, source, name, r.revision, origin, input, started, r.finished, outcome, problem, r.page, whole
+                r.id.0, source, name, r.revision, origin, input, started, r.finished, outcome, problem, r.page, whole, with
             ])
         })
         .map_err(db)?;

@@ -16,16 +16,19 @@ notes:
     address of your own as the key, such as "Sample Company admin@sample.example". They are kept like a key and sent
     only to sec.gov, with every request. The search knows only companies that are on a stock exchange now. Directors and
     owners are not in this data. They stand in the filings themselves: open the list of filings in the browser.
+    It also states the LEI number, if the company gave one.
   uk: >-
     Ключа немає, але ця установа хоче знати, хто запитує, і решті відмовляє. Уведіть як ключ власні ім’я та електронну
     адресу, наприклад «Sample Company admin@sample.example» латиницею. Вони зберігаються як ключ і надсилаються лише на
     sec.gov, з кожним запитом. Пошук знає тільки компанії, які зараз торгуються на біржі. Директорів і власників у цих
     даних немає. Вони є в самих звітах: відкрийте список звітів у браузері.
+    Вказує також номер LEI, якщо компанія його назвала.
 contact: passive
 origin: SEC filings
 input:
   types: [company]
   change: [trim]
+  numbers: { sec_cik: '^[0-9]{10}$' }
 requests:
   # Full company list, searched locally.
   - id: search

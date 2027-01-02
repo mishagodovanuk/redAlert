@@ -135,8 +135,8 @@ impl RecipeWork {
                 }
                 let case = (self.case_number, Arc::clone(&self.case));
                 let part = Some((self.run, &self.stop));
-                if let Ok(job) = self.runs.queue(case, source, *entity, self.options.clone(), part) {
-                    jobs.push((*entity, job));
+                if let Ok(all) = self.runs.queue(case, source, *entity, &self.options, part) {
+                    jobs.extend(all.into_iter().map(|job| (*entity, job)));
                 }
             }
         }
