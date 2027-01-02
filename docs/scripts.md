@@ -4,7 +4,7 @@ A source of the kind **Script** starts a program on your computer and adds what 
 
 > The protocol is experimental until version 1.0 of the app. It can still change.
 
-**For Python there is a helper** that does all of this for you: see [Write a source in Python](scripts-python.md). This page describes what happens underneath, for other languages. The messages are also described for programs, as a JSON Schema: [scripts.schema.json](scripts.schema.json).
+**For Python there is a helper** that does all of this for you: see [Write a source in Python](scripts-python.md). The app can save a template for it: **Start from a template…** in the editor. This page describes what happens underneath, for other languages. The messages are also described for programs, as a JSON Schema: [scripts.schema.json](scripts.schema.json).
 
 ## Before you start: what a script may do
 

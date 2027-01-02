@@ -4,7 +4,7 @@
 //
 // --load also measures a case with 10,000 entities and 20,000 links.
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
@@ -106,7 +106,7 @@ const here = `http://127.0.0.1:${provider.address().port}`;
 let window;
 try {
   window = await openDesktop();
-  const { run, picture, logs, send, answer } = window;
+  const { run, picture, logs, send, answer, pickFolder } = window;
   /** Default window size, independent of the screen. */
   const usualSize = () => send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 0, mobile: false });
   await usualSize();
@@ -1079,6 +1079,63 @@ try {
     await again();
   });
 
+  await step("a script starts from a template in a folder picked in the dialog of the system", async () => {
+    // The dialog returns the long form of the path.
+    const home = realpathSync.native(mkdtempSync(path.join(os.tmpdir(), "osint-template-")));
+    const files = ["main.py", "osint_script.py", "source.yaml"];
+    let id;
+    try {
+      for (const [to, theme] of [["en", "light"], ["uk", "dark"]]) {
+        const folder = path.join(home, `Мої скрипти ${to}`);
+        mkdirSync(folder);
+        await look(to, theme);
+        await page(1);
+        await click("#new-source");
+        await fill("input[name=new-name]", "From a template");
+        await click('input[name=kind][value="script"]');
+        await press("new.go");
+        await click("#tab-request");
+        const start = async (picked) => {
+          await click("#script-template");
+          if (!picked) await shot(`template-${to}`);
+          await press("script.template_folder");
+          pickFolder(texts[to]["ask.folder_title"], picked);
+        };
+        await start("");
+        await sleep(500);
+        if (!await run('!!document.querySelector("dialog[open]")') || readdirSync(folder).length) return [to, "cancelling does something"];
+        await press("cancel");
+        await start(folder);
+        if (!await says("#template-state", files.join(", "))) return [to, "it does not say what was saved", await run('document.querySelector("#template-state").innerText')];
+        if (readdirSync(folder).toSorted().join() !== files.join()) return [to, "other files were saved", readdirSync(folder)];
+        const fields = await run('[...document.querySelectorAll(\'[name="script.folder"], [name="script.program"], [name="script.arguments"]\')].map(e => e.value)');
+        if (fields[0] !== folder || !fields[1] || fields[2] !== "main.py") return [to, "the fields are not filled in", fields];
+        await shot(`template-saved-${to}`);
+        await click("#save");
+        if (!await says("#script-state", label("script.not_allowed"))) return [to, "a template may run although nobody said so"];
+        ({ id } = (await api("source.list", {})).find((s) => s.name === "From a template"));
+        await click("#script-allow");
+        answer(texts[to]["ask.title"], texts[to]["ask.yes"]);
+        if (!await says("#script-state", label("script.allowed"))) return [to, "a yes changes nothing"];
+        await fill('input[name="test-value"]', "test.localhost");
+        await click("#run-test");
+        if (!await until('!!document.querySelector("#report")?.innerText.trim()')) return [to, "the test says nothing"];
+        if (await says("#report", label("problem.script_not_allowed").slice(0, 20), 1500)) return [to, "the test may not run"];
+        await shot(`template-test-${to}`);
+        writeFileSync(path.join(folder, "main.py"), "# mine");
+        await start(folder);
+        if (!await says("#template-state", label("script.template_taken").split("{")[0])) return [to, "it does not say that files are there"];
+        if (readFileSync(path.join(folder, "main.py"), "utf8") !== "# mine") return [to, "a file was overwritten"];
+        await shot(`template-taken-${to}`);
+        await api("source.delete", { source: id });
+        id = undefined;
+        await page(0);
+      }
+    } finally {
+      if (id) await api("source.delete", { source: id });
+      rmSync(home, { recursive: true, force: true });
+    }
+  });
   await step("a script runs only after a yes in a window of the system, and not after it was changed", async () => {
     const folder = mkdtempSync(path.join(os.tmpdir(), "osint-script-"));
     // Follows docs/scripts.md.

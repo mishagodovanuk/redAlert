@@ -90,6 +90,7 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 | A dropped file takes over the program that reads it | No unsafe code of ours; that copy gets no path, case or key, and no environment. **It still has the rights of the user** | Accepted |
 | A script does harm | Clear warning; it runs only as the user saw it, and any change of the command, the folder or the key asks again; it ends with its lookup ([ADR 0041](adr/0041-a-script-runs-only-as-the-user-saw-it.md)). **Scripts are not sandboxed** | Accepted |
 | A shared source, a copy or an update brings a script that runs | The permission is kept outside the source and belongs to one computer; packs with scripts are refused | In place |
+| Code in the window writes script files somewhere | It can only name a template. The folder comes from a dialog of the system, and existing files are never overwritten ([ADR 0058](adr/0058-templates-are-part-of-the-app.md)) | In place |
 | Code in the window lets a script run | The question comes from the system, one at a time. The first button, Enter, Esc and closing it mean no | In place |
 | A looked-up value becomes a command | No shell, no batch files, no placeholders in arguments; the value goes to the input of the script | In place |
 

@@ -21,6 +21,14 @@ if (process.argv.includes("--copy")) {
   }
 }
 
+// The app has these files built in.
+const builtIn = readFileSync(path.join(root, "crates/plugins/src/template.rs"), "utf8");
+for (const folder of ["template", "own-table", "page-title"]) {
+  for (const f of readdirSync(path.join(scripts, folder), { withFileTypes: true })) {
+    if (f.isFile() && !builtIn.includes(`"${folder}" / "${f.name}"`)) problems.push(`${folder}/${f.name} is not built into the app`);
+  }
+}
+
 const ajv = new Ajv2020({ allErrors: false, strict: true, allowUnionTypes: true });
 const schema = read("docs/scripts.schema.json");
 ajv.addSchema(schema, "s");

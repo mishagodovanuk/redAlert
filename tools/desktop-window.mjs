@@ -92,8 +92,14 @@ export async function openDesktop() {
       if (r.status !== 0 || !r.stdout.trim()) throw new Error(`the question could not be answered: ${r.stderr.slice(0, 600)}`);
       return JSON.parse(Buffer.from(r.stdout.trim(), "base64").toString("utf8"));
     };
+    /** Picks a folder in the native dialog, or cancels it without one. */
+    const pickFolder = (title, folder = "") => {
+      const script = `& ${JSON.stringify(path.join(import.meta.dirname, "system-folder.ps1")).replaceAll("\\\\", "\\")} -Process ${app.pid} -Title $env:Q_TITLE -Folder $env:Q_FOLDER`;
+      const r = spawnSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script], { encoding: "utf8", env: { ...process.env, Q_TITLE: title, Q_FOLDER: folder } });
+      if (r.status !== 0) throw new Error(`the folder could not be picked: ${r.stderr.slice(0, 600)}`);
+    };
     const isOpen = () => app.exitCode === null && app.signalCode === null;
-    return { send, run, picture, logs, close, askToClose, answer, isOpen, fromBrowser };
+    return { send, run, picture, logs, close, askToClose, answer, pickFolder, isOpen, fromBrowser };
   } catch (e) {
     await close();
     throw e;

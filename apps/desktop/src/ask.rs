@@ -3,9 +3,9 @@
 //! They are not part of the webview on purpose: injected content could click any button there, but not these.
 
 use osint_engine::{Consent, Language, Pending, ScriptLook};
-use rfd::{AsyncMessageDialog, MessageButtons, MessageDialogResult, MessageLevel};
-use std::{collections::HashMap, sync::Mutex};
-use tauri::{AppHandle, Manager};
+use rfd::{AsyncFileDialog, AsyncMessageDialog, MessageButtons, MessageDialogResult, MessageLevel};
+use std::{collections::HashMap, path::PathBuf};
+use tauri::{AppHandle, Manager, WebviewWindow};
 use tokio::sync::oneshot;
 
 /// Characters per detail, so nothing important is pushed off the screen.
@@ -98,6 +98,29 @@ fn question(look: &ScriptLook, t: &Texts) -> String {
     lines.join("\n")
 }
 
+impl Window {
+    /// Opens a dialog on the main thread, as some platforms require. `None` if that failed.
+    fn show<O, T, F>(&self, open: O) -> impl Future<Output = Option<T>> + Send + use<O, T, F>
+    where
+        O: FnOnce(Option<&WebviewWindow>) -> F + Send + 'static,
+        T: Send + 'static,
+        F: Future<Output = T> + Send + 'static,
+    {
+        let (tell, answer) = oneshot::channel();
+        let app = self.0.clone();
+        let made = self.0.run_on_main_thread(move || {
+            let shown = open(app.webview_windows().values().next());
+            tauri::async_runtime::spawn(async move {
+                let _ = tell.send(shown.await);
+            });
+        });
+        async move {
+            made.ok()?;
+            answer.await.ok()
+        }
+    }
+}
+
 impl Consent for Window {
     fn script<'a>(&'a self, look: &'a ScriptLook, language: Language) -> Pending<'a, bool> {
         Box::pin(async move {
@@ -116,28 +139,25 @@ impl Consent for Window {
                 .set_title(texts.get("title"))
                 .set_description(question(look, &texts))
                 .set_buttons(MessageButtons::OkCancelCustom(first, second));
-            let (tell, answer) = oneshot::channel();
-            let tell = Mutex::new(Some(tell));
-            let app = self.0.clone();
-            // Some platforms require the main thread.
-            let made = self.0.run_on_main_thread(move || {
-                let dialog = match app.webview_windows().values().next() {
-                    Some(w) => dialog.set_parent(w),
-                    None => dialog,
-                };
-                let shown = dialog.show();
-                tauri::async_runtime::spawn(async move {
-                    let result = shown.await;
-                    if let Some(tell) = tell.lock().ok().and_then(|mut t| t.take()) {
-                        let _ = tell.send(result);
-                    }
-                });
+            let answer = self.show(move |parent| match parent {
+                Some(w) => dialog.set_parent(w).show(),
+                None => dialog.show(),
             });
             // Closing the dialog or a failure counts as "no".
-            made.is_ok()
-                && !yes.is_empty()
-                && answer.await.is_ok_and(|a| a == MessageDialogResult::Custom(yes))
+            let answer = answer.await;
+            !yes.is_empty() && answer == Some(MessageDialogResult::Custom(yes))
         })
+    }
+
+    fn folder(&self, language: Language) -> Pending<'_, Option<PathBuf>> {
+        let dialog = AsyncFileDialog::new()
+            .set_title(Texts::of(language).get("folder_title"))
+            .set_can_create_directories(true);
+        let answer = self.show(move |parent| match parent {
+            Some(w) => dialog.set_parent(w).pick_folder(),
+            None => dialog.pick_folder(),
+        });
+        Box::pin(async move { answer.await.flatten().map(|f| f.path().to_owned()) })
     }
 }
 
@@ -171,7 +191,16 @@ mod tests {
         };
         for language in [Language::En, Language::Uk] {
             let t = Texts::of(language);
-            for name in ["cut", "title", "yes", "no", "warning", "changed", "no_key"] {
+            for name in [
+                "cut",
+                "folder_title",
+                "title",
+                "yes",
+                "no",
+                "warning",
+                "changed",
+                "no_key",
+            ] {
                 assert!(!t.get(name).is_empty(), "{name} {language:?}");
             }
             let q = question(&look, &t);

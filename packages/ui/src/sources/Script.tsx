@@ -1,19 +1,75 @@
 // Script settings and approval.
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ScriptLook, SourceEntry } from "@osint/client";
+import type { ScriptLook, ScriptTemplate, SourceEntry, TemplateAnswer } from "@osint/client";
 import * as act from "../app/actions";
 import { useT } from "../app/text";
+import { Dialog } from "../parts/parts";
 import { Flaws, Text, useForm } from "./form";
-import { linesOf, write } from "./record";
+import { linesOf, whole, write } from "./record";
 
 export function ScriptFields() {
   const t = useT();
   return (
     <>
       <p className="note">{t("script.text")}</p>
+      <Template />
       <Text at="script.folder" label={t("script.folder")} hint={t("script.folder_hint")} optional mono />
       <Text at="script.program" label={t("script.program")} hint={t("script.program_hint")} mono placeholder="python" />
       <Arguments />
+    </>
+  );
+}
+
+const TEMPLATES: readonly ScriptTemplate[] = ["empty", "own_table", "page_title"];
+
+/** Writes a template to a folder and fills in the form. The folder is picked in a native dialog. */
+function Template() {
+  const t = useT();
+  const { change } = useForm();
+  const [open, setOpen] = useState(false);
+  const [which, setWhich] = useState<ScriptTemplate>("empty");
+  const [busy, setBusy] = useState(false);
+  const [answer, setAnswer] = useState<Exclude<TemplateAnswer, { outcome: "cancelled" }> | null>(null);
+  const start = async () => {
+    if (busy) return;
+    setBusy(true);
+    await act.attempt(async () => {
+      const got = await act.call({ op: "script.template", args: { template: which, language: t.lang } });
+      if (got.outcome === "cancelled") return;
+      setAnswer(got);
+      setOpen(false);
+      if (got.outcome === "saved") change((r) => ({ ...whole(got.record), name: r.name.trim() || got.record.name, auth: r.auth ?? null }));
+    });
+    setBusy(false);
+  };
+  return (
+    <>
+      <div className="row"><button type="button" className="btn" id="script-template" onClick={() => setOpen(true)}>{t("script.template")}</button></div>
+      <div role="status" id="template-state">
+        {!answer ? null : answer.outcome === "saved" ? (
+          <>
+            <p className="wrap">{t("script.template_saved", { folder: answer.folder, list: answer.files.join(", ") })}</p>
+            {answer.interpreter_found ? null : <p className="err">{t("script.no_python")}</p>}
+          </>
+        ) : answer.outcome === "taken" ? <p className="err wrap">{t("script.template_taken", { folder: answer.folder, list: answer.files.join(", ") })}</p>
+          : <p className="err wrap">{t("script.template_unwritable", { folder: answer.folder })}</p>}
+      </div>
+      {open ? (
+        <Dialog title={t("script.template_title")} onClose={() => { if (!busy) setOpen(false); }} onSubmit={() => void start()} actions={
+          <>
+            <button type="button" className="btn" disabled={busy} onClick={() => setOpen(false)}>{t("cancel")}</button>
+            <button type="submit" className="btn main" disabled={busy}>{t("script.template_folder")}</button>
+          </>
+        }>
+          <fieldset className="opts">
+            <legend>{t("script.template_which")}</legend>
+            {TEMPLATES.map((x) => (
+              <label className="opt" key={x}><input type="radio" name="template" value={x} checked={which === x} onChange={() => setWhich(x)} /><span>{t(`script.template_${x}`)}<br /><small className="muted">{t(`script.template_${x}_hint`)}</small></span></label>
+            ))}
+          </fieldset>
+          <p className="muted">{t("script.template_hint")}</p>
+        </Dialog>
+      ) : null}
     </>
   );
 }

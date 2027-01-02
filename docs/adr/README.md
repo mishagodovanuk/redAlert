@@ -61,5 +61,6 @@ One short page per lasting technical decision: why, what, and what it costs. An 
 | [0055](0055-a-number-of-a-register-can-be-followed.md) | A number of a register can be followed | Accepted |
 | [0056](0056-requests-are-also-counted-for-the-key.md) | Requests are also counted for the key | Accepted |
 | [0057](0057-other-names-count-once.md) | Other names count once, and letters we cannot read are said | Accepted |
+| [0058](0058-templates-are-part-of-the-app.md) | Script templates are part of the app, and the system asks for the folder | Accepted |
 
 To add one, copy [template.md](template.md) to the next number and add a row here. Status is one of: proposed, accepted, rejected, replaced by NNNN.

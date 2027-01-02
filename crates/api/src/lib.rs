@@ -15,9 +15,9 @@ use osint_engine::{
     GraphFacts, GraphSaved, Insights, JobId, JobList, JobStatus, Label, LabelBy, LibraryError, ListState,
     NewCapture, OnlineMap, Ownership, PageResult, PathScope, Places, Position, Preview, Quota, RecipePlan,
     RecipeRow, RecipeRunId, RecipeVersion, Release, Report, ReportBuilt, RevisionRow, Route, RuleRow,
-    RuleVersion, RunChanges, RunOptions, SamePairs, Saved, ScriptLook, Secret, Separator, SourceEntry,
-    SourceNumbers, SourceRow, Structure, Table, TablePlan, TablePreview, TableSaved, Take, TestReport,
-    TileAt, Timeline, Updates, WaitingContent, WaitingId, WaitingPage,
+    RuleVersion, RunChanges, RunOptions, SamePairs, Saved, ScriptLook, ScriptTemplate, Secret, Separator,
+    SourceEntry, SourceNumbers, SourceRow, Structure, Table, TablePlan, TablePreview, TableSaved, Take,
+    TemplateAnswer, TestReport, TileAt, Timeline, Updates, WaitingContent, WaitingId, WaitingPage,
     date::DateRead,
     names::{CommonName, common},
     preview_table,
@@ -434,6 +434,12 @@ pub enum Request {
     },
     #[serde(rename = "script.forbid")]
     ScriptForbid { source: String },
+    /// Writes a template to a folder picked in a native dialog. The record is not added.
+    #[serde(rename = "script.template")]
+    ScriptTemplate {
+        template: ScriptTemplate,
+        language: Language,
+    },
     /// Favourite flag. Not part of the record.
     #[serde(rename = "source.favourite")]
     SourceFavourite { source: String, on: bool },
@@ -910,6 +916,8 @@ pub enum Response {
     ScriptAllow(Box<ScriptLook>),
     #[serde(rename = "script.forbid")]
     ScriptForbid(Box<ScriptLook>),
+    #[serde(rename = "script.template")]
+    ScriptTemplate(Box<TemplateAnswer>),
     #[serde(rename = "source.favourite")]
     SourceFavourite(()),
     #[serde(rename = "source.delete")]
@@ -1593,6 +1601,9 @@ impl Api {
                 language,
             } => A::ScriptAllow(Box::new(engine.allow_script(&source, &mark, language).await?)),
             Q::ScriptForbid { source } => A::ScriptForbid(Box::new(engine.forbid_script(&source).await?)),
+            Q::ScriptTemplate { template, language } => {
+                A::ScriptTemplate(Box::new(engine.start_script(template, language).await?))
+            }
             Q::SourceFavourite { source, on } => A::SourceFavourite(library.set_favourite(&source, on)?),
             Q::SourceDelete { source } => A::SourceDelete(library.trash(&source, true)?),
             Q::SourceRestore { source } => A::SourceRestore(library.trash(&source, false)?),

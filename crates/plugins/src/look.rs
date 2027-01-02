@@ -77,6 +77,27 @@ fn find(program: &str, folder: &Path, places: Option<&OsStr>) -> Result<PathBuf,
         .ok_or(ScriptTrouble::NoProgram)
 }
 
+/// An app execution alias can't be opened. The one that ships with Windows only points to the store, one of
+/// an installed package has the folder of the package beside it.
+fn is_installed(path: &Path, publisher: &str) -> bool {
+    File::open(path).is_ok()
+        || path
+            .parent()
+            .and_then(|p| fs::read_dir(p).ok())
+            .is_some_and(|all| {
+                all.flatten()
+                    .any(|e| e.file_name().to_string_lossy().starts_with(publisher))
+            })
+}
+
+/// The first of these names that is installed.
+pub(crate) fn interpreter(names: &[&str], publisher: &str, places: Option<&OsStr>) -> Option<String> {
+    let found = names
+        .iter()
+        .find(|name| find(name, Path::new(""), places).is_ok_and(|p| is_installed(&p, publisher)));
+    found.map(|name| (*name).to_owned())
+}
+
 /// Files of a folder in a stable order.
 fn files(folder: &Path) -> Result<Vec<PathBuf>, ScriptTrouble> {
     let odd = |_: io::Error| ScriptTrouble::Unreadable;

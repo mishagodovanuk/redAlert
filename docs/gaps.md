@@ -108,7 +108,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F59 | Scripts: Python itself and packages outside the folder can change without a new question. A folder with links, such as a virtual environment, is refused | later |
 | F60 | Scripts were tried only on Windows. Ending a whole group of processes, and which button of the question comes first, have to be tried on Linux and macOS | v1 |
 | F61 | The Python helper was run only with Python 3.12 on Windows. It is written for 3.9 and newer. How it reads errors of `requests` and `httpx` was tried with look-alikes, not with the packages | v1 |
-| F62 | The helper, template and examples are only in the project, not in the installer. Whoever installs the app has to get them from there | v1 |
 | F63 | Graphs from Maltego were tried only with made-up files, built after public programs that write them. A file saved by a real Maltego has to be tried | v1 |
 | F64 | `.mtgl`, how newer versions of Maltego save, cannot be read. The app says how to export the graph instead | later |
 | F65 | Graphs from Maltego: bookmarks, colours, line styles, pictures, attached files and the date of a transform are not taken over, and a newer copy of a graph adds its people a second time | later |
@@ -129,6 +128,7 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F79 | Reports: the Ukrainian words for likelihood were chosen by us. Somebody who writes such reports should check them | v1 |
 | F81 | Without a mouse a node cannot be moved in the graph. The layouts and the table work with the keyboard | later |
 | F82 | On Windows, deleting a case can fail for a moment while another program, such as a virus scanner, holds its file. The app then reports a storage error instead of saying that the file is in use. Seen once in the tests under load | v1 |
+| F83 | A template for scripts: the app only looks whether Python is there. A version older than 3.9, or the stand-in of macOS, is noticed when the script runs | later |
 
 ## 5. Known limits we accept for now
 

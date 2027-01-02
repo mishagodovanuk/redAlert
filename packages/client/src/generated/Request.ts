@@ -27,6 +27,7 @@ import type { Route } from "./Route";
 import type { Rule } from "./Rule";
 import type { RunId } from "./RunId";
 import type { Sample } from "./Sample";
+import type { ScriptTemplate } from "./ScriptTemplate";
 import type { Secret } from "./Secret";
 import type { Separator } from "./Separator";
 import type { SourcePage } from "./SourcePage";
@@ -217,7 +218,7 @@ base: number, record: SourceRecord,
 /**
  * The user confirmed that the flagged fields contain no key.
  */
-no_secret?: boolean | null, } } | { "op": "source.duplicate", "args": { source: string, name: string, } } | { "op": "source.enable", "args": { source: string, on: boolean, } } | { "op": "script.look", "args": { source: string, } } | { "op": "script.allow", "args": { source: string, mark: string, language: Language, } } | { "op": "script.forbid", "args": { source: string, } } | { "op": "source.favourite", "args": { source: string, on: boolean, } } | { "op": "source.delete", "args": { source: string, } } | { "op": "source.restore", "args": { source: string, } } | { "op": "source.purge", "args": { source: string, } } | { "op": "source.history", "args": { source: string, } } | { "op": "source.revision", "args": { source: string, revision: number, } } | { "op": "source.rollback", "args": { source: string, revision: number, } } | { "op": "source.defaults" } | { "op": "update.check", "args": { download?: boolean | null, 
+no_secret?: boolean | null, } } | { "op": "source.duplicate", "args": { source: string, name: string, } } | { "op": "source.enable", "args": { source: string, on: boolean, } } | { "op": "script.look", "args": { source: string, } } | { "op": "script.allow", "args": { source: string, mark: string, language: Language, } } | { "op": "script.forbid", "args": { source: string, } } | { "op": "script.template", "args": { template: ScriptTemplate, language: Language, } } | { "op": "source.favourite", "args": { source: string, on: boolean, } } | { "op": "source.delete", "args": { source: string, } } | { "op": "source.restore", "args": { source: string, } } | { "op": "source.purge", "args": { source: string, } } | { "op": "source.history", "args": { source: string, } } | { "op": "source.revision", "args": { source: string, revision: number, } } | { "op": "source.rollback", "args": { source: string, revision: number, } } | { "op": "source.defaults" } | { "op": "update.check", "args": { download?: boolean | null, 
 /**
  * Content of a pack file. Must be signed.
  */
