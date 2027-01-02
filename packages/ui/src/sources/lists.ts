@@ -10,7 +10,7 @@ export const isOld = (list: ListInfo, now: number) => now - list.fetched_at > WE
 export const listDay = (dated: string) => /^\d{4}-\d{2}-\d{2}(?=T)/.exec(dated)?.[0] ?? dated;
 
 export const REASONS = [
-  "same_name", "other_spelling", "word_order", "part_missing", "initial", "alias", "weak_alias", "one_word", "common_name",
+  "same_name", "other_spelling", "word_order", "part_missing", "initial", "alias", "weak_alias", "other_name", "unsure_name", "one_word", "common_name",
   "born_same", "born_differs", "country_same", "country_differs", "same_value"
 ] as const;
 export type Reason = (typeof REASONS)[number];

@@ -4,6 +4,7 @@ import { isOld, listDay, readMatch, REASONS } from "./lists";
 
 test("a match is read as the engine writes it, and nothing else is", () => {
   expect(readMatch("92 | alias, other_spelling | Ада = Ada = Muster")).toEqual({ score: 92, why: ["alias", "other_spelling"], searched: "Ада", listed: "Ada = Muster" });
+  expect(readMatch("87 | same_name, unsure_name | Ада = Ada")?.why).toEqual(["same_name", "unsure_name"]);
   for (const text of ["", "92", "92 | alias", "92 | new_reason | a = b", "x | alias | a = b", "92 | alias | a"]) expect(readMatch(text)).toBeNull();
 });
 

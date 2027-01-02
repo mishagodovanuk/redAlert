@@ -908,6 +908,31 @@ try {
     for (const k of ["match.alias", "match.other_spelling"]) if (!why.includes(label(k))) return `the reason ${k} is missing`;
     if (asked.length > 1 || asked.some((u) => u !== "/watch.csv")) return asked;
     await shot("match");
+    // By another name, and with letters that cannot be compared.
+    const other = (await api("entity.add", { type: "person", value: "Zoriana Nevidoma" })).entities[0];
+    await api("property.add", { entity: other, name: "other_name", value: "Μαξίμ Πρικλάντνι" });
+    await api("property.add", { entity: other, name: "other_name", value: "Maksym Prykladnyi" });
+    const unread = (await api("entity.add", { type: "person", value: "محمد المثالي" })).entities[0];
+    await api("job.wait", { job: (await api("run.start", { source: id, entity: other }))[0] });
+    await page(0);
+    await press("case.close");
+    await openCase("Перевірка");
+    for (const [to, theme] of [["uk", "dark"], ["en", "light"]]) {
+      await look(to, theme);
+      await page(0);
+      await click("#views button", 1);
+      const at = await until('1 + [...document.querySelectorAll(".rows-table .tr")].findIndex(e => e.innerText.includes("PRYKLADENKO"))');
+      await click(".rows-table .tr", at - 1);
+      if (!await says("#info", label("match.other_name"))) return "it is not said that another name fitted";
+      await shot(`match-other-${to}`);
+      // The list of jobs is empty after the case was closed.
+      await api("job.wait", { job: (await api("run.start", { source: id, entity: unread }))[0] });
+      await click("#act button");
+      if (!await says("#jobs", label("problem.name_not_read"))) return "it is not said that the name could not be compared";
+      await shot(`match-unread-${to}`);
+      await click("#jobs button");
+    }
+    await look("uk", "dark");
     await api("source.delete", { source: id });
   });
 

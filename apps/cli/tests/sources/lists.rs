@@ -154,6 +154,54 @@ async fn a_match_says_why_and_is_never_more_than_possible() {
     assert!(reply.contains("990001") && !reply.contains("990002"), "{reply}");
 }
 
+#[tokio::test]
+async fn other_names_are_searched_and_unknown_letters_are_reported() {
+    let lab = with_list().await;
+    let add = async |name: &str| {
+        let args = json!({"type": "person", "value": name});
+        lab.call("entity.add", args).await["entities"][0].clone()
+    };
+    let search = async |entity: &Value| {
+        let args = json!({"source": LIST.0, "entity": entity});
+        let job = lab.call("run.start", args).await;
+        lab.call("job.wait", json!({"job": job[0]})).await
+    };
+    let also = async |entity: &Value, name: &str| {
+        let args = json!({"entity": entity, "name": "other_name", "value": name});
+        lab.call("property.add", args).await;
+    };
+    let known = add("Zoriana Nevidoma").await;
+    assert_eq!(search(&known).await["outcome"], "nothing_found");
+    also(&known, NAME).await;
+    assert_eq!(search(&known).await["outcome"], "found");
+    let facts = lab.properties(LISTED).await;
+    let why = facts.iter().find_map(|f| f.strip_prefix("name_match=")).unwrap();
+    assert!(
+        why.contains("other_name") && why.ends_with(&format!("{NAME} = {LISTED}")),
+        "{why}"
+    );
+
+    // Silence would look like an all-clear.
+    let unread = add("محمد المثالي").await;
+    let end = search(&unread).await;
+    assert_eq!(
+        (&end["outcome"], &end["problem"]),
+        (&json!("could_not_check"), &json!("name_not_read")),
+        "{end}"
+    );
+    also(&unread, "Mukhammad al-Mithali").await;
+    assert_eq!(search(&unread).await["outcome"], "nothing_found");
+
+    // Names of an entry the user joined count as well.
+    let (kept, joined) = (add("Vigadana Osoba").await, add("Oleksii Prykladenko").await);
+    lab.call(
+        "entity.merge",
+        json!({"keep": kept, "other": joined, "reason": "same"}),
+    )
+    .await;
+    assert_eq!(search(&kept).await["outcome"], "found");
+}
+
 #[tokio::test(start_paused = true)]
 async fn a_broken_download_keeps_the_old_list_and_says_so() {
     let lab = with_list().await;

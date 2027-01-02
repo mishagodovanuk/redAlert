@@ -76,7 +76,7 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F17 | The hierarchical layout gets very wide when many nodes each have their own descendants | later |
 | F20 | Words that a source uses for a state, such as `active` or `no_known_person`, are shown as they come, also in Ukrainian | later |
 | F22 | SEC EDGAR: no list of filings on the graph, only the date of the last one and a link. Directors and owners stand only inside the filings | later |
-| F25 | Name matching: names in Arabic, Chinese and other scripts are not turned into Latin letters. Only the main name of the looked-up entity is compared, not its other names ([0032](adr/0032-a-name-on-a-list-is-only-a-possible-match.md)) | v1 |
+| F25 | Name matching: Arabic, Hebrew, Chinese and other scripts are not turned into Latin letters. The app says so and asks for the Latin spelling ([0057](adr/0057-other-names-count-once.md)) | later |
 | F27 | UN list: a range of birth years is compared only by its first and last year | later |
 | F28 | Lists show their age in the editor of the source and in the lookup that used an old one, not in one place for all lists | later |
 | F29 | Who may be the same: only people and companies are compared. The comparison marks a value as the same only if it is written the same, so "1971" and "1971-03-12" are not marked ([0033](adr/0033-the-app-suggests-and-the-user-merges.md)) | later |

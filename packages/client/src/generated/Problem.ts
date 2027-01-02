@@ -3,4 +3,4 @@
 /**
  * Why a run failed or is incomplete.
  */
-export type Problem = "needs_key" | "bad_key" | "key_not_approved" | "local_address" | "not_covered" | "not_accepted" | "needs_choice" | "needs_number" | "bad_number" | "needs_country" | "no_server" | "refused" | "rate_limited" | "unavailable" | "timed_out" | "bad_reply" | "reply_too_large" | "finds_anything" | "script_not_allowed" | "script_failed" | "old_list" | "result_limit" | "cancelled" | "interrupted" | "not_saved";
+export type Problem = "needs_key" | "bad_key" | "key_not_approved" | "local_address" | "not_covered" | "not_accepted" | "needs_choice" | "needs_number" | "bad_number" | "needs_country" | "no_server" | "refused" | "rate_limited" | "unavailable" | "timed_out" | "bad_reply" | "reply_too_large" | "finds_anything" | "script_not_allowed" | "script_failed" | "old_list" | "name_not_read" | "result_limit" | "cancelled" | "interrupted" | "not_saved";

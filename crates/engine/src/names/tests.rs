@@ -152,6 +152,127 @@ fn letters_that_stand_for_a_company_are_no_initials() {
     }
 }
 
+/// Invented people, as they write themselves and as a list writes them.
+const WRITTEN: &[(&str, &str)] = &[
+    ("Κώστας Παραδειγματίδης", "Kostas PARADEIGMATIDIS"),
+    ("Ευάγγελος Υποδειγματάκης", "Evangelos Ypodeigmatakis"),
+    ("Χρήστος Δοκιμόπουλος", "Christos DOKIMOPOULOS"),
+    ("Αυγή Μπεϊκοπούλου", "Avgi Beikopoulou"),
+    ("Ιωάννης Ντοκιμίδης", "Giannis DOKIMIDIS"),
+    ("ΓΕΩΡΓΙΟΣ ΨΕΥΤΑΚΗΣ", "Giorgos Pseftakis"),
+    ("გიორგი ნიმუშაშვილი", "Giorgi NIMUSHASHVILI"),
+    ("ქეთევან მაგალითაძე", "Ketevan Magalitadze"),
+    ("ჯაბა ჭყონიაშვილი", "Jaba CHKONIASHVILI"),
+    ("ღვთისო ცრუაშვილი", "Ghvtiso Tsruashvili"),
+    ("Արամ Օրինակյան", "Aram ORINAKYAN"),
+    ("Հովհաննես Նմուշյան", "Hovhannes Nmushian"),
+    ("Եղիազար Փորձյան", "Yeghiazar PORDZYAN"),
+    ("Ոսկան Կեղծունի", "Voskan Keghtsuni"),
+    ("Սևակ Չեղյան", "Sevak CHEGHYAN"),
+    ("Əli Nümunəli", "Ali Numunali"),
+    ("Қасым Үлгіұлы", "Kasym Ulgiuly"),
+];
+
+fn a_person(names: &[(NameMeans, &str)]) -> Known {
+    Known {
+        kind: Some(EntityType::PERSON),
+        names: names.iter().map(|(m, n)| (*m, (*n).to_owned())).collect(),
+        ..Known::default()
+    }
+}
+
+#[test]
+fn names_in_other_letters_are_found_and_kept_apart() {
+    let listed: Vec<Known> = WRITTEN
+        .iter()
+        .map(|(_, l)| a_person(&[(NameMeans::Name, l)]))
+        .collect();
+    let list = Names::new(&listed);
+    for (at, (own, latin)) in WRITTEN.iter().enumerate() {
+        assert!(readable(own), "{own}");
+        let score = |name: &str| {
+            let found = list.search(&a_person(&[(NameMeans::Name, name)]), 80);
+            let all: Vec<usize> = found.iter().map(|f| f.at).collect();
+            assert_eq!(all, [at], "{name}: {found:?}");
+            found[0].score
+        };
+        let (a, b) = (score(own), score(latin));
+        assert!(a.abs_diff(b) <= 5, "{own}: {a}, {latin}: {b}");
+    }
+    for other in ["Κώστας Δοκιμόπουλος", "გიორგი მაგალითაძე", "Արամ Նմուշյան"]
+    {
+        let found = list.search(&a_person(&[(NameMeans::Name, other)]), 80);
+        assert_eq!(found, [], "{other}");
+    }
+}
+
+#[test]
+fn it_is_known_which_names_cannot_be_compared() {
+    for name in [
+        "Олексій",
+        "Łukasz Ørsted",
+        "Ψάρης",
+        "",
+        "...",
+        "Іван-2",
+        "Ｉｖａｎ",
+        "İbrahim",
+    ] {
+        assert!(readable(name), "{name}");
+    }
+    for name in [
+        "محمد المثالي",
+        "王小明",
+        "דוגמה",
+        "ตัวอย่าง",
+        "김예시",
+        "Ivan 王",
+        "やまだ",
+    ] {
+        assert!(!readable(name), "{name}");
+    }
+    // Still found when written the same way.
+    let who = a_person(&[(NameMeans::Name, "محمد المثالي")]);
+    assert_eq!(Names::new([&who]).search(&who, 80).len(), 1);
+}
+
+#[test]
+fn letters_that_look_alike_or_are_not_seen_do_no_harm() {
+    // Cyrillic "а" and "о", a joiner, a direction mark and a soft hyphen.
+    for name in [
+        "Oleksiy Prykl\u{0430}denk\u{043e}",
+        "Ole\u{200B}ksiy\u{202E} Prykla\u{00AD}denko",
+    ] {
+        assert_eq!(person(name).first().map(|f| f.at), Some(0), "{name}");
+    }
+}
+
+#[test]
+fn other_names_of_the_person_are_compared_too() {
+    use NameMeans::{Alias, Name, WeakAlias};
+    let names = Names::new(&list());
+    let search = |all: &[(NameMeans, &str)]| names.search(&a_person(all), 75);
+    let main = (Name, "Zoriana Nevidoma");
+    assert_eq!(search(&[main]), []);
+    let alone = search(&[(Name, "Oleksii Prykladenko")]);
+    let found = search(&[main, (Alias, "Oleksii Prykladenko")]);
+    assert_eq!((found.len(), found[0].at, found[0].score), (1, 0, alone[0].score));
+    assert_eq!(found[0].searched, "Oleksii Prykladenko");
+    assert!(found[0].why.contains(&Why::OtherName));
+    let unsure = search(&[main, (WeakAlias, "Oleksii Prykladenko")]);
+    assert!(unsure[0].score < found[0].score && unsure[0].why.contains(&Why::UnsureName));
+    // Several names never add up, and the plainest explanation stays.
+    let both = search(&[
+        (Name, "Oleksii Prykladenko"),
+        (Alias, "Олексій Прикладенко"),
+        (Alias, "Oleksii Prykladenko"),
+    ]);
+    assert_eq!(both, alone);
+    // Limits hold for another name as well.
+    let common = search(&[main, (Alias, "Ivan Ivanov")]);
+    assert!(common.len() == 12 && common.iter().all(|f| f.score <= 84));
+}
+
 #[test]
 fn a_common_name_is_no_strong_match() {
     let found = person("Іван Іванов");

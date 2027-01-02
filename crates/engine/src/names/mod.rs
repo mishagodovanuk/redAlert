@@ -21,11 +21,15 @@ use unicode_normalization::UnicodeNormalization;
 pub use usernames::{CommonBecause, CommonName, common};
 
 const WORDS: usize = 20;
+/// Names of the looked-up entity that are compared.
+const NAMES: usize = 20;
 /// Cap for name-only matches: names are not unique.
 const NAME_ONLY: f64 = 92.0;
 /// Cap for common names.
 const COMMON: f64 = 84.0;
 const ONE_WORD: f64 = 82.0;
+/// Taken off for a name that is itself uncertain.
+const UNSURE: f64 = 5.0;
 
 /// Reasons for and against a match.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -40,6 +44,10 @@ pub enum Why {
     Initial,
     Alias,
     WeakAlias,
+    /// Another name of the looked-up entity fits.
+    OtherName,
+    /// The same, but the case has that name only as possible.
+    UnsureName,
     OneWord,
     CommonName,
     BornSame,
@@ -65,6 +73,8 @@ impl Why {
             Self::Initial => "initial",
             Self::Alias => "alias",
             Self::WeakAlias => "weak_alias",
+            Self::OtherName => "other_name",
+            Self::UnsureName => "unsure_name",
             Self::OneWord => "one_word",
             Self::CommonName => "common_name",
             Self::BornSame => "born_same",
@@ -92,6 +102,8 @@ pub struct Known {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Alike {
     pub at: usize,
+    /// Name of the looked-up entity that fits best.
+    pub searched: String,
     pub name: String,
     pub means: NameMeans,
     /// Similarity in percent, not a probability.
@@ -126,6 +138,12 @@ impl std::fmt::Debug for Names {
             .field("names", &self.names.len())
             .finish_non_exhaustive()
     }
+}
+
+/// Whether a name can be compared in full. Arabic, Hebrew, Chinese and others can't be turned into Latin.
+#[must_use]
+pub fn readable(name: &str) -> bool {
+    spelling::readable(name)
 }
 
 #[must_use]
@@ -269,49 +287,69 @@ impl Names {
         (1.0 + self.facts.len() as f64 / (1.0 + self.count(w) as f64)).ln()
     }
 
-    /// Matches with at least `least` percent, best first. Only the first name of `who` is used. Birth and
+    /// Matches with at least `least` percent, best first. Every name of `who` is compared and the best one
+    /// counts, so more names never add up. An alias of `who` is another name, a weak one is only possible. Birth and
     /// country adjust the score but never drop a match, because lists contain errors.
     #[must_use]
     pub fn search(&self, who: &Known, least: u32) -> Vec<Alike> {
-        let Some((_, name)) = who.names.first() else {
-            return Vec::new();
-        };
-        let mine: Vec<Word> = words(name).into_iter().take(WORDS).collect();
-        let mine: Vec<&Word> = mine.iter().collect();
         let me = facts(who);
-        // Precompute word similarities, as names share many words.
-        let table: Vec<Vec<f64>> = mine
-            .iter()
-            .map(|m| self.words.iter().map(|w| alike(m, w)).collect())
-            .collect();
-        let sim = |i: usize, w: usize| table.get(i).and_then(|r| r.get(w)).copied().unwrap_or(0.0);
         let mut best: HashMap<usize, (Alike, f64)> = HashMap::new();
-        for n in &self.names {
-            let Some(facts) = self.facts.get(n.at) else {
-                continue;
-            };
-            if me.kind.is_some() && facts.kind.is_some() && me.kind != facts.kind {
-                continue;
-            }
-            let Some((name_score, mut why)) = self.compare(&mine, sim, n, me.kind.as_ref()) else {
-                continue;
-            };
-            if name_score < f64::from(least) {
+        let mut done: HashSet<Vec<String>> = HashSet::new();
+        // Names share words, and comparing one with the whole list takes most of the time.
+        let mut known: HashMap<String, Vec<f64>> = HashMap::new();
+        for (own, searched) in &who.names {
+            let mine: Vec<Word> = words(searched).into_iter().take(WORDS).collect();
+            if done.len() >= NAMES || !done.insert(mine.iter().map(|w| w.plain.clone()).collect()) {
                 continue;
             }
-            let score = weigh(name_score, &mut why, &me, facts);
-            let better = best
-                .get(&n.at)
-                .is_none_or(|(b, exact)| score > *exact || b.means != NameMeans::Name && score >= *exact);
-            if better {
-                let found = Alike {
-                    at: n.at,
-                    name: n.shown.clone(),
-                    means: n.means,
-                    score: percent(score),
-                    why,
+            for m in &mine {
+                known
+                    .entry(m.plain.clone())
+                    .or_insert_with(|| self.words.iter().map(|w| alike(m, w)).collect());
+            }
+            let table: Vec<&[f64]> = mine
+                .iter()
+                .map(|m| known.get(&m.plain).map_or(&[][..], Vec::as_slice))
+                .collect();
+            let mine: Vec<&Word> = mine.iter().collect();
+            let sim = |i: usize, w: usize| table.get(i).and_then(|r| r.get(w)).copied().unwrap_or(0.0);
+            for n in &self.names {
+                let Some(facts) = self.facts.get(n.at) else {
+                    continue;
                 };
-                best.insert(n.at, (found, score));
+                if me.kind.is_some() && facts.kind.is_some() && me.kind != facts.kind {
+                    continue;
+                }
+                let Some((mut name_score, mut why)) = self.compare(&mine, sim, n, me.kind.as_ref()) else {
+                    continue;
+                };
+                match own {
+                    NameMeans::Name => {}
+                    NameMeans::Alias => why.push(Why::OtherName),
+                    NameMeans::WeakAlias => {
+                        why.push(Why::UnsureName);
+                        name_score -= UNSURE;
+                    }
+                }
+                if name_score < f64::from(least) {
+                    continue;
+                }
+                let score = weigh(name_score, &mut why, &me, facts);
+                let better = best.get(&n.at).is_none_or(|(b, exact)| {
+                    let simpler = b.searched == *searched && b.means != NameMeans::Name;
+                    score > *exact || simpler && score >= *exact
+                });
+                if better {
+                    let found = Alike {
+                        at: n.at,
+                        searched: searched.clone(),
+                        name: n.shown.clone(),
+                        means: n.means,
+                        score: percent(score),
+                        why,
+                    };
+                    best.insert(n.at, (found, score));
+                }
             }
         }
         let mut all: Vec<(Alike, f64)> = best.into_values().collect();
@@ -421,7 +459,7 @@ impl Names {
             NameMeans::Alias => why.push(Why::Alias),
             NameMeans::WeakAlias => {
                 why.push(Why::WeakAlias);
-                score -= 5.0;
+                score -= UNSURE;
             }
         }
         if person && a.len() == 1 {

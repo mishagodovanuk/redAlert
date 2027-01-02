@@ -750,7 +750,12 @@ impl Work {
         // Parameters are optional.
         let begin = move || {
             let said = case.entity(start.input).map(|d| d.claims).unwrap_or_default();
-            let said = said.into_iter().filter_map(|c| c.property.zip(c.value));
+            let said = said
+                .into_iter()
+                .filter_map(|c| Some((c.property?, c.value?, c.confidence)));
+            // The user joined these, so their names are sure.
+            let joined = case.merged()?.into_iter().filter(|m| m.into == start.input);
+            let said = said.chain(joined.map(|m| ("name".to_owned(), m.display, Confidence::Confirmed)));
             Ok::<_, CaseError>((case.start_run(&start)?, said.collect()))
         };
         let Ok(Ok((run, said))) = spawn_blocking(begin).await else {
