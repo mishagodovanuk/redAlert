@@ -20,13 +20,32 @@ const NOTHING: FeatureCollection = { type: "FeatureCollection", features: [] };
 const DEEPEST = 11;
 
 let onAnswer: (ok: boolean) => void = () => {};
+type At = { z: number; x: number; y: number };
+let onNewer: (at: At) => void = () => {};
+const renewing = new Set<string>();
+/** Old tiles are shown at once and checked in the background. */
+async function renew(at: At) {
+  const id = `${at.z}/${at.x}/${at.y}`;
+  if (renewing.has(id)) return;
+  renewing.add(id);
+  try {
+    const newer = await act.call({ op: "map.renew", args: at });
+    onAnswer(true);
+    if (newer) onNewer(at);
+  } catch {
+    onAnswer(false);
+  } finally {
+    renewing.delete(id);
+  }
+}
 // Tiles are loaded through the engine, since the webview has no network access.
 addProtocol("picture", async ({ url }, { signal }) => {
   const [z = 0, x = 0, y = 0] = url.slice("picture://".length).split("/").map(Number);
   try {
-    const text = atob(await act.call({ op: "map.tile", args: { z, x, y } }));
-    onAnswer(true);
-    return { data: Uint8Array.from(text, (c) => c.charCodeAt(0)).buffer };
+    const { picture, old } = await act.call({ op: "map.tile", args: { z, x, y } });
+    if (!old) onAnswer(true);
+    else if (!signal.aborted) void renew({ z, x, y });
+    return { data: Uint8Array.from(atob(picture), (c) => c.charCodeAt(0)).buffer };
   } catch (e) {
     if (!signal.aborted) onAnswer(false);
     throw e;
@@ -154,7 +173,8 @@ export function MapView() {
     made.on("resize", look);
     made.on("load", () => { made.addImage("room", { width: 100, height: 54, data: new Uint8Array(100 * 54 * 4) }); look(); setMap(made); });
     made.on("click", () => act.selectNothing());
-    return () => { setMap(null); made.remove(); };
+    onNewer = (at) => { if (made.getSource("pictures")) made.refreshTiles("pictures", [at]); };
+    return () => { onNewer = () => {}; setMap(null); made.remove(); };
   }, [dark, t, name, online]);
 
   // Fit the whole case on first view.

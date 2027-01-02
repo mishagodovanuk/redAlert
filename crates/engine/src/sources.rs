@@ -224,6 +224,13 @@ impl Engine {
         let library = self.library()?;
         let network = self.network.as_deref().ok_or(LibraryError::Missing)?;
         let before = library.route();
+        let same = before.as_ref().is_ok_and(|b| *b == route);
+        // ETags would let the map service recognise the user behind a new proxy.
+        let forget = || {
+            let done = if same { Ok(()) } else { self.tiles.forget() };
+            done.map_err(|e| LibraryError::Storage(Box::new(e)))
+        };
+        forget()?;
         network.follow(&route)?;
         if let Err(e) = library.set_route(&route) {
             // Save first, so the running state matches the next start.
@@ -232,6 +239,8 @@ impl Engine {
             }
             return Err(e);
         }
+        // Tiles that were requested on the old route in the meantime.
+        forget()?;
         Ok(route)
     }
 

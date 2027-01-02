@@ -6,7 +6,10 @@ use osint_model::{InvalidValue, Problem, RequestMethod};
 use reqwest::{
     Client, Method, Proxy, Response,
     dns::{Addrs, Name, Resolve, Resolving},
-    header::{HeaderMap, HeaderName, HeaderValue, LOCATION, RETRY_AFTER},
+    header::{
+        AGE, CACHE_CONTROL, DATE, ETAG, EXPIRES, HeaderMap, HeaderName, HeaderValue, LAST_MODIFIED, LOCATION,
+        RETRY_AFTER,
+    },
     redirect::Policy,
 };
 use std::{
@@ -189,15 +192,49 @@ fn retry_after(headers: &HeaderMap, now: SystemTime) -> Option<Duration> {
     Some(when.duration_since(now).unwrap_or_default())
 }
 
+fn text(headers: &HeaderMap, name: HeaderName) -> Option<&str> {
+    headers.get(name)?.to_str().ok().map(str::trim)
+}
+
+fn fresh_for(headers: &HeaderMap, now: SystemTime) -> Option<Duration> {
+    let control = headers.get_all(CACHE_CONTROL);
+    let rules: Vec<String> = control
+        .iter()
+        .filter_map(|v| v.to_str().ok())
+        .flat_map(|v| v.split(','))
+        .map(|r| r.trim().to_ascii_lowercase())
+        .collect();
+    if rules.iter().any(|r| r == "no-store" || r.starts_with("no-cache")) {
+        return Some(Duration::ZERO);
+    }
+    let seconds = |t: &str| t.trim_matches('"').parse().ok().map(Duration::from_secs);
+    // `max-age` overrides `Expires`.
+    if let Some(age) = rules.iter().find_map(|r| seconds(r.strip_prefix("max-age=")?)) {
+        let spent = text(headers, AGE).and_then(seconds).unwrap_or_default();
+        return Some(age.saturating_sub(spent));
+    }
+    let date = |name| httpdate::parse_http_date(text(headers, name)?).ok();
+    // Measured against the server's clock if it sent one.
+    let sent = date(DATE).unwrap_or(now);
+    Some(date(EXPIRES)?.duration_since(sent).unwrap_or_default())
+}
+
+fn last_modified(headers: &HeaderMap) -> Option<String> {
+    let date = text(headers, LAST_MODIFIED)?;
+    httpdate::parse_http_date(date).ok().map(|_| date.to_owned())
+}
+
 /// For the targets in `fuzz/`.
 #[cfg(fuzzing)]
-#[must_use]
-pub fn fuzz_retry_after(text: &str) -> Option<Duration> {
-    let value = reqwest::header::HeaderValue::from_str(text).ok()?;
-    retry_after(
-        &HeaderMap::from_iter([(RETRY_AFTER, value)]),
-        SystemTime::UNIX_EPOCH,
-    )
+pub fn fuzz_headers(text: &str) {
+    let Ok(value) = HeaderValue::from_str(text) else {
+        return;
+    };
+    let names = [RETRY_AFTER, CACHE_CONTROL, AGE, EXPIRES, DATE, LAST_MODIFIED];
+    let all = HeaderMap::from_iter(names.map(|n| (n, value.clone())));
+    let _ = retry_after(&all, SystemTime::UNIX_EPOCH);
+    let _ = fresh_for(&all, SystemTime::UNIX_EPOCH);
+    let _ = last_modified(&all);
 }
 
 /// Reads a body up to the limit, measured after decompression.
@@ -256,7 +293,11 @@ async fn send(web: &Web, q: HttpRequest) -> Result<HttpReply, SourceError> {
         .get(LOCATION)
         .and_then(|l| l.to_str().ok())
         .map(str::to_owned);
-    let wait = retry_after(reply.headers(), SystemTime::now());
+    let now = SystemTime::now();
+    let wait = retry_after(reply.headers(), now);
+    let fresh_for = fresh_for(reply.headers(), now);
+    let etag = text(reply.headers(), ETAG).map(str::to_owned);
+    let last_modified = last_modified(reply.headers());
     let body = if status.is_success() {
         let too_large = |_| SourceError::with(Problem::ReplyTooLarge, url.origin().ascii_serialization());
         match body(&mut reply, q.largest).await {
@@ -274,6 +315,9 @@ async fn send(web: &Web, q: HttpRequest) -> Result<HttpReply, SourceError> {
         status: status.as_u16(),
         location,
         retry_after: wait,
+        fresh_for,
+        etag,
+        last_modified,
         body,
     })
 }

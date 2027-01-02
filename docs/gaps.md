@@ -68,7 +68,6 @@ What is missing, unproven or only half done. Delete a line when it is fixed.
 | F8 | HTML sources use long paths. CSS selectors would break less often | later |
 | F9 | Connection finder: denser clusters inside one group are not pointed out, only separate groups and what holds them together ([0023](adr/0023-a-connection-is-the-shortest-or-a-firmer-way.md)) | later |
 | F10 | Detailed map: map services that need a key do not work, because the key would be kept in plain text ([0027](adr/0027-detailed-map-pictures-need-a-yes.md)) | later |
-| F14 | Detailed map: pictures older than a week are loaded in full, without asking whether they changed, and the times that the service names are not read | v1 |
 | F15 | The app names itself to services, but no contact address or page. OpenStreetMap suggests one. | publish |
 | F12 | No source turns an address into coordinates. The public OpenStreetMap service (Nominatim) wants every app to decide on it with care and allows one request a second for all users of an app together, so the project owner has to choose | v1 |
 | F13 | Borders on the map cannot be changed, and Kosovo has no shape of its own | later |

@@ -68,7 +68,7 @@ Update this whenever a trust boundary changes. Method: STRIDE, adapted to a desk
 | The proxy fails and the real address shows | Requests stop. They never go direct, and neither do DNS questions | In place |
 | A page opened in the browser goes past the proxy | The settings say so, and the address can be copied instead | In place |
 | A lookup in a sanctions list tells the provider whom you look into | The whole list is downloaded from a fixed address and searched on this computer | In place |
-| A picture or map tile reveals the investigation | No automatic remote pictures; the map is part of the app. Detailed pictures are off until the user agrees; then the service learns the area ([0027](adr/0027-detailed-map-pictures-need-a-yes.md)) | In place |
+| A picture or map tile reveals the investigation | No automatic remote pictures; the map is part of the app. Detailed pictures are off until the user agrees; then the service learns the area. Its marks for asking again go only back to it, and are deleted with the pictures and when the proxy changes ([0027](adr/0027-detailed-map-pictures-need-a-yes.md)) | In place |
 | An exported case holds more than its owner thinks | Deleted things stay out; notes and raw replies can be left out; the app says that the file is not encrypted | In place |
 | A file reaches somebody else while it is read | It is read on this computer, only its bytes go to the second copy, and only picked details are stored. A later lookup of its hash does tell the source that somebody has it; shared lookups ask first | In place |
 | A laptop or case copy is lost | Case password or disk encryption; temporary data in memory | In place |

@@ -7,5 +7,5 @@ mod keys;
 pub use http::Web;
 #[cfg(fuzzing)]
 #[doc(hidden)]
-pub use http::fuzz_retry_after;
+pub use http::fuzz_headers;
 pub use keys::{Keychain, SessionKeys, keys};

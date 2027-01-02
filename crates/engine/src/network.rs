@@ -32,6 +32,11 @@ pub struct HttpReply {
     pub status: u16,
     pub location: Option<String>,
     pub retry_after: Option<Duration>,
+    /// Remaining lifetime according to `Cache-Control` or `Expires`.
+    pub fresh_for: Option<Duration>,
+    pub etag: Option<String>,
+    /// An HTTP date.
+    pub last_modified: Option<String>,
     /// Decompressed. May be truncated or empty for error statuses.
     pub body: Vec<u8>,
 }

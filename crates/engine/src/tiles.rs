@@ -4,8 +4,8 @@
 //! purged when the option is turned off.
 
 use crate::{
-    CacheKey, CaseError, Engine, HttpRequest, LibraryError, Problem, Reply, ReplyCache, SourceError,
-    is_local_name, is_public, origin,
+    CacheKey, CaseError, Engine, HttpReply, HttpRequest, LibraryError, Problem, Reply, ReplyCache,
+    SourceError, is_local_name, is_public, origin,
 };
 use osint_model::{EntityType, InvalidValue, RequestMethod, holds_key};
 use serde::{Deserialize, Serialize};
@@ -17,12 +17,21 @@ use std::{
     },
     time::Duration,
 };
-use tokio::{sync::Semaphore, task::spawn_blocking};
+use tokio::{
+    sync::{Semaphore, SemaphorePermit},
+    task::spawn_blocking,
+};
 use url::Host;
 
 const LARGEST: usize = 2 << 20;
-/// Tile lifetime. Free providers ask for at least a week.
-const KEEP: Duration = Duration::from_secs(7 * 24 * 60 * 60);
+const DAY: Duration = Duration::from_secs(24 * 60 * 60);
+/// Limits for the lifetime named by the provider. Free ones ask for at least a week.
+const SHORTEST: Duration = DAY.saturating_mul(7);
+const LONGEST: Duration = DAY.saturating_mul(30);
+/// Tiles are deleted this long after the provider last confirmed them.
+const KEEP: Duration = DAY.saturating_mul(60);
+/// An ETag is sent back, so it could identify the user. Real ones are short.
+const LONGEST_MARK: usize = 128;
 const AT_ONCE: usize = 6;
 const PATIENCE: Duration = Duration::from_secs(20);
 /// Back-off after a refusal without `Retry-After`.
@@ -59,6 +68,91 @@ pub struct TileAt {
     pub z: u8,
     pub x: u32,
     pub y: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Tile {
+    pub body: Arc<[u8]>,
+    /// Due for [`Engine::renew_tile`].
+    pub old: bool,
+}
+
+fn millis(d: Duration) -> i64 {
+    i64::try_from(d.as_millis()).unwrap_or(i64::MAX)
+}
+
+/// Validity of a tile, stored in front of its body. So both are always deleted together.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+struct Head {
+    /// Unix ms.
+    ask_at: i64,
+    etag: Option<String>,
+    modified: Option<String>,
+}
+
+fn is_etag(text: &str) -> bool {
+    let quoted = text.strip_prefix("W/").unwrap_or(text);
+    text.len() <= LONGEST_MARK
+        && quoted.len() >= 2
+        && quoted.starts_with('"')
+        && quoted.ends_with('"')
+        && text.bytes().all(|b| b.is_ascii_graphic())
+}
+
+impl Head {
+    fn of(reply: &HttpReply, now: i64) -> Self {
+        let fresh = reply.fresh_for.unwrap_or_default().clamp(SHORTEST, LONGEST);
+        Self {
+            ask_at: now.saturating_add(millis(fresh)),
+            etag: reply.etag.clone().filter(|e| is_etag(e)),
+            modified: reply.last_modified.clone().filter(|m| m.len() <= LONGEST_MARK),
+        }
+    }
+
+    /// Makes the request conditional.
+    fn headers(&self) -> Vec<(String, String)> {
+        let header = |name: &str, value: &String| vec![(name.to_owned(), value.clone())];
+        match (&self.etag, &self.modified) {
+            (Some(e), _) => header("If-None-Match", e),
+            (None, Some(m)) => header("If-Modified-Since", m),
+            (None, None) => Vec::new(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Kept {
+    head: Head,
+    body: Arc<[u8]>,
+    /// Last confirmed by the provider, Unix ms.
+    fetched_at: i64,
+}
+
+impl Kept {
+    fn pack(&self) -> Option<Reply> {
+        let mut all = serde_json::to_vec(&self.head).ok()?;
+        all.push(b'\n');
+        all.extend_from_slice(&self.body);
+        Some(Reply {
+            body: all.into(),
+            fetched_at: self.fetched_at,
+        })
+    }
+
+    fn unpack(reply: &Reply) -> Option<Self> {
+        let end = reply.body.iter().position(|b| *b == b'\n')?;
+        let (head, body) = reply.body.split_at(end);
+        Some(Self {
+            head: serde_json::from_slice(head).ok()?,
+            body: body.get(1..)?.into(),
+            fetched_at: reply.fetched_at,
+        })
+    }
+}
+
+enum Answer {
+    Same(HttpReply),
+    Picture(HttpReply),
 }
 
 fn is_local(url: &url::Url) -> bool {
@@ -141,15 +235,15 @@ impl OnlineMap {
 /// LRU cache in memory.
 #[derive(Default)]
 struct Held {
-    all: HashMap<String, Reply>,
+    all: HashMap<String, Kept>,
     order: VecDeque<String>,
     size: usize,
 }
 
 impl Held {
-    fn put(&mut self, url: &str, reply: Reply) {
-        self.size += reply.body.len();
-        match self.all.insert(url.to_owned(), reply) {
+    fn put(&mut self, url: &str, tile: Kept) {
+        self.size += tile.body.len();
+        match self.all.insert(url.to_owned(), tile) {
             Some(old) => self.size -= old.body.len(),
             None => self.order.push_back(url.to_owned()),
         }
@@ -174,7 +268,8 @@ pub(crate) struct Tiles {
 fn key(url: &str) -> CacheKey {
     CacheKey {
         source: "map".to_owned(),
-        revision: 0,
+        // Format of the entry. 0 had no head.
+        revision: 1,
         kind: EntityType::LOCATION,
         value: url.to_owned(),
         request: String::new(),
@@ -204,15 +299,14 @@ impl Tiles {
         self.held.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    fn find(&self, url: &str, now: i64) -> Option<Reply> {
-        let keep = i64::try_from(KEEP.as_millis()).unwrap_or(i64::MAX);
-        let good = |r: &Reply| (0..keep).contains(&now.saturating_sub(r.fetched_at));
-        if let Some(r) = self.held().all.get(url).filter(|r| good(r)) {
-            return Some(r.clone());
+    fn find(&self, url: &str, now: i64) -> Option<Kept> {
+        let good = |t: &Kept| (0..millis(KEEP)).contains(&now.saturating_sub(t.fetched_at));
+        if let Some(t) = self.held().all.get(url).filter(|t| good(t)) {
+            return Some(t.clone());
         }
-        let reply = self.disk.as_ref()?.get(&key(url), now)?;
-        self.held().put(url, reply.clone());
-        Some(reply)
+        let tile = Kept::unpack(&self.disk.as_ref()?.get(&key(url), now)?)?;
+        self.held().put(url, tile.clone());
+        Some(tile)
     }
 
     fn next_round(&self) -> MutexGuard<'_, ()> {
@@ -232,15 +326,15 @@ impl Tiles {
     }
 
     /// Caches a tile of the current generation. Memory only if `quiet`.
-    fn keep(&self, url: &str, reply: Reply, round: u64, quiet: bool) {
+    fn keep(&self, url: &str, tile: Kept, round: u64, quiet: bool) {
         let _keeping = self.keeping.lock().unwrap_or_else(PoisonError::into_inner);
         if self.round.load(Relaxed) != round {
             return;
         }
-        if let Some(disk) = self.disk.as_ref().filter(|_| !quiet) {
-            disk.put(&key(url), &reply, KEEP);
+        if let Some((disk, packed)) = self.disk.as_ref().filter(|_| !quiet).zip(tile.pack()) {
+            disk.put(&key(url), &packed, KEEP);
         }
-        self.held().put(url, reply);
+        self.held().put(url, tile);
     }
 }
 
@@ -268,11 +362,82 @@ impl Engine {
         Ok(map)
     }
 
-    /// Returns a map tile.
+    /// Returns a map tile. One that is due for renewal is returned as it is.
     ///
     /// Fails unless the option is on. Providers that refuse are left alone for a while.
-    pub async fn tile(&self, at: TileAt) -> Result<Arc<[u8]>, LibraryError> {
+    pub async fn tile(&self, at: TileAt) -> Result<Tile, LibraryError> {
         let round = self.tiles.round.load(Relaxed);
+        let (map, url, allow_local) = self.place(at)?;
+        if let Some(kept) = self.kept_tile(&url).await {
+            let old = kept.head.ask_at <= self.clock.now();
+            return Ok(Tile { body: kept.body, old });
+        }
+        let _turn = self.turn(&map).await?;
+        let answer = self.fetch(&url, allow_local, &Head::default()).await;
+        let reply = match answer.map_err(LibraryError::Download)? {
+            Answer::Picture(r) => r,
+            Answer::Same(_) => return Err(LibraryError::Download(Problem::BadReply.into())),
+        };
+        let now = self.clock.now();
+        let tile = Kept {
+            head: Head::of(&reply, now),
+            body: reply.body.into(),
+            fetched_at: now,
+        };
+        let body = Arc::clone(&tile.body);
+        self.keep_tile(url, tile, round).await;
+        Ok(Tile { body, old: false })
+    }
+
+    /// Asks the provider whether an old tile changed. Returns whether there is a new one.
+    ///
+    /// Does nothing if the tile isn't due.
+    pub async fn renew_tile(&self, at: TileAt) -> Result<bool, LibraryError> {
+        let round = self.tiles.round.load(Relaxed);
+        let (map, url, allow_local) = self.place(at)?;
+        let due = |t: &Kept| t.head.ask_at <= self.clock.now();
+        if !self.kept_tile(&url).await.is_some_and(|t| due(&t)) {
+            return Ok(false);
+        }
+        let _turn = self.turn(&map).await?;
+        // May have been renewed while queued.
+        let Some(mut tile) = self.kept_tile(&url).await.filter(due) else {
+            return Ok(false);
+        };
+        let answer = self.fetch(&url, allow_local, &tile.head).await;
+        let now = self.clock.now();
+        let (changed, done) = match answer {
+            Ok(Answer::Same(reply)) => {
+                let head = Head::of(&reply, now);
+                tile.head = Head {
+                    ask_at: head.ask_at,
+                    etag: head.etag.or(tile.head.etag),
+                    modified: head.modified.or(tile.head.modified),
+                };
+                tile.fetched_at = now;
+                (false, Ok(()))
+            }
+            Ok(Answer::Picture(reply)) => {
+                tile.head = Head::of(&reply, now);
+                let changed = reply.body != *tile.body;
+                tile.body = reply.body.into();
+                tile.fetched_at = now;
+                (changed, Ok(()))
+            }
+            Err(e) => {
+                // The provider works but has no usable tile. Don't ask on every view.
+                if e.problem == Problem::BadReply {
+                    tile.head.ask_at = now.saturating_add(millis(DAY));
+                }
+                (false, Err(LibraryError::Download(e)))
+            }
+        };
+        self.keep_tile(url, tile, round).await;
+        done.map(|()| changed)
+    }
+
+    /// Checks the setting and the coordinates. Returns the URL and whether it is a local address.
+    fn place(&self, at: TileAt) -> Result<(OnlineMap, String, bool), LibraryError> {
         let map = self.online_map()?;
         if !map.on {
             return Err(LibraryError::NotAllowed);
@@ -282,46 +447,45 @@ impl Engine {
             return Err(InvalidValue.into());
         }
         let (url, allow_local) = map.url(at)?;
-        let (tiles, wanted, now) = (Arc::clone(&self.tiles), url.clone(), self.clock.now());
-        if let Ok(Some(reply)) = spawn_blocking(move || tiles.find(&wanted, now)).await {
-            return Ok(reply.body);
-        }
+        Ok((map, url, allow_local))
+    }
+
+    async fn kept_tile(&self, url: &str) -> Option<Kept> {
+        let (tiles, url, now) = (Arc::clone(&self.tiles), url.to_owned(), self.clock.now());
+        spawn_blocking(move || tiles.find(&url, now)).await.ok().flatten()
+    }
+
+    async fn keep_tile(&self, url: String, tile: Kept, round: u64) {
+        // Protected case: don't write tiles to disk, they would reveal the location.
+        let quiet = self.case().is_ok_and(|c| c.is_protected());
+        let tiles = Arc::clone(&self.tiles);
+        // Cache errors are not fatal.
+        drop(spawn_blocking(move || tiles.keep(&url, tile, round, quiet)).await);
+    }
+
+    /// Waits for a free slot.
+    async fn turn(&self, map: &OnlineMap) -> Result<SemaphorePermit<'_>, LibraryError> {
         let failed = |p: Problem| LibraryError::Download(p.into());
-        let _turn = self
-            .tiles
-            .at_once
-            .acquire()
-            .await
-            .map_err(|_| failed(Problem::Cancelled))?;
+        let turn = self.tiles.at_once.acquire().await;
+        let turn = turn.map_err(|_| failed(Problem::Cancelled))?;
         // Check again, as the state may have changed while queued.
-        if self.online_map()? != map {
+        if self.online_map()? != *map {
             return Err(LibraryError::NotAllowed);
         }
         if self.clock.now() < self.tiles.rest_until.load(Relaxed) {
             return Err(failed(Problem::RateLimited));
         }
-        let body = self
-            .fetch(&url, allow_local)
-            .await
-            .map_err(LibraryError::Download)?;
-        let reply = Reply {
-            body: body.into(),
-            fetched_at: self.clock.now(),
-        };
-        // Protected case: don't write tiles to disk, they would reveal the location.
-        let quiet = self.case().is_ok_and(|c| c.is_protected());
-        let (tiles, kept) = (Arc::clone(&self.tiles), reply.clone());
-        // Cache errors are not fatal.
-        drop(spawn_blocking(move || tiles.keep(&url, kept, round, quiet)).await);
-        Ok(reply.body)
+        Ok(turn)
     }
 
-    async fn fetch(&self, url: &str, allow_local: bool) -> Result<Vec<u8>, SourceError> {
+    async fn fetch(&self, url: &str, allow_local: bool, head: &Head) -> Result<Answer, SourceError> {
         let http = self.http.as_deref().ok_or(Problem::Unavailable)?;
+        let headers = head.headers();
+        let conditional = !headers.is_empty();
         let request = HttpRequest {
             method: RequestMethod::Get,
             url: url.to_owned(),
-            headers: Vec::new(),
+            headers,
             body: None,
             allow_local,
             largest: LARGEST,
@@ -329,14 +493,15 @@ impl Engine {
         let reply = tokio::time::timeout(PATIENCE, http.send(request)).await;
         let reply = reply.unwrap_or_else(|_| Err(Problem::TimedOut.into()));
         let (problem, wait) = match reply {
-            Ok(r) if r.status == 200 && is_picture(&r.body) => return Ok(r.body),
+            Ok(r) if r.status == 200 && is_picture(&r.body) => return Ok(Answer::Picture(r)),
+            Ok(r) if r.status == 304 && conditional => return Ok(Answer::Same(r)),
             // Many providers return 404 for empty areas.
             Ok(r) if matches!(r.status, 200 | 204 | 404) => return Err(Problem::BadReply.into()),
             Ok(r) => (Problem::Refused.into(), r.retry_after),
             Err(e) => (e, None),
         };
-        let wait = wait.unwrap_or(REST).min(LONGEST_REST).as_millis();
-        let until = self.clock.now().saturating_add(i64::try_from(wait).unwrap_or(0));
+        let wait = millis(wait.unwrap_or(REST).min(LONGEST_REST));
+        let until = self.clock.now().saturating_add(wait);
         self.tiles.rest_until.fetch_max(until, Relaxed);
         Err(problem)
     }
@@ -407,18 +572,38 @@ mod tests {
     #[test]
     fn memory_has_an_end() {
         let mut held = Held::default();
-        let reply = || Reply {
+        let tile = || Kept {
+            head: Head::default(),
             body: vec![0; HELD / 4].into(),
             fetched_at: 0,
         };
         for url in ["a", "b", "b", "c", "d", "e"] {
-            held.put(url, reply());
+            held.put(url, tile());
         }
         assert!(!held.all.contains_key("a"));
         assert_eq!((held.all.len(), held.order.len(), held.size), (4, 4, HELD));
     }
 
+    #[test]
+    fn only_short_and_regular_marks_are_kept() {
+        for good in ["\"5f-a1\"", "W/\"5f\"", "\"\""] {
+            assert!(is_etag(good), "{good}");
+        }
+        let long = format!("\"{}\"", "x".repeat(LONGEST_MARK));
+        for bad in ["", "\"", "5f", "w/\"5f\"", "\"a\u{e9}\"", "\"a\r\nX: y\"", &long] {
+            assert!(!is_etag(bad), "{bad}");
+        }
+    }
+
     proptest! {
+        #[test]
+        fn a_tile_is_read_back_as_it_was(
+            body: Vec<u8>, ask_at: i64, fetched_at: i64, etag: Option<String>, modified: Option<String>,
+        ) {
+            let tile = Kept { head: Head { ask_at, etag, modified }, body: body.into(), fetched_at };
+            prop_assert_eq!(Kept::unpack(&tile.pack().unwrap()), Some(tile));
+        }
+
         #[test]
         fn what_is_accepted_always_asks_the_same_place(
             address in "(https|http)://[a-z{}.@:0-9]{1,14}/[a-z{}/?=&#]{0,12}(\\{z\\}/\\{x\\}/\\{y\\})?[a-z{}.?#]{0,6}",

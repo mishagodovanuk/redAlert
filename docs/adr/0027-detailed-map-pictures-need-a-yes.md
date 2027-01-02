@@ -1,7 +1,7 @@
 # 0027. Detailed map pictures need a yes, and are forgotten after a no
 
 - **Status:** accepted
-- **Date:** 2026-12-30
+- **Date:** 2026-12-30, changed 2027-01-02: old pictures are asked about instead of loaded again
 
 ## Why a decision is needed
 
@@ -22,8 +22,12 @@ The map that comes with the app shows countries and towns ([0026](0026-a-place-i
 - At most six pictures are asked for at once. A service that refuses or fails is left alone for as long as it says, or 30 seconds. The map says so and shows our own map in the gaps.
 
 **What is kept**
-- Pictures are kept for a week in a file of their own, `map.sqlite`, beside the kept replies.
-- They are deleted when the map is turned off, the address changes, a case is deleted or a case gets a password. While a case with a password is open, they stay in memory only. A picture that arrives after that is not kept either.
+- Pictures are kept in a file of their own, `map.sqlite`, beside the kept replies.
+- **The service says how long a picture is valid** (`Cache-Control`, `Expires`). Less than 7 days, or nothing, counts as 7 days, and more than 30 as 30.
+- **After that the old picture is shown at once,** and the service is asked whether it changed, with the mark it gave (`ETag`, or else `Last-Modified`). Only pictures on the screen are asked about. If it does not answer, the old one stays and the map says so.
+- A picture that the service has not confirmed for 60 days is deleted.
+- **A mark could be made to recognise somebody.** It goes only to the address that gave it. One that is longer than 128 characters or has an odd form is not kept. Marks lie in the same row as their picture, so nothing can delete one without the other.
+- They are deleted when the map is turned off, its address or the proxy changes (the service could otherwise recognise the same person behind the new proxy), a case is deleted or a case gets a password. While a case with a password is open, they stay in memory only. A picture that arrives after that is not kept either.
 
 **What is shown**
 - The credit is always on the map while pictures are on. A click opens its page after a question. The window cannot name the address of that page. It asks for the one in the setting.
@@ -45,7 +49,8 @@ The map that comes with the app shows countries and towns ([0026](0026-a-place-i
 ## Consequences
 
 - With the map on, the service learns the area, also for a case with a password. The question says so.
-- We cannot read how long the service wants a picture to be kept, so we take the week its rules name for that. An old picture is loaded again in full ([gaps](../gaps.md)).
+- A trace of what was looked at can stay on the disk for up to 60 days instead of a week, unless it is deleted for one of the reasons above.
+- A street that changed is seen up to 30 days late.
 - Services that need a key do not work yet.
 - OpenStreetMap can shut out an app at any time. Then the user chooses another service, and the map of the app still works.
 - Borders and names on the pictures are those of the service, not ours.

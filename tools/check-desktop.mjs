@@ -8,6 +8,8 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync
 import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { deflateSync, inflateSync } from "node:zlib";
 import { openDesktop, sleep } from "./desktop-window.mjs";
 import { off, pack, recipes as allRecipes, rules as allRules, sources, testKey } from "./pack.mjs";
 
@@ -36,6 +38,8 @@ const asked = [];
 /** 256x256 checkerboard tile. */
 const tile = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAAECElEQVR42u3TQQ2AMBREwUqqJCShAzsI4MyJBAWo6HLYSSpg0v1v7Nv0vNo3fIEngHmc16L3PvfSt07O3+AXAL8ABMAvAAPwC8AA/AIwAL8ADMAvAAPwC8AA/AIwAL8ADMAvAAPwC8AA/AIwAL8ADMAvAAPwC8AA/AIwAL8ADMAvAAPwC8AA/AIwAL8ADMAvAAPwC8AA/AIwAL8ADMAvAAfELwAHxC8AB8T/VwA+iL/TLwB+AQiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAOiF8ADohfAA6IXwAOiF8ADog/G4AP4u/0C4BfAALgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AD4heAA+IXgAPiF4AD4heAA+LPBuCD+Dv9AuAXgAD4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BeCA+AXggPgF4ID4BeCA+AXggPizAfgg/k6/APgFIAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ATggfgE4IH4BOCB+ATggfgE4IP5sAD6Iv9MvAH4BCIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAAbgF4AB+AVgAH4BGIBfAA6IXwAOiF8ADohfAA6IXwAOiD8bgA/i7/QLgF8AAuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAH4BWAAfgEYgF8ABuAXgAPiF4AD4heAA+IXgAPiF4AD4s8G4IP4O/0C4BeAAPgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgFYAB+ARiAXwAG4BeAAfgF4ID4BeCA+AXggPgF4ID4BeCA+EP+D/vZXzQesCAAAAAAAElFTkSuQmCC", "base64");
 let tilesWork = true;
+/** Questions about tiles that were answered with "not changed". */
+let unchanged = 0;
 let listWorks = true;
 /** Current reply of the changing source, `null` for an outage. */
 /** Runs in the page. WCAG 2.2: 2.5.8 (24 px targets) and 1.4.3 (contrast of text). */
@@ -82,8 +86,11 @@ const provider = createServer((req, res) => {
     return res.end(listWorks ? "number;name;also;born;country\n7;Oleksiy PRYKLADENKO;Maksym PRIKLADNY;1971-03-12;Ukraine\n8;Zrazok Handels GmbH;;;Germany\n" : "");
   }
   if (req.url.startsWith("/tile/")) {
-    res.statusCode = tilesWork ? 200 : 503;
-    return res.end(tilesWork ? tile : "");
+    res.setHeader("etag", '"one"');
+    const same = req.headers["if-none-match"] === '"one"';
+    if (tilesWork && same) unchanged++;
+    res.statusCode = !tilesWork ? 503 : same ? 304 : 200;
+    return res.end(tilesWork && !same ? tile : "");
   }
   if (req.url.startsWith("/people/")) return res.end(req.url === "/people/olena_p" ? "<h1>Olena</h1> joined, in 2020" : "<h1>No such person, sorry</h1>");
   if (req.url.startsWith("/everybody/")) return res.end("<h1>Please sign in</h1>");
@@ -106,7 +113,7 @@ const here = `http://127.0.0.1:${provider.address().port}`;
 let window;
 try {
   window = await openDesktop();
-  const { run, picture, logs, send, answer, pickFolder } = window;
+  const { run, picture, logs, send, answer, pickFolder, data } = window;
   /** Default window size, independent of the screen. */
   const usualSize = () => send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 0, mobile: false });
   await usualSize();
@@ -2257,7 +2264,12 @@ try {
     const saved = await until("window.__out[0] && window.__out[0][1].text().then(text => ({ name: window.__out[0][0], text }))");
     if (!saved?.name.endsWith(".html")) return ["the file is not saved", saved?.name];
     if (shots) writeFileSync(path.join(shots, "report.html"), saved.text);
-    for (const word of ["Olena", "Skrytna", "olena.", "1979", "<script", "<img src=x"]) if (saved.text.includes(word)) return `"${word}" is in the file`;
+    // Map coordinates, picture data and hashes can contain any digits.
+    const readable = saved.text.replace(/ d="[^"]*"|data:image\/png;base64,[\w+/=]*|\b[\da-f]{64}\b/g, "");
+    for (const word of ["Olena", "Skrytna", "olena.", "1979", "<script", "<img src=x"]) {
+      const at = readable.indexOf(word);
+      if (at >= 0) return [`"${word}" is in the file`, readable.slice(Math.max(0, at - 40), at + 40)];
+    }
     for (const word of ["■■■", "goods.example", "SHA-256", "data:image/png", "default-src 'none'", label("paper.checked"), label("paper.nothing")]) if (!saved.text.includes(word)) return `"${word}" is not in the file`;
     if (/(?:src|href)="(?!data:|#)/.test(saved.text)) return "the file points to something outside";
     if (await run("!!window.__hit")) return "what came with the page is alive";
@@ -2855,7 +2867,8 @@ try {
       await shot(`joint-question-${to}`);
       await press("cancel");
       await page(2);
-      await until('[...document.querySelectorAll("#keys tr")].some(e => e.innerText.includes("Joint key"))');
+      // Who uses a key is loaded after the list.
+      await until('[...document.querySelectorAll("#keys tr")].find(e => e.innerText.includes("Joint key"))?.querySelectorAll(".btn:not(.danger)").length === 2');
       await run('[...document.querySelectorAll("#keys tr")].find(e => e.innerText.includes("Joint key")).querySelectorAll(".btn:not(.danger)")[1].click()');
       if (!await until('document.querySelector("dialog [name=key-together]")?.checked')) return "counting together is not on";
       await shot(`joint-key-${to}`);
@@ -3011,6 +3024,22 @@ try {
 
   await step("a detailed map is loaded only after a yes, with its credit, and forgotten after a no", async () => {
     const pictures = () => asked.filter((u) => u.startsWith("/tile/"));
+    /** Makes the tiles on the disk due. Returns how many there are. */
+    const olderTiles = () => {
+      const file = new DatabaseSync(path.join(data, "cases", ".cache", "map.sqlite"), { timeout: 2000 });
+      try {
+        const rows = file.prepare("SELECT key, body FROM replies").all();
+        for (const { key, body } of rows) {
+          const whole = inflateSync(body);
+          const end = whole.indexOf(10);
+          const head = { ...JSON.parse(whole.subarray(0, end).toString()), ask_at: 0 };
+          file.prepare("UPDATE replies SET body = ? WHERE key = ?").run(deflateSync(Buffer.concat([Buffer.from(JSON.stringify(head)), whole.subarray(end)])), key);
+        }
+        return rows.length;
+      } finally {
+        file.close();
+      }
+    };
     for (const [to, theme] of [["uk", "dark"], ["en", "light"]]) {
       await look(to, theme);
       await page(0);
@@ -3060,6 +3089,23 @@ try {
       await until('document.querySelectorAll(".pin").length === 3', 15000);
       await sleep(900);
       if (pictures().length !== before + some.length) return "kept pictures are asked for again";
+      // Closing the case clears the memory. Then make the tiles on the disk old.
+      await press("case.close");
+      const old = olderTiles();
+      if (!old) return "no pictures on the disk";
+      const questions = unchanged;
+      await click("#sample");
+      await press("view.map");
+      for (let i = 0; i < 80 && unchanged === questions; i++) await sleep(100);
+      await sleep(900);
+      // Opening the case also shows areas for the first time.
+      const now = pictures().slice(before + some.length);
+      const again = now.filter((u) => some.includes(u));
+      if (!again.length || again.length !== unchanged - questions || new Set(now).size !== now.length) return [old, again.length, now.length, unchanged - questions, "old pictures are not just asked about"];
+      await press("view.table");
+      await press("view.map");
+      await sleep(900);
+      if (pictures().length !== before + some.length + now.length) return "renewed pictures are asked about again";
       tilesWork = false;
       const zoom = label("map.closer");
       for (let i = 0; i < 2; i++) { await run(`document.querySelector(${q(`.mapbar button[aria-label="${zoom}"]`)}).click()`); await sleep(500); }

@@ -250,7 +250,7 @@ no_secret?: boolean | null, } } | { "op": "source.allow_local", "args": { source
 /**
  * E.g. `http://192.168.1.5:8080`.
  */
-addresses: Array<string>, } } | { "op": "network.get" } | { "op": "network.set", "args": { route: Route, } } | { "op": "map.get" } | { "op": "map.set", "args": { map: OnlineMap, } } | { "op": "browser.get" } | { "op": "browser.connect", "args": { browser: Browser, on: boolean, } } | { "op": "inbox.list" } | { "op": "inbox.get", "args": { page: WaitingId, } } | { "op": "inbox.keep", "args": { page: WaitingId, entity: EntityId, } } | { "op": "inbox.delete", "args": { page: WaitingId, } } | { "op": "map.tile", "args": TileAt } | { "op": "credential.list" } | { "op": "credential.add", "args": { 
+addresses: Array<string>, } } | { "op": "network.get" } | { "op": "network.set", "args": { route: Route, } } | { "op": "map.get" } | { "op": "map.set", "args": { map: OnlineMap, } } | { "op": "browser.get" } | { "op": "browser.connect", "args": { browser: Browser, on: boolean, } } | { "op": "inbox.list" } | { "op": "inbox.get", "args": { page: WaitingId, } } | { "op": "inbox.keep", "args": { page: WaitingId, entity: EntityId, } } | { "op": "inbox.delete", "args": { page: WaitingId, } } | { "op": "map.tile", "args": TileAt } | { "op": "map.renew", "args": TileAt } | { "op": "credential.list" } | { "op": "credential.add", "args": { 
 /**
  * Referenced by sources.
  */

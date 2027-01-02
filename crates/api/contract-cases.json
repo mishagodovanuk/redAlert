@@ -216,6 +216,7 @@
   {"name": "a service for the map is chosen", "request": {"op": "map.set", "args": {"map": {"on": true, "address": " http://127.0.0.1:9/{z}/{x}/{y}.png ", "credit": "Somebody", "deepest": 19}}}, "ok": {"data": {"on": true, "address": "http://127.0.0.1:9/{z}/{x}/{y}.png", "credit_page": null}}},
   {"name": "a picture outside of the world is refused", "request": {"op": "map.tile", "args": {"z": 1, "x": 2, "y": 0}}, "error": {"code": "invalid_value"}},
   {"name": "a service that does not answer is an error", "request": {"op": "map.tile", "args": {"z": 1, "x": 1, "y": 0}}, "error": {"code": "download_failed"}},
+  {"name": "what was never loaded is not asked about", "request": {"op": "map.renew", "args": {"z": 1, "x": 1, "y": 0}}, "ok": {"op": "map.renew", "data": false}},
   {"name": "the map asks nobody again", "request": {"op": "map.set", "args": {"map": {}}}, "ok": {"data": {"on": false, "address": "", "credit": ""}}},
   {"name": "requests leave directly again", "request": {"op": "network.set", "args": {"route": {}}}, "ok": {"data": {"proxy": null}}},
   {"name": "there are no credentials at first", "request": {"op": "credential.list"}, "ok": {"data": {"credentials": []}}},

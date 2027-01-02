@@ -146,7 +146,7 @@ Each file is downloaded at most once a day, only when you use the source, and se
 
 ## OpenStreetMap map pictures
 Suggested for the detailed map, which is off until you turn it on. [Rules for its tiles](https://operations.osmfoundation.org/policies/tiles/), read on 30 December 2026. The map data is © OpenStreetMap contributors, under the ODbL.
-- **What the rules ask, and what we do:** a visible credit with a link; an app that names itself; pictures kept for at least a week if the times named by the service are not read; no loading ahead and no saving of areas.
+- **What the rules ask, and what we do:** a visible credit with a link; an app that names itself; the times named by the service are followed, between 7 and 30 days; an old picture is asked about before it is loaded again; no loading ahead and no saving of areas.
 - **What we do not do yet:** they suggest a contact address, and a link for reporting mistakes on the map. Report those at [openstreetmap.org/fixthemap](https://www.openstreetmap.org/fixthemap).
 - The service is run on donations and promises nothing. It can shut out an app at any time. You can enter another service in "Settings".
 
